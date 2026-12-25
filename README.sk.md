@@ -2,15 +2,31 @@
 
 🌐 [ENG](README.md) · **SK** · [DE](README.de.md)
 
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Súmrak Panteónov" width="630"></p>
+
 **▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
 
 **Stiahnutie:** stiahni zip z Releases, rozbaľ ho a otvor html súbor. Netreba inštaláciu ani internet.
 
-| ![Les križovatiek](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
-|---|---|
-| ![Strom schopností](obrazky/9-strom-schopnosti.jpg) | ![Inventár](obrazky/8-inventar.jpg) |
+<table>
+<tr>
+<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, posledný boss"><br><sub>Saturn, posledný boss</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Porovnanie predmetov s mečom Immortal"><br><sub>Porovnanie predmetov s mečom Immortal</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Strom schopností"><br><sub>Strom schopností</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Súhvezdia"><br><sub>Súhvezdia</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Padlá Akropola"><br><sub>Padlá Akropola</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Dážď ohnivých šípov v Lese križovatiek"><br><sub>Dážď ohnivých šípov v Lese križovatiek</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
+</tr>
+</table>
 
 Autor hry: Samuel, 24. 12. 2026  
 edited by Samuel 24.12.2026

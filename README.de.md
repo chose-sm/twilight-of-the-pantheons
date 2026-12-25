@@ -2,15 +2,31 @@
 
 🌐 [ENG](README.md) · [SK](README.sk.md) · **DE**
 
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Dämmerung der Pantheons" width="630"></p>
+
 **▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 28 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 151 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
 
 **Herunterladen:** Lade die Zip-Datei aus den Releases, entpacke sie und öffne die html-Datei. Keine Installation und kein Internet nötig.
 
-| ![Wald der Kreuzwege](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
-|---|---|
-| ![Fähigkeitenbaum](obrazky/9-strom-schopnosti.jpg) | ![Inventar](obrazky/8-inventar.jpg) |
+<table>
+<tr>
+<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, der letzte Boss"><br><sub>Saturn, der letzte Boss</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Vergleich mit einem Immortal-Schwert"><br><sub>Vergleich mit einem Immortal-Schwert</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Fähigkeitenbaum"><br><sub>Fähigkeitenbaum</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Sternbilder"><br><sub>Sternbilder</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Die gefallene Akropolis"><br><sub>Die gefallene Akropolis</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Feuerpfeilregen im Wald der Kreuzwege"><br><sub>Feuerpfeilregen im Wald der Kreuzwege</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
+</tr>
+</table>
 
 Spiel von Samuel, 24. 12. 2026  
 edited by Samuel 24.12.2026

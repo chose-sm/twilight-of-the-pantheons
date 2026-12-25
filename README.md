@@ -2,15 +2,31 @@
 
 🌐 **ENG** · [SK](README.sk.md) · [DE](README.de.md)
 
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Twilight of the Pantheons" width="630"></p>
+
 **▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
 **Download:** get the zip from Releases, unpack it and open the html file. No installation or internet needed.
 
-| ![Forest of Crossroads](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
-|---|---|
-| ![Skill tree](obrazky/9-strom-schopnosti.jpg) | ![Inventory](obrazky/8-inventar.jpg) |
+<table>
+<tr>
+<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, the final boss"><br><sub>Saturn, the final boss</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Item comparison with an Immortal sword"><br><sub>Item comparison with an Immortal sword</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Skill tree"><br><sub>Skill tree</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Constellations"><br><sub>Constellations</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="The Fallen Acropolis"><br><sub>The Fallen Acropolis</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Rain of fire arrows in the Forest of Crossroads"><br><sub>Rain of fire arrows in the Forest of Crossroads</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
+</tr>
+</table>
 
 Game by Samuel, 24 December 2026  
 edited by Samuel 24.12.2026
