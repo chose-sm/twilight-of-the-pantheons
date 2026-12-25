@@ -1,6 +1,6 @@
 # Twilight of the Pantheons / Súmrak Panteónov
 
-**▶ [Play in your browser / Hrať v prehliadači](https://chose-sm.github.io/twilight-of-the-pantheons/)** · **⬇ [Download / Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Play on itch.io / Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Download / Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
