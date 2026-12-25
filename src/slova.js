@@ -1,4 +1,5 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 24.12.2026
 // ===== Slovník: slovensky|anglicky|nemecky =====
 export const SLOVA = {};
 for (const l of `
@@ -165,6 +166,8 @@ Späť do hry|Back to game|Zurück zum Spiel
 Uložiť hru|Save game|Spiel speichern
 Celá obrazovka|Full screen|Vollbild
 Autori modelov|Model credits|Modell-Urheber
+Autori modelov a ikon|Model and icon credits|Urheber der Modelle und Symbole
+Ikony schopností sú zmenšené maľby zo zbierky na OpenGameArt.|The skill icons are resized paintings from a collection on OpenGameArt.|Die Fähigkeitssymbole sind verkleinerte Bilder aus einer Sammlung auf OpenGameArt.
 O krok späť|One step back|Einen Schritt zurück
 Späť|Back|Zurück
 Vypnutý|Off|Aus
@@ -1192,4 +1195,484 @@ Pri úskoku|On dodge|Beim Ausweichen
 Boh zúri!|The god rages!|Der Gott tobt!
 Rýchle uloženie|Quick save|Schnellspeicherung
 PTM|RMB|RMT
+Schopnosť zraňuje ohňom. Popáleniny sú dvakrát silnejšie a zásahy občas vybuchnú.|The skill deals fire damage. Burns are twice as strong and hits sometimes explode.|Die Fähigkeit verursacht Feuerschaden. Verbrennungen sind doppelt so stark und Treffer explodieren manchmal.
+Schopnosť zraňuje ľadom. Zásahy spomaľujú a majú 18 % šancu zmraziť.|The skill deals cold damage. Hits slow and have an 18% chance to freeze.|Die Fähigkeit verursacht Eisschaden. Treffer verlangsamen und frieren mit 18 % Chance ein.
+Schopnosť zraňuje jedom. Otrava je dvakrát silnejšia a z mŕtvych sa šíri ďalej.|The skill deals poison damage. Poison is twice as strong and sometimes spreads from the dead.|Die Fähigkeit verursacht Giftschaden. Vergiftungen sind doppelt so stark und breiten sich manchmal von Toten aus.
+Schopnosť zraňuje bleskom. Zásahy preskakujú na dvoch ďalších nepriateľov.|The skill deals lightning damage. Hits sometimes jump to two more enemies.|Die Fähigkeit verursacht Blitzschaden. Treffer springen manchmal auf zwei weitere Feinde über.
+Krv|Blood|Blut
+Schopnosť zraňuje fyzicky. Zásahy spôsobia hlboké krvácanie.|The skill deals physical damage. Hits cause deep bleeding.|Die Fähigkeit verursacht physischen Schaden. Treffer verursachen tiefe Blutungen.
++{0} % poškodenie tejto schopnosti|+{0}% damage with this skill|+{0} % Schaden dieser Fähigkeit
+Presný zásah|Precise Strike|Präziser Treffer
++{0} % kritická šanca tejto schopnosti|+{0}% critical chance with this skill|+{0} % kritische Chance dieser Fähigkeit
+Rýchla ruka|Quick Hand|Schnelle Hand
+Prebíjanie tejto schopnosti −{0} %|Cooldown of this skill −{0}%|Abklingzeit dieser Fähigkeit −{0} %
+Dlhé rameno|Long Reach|Langer Arm
++{0} % oblasť a dosah tejto schopnosti|+{0}% area and range of this skill|+{0} % Bereich und Reichweite dieser Fähigkeit
+Pijavica|Leech|Blutegel
+Každý zásah vylieči {0} % života|Each hit heals {0}% life|Jeder Treffer heilt {0} % Leben
+Lovec bohov|Godhunter|Götterjäger
++{0} % poškodenie bossom a elitám|+{0}% damage to bosses and elites|+{0} % Schaden gegen Bosse und Elitegegner
+Reťazová smrť|Chain of Death|Kettentod
+{0} % šanca, že zabitý nepriateľ vybuchne|{0}% chance for a slain enemy to explode|{0} % Chance, dass ein getöteter Feind explodiert
+Slabé miesto|Weak Spot|Schwachstelle
+Zasiahnutí dostávajú 4 s o {0} % vyššie poškodenie|Enemies hit take {0}% more damage for 4 s|Getroffene erleiden 4 s lang {0} % mehr Schaden
++{0} % trvanie tejto schopnosti|+{0}% duration of this skill|+{0} % Dauer dieser Fähigkeit
+Rozbeh|Momentum|Schwung
+Po použití +{0} % rýchlosť pohybu a útoku na 4 s|After use +{0}% movement and attack speed for 4 s|Nach dem Einsatz 4 s lang +{0} % Lauf- und Angriffstempo
+Ochranný plášť|Protective Cloak|Schutzmantel
+Po použití o {0} % nižšie prijaté poškodenie na 4 s|After use you take {0}% less damage for 4 s|Nach dem Einsatz erleidest du 4 s lang {0} % weniger Schaden
+Ozvena|Echo|Echo
+{0} % šanca, že sa schopnosť zopakuje zadarmo|{0}% chance to repeat the skill for free|{0} % Chance, dass sich die Fähigkeit kostenlos wiederholt
+Vodca svorky|Pack Leader|Rudelführer
+Privolaní útočia o {0} % rýchlejšie|Minions attack {0}% faster|Diener greifen {0} % schneller an
+Dvojitý úder|Double Strike|Doppelschlag
+Každý úder sa po okamihu zopakuje so 60 % silou.|Each strike repeats a moment later at 60% power.|Jeder Schlag wiederholt sich kurz darauf mit 60 % Stärke.
+Ešte jedna ozvena úderu|One more echo of the strike|Ein weiteres Echo des Schlags
++50 % poškodenie|+50% damage|+50 % Schaden
+Rázové ostrie|Shock Edge|Druckklinge
+Každý úder vyšle tlakovú vlnu, ktorá prerazí všetkých.|Each strike sends out a shockwave that pierces everyone.|Jeder Schlag sendet eine Druckwelle aus, die alle durchschlägt.
++40 % poškodenie|+40% damage|+40 % Schaden
+Každý tretí úder vyšle tri vlny|Every third strike sends out three waves|Jeder dritte Schlag sendet drei Wellen aus
+Krvavá čepeľ|Bloody Blade|Blutige Klinge
+Údery spôsobia hlboké krvácanie a liečia ťa.|Strikes cause deep bleeding and heal you.|Schläge verursachen tiefe Blutungen und heilen dich.
+Krvácanie je dvakrát silnejšie|Bleeding is twice as strong|Blutungen sind doppelt so stark
+Nepriatelia pod 25 % života dostanú trojnásobný zásah|Enemies below 25% life take triple damage|Feinde unter 25 % Leben erleiden dreifachen Schaden
+Rozsudok arény|Verdict of the Arena|Urteil der Arena
+Každý štvrtý úder rozpoltí zem, z neba udrú blesky a poškodenie stúpne o 60 %.|Every fourth strike splits the ground and lightning strikes from the sky. Damage rises by 60%.|Jeder vierte Schlag spaltet den Boden und Blitze schlagen vom Himmel. Der Schaden steigt um 60 %.
+Hod sekerou|Axe Throw|Axtwurf
+Vyhodíš letiacu sekeru, ktorá prerazí všetkých a vráti sa k tebe.|You also throw an axe that pierces everyone and returns to you.|Du wirfst zusätzlich eine Axt, die alle durchschlägt und zu dir zurückkehrt.
++2 sekery|+2 axes|+2 Äxte
+Drvivý dopad|Crushing Impact|Zermalmender Aufprall
+Sek ukončí dupnutie, ktoré omráči okolie.|The cut ends in a stomp that stuns everything around you.|Der Hieb endet mit einem Stampfen, das alles ringsum betäubt.
+Dopad zapáli zem|The impact erupts in fire|Der Aufprall löst eine Feuerexplosion aus
+Kat|Executioner|Henker
+Nepriatelia pod 30 % života dostanú trojnásobný zásah.|Enemies below 30% life take triple damage.|Feinde unter 30 % Leben erleiden dreifachen Schaden.
++45 % poškodenie|+45% damage|+45 % Schaden
+Zabití vybuchnú a zrania okolie|Slain enemies often explode and wound those nearby|Getötete explodieren häufig und verletzen die Umgebung
+Koniec sveta|End of the World|Weltuntergang
+Každý sek roztrhne zem do ôsmich strán a privolá meteority.|Every cut tears the ground open in eight directions, every second one calls down meteors.|Jeder Hieb reißt den Boden in acht Richtungen auf, jeder zweite ruft Meteore herab.
+Séria výpadov|Serial Charge|Ansturmserie
+Výpad môžeš použiť dvakrát po sebe.|You can use Charge twice in a row.|Du kannst Ansturm zweimal hintereinander einsetzen.
++1 použitie navyše|+1 extra use|+1 zusätzlicher Einsatz
+Ohnivá brázda|Furrow of Fire|Feuerschneise
+Výpad je o 50 % dlhší a stopa za tebou vybuchne.|The charge is 50% longer and the trail behind you explodes.|Der Ansturm ist 50 % länger und die Spur hinter dir explodiert.
+Stopa vybuchne dvakrát|The trail explodes twice|Die Spur explodiert zweimal
+Nezastaviteľný|Unstoppable|Unaufhaltsam
+Strhneš nepriateľov so sebou a na konci ich rozdrvíš.|You drag enemies along and crush them at the end.|Du reißt Feinde mit und zermalmst sie am Ende.
+Prebíjanie −30 %|Cooldown −30%|Abklingzeit −30 %
+Po výpade 40 % menšie poškodenie na 4 s|After the charge you take 40% less damage for 4 s|Nach dem Ansturm erleidest du 4 s lang 40 % weniger Schaden
+Rohy Minotaura|Horns of the Minotaur|Hörner des Minotaurus
+Na konci výpadu sa zem roztrhne a okolie zasypú meteority.|At the end of the charge the ground tears open and meteors shower the area.|Am Ende des Ansturms reißt der Boden auf und Meteore gehen auf die Umgebung nieder.
+Kráčajúce otrasy|Walking Tremors|Wandelndes Beben
+Zem sa trasie okolo teba ešte 5 s a ide s tebou.|The ground keeps shaking around you for 5 s and the tremors follow you.|Die Erde bebt noch 5 s lang um dich und das Beben folgt dir.
++40 % trvanie|+40% duration|+40 % Dauer
+Trhliny|Fissures|Erdspalten
+Z úderu vybehne šesť ohnivých trhlín.|Six fiery fissures burst from the blow.|Aus dem Schlag brechen sechs feurige Erdspalten hervor.
+Trhliny vybehnú ešte raz|The fissures burst out once more|Die Erdspalten brechen noch einmal hervor
+Epicentrum|Epicentre|Epizentrum
+Úder najprv vtiahne nepriateľov k tebe a potom ich vyhodí.|The blow also pulls enemies towards you, then bursts and stuns them.|Der Schlag zieht Feinde zu dir heran, dann folgt eine Explosion, die sie betäubt.
+Zánik Pompejí|Fall of Pompeii|Untergang von Pompeji
+Otrasy prebudia sopku: vlna za vlnou padajú horiace skaly.|The tremors wake a volcano: burning rocks fall in wave after wave.|Das Beben weckt einen Vulkan: Welle um Welle stürzen brennende Felsen herab.
+Tornáda|Tornadoes|Tornados
+Z víru sa odtŕhajú tornáda, ktoré naháňajú nepriateľov.|Tornadoes break away from the whirl and chase enemies.|Aus dem Wirbel lösen sich Tornados, die Feinde jagen.
+Dvojnásobok tornád|Twice as many tornadoes|Doppelt so viele Tornados
+Oceľová búrka|Storm of Steel|Stahlsturm
+Vír je o 60 % väčší a seká rýchlejšie.|The whirl is 60% larger and cuts faster.|Der Wirbel ist 60 % größer und schneidet schneller.
+Krvavý tanec|Blood Dance|Bluttanz
+Každý zásah víru lieči a na konci príde dupnutie.|Every hit of the whirl heals you and it ends in a stomp.|Jeder Treffer des Wirbels heilt dich, am Ende folgt ein Stampfen.
+Nepriatelia vo víre krvácajú|Enemies in the whirl bleed|Feinde im Wirbel bluten
+Oko Tartaru|Eye of Tartarus|Auge des Tartarus
+Počas víru vťahuješ všetko naokolo a každú sekundu udrú blesky a trhliny.|While whirling you pull in everything around you, and lightning and fissures strike every second.|Während des Wirbels ziehst du alles ringsum heran, jede Sekunde schlagen Blitze ein und Erdspalten brechen auf.
+Zástava légie|Banner of the Legion|Banner der Legion
+Pokrik privolá troch prízračných legionárov.|The cry summons three spectral legionaries.|Der Schrei ruft drei geisterhafte Legionäre.
+Prídu ďalší dvaja|Two more arrive|Zwei weitere erscheinen
+Pokrik hrôzy|Cry of Terror|Schrei des Schreckens
+Omráči okolie na 2 s a prekľaje ho: 30 % vyššie poškodenie.|Stuns nearby enemies for 2 s and curses them: they take 30% more damage.|Betäubt Feinde ringsum 2 s lang und verflucht sie: Sie erleiden 30 % mehr Schaden.
+Oblasť +50 %|Area +50%|Bereich +50 %
++80 % poškodenie|+80% damage|+80 % Schaden
+Posilnenie pridá aj 25 % rýchlosť a kradnutie života.|The boost also grants 25% attack speed and life steal.|Die Stärkung gibt auch 25 % Angriffstempo und Lebensraub.
++50 % trvanie|+50% duration|+50 % Dauer
+Posilnenie pridá aj 40 % poškodenie|The boost also grants 40% damage|Die Stärkung gibt auch 40 % Schaden
+Hlas boha vojny|Voice of the War God|Stimme des Kriegsgottes
+Kým pokrik trvá, každé 2 s sa z teba vyvalí vlna bleskov a tlaková vlna.|While the cry lasts, a wave of lightning and a shockwave burst from you every 2 s.|Solange der Schrei wirkt, brechen alle 2 s eine Blitzwelle und eine Druckwelle aus dir hervor.
+Titan ohňa|Titan of Fire|Titan des Feuers
+Každé 2 s okolo Titana dopadnú horiace skaly.|Burning rocks fall around the Titan every 2 s.|Alle 2 s stürzen rund um den Titanen brennende Felsen herab.
+Titan kameňa|Titan of Stone|Titan des Steins
+Titan znesie oveľa viac a jeho kroky drvia zem.|The Titan endures far more and its steps crush the ground.|Der Titan hält viel mehr aus und seine Schritte zermalmen den Boden.
+Titan sa rýchlo lieči|The Titan heals quickly|Der Titan heilt sich schnell
+Titan blesku|Titan of Lightning|Titan des Blitzes
+Titan útočí o 40 % rýchlejšie a metá blesky.|The Titan attacks 40% faster and hurls lightning.|Der Titan greift 40 % schneller an und schleudert Blitze.
+Kronov syn|Son of Cronus|Sohn des Kronos
+Premena ťa vylieči, pridá 100 % poškodenie a zastaví čas.|The transformation heals you, grants 100% damage and stops time.|Die Verwandlung heilt dich, gibt 100 % Schaden und hält die Zeit an.
+Odrazené strely|Ricochet|Querschläger
+Šíp sa odrazí na ďalších dvoch nepriateľov.|The arrow bounces to two more enemies.|Der Pfeil prallt auf zwei weitere Feinde ab.
++2 odrazy|+2 bounces|+2 Abpraller
+Každý odraz je o 20 % silnejší|Each bounce is 20% stronger|Jeder Abpraller ist 20 % stärker
+Rýchlopaľba|Rapid Fire|Schnellfeuer
+Strieľaš o 45 % rýchlejšie.|You shoot 45% faster.|Du schießt 45 % schneller.
+Výbušné hroty|Explosive Tips|Sprengspitzen
+Každý šíp pri zásahu vybuchne.|Every arrow explodes on hit.|Jeder Pfeil explodiert beim Treffer.
+Luk Artemis|Bow of Artemis|Bogen der Artemis
+Za každým výstrelom vyletí päť duchovných šípov, ktoré si cieľ nájdu samy.|Every shot is followed by five spirit arrows that find their own targets.|Jedem Schuss folgen fünf Geisterpfeile, die ihr Ziel selbst finden.
+Vracajúce sa šípy|Returning Arrows|Wiederkehrende Pfeile
+Šípy sa na konci letu otočia a zasiahnu nepriateľov ešte raz.|Arrows turn around at the end of their flight and hit enemies once more.|Pfeile kehren am Ende ihres Flugs um und treffen Feinde noch einmal.
+Cestou späť majú dvojnásobné poškodenie|Double damage on the way back|Doppelter Schaden auf dem Rückweg
+Hadie šípy|Serpent Arrows|Schlangenpfeile
+Šípy sa vlnia vzduchom a zatáčajú za nepriateľmi.|Arrows weave through the air and turn after enemies.|Pfeile schlängeln sich durch die Luft und folgen Feinden.
++2 projektily|+2 projectiles|+2 Geschosse
+Odrazia sa na ďalšieho nepriateľa|They bounce to one more enemy|Sie prallen auf einen weiteren Feind ab
+Nebeská salva|Heavenly Volley|Himmelssalve
+Na cieľ zároveň dopadnú šípy z oblohy.|Arrows also fall on the target from the sky.|Zugleich gehen Pfeile vom Himmel auf das Ziel nieder.
+Každá druhá salva prší na troch miestach|Every second volley rains in three places|Jede zweite Salve regnet an drei Stellen nieder
+Tisíc šípov|Thousand Arrows|Tausend Pfeile
+Každý výstrel sa rozletí aj do všetkých strán a šípy sa vracajú.|Every shot also flies out in all directions and the arrows return.|Jeder Schuss fliegt auch in alle Richtungen und die Pfeile kehren zurück.
+Živelná stopa|Elemental Trail|Elementarspur
+Skok je o 60 % dlhší a prejdená cesta za tebou vybuchne.|The leap is 60% longer and the path behind you explodes.|Der Sprung ist 60 % weiter und der Weg hinter dir explodiert.
++60 % poškodenie|+60% damage|+60 % Schaden
+Dvojskok|Double Leap|Doppelsprung
+Skočiť môžeš dvakrát po sebe.|You can leap twice in a row.|Du kannst zweimal hintereinander springen.
+Po skoku +40 % poškodenie na 4 s|After the leap +40% damage for 4 s|Nach dem Sprung 4 s lang +40 % Schaden
+Tieňový dvojník|Shadow Double|Schattendoppelgänger
+Na mieste skoku ostane dvojník, ktorý 5 s strieľa.|A double remains where you leapt from and shoots for 5 s.|Am Absprungort bleibt ein Doppelgänger zurück, der 5 s lang schießt.
+Dvojník strieľa tri šípy naraz|The double shoots three arrows at once|Der Doppelgänger schießt drei Pfeile auf einmal
+Kometa Artemis|Comet of Artemis|Komet der Artemis
+Skok zanechá čiernu dieru a na konci dopadne vlna mesačných skál.|The leap leaves a black hole behind and ends in a wave of falling moon rocks.|Der Sprung hinterlässt ein Schwarzes Loch, am Ende stürzt eine Welle von Mondfelsen herab.
+Päť zím|Five Winters|Fünf Winter
+Vystrelíš naraz päť ľadových šípov, ktoré pri zásahu vybuchnú.|Fire five ice arrows at once that explode on impact.|Du schießt fünf Eispfeile auf einmal, die beim Aufprall explodieren.
+Šípy sa stáčajú za nepriateľmi|Arrows curve towards enemies|Pfeile lenken auf Feinde zu
+Trieštivý ľad|Shattering Ice|Splitterndes Eis
+Každý zásah vybuchne a rozletia sa z neho črepy.|Every hit explodes and sends shards flying.|Jeder Treffer explodiert und schleudert Splitter umher.
++3 črepy|+3 shards|+3 Splitter
+Kopija zimy|Lance of Winter|Lanze des Winters
+Namiesto viacerých vyletí jeden obrovský šíp so šesťnásobným poškodením.|Always fires a single gigantic arrow that deals six times the damage.|Verschießt immer nur einen gewaltigen Pfeil mit sechsfachem Schaden.
+Bossom a elitám ešte o 60 % viac|Another 60% more to bosses and elites|Weitere 60 % mehr gegen Bosse und Elitegegner
+Absolútna nula|Absolute Zero|Absoluter Nullpunkt
+Za šípmi zamrzne celá krajina a z ľadu vyrazia hroty do šiestich strán.|The whole land freezes behind the arrows and spikes burst from the ice in six directions.|Hinter den Pfeilen gefriert das ganze Land und Spitzen brechen in sechs Richtungen aus dem Eis.
+Dvojitá salva|Double Volley|Doppelsalve
+Prší dvakrát hustejšie a po chvíli príde druhá salva.|The rain is much denser and a second volley soon follows.|Der Regen ist viel dichter und kurz darauf folgt eine zweite Salve.
++35 % trvanie|+35% duration|+35 % Dauer
+Oplotok|Palisade|Palisade
+Okolo zóny vyrastie ohrada. Nikto neujde a vnútri dostáva o 40 % vyššie poškodenie.|A palisade rises around the zone. Nobody escapes and enemies inside take 40% more damage.|Um die Zone wächst eine Palisade. Niemand entkommt und Feinde darin erleiden 40 % mehr Schaden.
+Vnútri o ďalších 40 % vyššie poškodenie|Another 40% more damage inside|Weitere 40 % mehr Schaden im Inneren
+Lovecký mrak|Hunting Cloud|Jagdwolke
+Dážď prenasleduje nepriateľov a trvá dlhšie.|The rain follows enemies and lasts longer.|Der Regen verfolgt Feinde und hält länger an.
+Mrak je rýchlejší a zmrazuje|The cloud is faster and freezes|Die Wolke ist schneller und friert Feinde ein
+Súd Artemis|Judgement of Artemis|Gericht der Artemis
+Prší na ďalších štyroch miestach a do zóny udrú obrovské šípy z neba.|It rains in four more places, and lightning and meteors strike the zone from the sky.|Es regnet an vier weiteren Stellen, dazu schlagen Blitze und Meteore vom Himmel in die Zone ein.
+Reťazová pasca|Chain Trap|Kettenfalle
+Pasca najprv vtiahne nepriateľov a potom vybuchne.|The trap also pulls enemies in and then bursts again.|Die Falle zieht zusätzlich Feinde heran und explodiert dann erneut.
+Hydrine hlavy|Hydra Heads|Hydraköpfe
+Položené pasce samy strieľajú na okolie.|Placed traps shoot at nearby enemies on their own.|Gelegte Fallen schießen von selbst auf Feinde in der Nähe.
+Strieľajú dvakrát rýchlejšie|They shoot twice as fast|Sie schießen doppelt so schnell
+Mínové pole|Minefield|Minenfeld
+Položíš o štyri pasce viac.|You place four more traps.|Du legst vier Fallen mehr.
+Prebíjanie −35 %|Cooldown −35%|Abklingzeit −35 %
+Zabití nepriatelia vybuchnú|Slain enemies often explode|Getötete Feinde explodieren häufig
+Matka hydra|Mother Hydra|Mutter Hydra
+Každá pasca vypustí roj lebiek a rozleje jedové jazero.|Every trap releases a swarm of skulls and a wave of lightning.|Jede Falle entlässt einen Schwarm Schädel und eine Blitzwelle.
+Alfa samec|Alpha Male|Alphawolf
+Namiesto svorky príde jeden obrovský vlk s päťnásobnou silou.|Instead of a pack, one gigantic wolf comes with five times the power.|Statt des Rudels kommt ein riesiger Wolf mit fünffacher Stärke.
+Dupne a omráči okolie|Stomps and stuns everything around|Stampft und betäubt alles ringsum
+Veľká svorka|Great Pack|Großes Rudel
+Príde o štyroch vlkov viac.|Four more wolves come.|Es kommen vier Wölfe mehr.
+Mesačná svorka|Moon Pack|Mondrudel
+Hryzenie vlkov zmrazuje a po smrti vybuchnú.|The wolves' bites freeze and they explode when they die.|Die Bisse der Wölfe frieren Feinde ein und beim Tod explodieren sie.
+Okolo vlkov kvitne mráz|Frost blooms around the wolves|Um die Wölfe erblüht Frost
+Vlčí spln|Wolf Moon|Wolfsmond
+Kým svorka beží, každé 2 s z mesiaca udrú blesky a svorka je o 60 % silnejšia.|While the pack runs, lightning strikes from the moon every 2 s and the pack is 60% stronger.|Solange das Rudel jagt, schlagen alle 2 s Blitze vom Mond ein und das Rudel ist 60 % stärker.
+Obiehajúce iskry|Orbiting Sparks|Kreisende Funken
+Iskry okolo teba krúžia a pália všetko, čoho sa dotknú.|Sparks circle around you and burn everything they touch.|Funken kreisen um dich und versengen alles, was sie berühren.
+Vidlicový výboj|Forked Discharge|Gegabelte Entladung
+Zásah preskočí na troch ďalších nepriateľov.|The hit jumps to three more enemies.|Der Treffer springt auf drei weitere Feinde über.
+Preťaženie|Overload|Überladung
+Namiesto iskier letí veľká guľa, ktorá cestou metá blesky.|Instead of sparks, one large orb flies out and hurls lightning on its way.|Statt der Funken fliegt eine große Kugel, die unterwegs Blitze schleudert.
+Na konci letu vybuchne|Explodes at the end of its flight|Explodiert am Ende des Flugs
+Srdce Amona|Heart of Amun|Herz des Amun
+Každý výstrel vypustí reťazový blesk a každý tretí vlnu bleskov.|Every shot releases chain lightning and every third a wave of lightning.|Jeder Schuss entfesselt einen Kettenblitz und jeder dritte eine Blitzwelle.
+Trojité slnko|Triple Sun|Dreifache Sonne
+Letia o dve gule viac.|Two more fireballs fly.|Es fliegen zwei Feuerbälle mehr.
+Kométa|Comet|Komet
+Jediná obrovská guľa so štvornásobným poškodením a výbuchom.|A single gigantic fireball with four times the damage and a larger explosion.|Ein einziger gewaltiger Feuerball mit vierfachem Schaden und größerer Explosion.
+Po výbuchu dopadnú ďalšie skaly|More rocks fall after the explosion|Nach der Explosion stürzen weitere Felsen herab
+Skákajúci oheň|Bouncing Fire|Springendes Feuer
+Guľa po výbuchu odskočí a vybuchne ešte dvakrát.|After exploding the fireball bounces on and explodes twice more.|Der Feuerball springt nach der Explosion weiter und explodiert noch zweimal.
++2 odskoky|+2 bounces|+2 Sprünge
+Hélios|Helios|Helios
+Každý výstrel vytvorí nad cieľom malé slnko, ktoré 4 s chrlí oheň.|Every second shot creates a small sun above the target that spews fire for 4 s.|Jeder zweite Schuss erschafft über dem Ziel eine kleine Sonne, die 4 s lang Feuer speit.
+Dvojitý presun|Double Teleport|Doppelter Teleport
+Presunúť sa môžeš dvakrát po sebe.|You can teleport twice in a row.|Du kannst dich zweimal hintereinander teleportieren.
+Zrkadlový obraz|Mirror Image|Spiegelbild
+Na mieste odchodu ostane obraz, ktorý 5 s metá blesky.|An image remains where you left and hurls lightning for 5 s.|Am Ausgangsort bleibt ein Spiegelbild zurück, das 5 s lang Blitze schleudert.
+Obraz strieľa tri iskry naraz|The image shoots three sparks at once|Das Spiegelbild schießt drei Funken auf einmal
+Presun je o 50 % dlhší a prejdená cesta za tebou vybuchne.|The teleport is 50% longer and the path behind you explodes.|Der Teleport reicht 50 % weiter und der Weg hinter dir explodiert.
+Medzi svetmi|Between Worlds|Zwischen den Welten
+Presun zastaví čas, skráti prebíjanie a na konci udrie vlna bleskov.|The teleport stops time, shortens cooldowns and ends in a wave of lightning.|Der Teleport hält die Zeit an, verkürzt Abklingzeiten und endet mit einer Blitzwelle.
+Mrazivá aura|Freezing Aura|Frostaura
+Mráz okolo teba ostane ešte 5 s a ide s tebou.|The frost stays around you for 5 s and moves with you.|Der Frost bleibt noch 5 s lang um dich und folgt dir.
+Trojitá vlna|Triple Wave|Dreifache Welle
+Za prvou vlnou prídu ešte dve.|Two more waves follow the first.|Der ersten Welle folgen zwei weitere.
+Väzenie z ľadu|Prison of Ice|Eisgefängnis
+Okolo teba vyrastie ohrada, vnútri dostávajú nepriatelia o 40 % vyššie poškodenie.|A barrier rises around you. Enemies inside take 40% more damage.|Um dich wächst eine Barriere. Feinde darin erleiden 40 % mehr Schaden.
+Koniec leta|End of Summer|Ende des Sommers
+Zamrzne všetko na dohľad a z oblohy padajú ľadové skaly.|Everything in sight freezes and icy rocks fall from the sky.|Alles in Sichtweite gefriert und eisige Felsen stürzen vom Himmel.
+Blesk vyrazí naraz na troch nepriateľov.|Lightning strikes out at three enemies at once.|Der Blitz schießt auf drei Feinde zugleich.
+Guľový blesk|Ball Lightning|Kugelblitz
+Vypustíš pomalú guľu, ktorá metá blesky na všetko okolo.|You also release a slow orb that hurls lightning at everything around it.|Du entlässt zusätzlich eine langsame Kugel, die Blitze auf alles ringsum schleudert.
+Hromozvod|Lightning Rod|Blitzableiter
+Celá sila udrie do jediného cieľa: päťnásobné poškodenie a výbuch.|All the power strikes a single target: five times the damage and an explosion.|Die ganze Kraft trifft ein einziges Ziel: fünffacher Schaden und eine Explosion.
+Diov trón|Throne of Zeus|Thron des Zeus
+Každý blesk privolá búrku nad cieľom.|Every lightning bolt calls a storm down on the target.|Jeder Blitz ruft einen Sturm über dem Ziel herbei.
+Meteorický roj|Meteor Swarm|Meteorschwarm
+S meteorom dopadne ďalších desať menších.|Ten smaller meteors fall along with the main one.|Mit dem Meteor stürzen zehn kleinere herab.
+Vyhynutie|Extinction|Auslöschung
+Jediná obrovská skala: dopadne neskôr, no s trojnásobnou silou.|A single gigantic rock: it lands later, but with triple power.|Ein einziger gewaltiger Fels: Er schlägt später ein, aber mit dreifacher Kraft.
+Slnečné väzenie|Solar Prison|Sonnengefängnis
+Miesto dopadu obklopí ohrada, vnútri o 40 % vyššie poškodenie a horiaca zem.|A barrier surrounds the point of impact. Enemies inside take 40% more damage and the ground burns.|Eine Barriere umschließt den Einschlagsort. Feinde darin erleiden 40 % mehr Schaden und der Boden brennt.
+Pád slnka|Sunfall|Sonnensturz
+Po dopade sa otvorí čierna diera a obloha sa zrúti v dvoch vlnách.|After the impact a black hole opens and the sky collapses in two waves of meteors.|Nach dem Einschlag öffnet sich ein Schwarzes Loch und der Himmel stürzt in zwei Meteorwellen herab.
+Búrka je o 50 % väčšia a vťahuje nepriateľov.|The storm is 50% larger and pulls enemies in.|Der Sturm ist 50 % größer und zieht Feinde heran.
+Guľové blesky|Lightning Orbs|Kugelblitze
+Búrka vypúšťa gule, ktoré naháňajú nepriateľov.|The storm releases orbs that chase enemies.|Der Sturm entlässt Kugeln, die Feinde jagen.
+Prebíjanie −25 %|Cooldown −25%|Abklingzeit −25 %
+Prehriatie|Overheat|Überhitzung
+Búrka trvá kratšie, ale bije dvakrát častejšie.|The storm is shorter but strikes twice as often.|Der Sturm ist kürzer, schlägt aber doppelt so oft ein.
+Hnev všetkých nebies|Wrath of All Heavens|Zorn aller Himmel
+Búrku sprevádzajú meteority, vlny bleskov a trhliny naraz.|Meteors, waves of lightning and fissures accompany the storm all at once.|Meteore, Blitzwellen und Erdspalten begleiten den Sturm zugleich.
+Trieštivé lebky|Shattering Skulls|Splitternde Schädel
+Lebka sa pri zásahu rozpadne na štyri kostené črepy.|On hit the skull shatters into four bone shards.|Der Schädel zerspringt beim Treffer in vier Knochensplitter.
+Kolotoč lebiek|Skull Carousel|Schädelreigen
+Lebky okolo teba krúžia a hryzú všetko, čoho sa dotknú.|Skulls circle around you and bite everything they touch.|Schädel kreisen um dich und beißen alles, was sie berühren.
+Nákaza|Contagion|Ansteckung
+Otrava je trojnásobná a mŕtvi ju šíria ďalej.|Poison is twice as strong and slain enemies sometimes explode.|Vergiftungen sind doppelt so stark und Getötete explodieren manchmal.
+Lebky preletia cez dvoch ďalších|Skulls pierce two more enemies|Schädel durchschlagen zwei weitere Feinde
+Hlas Anubisa|Voice of Anubis|Stimme des Anubis
+Za každým výstrelom letí päť duší, ktoré si nájdu cieľ.|Every shot is followed by five souls that find their own targets.|Jedem Schuss folgen fünf Seelen, die ihr Ziel selbst finden.
+Kostený vejár|Bone Fan|Knochenfächer
+Vyletia o štyri oštepy viac.|Four more spears fly out.|Es fliegen vier Speere mehr.
+Vracajúce sa kosti|Returning Bones|Wiederkehrende Knochen
+Oštep sa na konci letu otočí a zasiahne ešte raz.|The spear turns around at the end of its flight and hits once more.|Der Speer kehrt am Ende seines Flugs um und trifft noch einmal.
+Rebro Apofisa|Rib of Apophis|Rippe des Apophis
+Jeden obrovský oštep so štvornásobným poškodením.|One gigantic spear with four times the damage.|Ein gewaltiger Speer mit vierfachem Schaden.
+Nepriatelia pod 30 % života dostanú trojnásobný zásah|Enemies below 30% life take triple damage|Feinde unter 30 % Leben erleiden dreifachen Schaden
+Chrbtica sveta|Spine of the World|Rückgrat der Welt
+Zo zeme vyrazia kosti do ôsmich strán.|Bones burst from the ground in eight directions.|Knochen brechen in acht Richtungen aus dem Boden.
+Kostení lukostrelci|Bone Archers|Knochenschützen
+Kostlivci strieľajú na diaľku.|Skeletons shoot from a distance.|Skelette schießen aus der Ferne.
+Strieľajú tri šípy naraz|They shoot three arrows at once|Sie schießen drei Pfeile auf einmal
+Kráľ kostlivcov|Skeleton King|Skelettkönig
+Namiesto zástupu povstane jeden obrovský kráľ so šesťnásobnou silou.|Instead of a horde, one gigantic king rises with six times the power.|Statt der Schar erhebt sich ein riesiger König mit sechsfacher Stärke.
+Nestabilné kosti|Volatile Bones|Instabile Knochen
+Údery kostlivcov občas vybuchnú a po smrti vybuchnú vždy.|Skeleton strikes sometimes explode, and skeletons always explode when they die.|Skelettschläge explodieren manchmal, beim Tod explodieren Skelette immer.
+Armáda Duatu|Army of the Duat|Armee der Duat
+O štyroch kostlivcov viac, sú o 60 % silnejší a každý šíri vlnu moru.|Four more skeletons. They are 60% stronger and each spreads waves of plague.|Vier Skelette mehr. Sie sind 60 % stärker und jedes verbreitet Seuchenwellen.
+Morová stopa|Plague Trail|Seuchenspur
+Prechod je o 50 % dlhší a prejdená cesta za tebou vybuchne.|The passage is 50% longer and the path behind you explodes.|Der Schattengang ist 50 % länger und der Weg hinter dir explodiert.
+Dvojitý prechod|Double Passage|Doppelter Schattengang
+Prejsť môžeš dvakrát po sebe.|You can pass twice in a row.|Du kannst zweimal hintereinander hindurchgehen.
+Po použití +40 % poškodenie na 4 s|After use +40% damage for 4 s|Nach dem Einsatz 4 s lang +40 % Schaden
+Hrobári|Gravediggers|Totengräber
+Na mieste odchodu vstanú traja kostlivci.|Three skeletons rise when you set off.|Beim Aufbruch erheben sich drei Skelette.
+Na konci vstanú ďalší dvaja|Two more rise at the end|Am Ende erheben sich zwei weitere
+Brána Duatu|Gate of the Duat|Tor der Duat
+Na začiatku aj na konci sa otvorí čierna diera plná duší.|A black hole opens at the start and at the end, and souls swarm out where you arrive.|Am Anfang und am Ende öffnet sich ein Schwarzes Loch, am Ziel schwärmen Seelen aus.
+Vzkriesenie|Resurrection|Auferstehung
+Pri výbuchu vstane kostlivec, ktorý za teba bojuje.|Every second use raises two skeletons that fight for you.|Jeder zweite Einsatz erweckt zwei Skelette, die für dich kämpfen.
+Vstanú ďalší dvaja|Two more rise|Zwei weitere erheben sich
+Kostené črepiny|Bone Shrapnel|Knochensplitter
+Z každého výbuchu sa rozletia kosti.|Bones fly out of every explosion.|Aus jeder Explosion fliegen Knochen.
+Morové hroby|Plague Graves|Seuchengräber
+Po výbuchu ostane na zemi jedové jazero.|A pool of poison remains on the ground after the explosion.|Nach der Explosion bleibt eine Giftlache am Boden zurück.
+Zasiahnutí dostávajú o 25 % vyššie poškodenie|Enemies hit take 25% more damage|Getroffene erleiden 25 % mehr Schaden
+Hekatomba|Hecatomb|Hekatombe
+Každý výbuch sa zopakuje, zmrazí okolie a vypustí duše.|Every explosion repeats, stuns the area and releases souls.|Jede Explosion wiederholt sich, betäubt die Umgebung und setzt Seelen frei.
+Hradba mŕtvych|Wall of the Dead|Mauer der Toten
+Kliatbu obklopí ohrada z kostí. Vnútri dostávajú o ďalších 40 % vyššie poškodenie.|A wall of bone surrounds the curse. Enemies inside take another 40% more damage.|Eine Knochenmauer umschließt den Fluch. Feinde darin erleiden weitere 40 % mehr Schaden.
+Vysávanie duší|Soul Drain|Seelenraub
+Kliatba ťa lieči za každého zasiahnutého nepriateľa.|The curse heals you for every enemy it hits.|Der Fluch heilt dich für jeden getroffenen Feind.
+Putujúca kliatba|Wandering Curse|Wandernder Fluch
+Kliatba prenasleduje nepriateľov.|The curse follows enemies.|Der Fluch verfolgt Feinde.
+Je rýchlejšia a zmrazuje|It is faster and freezes|Er ist schneller und friert Feinde ein
+Posledný súd|Last Judgement|Letztes Gericht
+Do kliatby bijú blesky z podsvetia a nakoniec všetko pohltí čierna diera.|Lightning from the underworld strikes the curse and finally a black hole swallows everything.|Blitze aus der Unterwelt schlagen in den Fluch ein und zuletzt verschlingt ein Schwarzes Loch alles.
+Kerberos|Cerberus|Kerberos
+Strážca je väčší, o 80 % silnejší a chrlí oheň okolo seba.|The guardian is larger, 80% stronger and spews fire all around.|Der Wächter ist größer, 80 % stärker und speit Feuer um sich.
+Dvojičky|Twins|Zwillinge
+Privoláš o jedného strážcu viac.|You summon one more guardian.|Du beschwörst einen Wächter mehr.
+Ešte jeden strážca|One more guardian|Noch ein Wächter
+Mrazivý dych|Freezing Breath|Eisiger Atem
+Údery strážcu zmrazujú a okolo neho mrzne zem.|The guardian's strikes freeze and the ground around it turns to frost.|Die Schläge des Wächters frieren Feinde ein und der Boden um ihn gefriert.
+Vláda podsvetia|Reign of the Underworld|Herrschaft der Unterwelt
+Kým strážca žije, každé 2 s vyjdú duše a zem sa trhá.|While the guardian lives, souls rise and the ground splits every 2 s.|Solange der Wächter lebt, steigen alle 2 s Seelen auf und der Boden reißt auf.
+Schopnosť zraňuje jedom. Otrava je dvakrát silnejšia a z mŕtvych sa občas šíri ďalej.|The skill deals poison damage. Poison is twice as strong and sometimes spreads from the dead.|Die Fähigkeit verursacht Giftschaden. Vergiftungen sind doppelt so stark und breiten sich manchmal von Toten aus.
+Schopnosť zraňuje bleskom. Zásahy občas preskočia na dvoch ďalších nepriateľov.|The skill deals lightning damage. Hits sometimes jump to two more enemies.|Die Fähigkeit verursacht Blitzschaden. Treffer springen manchmal auf zwei weitere Feinde über.
+Nepriatelia pod 25 % života dostanú trojnásobné poškodenie|Enemies below 25% life take triple damage|Feinde unter 25 % Leben erleiden dreifachen Schaden
+Nepriatelia pod 30 % života dostanú trojnásobné poškodenie.|Enemies below 30% life take triple damage.|Feinde unter 30 % Leben erleiden dreifachen Schaden.
+Nepriatelia pod 30 % života dostanú trojnásobné poškodenie|Enemies below 30% life take triple damage|Feinde unter 30 % Leben erleiden dreifachen Schaden
+Hodíš aj sekeru, ktorá prerazí všetkých a vráti sa k tebe.|You also throw an axe that pierces everyone and returns to you.|Du wirfst zusätzlich eine Axt, die alle durchschlägt und zu dir zurückkehrt.
+Dopad vyvolá ohnivý výbuch|The impact erupts in fire|Der Aufprall löst eine Feuerexplosion aus
+Zabití často vybuchnú a zrania okolie|Slain enemies often explode and wound those nearby|Getötete explodieren häufig und verletzen die Umgebung
+Každý sek roztrhne zem do ôsmich strán a každý druhý privolá meteority.|Every cut tears the ground open in eight directions, every second one calls down meteors.|Jeder Hieb reißt den Boden in acht Richtungen auf, jeder zweite ruft Meteore herab.
+Po výpade dostávaš 4 s o 40 % nižšie poškodenie|After the charge you take 40% less damage for 4 s|Nach dem Ansturm erleidest du 4 s lang 40 % weniger Schaden
+Po použití dostávaš 4 s o {0} % nižšie poškodenie|After use you take {0}% less damage for 4 s|Nach dem Einsatz erleidest du 4 s lang {0} % weniger Schaden
+Zem sa okolo teba trasie ešte 5 s a otrasy idú s tebou.|The ground keeps shaking around you for 5 s and the tremors follow you.|Die Erde bebt noch 5 s lang um dich und das Beben folgt dir.
+Úder vtiahne nepriateľov k tebe a potom ich omráči výbuch.|The blow also pulls enemies towards you, then bursts and stuns them.|Der Schlag zieht Feinde zu dir heran, dann folgt eine Explosion, die sie betäubt.
+Omráči okolie na 2 s a prekľaje ho: nepriatelia dostávajú o 30 % vyššie poškodenie.|Stuns nearby enemies for 2 s and curses them: they take 30% more damage.|Betäubt Feinde ringsum 2 s lang und verflucht sie: Sie erleiden 30 % mehr Schaden.
+Posilnenie pridá aj 25 % rýchlosť útoku a kradnutie života.|The boost also grants 25% attack speed and life steal.|Die Stärkung gibt auch 25 % Angriffstempo und Lebensraub.
+Kométa Artemis|Comet of Artemis|Komet der Artemis
+Vyletí vždy len jeden obrovský šíp so šesťnásobným poškodením.|Always fires a single gigantic arrow that deals six times the damage.|Verschießt immer nur einen gewaltigen Pfeil mit sechsfachem Schaden.
+Prší oveľa hustejšie a po chvíli príde druhá salva.|The rain is much denser and a second volley soon follows.|Der Regen ist viel dichter und kurz darauf folgt eine zweite Salve.
+Okolo zóny vyrastie ohrada. Nikto neujde a nepriatelia vnútri dostávajú o 40 % vyššie poškodenie.|A palisade rises around the zone. Nobody escapes and enemies inside take 40% more damage.|Um die Zone wächst eine Palisade. Niemand entkommt und Feinde darin erleiden 40 % mehr Schaden.
+Prší na ďalších štyroch miestach a do zóny udrú z neba blesky a meteority.|It rains in four more places, and lightning and meteors strike the zone from the sky.|Es regnet an vier weiteren Stellen, dazu schlagen Blitze und Meteore vom Himmel in die Zone ein.
+Pasca navyše vtiahne nepriateľov a potom vybuchne ešte raz.|The trap also pulls enemies in and then bursts again.|Die Falle zieht zusätzlich Feinde heran und explodiert dann erneut.
+Zabití nepriatelia často vybuchnú|Slain enemies often explode|Getötete Feinde explodieren häufig
+Každá pasca vypustí roj lebiek a vlnu bleskov.|Every trap releases a swarm of skulls and a wave of lightning.|Jede Falle entlässt einen Schwarm Schädel und eine Blitzwelle.
+Vlci hryzením zmrazujú a po smrti vybuchnú.|The wolves' bites freeze and they explode when they die.|Die Bisse der Wölfe frieren Feinde ein und beim Tod explodieren sie.
+Každý druhý výstrel vytvorí nad cieľom malé slnko, ktoré 4 s chrlí oheň.|Every second shot creates a small sun above the target that spews fire for 4 s.|Jeder zweite Schuss erschafft über dem Ziel eine kleine Sonne, die 4 s lang Feuer speit.
+Okolo teba vyrastie ohrada. Nepriatelia vnútri dostávajú o 40 % vyššie poškodenie.|A barrier rises around you. Enemies inside take 40% more damage.|Um dich wächst eine Barriere. Feinde darin erleiden 40 % mehr Schaden.
+Miesto dopadu obklopí ohrada. Nepriatelia vnútri dostávajú o 40 % vyššie poškodenie a zem horí.|A barrier surrounds the point of impact. Enemies inside take 40% more damage and the ground burns.|Eine Barriere umschließt den Einschlagsort. Feinde darin erleiden 40 % mehr Schaden und der Boden brennt.
+Otrava je dvakrát silnejšia a zabití občas vybuchnú.|Poison is twice as strong and slain enemies sometimes explode.|Vergiftungen sind doppelt so stark und Getötete explodieren manchmal.
+Pri odchode vstanú traja kostlivci.|Three skeletons rise when you set off.|Beim Aufbruch erheben sich drei Skelette.
+Na začiatku aj na konci sa otvorí čierna diera a v cieli sa vyroja duše.|A black hole opens at the start and at the end, and souls swarm out where you arrive.|Am Anfang und am Ende öffnet sich ein Schwarzes Loch, am Ziel schwärmen Seelen aus.
+Každé druhé použitie vzkriesi dvoch kostlivcov, ktorí za teba bojujú.|Every second use raises two skeletons that fight for you.|Jeder zweite Einsatz erweckt zwei Skelette, die für dich kämpfen.
+Každý výbuch sa zopakuje, omráči okolie a vypustí duše.|Every explosion repeats, stuns the area and releases souls.|Jede Explosion wiederholt sich, betäubt die Umgebung und setzt Seelen frei.
+Kliatbu obklopí ohrada z kostí. Nepriatelia vnútri dostávajú o ďalších 40 % vyššie poškodenie.|A wall of bone surrounds the curse. Enemies inside take another 40% more damage.|Eine Knochenmauer umschließt den Fluch. Feinde darin erleiden weitere 40 % mehr Schaden.
+Dlhé trvanie|Lasting Power|Lange Wirkung
+Zopakovať Novú hru+ {0}|Replay New Game+ {0}|Neues Spiel+ {0} wiederholen
+Nová hra+ {0}|New Game+ {0}|Neues Spiel+ {0}
+Nepriatelia majú vyššiu úroveň, viac života a tvrdšie údery.|Enemies have a higher level, more life and harder strikes.|Feinde haben eine höhere Stufe, mehr Leben und härtere Schläge.
+Bohovia vydržia viac, útočia rýchlejšie a zúrivejšie.|The gods endure more and attack faster and more fiercely.|Die Götter halten mehr aus und greifen schneller und wütender an.
+Padajú lepšie predmety, aj tie najvzácnejšie: {0}.|Better items drop, even the rarest ones: {0}.|Es fallen bessere Gegenstände, auch die seltensten: {0}.
+Úroveň, výbava, zlato, hviezdy aj schopnosti ti ostanú.|You keep your level, equipment, gold, stars and skills.|Stufe, Ausrüstung, Gold, Sterne und Fähigkeiten behältst du.
+Schopnosti sa budú dať vylepšiť až na úroveň {0} (o 2 viac).|Skills can then be upgraded up to level {0} (2 more).|Fähigkeiten lassen sich dann bis Stufe {0} verbessern (2 mehr).
+Najvyšší priechod máš za sebou. Môžeš si ho zahrať znova, koľkokrát chceš.|You have finished the highest playthrough. You can replay it as often as you like.|Den höchsten Durchgang hast du geschafft. Du kannst ihn beliebig oft wiederholen.
+Svet sa začne odznova od prvej krajiny Egypta, silnejší než predtým.|The world starts over from the first land of Egypt, stronger than before.|Die Welt beginnt von Neuem im ersten Land Ägyptens, stärker als zuvor.
+Na zemi ti ostala vzácna korisť. Najprv si ju zober, inak sa stratí.|Rare loot is still on the ground. Pick it up first or it will be lost.|Auf dem Boden liegt noch seltene Beute. Hebe sie zuerst auf, sonst geht sie verloren.
+Ešte nie|Not yet|Noch nicht
+Nová hra+ čaká pod portrétom|New Game+ awaits below your portrait|Neues Spiel+ wartet unter deinem Porträt
+Vlastnosti: {0}|Properties: {0}|Eigenschaften: {0}
+Výnimočné: {0}|Exceptional: {0}|Außergewöhnlich: {0}
+Pasívne: {0}|Passive: {0}|Passiv: {0}
+Schopnosti a ich stromy|Skills and their trees|Fähigkeiten und ihre Bäume
+Novú hru+ spustíš aj neskôr tlačidlom pod portrétom.|You can also start New Game+ later with the button below your portrait.|Neues Spiel+ kannst du auch später über die Taste unter deinem Porträt starten.
+Získavaš bod schopností, bod majstrovstva a hviezdu|You gain a skill point, a mastery point and a star|Du erhältst einen Fähigkeitspunkt, einen Meisterschaftspunkt und einen Stern
+Zuby draka|Dragon's Teeth|Drachenzähne
+Kopija Achilla|Spear of Achilles|Speer des Achilles
+Synovia vlčice|Sons of the She-Wolf|Söhne der Wölfin
+Pád Tróje|Fall of Troy|Fall Trojas
+Večná hviezda|Eternal Star|Ewiger Stern
+Sprievod Anubisa|Procession of Anubis|Geleit des Anubis
+Stĺp večnosti|Pillar of Eternity|Säule der Ewigkeit
+Slzy Esety|Tears of Isis|Tränen der Isis
+Kráľ Duatu|King of the Duat|König der Duat
+Pohľad Gorgony|Gaze of the Gorgon|Blick der Gorgone
+Múry Tróje|Walls of Troy|Mauern Trojas
+Sova z Akropoly|Owl of the Acropolis|Eule der Akropolis
+Hnev Pallas|Wrath of Pallas|Zorn der Pallas
+Vietor Zefyros|Zephyr Wind|Zephyrwind
+Hermova palica|Staff of Hermes|Stab des Hermes
+Zlodej Apolónovho stáda|Thief of Apollo's Herd|Dieb von Apollons Herde
+Krok mimo čas|Step Outside Time|Schritt aus der Zeit
+Smaragdová doska|Emerald Tablet|Smaragdtafel
+Oko mesiaca|Eye of the Moon|Auge des Mondes
+Slová stvorenia|Words of Creation|Worte der Schöpfung
+Štyridsaťdva kníh|Forty-Two Books|Zweiundvierzig Bücher
+Roh hojnosti|Horn of Plenty|Füllhorn
+Nite Moír|Threads of the Moirai|Fäden der Moiren
+Palamédove kocky|Dice of Palamedes|Würfel des Palamedes
+Hra bohov|Game of the Gods|Spiel der Götter
+Hlad Sachmet|Hunger of Sekhmet|Hunger der Sachmet
+Štít bohyne Neity|Shield of Neith|Schild der Neith
+Perzeov let|Flight of Perseus|Flug des Perseus
+Tretí Hermes|Thrice-Great Hermes|Hermes Trismegistos
+Hádanka sfingy|Riddle of the Sphinx|Rätsel der Sphinx
+Prekročený Rubikon|Crossed Rubicon|Überschrittener Rubikon
+Immortal|Immortal|Immortal
+Posledný úsvit Ra|Last Dawn of Ra|Letzte Dämmerung des Ra
+Slnko malo jedno náhradné. Toto je ono.|The sun had one spare. This is it.|Die Sonne hatte einen Ersatz. Das ist er.
+dážď úlomkov slnka|a rain of sun fragments|ein Regen aus Sonnensplittern
+Rozsudok Jupitera|Verdict of Jupiter|Urteil des Jupiter
+Odvolanie sa podáva hromu.|Appeals are to be filed with the thunder.|Berufung ist beim Donner einzulegen.
+súd bleskov|a judgement of lightning|ein Gericht der Blitze
+Hodina Kronova|Hour of Cronus|Stunde des Kronos
+Zjedol vlastné deti. Zbraň si nechal na potom.|He ate his own children. He saved the weapon for later.|Er fraß seine eigenen Kinder. Die Waffe hob er sich für später auf.
+zem puká do ôsmich strán|the ground cracks in eight directions|der Boden reißt in acht Richtungen auf
+Osirisovo srdce|Heart of Osiris|Herz des Osiris
+Skladali ho zo štrnástich kusov. Návod sa stratil.|He was put together from fourteen pieces. The instructions were lost.|Er wurde aus vierzehn Teilen zusammengesetzt. Die Anleitung ging verloren.
+povolanie piatich súdených|the summoning of five of the judged|die Beschwörung von fünf Gerichteten
+Maják z Alexandrie|Lighthouse of Alexandria|Leuchtturm von Alexandria
+Siedmy div sveta. Prvý, čo strieľa.|The seventh wonder of the world. The first one that shoots.|Das siebte Weltwunder. Das erste, das schießt.
+maják, ktorý páli na nepriateľov|a lighthouse that fires at enemies|ein Leuchtturm, der auf Feinde feuert
+Tretie oko Hora|Third Eye of Horus|Drittes Auge des Horus
+Dve oči mu nestačili. Jedno aj tak stratil.|Two eyes were not enough for him. He lost one anyway.|Zwei Augen reichten ihm nicht. Eines verlor er ohnehin.
+sedem sokolích striel|seven falcon bolts|sieben Falkengeschosse
+Koža nemejského leva|Hide of the Nemean Lion|Fell des Nemeischen Löwen
+Lev ju nosil lepšie. Raz.|The lion wore it better. Once.|Der Löwe trug es besser. Einmal.
+dupnutie, pred ktorým kľakajú hory|a stomp that brings mountains to their knees|ein Stampfen, vor dem Berge niederknien
+Rúcho Fénixa|Robe of the Phoenix|Gewand des Phönix
+Prať pri tisíc stupňoch.|Wash at a thousand degrees.|Bei tausend Grad waschen.
+dážď žeravého popola|a rain of glowing ash|ein Regen aus glühender Asche
+Päste Herkula|Fists of Hercules|Fäuste des Herkules
+Dvanásť úloh má za sebou. Trinásta stojí pred tebou.|Twelve labours are done. The thirteenth stands before you.|Zwölf Aufgaben sind erledigt. Die dreizehnte steht vor dir.
+päť drvivých vĺn|five crushing waves|fünf zermalmende Wellen
+Merkúrove sandále|Sandals of Mercury|Sandalen des Merkur
+Doručené skôr, než si objednal.|Delivered before you ordered.|Geliefert, bevor du bestellt hast.
+veniec štrnástich bleskov|a ring of fourteen lightning bolts|ein Kranz aus vierzehn Blitzen
+Izidina slza|Tear of Isis|Träne der Isis
+Z jednej bol Níl. Toto je tá druhá.|One became the Nile. This is the other.|Aus einer wurde der Nil. Das ist die andere.
+ľadová záplava, ktorá znehybní okolie|an icy flood that immobilises everything around you|eine eisige Flut, die alles ringsum erstarren lässt
+Gordický uzol|Gordian Knot|Gordischer Knoten
+Mečom to už skúšali. Uzol sa len zasmial.|They already tried a sword. The knot just laughed.|Mit dem Schwert wurde es schon versucht. Der Knoten lachte nur.
+katastrofa podľa nálady bohov|a catastrophe to suit the mood of the gods|eine Katastrophe nach Laune der Götter
+Uroboros|Ouroboros|Ouroboros
+Začína sa tam, kde sa končí. Preto sa nekončí.|It begins where it ends. That is why it never ends.|Er beginnt dort, wo er endet. Darum endet er nie.
+had, ktorý zje celé okolie|a serpent that devours everything around you|eine Schlange, die alles ringsum verschlingt
+Pečať Plutona|Seal of Pluto|Siegel des Pluto
+Mŕtvi platia vždy načas.|The dead always pay on time.|Die Toten zahlen immer pünktlich.
+zástup dvanástich duší|a host of twelve souls|eine Schar von zwölf Seelen
+Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.|A red glow marks an Immortal item. It drops only in New Game+ and carries two to four passive abilities. Properties with a star are half again as strong.|Ein rotes Leuchten kennzeichnet einen Gegenstand der Klasse Immortal. Er fällt erst im Neuen Spiel+ und trägt zwei bis vier passive Fähigkeiten. Eigenschaften mit Stern sind um die Hälfte stärker.
+Najprv sa nauč túto schopnosť.|Learn this skill first.|Erlerne zuerst diese Fähigkeit.
+Najprv odomkni predchádzajúci uzol.|Unlock the previous node first.|Schalte zuerst den vorherigen Knoten frei.
+Schopnosť musí mať úroveň {0}.|The skill must be level {0}.|Die Fähigkeit muss Stufe {0} haben.
+V tomto strome treba mať najprv {0} bodov.|Spend {0} points in this tree first.|Investiere zuerst {0} Punkte in diesen Baum.
+Málo bodov majstrovstva: treba {0}, máš {1}.|Not enough mastery points: need {0}, have {1}.|Zu wenig Meisterschaftspunkte: {0} nötig, {1} vorhanden.
+body schopností|skill points|Fähigkeitspunkte
+body majstrovstva|mastery points|Meisterschaftspunkte
+{0} bod majstrovstva|{0} mastery point|{0} Meisterschaftspunkt
+{0} body majstrovstva|{0} mastery points|{0} Meisterschaftspunkte
+{0} bodov majstrovstva|{0} mastery points|{0} Meisterschaftspunkte
+Body v strome:|Points in tree:|Punkte im Baum:
+Vrátiť body|Refund points|Punkte zurück
+Body tohto stromu sú opäť voľné|The points of this tree are free again|Die Punkte dieses Baums sind wieder frei
+Vylepšenie podoby|Form upgrade|Formverbesserung
+Podoba: naraz platí iba jedna|Form: only one active at a time|Form: nur eine zugleich aktiv
+Živel: naraz platí iba jeden|Element: only one active at a time|Element: nur eines zugleich aktiv
+Vrchol stromu|Tree capstone|Baumkrone
+Pasívka|Passive|Passiv
+stupeň|rank|Rang
+Ďalší stupeň:|Next rank:|Nächster Rang:
+Aktívne|Active|Aktiv
+Odomknuté, ale vypnuté|Unlocked but switched off|Freigeschaltet, aber aus
+Klik: vypnúť|Click: switch off|Klick: ausschalten
+Klik: zapnúť|Click: switch on|Klick: einschalten
+Živly|Elements|Elemente
+platí jeden|one active|eines aktiv
+platia všetky|all active|alle aktiv
+Pasívky|Passives|Passive
+Aktívna|Active|Aktiv
+Vypnutá|Off|Aus
+Aktívny|Active|Aktiv
+Odomknuté|Unlocked|Freigeschaltet
+Úroveň schopnosti|Skill level|Fähigkeitsstufe
+Ťahaj myšou: posun · Koliesko: priblíženie|Drag: move · Wheel: zoom|Ziehen: bewegen · Mausrad: Zoom
+Celá obloha|Whole sky|Ganzer Himmel
+Na stred|Centre|Zur Mitte
+Oddialiť|Zoom out|Verkleinern
+Priblížiť|Zoom in|Vergrößern
+Vrchol súhvezdia|Constellation peak|Gipfel des Sternbilds
+Nekonečná hviezda|Endless star|Endloser Stern
+spolu|total|gesamt
+Za každý bod sa bonus pripočíta znova.|Each point adds the bonus again.|Jeder Punkt gibt den Bonus erneut.
+Najvyšší stupeň|Highest rank|Höchster Rang
+Klik: ďalší stupeň|Click: next rank|Klick: nächster Rang
+Hviezd na ceste sem: {0}|Stars on the way here: {0}|Sterne bis hierher: {0}
 `.trim().split('\n')) { const p = l.split('|'); SLOVA[p[0]] = [p[1], p[2]]; }

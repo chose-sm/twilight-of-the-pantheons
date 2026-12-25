@@ -1,12 +1,14 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 24.12.2026
 // ===== Ukladanie a načítanie hry =====
-import { CLASSES, ACTS, ZONES, TITLE } from './data.js'; import { Tr, LANG } from './jazyk.js';
+import { CLASSES, ACTS, ZONES, NODES, TITLE } from './data.js'; import { Tr, LANG } from './jazyk.js';
 const KS = 'sumrak_ulozene', MAXS = 24, IC = { war: '⚔️', ran: '🏹', mag: '🔥', nec: '💀' };
 const $ = (s, r = document) => r.querySelector(s), el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pack = (a) => { let s = ''; for (let i = 0; i < a.length; i += 8) { let b = 0; for (let k = 0; k < 8; k++) if (a[i + k]) b |= 1 << k; s += String.fromCharCode(b); } return btoa(s); }, unpack = (s, a) => { const q = atob(s); if (q.length !== Math.ceil(a.length / 8)) return; for (let i = 0; i < a.length; i++) if (q.charCodeAt(i >> 3) >> (i & 7) & 1) a[i] = 1; };
 export const when = (t) => new Date(t).toLocaleString({ en: 'en-GB', sk: 'sk-SK', de: 'de-DE' }[LANG], { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-export const played = (h) => `${Math.floor(h.time / 3600)} h ${Math.floor(h.time / 60) % 60} min`;
+export const played = (h) => `${Math.floor(h.time / 3600)}\u00a0h\u00a0${Math.floor(h.time / 60) % 60}\u00a0min`;
+export const ngTag = (h) => h.ng > 0 ? ` · NG+${h.ng | 0}` : '';
 export const where = (h) => h.loc && h.loc.z != null && ZONES[h.loc.z] ? Tr(ZONES[h.loc.z].name) : Tr((ACTS[h.act] || ACTS[0]).town);
 
 // kde hrdina práve je (v súboji s bohom sa ukladá posledná brána)
@@ -31,11 +33,14 @@ export function snapshot(app, name, id) {
   return { id: id || newId(), n: name, t: Date.now(), img, h };
 }
 export function toFile(s) { const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'sumrak-panteonov', v: 1, ...s })], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `Sumrak_${s.h.name}_uroven${s.h.lvl}.json`.replace(/[^\p{L}\p{N}_.-]/gu, '_'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+const plain = (o) => !!o && typeof o === 'object' && !Array.isArray(o), num = (v) => typeof v === 'number' && isFinite(v) && v >= 0, tri = (a) => Array.isArray(a) && a.length === 3 && a.every(num);
+// polia pridané neskôr v starších súboroch chýbajú (doplní ich hra), no ak tam sú, musia sedieť
+const extra = (h) => (h.tr == null || plain(h.tr) && Object.entries(h.tr).every(([k, t]) => CLASSES[h.cls].skills[k] && plain(t) && tri(t.u) && tri(t.b) && tri(t.p) && t.u.every(v => Number.isInteger(v) && v <= 3) && t.b.every(v => v <= 1) && t.p.every(v => Number.isInteger(v) && v <= 5) && [t.f, t.e].every(v => Number.isInteger(v) && v >= -1 && v < 3))) && (h.inf == null || plain(h.inf) && Object.entries(h.inf).every(([k, v]) => NODES[k] && num(v))) && ['ng', 'ngm', 'again'].every(k => h[k] == null || num(h[k]));
 export function fromText(t) {
-  const o = JSON.parse(t, (k, v) => typeof v === 'string' && k !== 'img' ? v.replace(/[<>]/g, '') : v), h = o && o.h; if (!o || o.app !== 'sumrak-panteonov' || !h || !CLASSES[h.cls] || !(h.lvl >= 1) || !['inv', 'stash', 'ranks', 'nodes', 'boons', 'done'].every(k => Array.isArray(h[k])) || !['eq', 'wps', 'seals', 'relics', 'seen'].every(k => h[k] && typeof h[k] === 'object')) throw new Error('zlý súbor');
+  const o = JSON.parse(t, (k, v) => typeof v === 'string' && k !== 'img' ? v.replace(/[<>]/g, '') : v), h = o && o.h; if (!o || o.app !== 'sumrak-panteonov' || !h || !CLASSES[h.cls] || !(h.lvl >= 1) || !['inv', 'stash', 'ranks', 'nodes', 'boons', 'done'].every(k => Array.isArray(h[k])) || !['eq', 'wps', 'seals', 'relics', 'seen'].every(k => h[k] && typeof h[k] === 'object') || !extra(h)) throw new Error('zlý súbor');
   return { id: newId(), n: String(o.n || h.name).slice(0, 40), t: +o.t || Date.now(), img: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]*$/.test(o.img) ? o.img : '', h };
 }
-const row = (s, tag) => el(`<div class="svr"><div class="th" ${s.img ? `style="background-image:url(${s.img})"` : ''}>${s.img ? '' : IC[s.h.cls]}</div><div class="tx"><b>${esc(Tr(s.n))}</b>${tag ? `<i>${tag}</i>` : ''}<small>${esc(s.h.name)}, ${Tr(CLASSES[s.h.cls].name)}, ${Tr('úroveň')} ${s.h.lvl} · ${where(s.h)}</small><small>${s.t ? when(s.t) + ' · ' : ''}${Tr('odohrané')} ${played(s.h)} · ${Tr('bohovia')} ${s.h.done.length}/15</small></div><div class="bs"></div></div>`);
+const row = (s, tag) => el(`<div class="svr"><div class="th" ${s.img ? `style="background-image:url(${s.img})"` : ''}>${s.img ? '' : IC[s.h.cls]}</div><div class="tx"><b>${esc(Tr(s.n))}</b>${tag ? `<i>${tag}</i>` : ''}<small>${esc(s.h.name)}, ${Tr(CLASSES[s.h.cls].name)}, ${Tr('úroveň')} ${s.h.lvl}${s.h.ng > 0 ? ` · <b class="ngt">NG+${s.h.ng | 0}</b>` : ''} · ${where(s.h)}</small><small>${s.t ? when(s.t) + ' · ' : ''}${Tr('odohrané')} ${played(s.h)} · ${Tr('bohovia')} ${s.h.done.length}/15</small></div><div class="bs"></div></div>`);
 const btn = (t, f, o = {}) => { const b = el(`<button ${o.a ? `aria-label="${o.a}" title="${o.a}"` : ''}>${t}</button>`); let ar = 0; b.onclick = () => { if (!o.ask || ar) return f(); ar = 1; b.textContent = o.ask; b.classList.add('warn'); setTimeout(() => { ar = 0; b.textContent = t; b.classList.remove('warn'); }, 3000); }; return b; };
 
 export function saveUI(ui, back) {

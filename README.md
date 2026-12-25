@@ -2,18 +2,19 @@
 
 **▶ [Play in your browser / Hrať v prehliadači](https://chose-sm.github.io/twilight-of-the-pantheons/)** · **⬇ [Download / Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. Skills up to level 20, a constellation tree, legendary, divine and Chaos items. English, Slovak and German. Desktop browser, mouse and keyboard.
+An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
-Akčné RPG pre jedného hráča. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. Schopnosti do úrovne 20, strom súhvezdí, legendárne, božské a Chaos predmety. Angličtina, slovenčina a nemčina.
+Akčné RPG pre jedného hráča. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina.
 
 **Download:** get the zip from Releases, unpack it and open the html file. No installation or internet needed.
 **Stiahnutie:** stiahni zip z Releases, rozbaľ ho a otvor html súbor. Netreba inštaláciu ani internet.
 
-| ![Zeus](obrazky/1-boj-so-Zeusom.jpg) | ![Hades](obrazky/4-boj-s-Hadesom.jpg) |
+| ![Forest of Crossroads](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
 |---|---|
-| ![Saturn](obrazky/6-Saturn.jpg) | ![Inventory](obrazky/8-inventar.jpg) |
+| ![Skill tree](obrazky/9-strom-schopnosti.jpg) | ![Inventory](obrazky/8-inventar.jpg) |
 
-Autor hry: Samuel, 24. 12. 2026
+Autor hry: Samuel, 24. 12. 2026  
+edited by Samuel 24.12.2026
 
 Akčné RPG v štýle Titan Quest / Diablo / Path of Exile 2. Tri dejstvá, 15 zón, 15 bohov.
 
@@ -45,11 +46,19 @@ Akčné RPG v štýle Titan Quest / Diablo / Path of Exile 2. Tri dejstvá, 15 z
 
 ## Schopnosti, predmety a bohovia
 
-- Schopnosti idú do úrovne 20. Na úrovniach 5, 10 a 15 dostanú vylepšenie, na 20 vrcholnú formu.
+- Schopnosti idú do úrovne 20 (v každej Novej hre+ o 2 vyššie). Na úrovniach 5, 10 a 15 dostanú vylepšenie, na 20 vrcholnú formu.
+- Každá zo 28 schopností má vlastný strom: 3 podoby po dvoch vylepšeniach, 3 živly, 3 pasívky a na konci veľmi silný vrchol. Odomykajú sa bodmi majstrovstva: jeden za úroveň, ďalšie za porazených bohov a za Novú hru+. Zapnutá je vždy jedna podoba a jeden živel, medzi odomknutými sa prepína zadarmo.
+- Súhvezdia (P) majú 151 hviezd. Mapa sa ťahá myšou a približuje kolieskom. Hviezdy na okraji sa dajú vylepšovať opakovane.
+- Vlastnosť s hviezdičkou ★ je GA (great affix): je o polovicu silnejšia než obyčajná.
 - Keď prejdeš myšou na predmet, vedľa neho uvidíš ten, čo máš na sebe, s vlastnosťami aj rozdielom po výmene.
-- Predmety **Chaos** (ružové) padajú od úrovne 8. Sú rovnako silné ako božské a majú divoké účinky: vlny meteoritov a bleskov, dupnutie, čiernu dieru, dobu ľadovú a ďalšie.
+- Predmety **Chaos** (ružové) padajú od úrovne 8. Majú 6 vlastností, z toho 1 až 6 GA, a 1 až 2 pasívne účinky: vlny meteoritov a bleskov, dupnutie, čiernu dieru, dobu ľadovú a ďalšie.
+- Predmety **Immortal** (červené) majú 6 až 7 vlastností, z toho 1 až 7 GA, a 2 až 4 pasívne účinky. Prvý dostaneš za Saturna, ďalšie padajú v Novej hre+.
 - Každý boh má 3 fázy (Saturn 4) podľa života a 4 až 5 vlastných útokov. Názov útoku sa ukáže pod jeho životom.
 - S postupom kampane pribúda príšer.
+
+## Nová hra+
+
+Po dohratí kampane sa vľavo pod portrétom objaví tlačidlo **Nová hra+**. Hrdina si nechá všetko a kampaň sa začne odznova, spolu päťkrát (NG+1 až NG+5). Každý priechod má silnejších a rýchlejších nepriateľov, viac elít, bohov s dlhším životom a kratšími prestávkami medzi útokmi a silnejšiu korisť. Najvyššia úroveň hrdinu je 200. Posledný priechod sa dá opakovať.
 
 ## Ukladanie
 
@@ -66,17 +75,17 @@ Ak hra seká, zníž kvalitu v Esc → Nastavenia a ovládanie. Pri nízkej plyn
 
 ## Pre úpravy
 
-`npm install`, zdrojáky sú v `src/`, zostavenie `node build.mjs`. Test modelov: `node tools/rigs.mjs`, test ukladania: `node tools/ulozenie.mjs`.
+`npm install`, zdrojáky sú v `src/`, zostavenie `node build.mjs`. Bot, ktorý prejde kampaň: `node tools/bot.mjs war 14` (war, ran, mag, nec), aj s Novou hrou+ po NG+5: `node tools/bot.mjs war 14 .12 5`. Test modelov: `node tools/rigs.mjs`, test ukladania: `node tools/ulozenie.mjs`, test schopností, predmetov a útokov bohov: `node tools/ucinky.mjs`, test stromov schopností: `node tools/stromy.mjs [trieda]`, kontrola prekladov: `node tools/texty.mjs`.
 
-Texty sú v kóde po slovensky a prekladá ich `src/jazyk.js` podľa slovníka `src/slova.js` (riadok = slovensky|anglicky|nemecky). Útoky bohov sú v `src/boss2.js`, účinky predmetov v `src/efekty.js` a `src/poklady.js`.
+Texty sú v kóde po slovensky a prekladá ich `src/jazyk.js` podľa slovníka `src/slova.js` (riadok = slovensky|anglicky|nemecky). Útoky bohov sú v `src/boss2.js`, účinky predmetov v `src/efekty.js` a `src/poklady.js`. Stromy schopností: údaje `src/strom.js`, pravidlá `src/mechaniky.js`, okná `src/ui_strom.js`. Vonkajšie súhvezdia sú v `src/hviezdy.js`, obrázky schopností v `src/ikony.js` a `src/ikony_data.js`. Miniatúry predmetov modeluje a fotí `src/predmety.js`. Obťažnosť Novej hry+ určuje `NGX` v `src/sim.js`.
 
-Animácie postáv sú v `src/anim.js`, efekty v `src/fx.js` a `src/viewfx.js`.
+Animácie postáv sú v `src/anim.js`, efekty v `src/fx.js` a `src/viewfx.js`. Pôvodná verzia hry je v histórii pod značkou `v1.0`.
 
 Zbrane, zbroj, stĺpy a stavby sú vymodelované nástrojom Sculta (npm balík `sculta-3d`, licencia GPL-3.0). Hra ho na beh nepotrebuje. Predpisy modelov sú v `tools/sculta/`, nové vygenerovanie: `node tools/sculta/modely.mjs <cesta k sculta.mjs>` a potom `node build.mjs`.
 
 ## 3D modely postáv
 
-Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (zjednodušené, prefarbené, poskladané). Rovnaký zoznam je v hre: Nastavenia → Autori modelov.
+Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (zjednodušené, prefarbené, poskladané). Rovnaký zoznam je v hre: Nastavenia → Autori modelov a ikon.
 
 - [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
 - [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
@@ -121,6 +130,10 @@ Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov 
 - [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
 
 Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mjs` a potom `node build.mjs`. Ktorá postava má ktoré telo určuje `src/vzhlad.js`.
+
+## Obrázky schopností
+
+[Painterly Spell Icons, časti 1 až 4](https://opengameart.org/content/painterly-spell-icons-part-1), J. W. Bjerk (eleazzaar), www.jwbjerk.com/art, CC BY 3.0 (zmenšené). Obrázky predmetov, spojencov, fľašiek a tlačidiel sú vytvorené pre túto hru.
 
 ## Hudba
 

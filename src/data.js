@@ -1,5 +1,6 @@
 // created by Samuel 24.12.2026
-import { LOOKS, TOWNS } from './looks.js'; import { Tr, LANG } from './jazyk.js';
+// edited by Samuel 24.12.2026
+import { LOOKS, TOWNS } from './looks.js'; import { Tr, LANG, dec } from './jazyk.js'; import { outer } from './hviezdy.js';
 // ===== Všetky herné dáta =====
 export const TITLE = 'Súmrak Panteónov';
 
@@ -15,7 +16,7 @@ export const STATS = {
   sk: ['ku všetkým schopnostiam', 0], bossd: ['poškodenie bossom', 1], dr: ['znížené prijaté poškodenie', 1], minion: ['poškodenie privolaných', 1],
   flask: ['účinok fľaštičiek', 1], rollcd: ['rýchlejší úskok', 1], xp: ['získané skúsenosti', 1],
 };
-export const statText = (k, v) => { const s = STATS[k]; return `${v >= 0 ? '+' : ''}${s[1] || Number.isInteger(v) ? Math.round(v * 10) / 10 : v.toFixed(1)}${s[1] ? LANG === 'en' ? '%' : ' %' : ''} ${Tr(s[0])}`; };
+export const statText = (k, v) => { const s = STATS[k]; return `${v >= 0 ? '+' : ''}${dec(Math.abs(v) >= 100 ? Math.round(v) : s[1] || Number.isInteger(v) ? Math.round(v * 10) / 10 : v.toFixed(1))}${s[1] ? LANG === 'en' ? '%' : ' %' : ''} ${Tr(s[0])}`; };
 export const TYPES = { phys: ['Fyzické', '#e8dcc0'], fire: ['Oheň', '#ff7a2a'], cold: ['Ľad', '#7fd4ff'], light: ['Blesk', '#ffe95a'], pois: ['Jed', '#8fe04a'] };
 
 // ---- Triedy a schopnosti ----
@@ -101,13 +102,13 @@ export const NODES = [{ id: 0, x: 0, y: 0, name: 'Iskra', bag: {}, adj: [], t: 0
     first.push(nA); side.push(s6);
   });
   ARMS.forEach((_, i) => link(first[i], side[(i + 1) % 6]));
+  outer(NODES, ARMS, add, link);
 })();
 export const ARM_NAMES = ARMS.map(a => [a.n, a.c]);
 
 // ---- Predmety ----
 export const SLOTS = { weapon: 'Zbraň', off: 'Vedľajšia ruka', helm: 'Prilba', chest: 'Zbroj', gloves: 'Rukavice', boots: 'Topánky', amulet: 'Amulet', ring1: 'Prsteň', ring2: 'Prsteň' };
-export const RAR = [['Obyčajný', '#d8d2c4'], ['Magický', '#6f9dff'], ['Vzácny', '#ffe15a'], ['Legendárny', '#ff8b2a'], ['Božský', '#4ff0d0'], ['Chaos', '#ff4fc3']];
-export const ICONS = { sword: '🗡️', bow: '🏹', staff: '🔱', scythe: '⚰️', shield: '🛡️', quiver: '🍃', orb: '🔮', skull: '💀', helm: '⛑️', chest: '🥋', gloves: '🧤', boots: '👢', amulet: '📿', ring: '💍' };
+export const RAR = [['Obyčajný', '#d8d2c4'], ['Magický', '#6f9dff'], ['Vzácny', '#ffe15a'], ['Legendárny', '#ff8b2a'], ['Božský', '#4ff0d0'], ['Chaos', '#ff4fc3'], ['Immortal', '#ff3b3b']];
 export const OFFS = { war: 'shield', ran: 'quiver', mag: 'orb', nec: 'skull' };
 export const BASES = { // [egypt, grécko, rím] × 2 úrovne
   sword: ['Bronzový chopeš', 'Faraónov chopeš', 'Hoplitský xiphos', 'Titánska kopis', 'Legionársky gladius', 'Cézarova spatha'],
@@ -371,7 +372,7 @@ export const TALK = [ // rozhovor pred zónou podľa počtu porazených bossov
   'Počuješ? Zvony v meste bijú rôzne hodiny. Nikto ich nezladil. Znamená to, že čas zasa patrí všetkým.',
 ];
 export const ENDING = ['Saturn sa rozsypal na piesok a každé zrnko bolo niečí deň.', 'V Heliopolise po deväťdesiatich dňoch zapadlo slnko. V Delfách sa Pýthia prvýkrát netušila, čo bude zajtra, a smiala sa. V Ríme nikto nič nezbadal, ako to v Ríme býva.', 'Iskra v tebe dohorela. Ostal po nej obyčajný tep. Bije presne raz za sekundu.', 'Ďakujeme za hranie.'];
-export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Červené plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.'];
+export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Červené plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.', 'Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.'];
 // ---- názvy zložené z viacerých slov ----
 const WHEN = { hit: '{0} % šanca pri zásahu', kill: '{0} % šanca pri zabití', crit: '{0} % šanca pri kritickom zásahu', hurt: '{0} % šanca pri zranení', roll: 'Pri úskoku' };
 export const procText = (q) => q.txt ? Tr(q.txt) : `${Tr(WHEN[q.on], Math.round(q.ch * 100))}: ${Tr(q.e)}${q.icd >= 1.5 ? ` (${Tr('najviac raz za {0} s', q.icd)})` : ''}`;

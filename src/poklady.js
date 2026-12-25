@@ -1,5 +1,6 @@
 // created by Samuel 24.12.2026
-// ===== Predmety s pasívnymi vlastnosťami a trieda Chaos =====
+// edited by Samuel 24.12.2026
+// ===== Predmety s pasívnymi vlastnosťami a triedy Chaos a Immortal =====
 // proc: { on: kedy, ch: šanca, do: účinok, e: názov účinku, icd: najmenší odstup v sekundách }
 const P = (on, ch, d, type, mult, e, o = {}) => ({ on, ch, do: d, type, mult, e, ...o });
 // vlastnosti, ktoré môžu padnúť na vzácnych (občas aj magických) predmetoch
@@ -53,4 +54,28 @@ export const CHAOS = [
   U('Krv prvých bohov', 'ring', 0, { ls: 2, hpp: 8, as: 7 }, P('kill', .07, 'rage', 'fire', 0, 'Hnev Chaosu: +45 % poškodenie a +25 % rýchlosť na 7 s', { icd: 9 }), 'Ešte teplá.'),
   U('Zrkadlo prázdnoty', 'off', 0, { res: 14, hp: 60, dr: 4 }, P('hurt', .25, 'wave', 'phys', 1.9, 'tlaková vlna do všetkých strán', { n: 12, icd: 1.2 }), 'Neodráža teba.'),
   U('Pandorina skrinka', 'off', 0, { dmg: 18, mf: 25, sk: 1 }, P('hit', .08, 'any', 'fire', 1.5, 'náhodná katastrofa', { icd: 2 }), 'Nádej ostala dnu. Zvyšok vyšiel.'),
+];
+// ---- Immortal: najvyššia trieda, padá až v Nových hrách+; o štvrtinu silnejšie než Chaos ----
+export const IMMORTAL = [
+  U('Posledný úsvit Ra', 'weapon', 0, { dmg: 48, fire: 28, crit: 7, bossd: 14 }, P('hit', .1, 'mwave', 'fire', 1.9, 'dážď úlomkov slnka', { n: 14, icd: 2 }), 'Slnko malo jedno náhradné. Toto je ono.'),
+  U('Rozsudok Jupitera', 'weapon', 0, { dmg: 44, light: 33, as: 13 }, P('hit', .12, 'lwave', 'light', 1.8, 'súd bleskov', { r: 12, icd: 1.5 }), 'Odvolanie sa podáva hromu.'),
+  U('Hodina Kronova', 'weapon', 0, { dmg: 52, critd: 44, add: 10 }, P('crit', .17, 'rift', 'phys', 1.9, 'zem puká do ôsmich strán', { n: 8, icd: 1.5 }), 'Zjedol vlastné deti. Zbraň si nechal na potom.'),
+  U('Osirisovo srdce', 'off', 0, { hpp: 10, res: 17, dr: 5 }, P('kill', .16, 'legion', 'pois', 1.6, 'povolanie piatich súdených', { n: 5, dur: 18, icd: 9 }), 'Skladali ho zo štrnástich kusov. Návod sa stratil.'),
+  U('Maják z Alexandrie', 'off', 0, { dmg: 22, fire: 28, aoe: 17, mpr: 4 }, P('hit', .08, 'turret', 'fire', .9, 'maják, ktorý páli na nepriateľov', { dur: 6, model: 'fireball', icd: 6 }), 'Siedmy div sveta. Prvý, čo strieľa.'),
+  U('Tretie oko Hora', 'helm', 0, { dmg: 20, hp: 75, crit: 6, sk: 1 }, P('hit', .08, 'hunt', 'light', 1.6, 'sedem sokolích striel', { n: 7, icd: 1.4 }), 'Dve oči mu nestačili. Jedno aj tak stratil.'),
+  U('Koža nemejského leva', 'chest', 0, { hp: 112, arm: 75, dr: 7.5 }, P('hurt', .24, 'stomp', 'phys', 2.8, 'dupnutie, pred ktorým kľakajú hory', { r: 9, icd: 1.6 }), 'Lev ju nosil lepšie. Raz.'),
+  U('Rúcho Fénixa', 'chest', 0, { hpp: 10, fire: 26, dmg: 18, hpr: 8 }, P('hurt', .18, 'rain', 'fire', .7, 'dážď žeravého popola', { n: 3, r: 5, icd: 3 }), 'Prať pri tisíc stupňoch.'),
+  U('Päste Herkula', 'gloves', 0, { dmg: 20, critd: 38, as: 8, hp: 56 }, P('crit', .14, 'wave', 'phys', 2, 'päť drvivých vĺn', { n: 5, icd: 1.4 }), 'Dvanásť úloh má za sebou. Trinásta stojí pred tebou.'),
+  U('Merkúrove sandále', 'boots', 0, { ms: 30, cdr: 10, evade: 6, as: 8 }, P('roll', 1, 'ring', 'light', 1.9, 'veniec štrnástich bleskov', { n: 14, icd: 1 }), 'Doručené skôr, než si objednal.'),
+  U('Izidina slza', 'amulet', 0, { hpp: 10, cdr: 10, sk: 1 }, P('hurt', .2, 'frost', 'cold', 2.1, 'ľadová záplava, ktorá znehybní okolie', { r: 13, icd: 3.5 }), 'Z jednej bol Níl. Toto je tá druhá.'),
+  U('Gordický uzol', 'amulet', 0, { dmg: 18, aoe: 19, crit: 6 }, P('kill', .16, 'any', 'fire', 2, 'katastrofa podľa nálady bohov', { icd: 1.6 }), 'Mečom to už skúšali. Uzol sa len zasmial.'),
+  U('Uroboros', 'ring', 0, { dmg: 15, as: 9, ls: 2.5 }, P('hit', .06, 'vortex', 'pois', 2.1, 'had, ktorý zje celé okolie', { r: 10, icd: 2.5 }), 'Začína sa tam, kde sa končí. Preto sa nekončí.'),
+  U('Pečať Plutona', 'ring', 0, { crit: 6, critd: 32, dmg: 14 }, P('kill', .22, 'souls', 'pois', 2, 'zástup dvanástich duší', { n: 12, icd: 1 }), 'Mŕtvi platia vždy načas.'),
+];
+// vlastnosti len pre Chaos a Immortal: [štatistika, prípona, základ, rast na úroveň, sloty, šanca, že sa vôbec ponúkne]
+export const EXTRA = [
+  ['sk', '', 1, 0, ['weapon', 'off', 'helm', 'amulet'], .35], ['proj', '', 1, 0, ['weapon', 'off'], .2],
+  ['bossd', '', 6, .35, ['weapon', 'off', 'helm', 'gloves', 'amulet', 'ring']], ['dr', '', 2, .05, ['off', 'helm', 'chest', 'gloves', 'boots']],
+  ['cdr', '', 3, .1, ['weapon', 'gloves', 'boots', 'ring']], ['hpp', '', 3, .1, ['off', 'helm', 'chest', 'boots', 'amulet', 'ring']],
+  ['armp', '', 6, .35, ['off', 'helm', 'chest', 'gloves', 'boots']], ['minion', '', 10, .6, ['weapon', 'off', 'helm', 'chest', 'gloves', 'amulet', 'ring']],
 ];

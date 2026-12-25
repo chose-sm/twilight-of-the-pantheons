@@ -1,5 +1,6 @@
 // created by Samuel 24.12.2026
-// Autori použitých 3D modelov (licencie CC BY 4.0 a CC0, zdroj Sketchfab): [názov, autor, licencia, odkaz]
+// edited by Samuel 24.12.2026
+// Autori použitých 3D modelov (licencie CC BY 4.0 a CC0, zdroj Sketchfab) a maľovaných ikon schopností (CC BY 3.0, OpenGameArt): [názov, autor, licencia, odkaz]
 export const POVOD = [
  [
   "Anubis",
@@ -246,5 +247,11 @@ export const POVOD = [
   "SMK – National Gallery of Denmark",
   "CC0",
   "https://sketchfab.com/3d-models/d4876aa609304682945145debedfc77e"
+ ],
+ [
+  "Painterly Spell Icons (parts 1–4)",
+  "J. W. Bjerk (eleazzaar)",
+  "CC BY 3.0",
+  "https://opengameart.org/content/painterly-spell-icons-part-1"
  ]
 ];
