@@ -23,9 +23,6 @@ An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zon
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="The Fallen Acropolis"><br><sub>The Fallen Acropolis</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Rain of fire arrows in the Forest of Crossroads"><br><sub>Rain of fire arrows in the Forest of Crossroads</sub></td>
 </tr>
-<tr>
-<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
-</tr>
 </table>
 
 Game by Samuel, 24 December 2026  

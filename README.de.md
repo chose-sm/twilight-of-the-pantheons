@@ -23,9 +23,6 @@ Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Die gefallene Akropolis"><br><sub>Die gefallene Akropolis</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Feuerpfeilregen im Wald der Kreuzwege"><br><sub>Feuerpfeilregen im Wald der Kreuzwege</sub></td>
 </tr>
-<tr>
-<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
-</tr>
 </table>
 
 Spiel von Samuel, 24. 12. 2026  

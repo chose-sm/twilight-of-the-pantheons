@@ -23,9 +23,6 @@ Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 1
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Padlá Akropola"><br><sub>Padlá Akropola</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Dážď ohnivých šípov v Lese križovatiek"><br><sub>Dážď ohnivých šípov v Lese križovatiek</sub></td>
 </tr>
-<tr>
-<td colspan="2" align="center"><img src="obrazky/4-boj-s-Hadesom.jpg" alt="Hades"><br><sub>Hades</sub></td>
-</tr>
 </table>
 
 Autor hry: Samuel, 24. 12. 2026  
