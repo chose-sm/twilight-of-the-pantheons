@@ -1,0 +1,17 @@
+{
+  "name": "sumrak-panteonov",
+  "version": "1.0.0",
+  "description": "Súmrak Panteónov – akčné RPG",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tools/rigs.mjs && node tools/ulozenie.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "author": "Samuel",
+  "private": true
+}

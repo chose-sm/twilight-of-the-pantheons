@@ -1,0 +1,14 @@
+// created by Samuel 24.12.2026
+// ===== Doplnky k realistickým telám (koruny, žiara, slnečný kotúč…) =====
+import { LM, dk, ball, cone, tor } from './mesh.js';
+const TAU = Math.PI * 2, m0 = (s) => s.metal || 0xc0a040;
+export function extra(b, where, s, j) {
+  const E = (s.im.ex || []), m = s.metal || 0xc0a040, on = (n) => E.includes(n);
+  if (where === 'head') {
+    if (on('koruna')) for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, h = .1 + (i % 2) * .05; b.add(cone(5), m, [Math.sin(a) * .115 + (s.im.kx || 0), (s.im.ky || .27) + h * .4, Math.cos(a) * .13 + (s.im.kz || .02)], [.035, h, .03], [Math.cos(a) * .2, 0, -Math.sin(a) * .2], s.glow ? .35 : .1, LM.metal); }
+    if (on('kotuc')) { const y = s.im.ky || .5, z = s.im.kz || -.03; b.add(ball(2), 0xffb030, [0, y, z], [.3, .3, .08], [0, 0, 0], 2); b.add(tor(.05), m, [0, y, z], .35, [0, 0, 0], .5, LM.metal); }
+    if (on('hady')) for (let i = 0; i < 26; i++) { const a = i * 2.4, r = Math.sqrt(i / 26), th = .25 + r * 1.5, sx = Math.sin(th) * Math.sin(a), sy = Math.cos(th), sz = Math.sin(th) * Math.cos(a); if (sz > .45 && sy < .75) continue; let p = [sx * .085, .19 + sy * .11, .0 + sz * .1], v = [sx, sy * .8 + .25, sz]; const c = i % 3 ? 0x3f5a2a : 0x5a6a30, Q = []; for (let q = 0; q < 9; q++) { Q.push([p, v]); p = p.map((x, k) => x + v[k] * .026); v = [v[0] + Math.sin(i * 3 + q) * .28, v[1] - .13 + Math.cos(i + q * 1.25) * .18, v[2] + Math.cos(i * 2 + q * .85) * .24]; const l = Math.hypot(...v); v = v.map(x => x / l); } const M = Q.length - 1; // had: hladká trubica s hlavou a očami
+      b.sheet((u, w) => { const t = w * M, k = Math.min(M - 1, t | 0), f = t - k, P = Q[k][0].map((x, n) => x + (Q[k + 1][0][n] - x) * f), V = Q[k][1], h = Math.hypot(V[0], V[2]) || 1, X = [V[2] / h, 0, -V[0] / h], Y = [V[1] * X[2], V[2] * X[0] - V[0] * X[2], -V[1] * X[0]], r = w > .97 ? .004 : w > .8 ? .016 + .009 * Math.sin((w - .8) / .17 * Math.PI) : .017 - w * .003, a = u * TAU, C = -Math.cos(a) * r * (w > .8 ? 1.25 : 1), S = Math.sin(a) * r; return [0, 1, 2].map(n => P[n] + X[n] * C + Y[n] * S); }, 7, 16, c, { wrap: 1, one: 1, l: LM.scales, c2: dk(c, 1.5) }); const E = Q[M - 1]; for (const g of [-1, 1]) b.add(cone(4), 0xffd040, [E[0][0] + g * .012 * E[1][2], E[0][1] + .017, E[0][2] - g * .012 * E[1][0]], .012, [0, 0, 0], 3); }
+  }
+  if (where === 'torso' && on('sarpa')) { const c = s.im.xc || s.cloth, sy = j.shL[1] - .87, sx = j.shL[0]; for (let L = 0; L < 3; L++) b.sheet((u, v) => { const a = u * TAU, h = (sy + .055) / 2, C = Math.cos(a), S = Math.sin(a), w = (v - .5) * (.2 + .02 * L), f = Math.sin(v * 16 + a * 2 + L) * .007, r = 1 + L * .035; return [C * (sx * .93) * r + w * .75, h + C * (h - .02) * r - w * .75 + f, S * (.135 + .02 * Math.abs(S)) * r + .01 + f - .02 * C]; }, 40, 8, dk(c, 1 - L * .12), { wrap: 1, th: .008, l: LM.cloth }); b.add(ball(1), m0(s), [sx * .7, sy + .04, .1], [.08, .08, .04], [0, 0, 0], .2, LM.metal); }
+}

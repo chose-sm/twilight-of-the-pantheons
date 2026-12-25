@@ -1,0 +1,5 @@
+trim_g = gear(16,module=0.19,h=0.32,bore=0.36) | cut(cyl(0.36,1,segs=18),at=[(0.8025,0.2482,0)]) | cut(cyl(0.36,1,segs=18),at=[(0.0119,0.8399,0)]) | cut(cyl(0.36,1,segs=18),at=[(-0.7951,0.2709,0)]) | cut(cyl(0.36,1,segs=18),at=[(-0.5033,-0.6725,0)]) | cut(cyl(0.36,1,segs=18),at=[(0.4841,-0.6865,0)]) | rot(90,0,0) | move(0,0,1.75) | smooth(angle=34)
+gold_h = pipe(0.34,0.14,0.5) | rot(90,0,0) | move(0,0,1.75) | smooth(angle=34)
+gold_r = torus(1.27,0.035,segs=36,rings=6) | rot(90,0,0) | move(0,-0.17,1.75) | smooth(angle=34)
+trim_s = gear(9,module=0.12,h=0.26,bore=0.12) | rot(90,0,0) | move(1.36,-0.34,0.72) | smooth(angle=34)
+stone_b = box(1.7,0.8,0.24) | bevel(all,0.03) | move(0,0,0.12)
