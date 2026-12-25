@@ -1,91 +1,88 @@
-# Twilight of the Pantheons / Súmrak Panteónov
+# Twilight of the Pantheons
 
-**▶ [Play on itch.io / Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Download / Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+🌐 **ENG** · [SK](README.sk.md) · [DE](README.de.md)
+
+**▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
-Akčné RPG pre jedného hráča. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina.
-
 **Download:** get the zip from Releases, unpack it and open the html file. No installation or internet needed.
-**Stiahnutie:** stiahni zip z Releases, rozbaľ ho a otvor html súbor. Netreba inštaláciu ani internet.
 
 | ![Forest of Crossroads](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
 |---|---|
 | ![Skill tree](obrazky/9-strom-schopnosti.jpg) | ![Inventory](obrazky/8-inventar.jpg) |
 
-Autor hry: Samuel, 24. 12. 2026  
+Game by Samuel, 24 December 2026  
 edited by Samuel 24.12.2026
 
-Akčné RPG v štýle Titan Quest / Diablo / Path of Exile 2. Tri dejstvá, 15 zón, 15 bohov.
+**How to start:** double-click `Hraj.bat` or `index.html` (Chrome, Edge or Firefox). No internet needed. The game starts in English. You can switch to Slovak or German in the main menu or in the settings.
 
-**Spustenie:** dvojklik na `Hraj.bat` alebo `index.html` (Chrome, Edge alebo Firefox). Internet netreba. Hra sa zapne po anglicky, slovenčinu alebo nemčinu zvolíš v hlavnom menu alebo v nastaveniach.
+## Controls
 
-## Ovládanie
-
-| Kláves | Čo robí |
+| Key | Action |
 |---|---|
-| Ľavé tlačidlo | chôdza, útok, použitie brán a postáv |
-| WASD / šípky | chôdza, ak ju zapneš v nastaveniach (schopnosti sú potom Q, E, R, F, G) |
-| Shift + ľavé tlačidlo | útok na mieste |
-| Pravé tlačidlo, Q, W, E, R, F | schopnosti smerom na kurzor |
-| Medzerník | úskok (počas neho si nezraniteľný) |
-| 1 / 2 | fľaška života / many |
-| X | zdvihnúť korisť naokolo |
-| T | portál do mesta |
-| I, C, K, P, M | inventár, postava, schopnosti, súhvezdia, mapa |
-| Tab / Alt | veľká mapa / názvy všetkej koristi |
-| F5 / F9 | rýchlo uložiť hru / načítať hru |
-| Esc | pauza, uloženie, načítanie a nastavenia |
+| Left mouse button | move, attack, use gates and talk to people |
+| WASD / arrow keys | move, if turned on in the settings (skills are then Q, E, R, F, G) |
+| Shift + left mouse button | attack without moving |
+| Right mouse button, Q, W, E, R, F | skills towards the cursor |
+| Space | dodge (you are invulnerable while dodging) |
+| 1 / 2 | life / mana flask |
+| X | pick up nearby loot |
+| T | town portal |
+| I, C, K, P, M | inventory, character, skills, constellations, map |
+| Tab / Alt | large map / names of all loot |
+| F5 / F9 | quick save / load game |
+| Esc | pause, save, load and settings |
 
-## Ako sa hrá
+## How to play
 
-1. V každej zóne rozbi tri **Pečate času**. Každú stráži pomenovaný strážca.
-2. Otvorí sa svätyňa s bohom. Po výhre si vyber jeden z troch darov a prejdi portálom ďalej.
-3. V meste vylepši výbavu u kováča, nakúp a rozdaj body schopností a súhvezdí.
-4. Brány v zóne sa zapália, keď prejdeš okolo. Dá sa cez ne cestovať a po smrti pri nich vstaneš.
+1. Break three **Seals of Time** in every zone. Each one is protected by a named guardian.
+2. This opens the god's sanctuary. After you win, choose one of three gifts and take the portal onwards.
+3. In town, upgrade your gear at the smith, go shopping and spend your skill and constellation points.
+4. Gates in a zone light up when you walk past. You can travel between them, and you wake up at one after death.
 
-## Schopnosti, predmety a bohovia
+## Skills, items and gods
 
-- Schopnosti idú do úrovne 20 (v každej Novej hre+ o 2 vyššie). Na úrovniach 5, 10 a 15 dostanú vylepšenie, na 20 vrcholnú formu.
-- Každá zo 28 schopností má vlastný strom: 3 podoby po dvoch vylepšeniach, 3 živly, 3 pasívky a na konci veľmi silný vrchol. Odomykajú sa bodmi majstrovstva: jeden za úroveň, ďalšie za porazených bohov a za Novú hru+. Zapnutá je vždy jedna podoba a jeden živel, medzi odomknutými sa prepína zadarmo.
-- Súhvezdia (P) majú 151 hviezd. Mapa sa ťahá myšou a približuje kolieskom. Hviezdy na okraji sa dajú vylepšovať opakovane.
-- Vlastnosť s hviezdičkou ★ je GA (great affix): je o polovicu silnejšia než obyčajná.
-- Keď prejdeš myšou na predmet, vedľa neho uvidíš ten, čo máš na sebe, s vlastnosťami aj rozdielom po výmene.
-- Predmety **Chaos** (ružové) padajú od úrovne 8. Majú 6 vlastností, z toho 1 až 6 GA, a 1 až 2 pasívne účinky: vlny meteoritov a bleskov, dupnutie, čiernu dieru, dobu ľadovú a ďalšie.
-- Predmety **Immortal** (červené) majú 6 až 7 vlastností, z toho 1 až 7 GA, a 2 až 4 pasívne účinky. Prvý dostaneš za Saturna, ďalšie padajú v Novej hre+.
-- Každý boh má 3 fázy (Saturn 4) podľa života a 4 až 5 vlastných útokov. Názov útoku sa ukáže pod jeho životom.
-- S postupom kampane pribúda príšer.
+- Skills go up to level 20 (2 more in every New Game+). They improve at levels 5, 10 and 15 and reach their ultimate form at 20.
+- Each of the 28 skills has its own tree: 3 forms with two upgrades each, 3 elements, 3 passives and a very powerful capstone at the end. You unlock them with mastery points: one per level, more for defeated gods and for New Game+. One form and one element are active at a time, and switching between unlocked ones is free.
+- The constellations (P) hold 151 stars. Drag the map with the mouse and zoom with the wheel. The stars at the edge can be upgraded repeatedly.
+- A property with a star ★ is a GA (greater affix): it is half again as strong as a normal one.
+- Hover over an item to see the one you are wearing next to it, with its properties and what would change after swapping.
+- **Chaos** items (pink) drop from level 8. They have 6 properties, 1 to 6 of them GA, and 1 to 2 passive effects: waves of meteors and lightning, a ground stomp, a black hole, an ice age and more.
+- **Immortal** items (red) have 6 to 7 properties, 1 to 7 of them GA, and 2 to 4 passive effects. You get the first one for defeating Saturn, the rest drop in New Game+.
+- Every god has 3 phases (Saturn has 4), depending on their life, and 4 to 5 attacks of their own. The name of the attack appears below their life bar.
+- The number of monsters grows as the campaign goes on.
 
-## Nová hra+
+## New Game+
 
-Po dohratí kampane sa vľavo pod portrétom objaví tlačidlo **Nová hra+**. Hrdina si nechá všetko a kampaň sa začne odznova, spolu päťkrát (NG+1 až NG+5). Každý priechod má silnejších a rýchlejších nepriateľov, viac elít, bohov s dlhším životom a kratšími prestávkami medzi útokmi a silnejšiu korisť. Najvyššia úroveň hrdinu je 200. Posledný priechod sa dá opakovať.
+Once you finish the campaign, a **New Game+** button appears on the left below your portrait. Your hero keeps everything and the campaign starts over, five times in total (NG+1 to NG+5). Every run brings stronger and faster enemies, more elites, gods with more life and shorter breaks between attacks, and better loot. The highest hero level is 200. The last run can be repeated.
 
-## Ukladanie
+## Saving
 
-- **Uložiť hru:** Esc → Uložiť hru. Hru si pomenuješ, miest je 24 a staršiu môžeš prepísať. F5 uloží hneď na jedno miesto pre každú postavu.
-- **Načítať hru:** v hlavnom menu, cez Esc alebo F9. Pokračuješ na mieste, kde si uložil, s rovnakým životom, výbavou a odkrytou mapou.
-- Obyčajní nepriatelia sa po načítaní objavia znova, okolie hrdinu je však prázdne. Pečate, relikvie a porazení bohovia zostávajú.
-- Pri uložení uprostred súboja s bohom začneš pri poslednej bráne pred ním.
-- Hra sa popri tom ukladá aj sama. V menu na ňu nadviažeš tlačidlom Pokračovať.
-- Všetko je v prehliadači, takže vymazanie jeho údajov zmaže aj uložené hry. Tlačidlo 💾 v zozname uloží hru do súboru, ktorý sa dá neskôr alebo na inom počítači načítať cez Načítať zo súboru.
+- **Save game:** Esc → Save game. You name the save, there are 24 slots and you can overwrite an older one. F5 saves at once to a single slot for each character.
+- **Load game:** in the main menu, with Esc or F9. You continue where you saved, with the same life, gear and explored map.
+- Ordinary enemies come back after loading, but the area around your hero is empty. Seals, relics and defeated gods stay as they were.
+- If you save in the middle of a boss fight, you start at the last gate before it.
+- The game also saves on its own. Pick it up again with Continue in the menu.
+- Everything is stored in your browser, so clearing its data also deletes your saves. The 💾 button in the list saves the game to a file, which you can load later or on another computer with Load from file.
 
-## Grafika
+## Graphics
 
-Ak hra seká, zníž kvalitu v Esc → Nastavenia a ovládanie. Pri nízkej plynulosti hra najprv sama zníži rozlíšenie obrazu a až potom kvalitu. Ručným prepnutím kvality sa rozlíšenie vráti na plné.
+If the game stutters, lower the quality in Esc → Settings and controls. When the frame rate is low, the game first lowers the picture resolution on its own and only then the quality. Changing the quality by hand brings back the full resolution.
 
-## Pre úpravy
+## For developers
 
-`npm install`, zdrojáky sú v `src/`, zostavenie `node build.mjs`. Bot, ktorý prejde kampaň: `node tools/bot.mjs war 14` (war, ran, mag, nec), aj s Novou hrou+ po NG+5: `node tools/bot.mjs war 14 .12 5`. Test modelov: `node tools/rigs.mjs`, test ukladania: `node tools/ulozenie.mjs`, test schopností, predmetov a útokov bohov: `node tools/ucinky.mjs`, test stromov schopností: `node tools/stromy.mjs [trieda]`, kontrola prekladov: `node tools/texty.mjs`.
+Run `npm install`. The source is in `src/`, build it with `node build.mjs`. A bot that plays the campaign: `node tools/bot.mjs war 14` (war, ran, mag, nec), including New Game+ up to NG+5: `node tools/bot.mjs war 14 .12 5`. Model test: `node tools/rigs.mjs`, save test: `node tools/ulozenie.mjs`, test of skills, items and god attacks: `node tools/ucinky.mjs`, skill tree test: `node tools/stromy.mjs [class]`, translation check: `node tools/texty.mjs`.
 
-Texty sú v kóde po slovensky a prekladá ich `src/jazyk.js` podľa slovníka `src/slova.js` (riadok = slovensky|anglicky|nemecky). Útoky bohov sú v `src/boss2.js`, účinky predmetov v `src/efekty.js` a `src/poklady.js`. Stromy schopností: údaje `src/strom.js`, pravidlá `src/mechaniky.js`, okná `src/ui_strom.js`. Vonkajšie súhvezdia sú v `src/hviezdy.js`, obrázky schopností v `src/ikony.js` a `src/ikony_data.js`. Miniatúry predmetov modeluje a fotí `src/predmety.js`. Obťažnosť Novej hry+ určuje `NGX` v `src/sim.js`.
+The texts in the code are in Slovak and are translated by `src/jazyk.js` using the dictionary `src/slova.js` (line = Slovak|English|German). God attacks are in `src/boss2.js`, item effects in `src/efekty.js` and `src/poklady.js`. Skill trees: data in `src/strom.js`, rules in `src/mechaniky.js`, windows in `src/ui_strom.js`. The outer constellations are in `src/hviezdy.js`, skill pictures in `src/ikony.js` and `src/ikony_data.js`. Item miniatures are modelled and photographed by `src/predmety.js`. New Game+ difficulty is set by `NGX` in `src/sim.js`.
 
-Animácie postáv sú v `src/anim.js`, efekty v `src/fx.js` a `src/viewfx.js`. Pôvodná verzia hry je v histórii pod značkou `v1.0`.
+Character animations are in `src/anim.js`, effects in `src/fx.js` and `src/viewfx.js`. The original version of the game is in the history under the tag `v1.0`.
 
-Zbrane, zbroj, stĺpy a stavby sú vymodelované nástrojom Sculta (npm balík `sculta-3d`, licencia GPL-3.0). Hra ho na beh nepotrebuje. Predpisy modelov sú v `tools/sculta/`, nové vygenerovanie: `node tools/sculta/modely.mjs <cesta k sculta.mjs>` a potom `node build.mjs`.
+Weapons, armour, columns and buildings were modelled with Sculta (npm package `sculta-3d`, GPL-3.0 licence). The game does not need it to run. The model recipes are in `tools/sculta/`, to generate them again: `node tools/sculta/modely.mjs <path to sculta.mjs>` and then `node build.mjs`.
 
-## 3D modely postáv
+## 3D character models
 
-Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (zjednodušené, prefarbené, poskladané). Rovnaký zoznam je v hre: Nastavenia → Autori modelov a ikon.
+The bodies of the characters, gods and monsters were made from freely licensed Sketchfab models (simplified, recoloured, reassembled). The same list is in the game: Settings → Model and icon credits.
 
 - [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
 - [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
@@ -129,12 +126,12 @@ Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov 
 - [Crab](https://sketchfab.com/3d-models/30d04d3330954635b834decc10ac0903), kakyoinl, CC BY 4.0
 - [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
 
-Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mjs` a potom `node build.mjs`. Ktorá postava má ktoré telo určuje `src/vzhlad.js`.
+The finished models are in `modely/real`. They are packed into the game with `node tools/real/zbal.mjs` and then `node build.mjs`. `src/vzhlad.js` decides which character uses which body.
 
-## Obrázky schopností
+## Skill icons
 
-[Painterly Spell Icons, časti 1 až 4](https://opengameart.org/content/painterly-spell-icons-part-1), J. W. Bjerk (eleazzaar), www.jwbjerk.com/art, CC BY 3.0 (zmenšené). Obrázky predmetov, spojencov, fľašiek a tlačidiel sú vytvorené pre túto hru.
+[Painterly Spell Icons, parts 1 to 4](https://opengameart.org/content/painterly-spell-icons-part-1), J. W. Bjerk (eleazzaar), www.jwbjerk.com/art, CC BY 3.0 (resized). The pictures of items, allies, flasks and buttons were made for this game.
 
-## Hudba
+## Music
 
-Skladby sú zložené a vypočítané priamo pre túto hru, bez cudzích nahrávok. Partitúry sú v `tools/hudba/skladby.py`, nástroje v `tools/hudba/nastroje.py`. Po zmene spusti `bash tools/hudba/sprav.sh` (treba Python s numpy a ffmpeg) a potom `node build.mjs`. Prehrávač je `src/hudba.js`, ukážky sú v `hudba/ukazky.html`.
+The tracks were composed and computed for this game, without any third-party recordings. The scores are in `tools/hudba/skladby.py`, the instruments in `tools/hudba/nastroje.py`. After a change run `bash tools/hudba/sprav.sh` (needs Python with numpy and ffmpeg) and then `node build.mjs`. The player is `src/hudba.js`, samples are in `hudba/ukazky.html`.

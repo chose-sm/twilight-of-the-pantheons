@@ -1,0 +1,137 @@
+# Dämmerung der Pantheons
+
+🌐 [ENG](README.md) · [SK](README.sk.md) · **DE**
+
+**▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+
+Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 28 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 151 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
+
+**Herunterladen:** Lade die Zip-Datei aus den Releases, entpacke sie und öffne die html-Datei. Keine Installation und kein Internet nötig.
+
+| ![Wald der Kreuzwege](obrazky/5-Les-krizovatiek.jpg) | ![Zeus](obrazky/1-boj-so-Zeusom.jpg) |
+|---|---|
+| ![Fähigkeitenbaum](obrazky/9-strom-schopnosti.jpg) | ![Inventar](obrazky/8-inventar.jpg) |
+
+Spiel von Samuel, 24. 12. 2026  
+edited by Samuel 24.12.2026
+
+**Starten:** Doppelklick auf `Hraj.bat` oder `index.html` (Chrome, Edge oder Firefox). Internet ist nicht nötig. Das Spiel startet auf Englisch, Slowakisch oder Deutsch wählst du im Hauptmenü oder in den Einstellungen.
+
+## Steuerung
+
+| Taste | Aktion |
+|---|---|
+| Linke Maustaste | gehen, angreifen, Tore benutzen und Personen ansprechen |
+| WASD / Pfeiltasten | gehen, wenn in den Einstellungen aktiviert (Fähigkeiten liegen dann auf Q, E, R, F, G) |
+| Umschalt + linke Maustaste | im Stehen angreifen |
+| Rechte Maustaste, Q, W, E, R, F | Fähigkeiten in Richtung Mauszeiger |
+| Leertaste | ausweichen (dabei bist du unverwundbar) |
+| 1 / 2 | Lebensflasche / Manaflasche |
+| X | Beute in der Nähe aufheben |
+| T | Portal in die Stadt |
+| I, C, K, P, M | Inventar, Charakter, Fähigkeiten, Sternbilder, Karte |
+| Tab / Alt | große Karte / Namen aller Beutestücke |
+| F5 / F9 | schnell speichern / Spiel laden |
+| Esc | Pause, Speichern, Laden und Einstellungen |
+
+## So wird gespielt
+
+1. Zerbrich in jedem Gebiet drei **Siegel der Zeit**. Jedes wird von einem Wächter mit eigenem Namen beschützt.
+2. Danach öffnet sich das Heiligtum der Gottheit. Wähle nach dem Sieg eines von drei Geschenken und geh durch das Portal weiter.
+3. Verbessere in der Stadt deine Ausrüstung beim Schmied, kaufe ein und verteile Fähigkeits- und Sternbildpunkte.
+4. Tore in einem Gebiet leuchten auf, wenn du vorbeigehst. Du kannst zwischen ihnen reisen und stehst nach dem Tod dort wieder auf.
+
+## Fähigkeiten, Gegenstände und Götter
+
+- Fähigkeiten gehen bis Stufe 20 (in jedem Neuen Spiel+ 2 Stufen höher). Auf Stufe 5, 10 und 15 werden sie verbessert, auf 20 erreichen sie ihre höchste Form.
+- Jede der 28 Fähigkeiten hat einen eigenen Baum: 3 Formen mit je zwei Verbesserungen, 3 Elemente, 3 passive Boni und am Ende eine sehr starke Krönung. Du schaltest sie mit Meisterschaftspunkten frei: einer pro Stufe, weitere für besiegte Götter und für Neues Spiel+. Aktiv sind immer eine Form und ein Element, der Wechsel zwischen freigeschalteten ist kostenlos.
+- Die Sternbilder (P) haben 151 Sterne. Die Karte ziehst du mit der Maus und zoomst mit dem Mausrad. Die Sterne am Rand lassen sich mehrfach verbessern.
+- Eine Eigenschaft mit Stern ★ ist ein GA (Greater Affix): Sie ist um die Hälfte stärker als eine normale.
+- Fährst du mit der Maus über einen Gegenstand, siehst du daneben den angelegten, mit Eigenschaften und dem Unterschied nach dem Tausch.
+- **Chaos**-Gegenstände (rosa) gibt es ab Stufe 8. Sie haben 6 Eigenschaften, davon 1 bis 6 GA, und 1 bis 2 passive Effekte: Meteor- und Blitzwellen, ein Stampfen, ein Schwarzes Loch, eine Eiszeit und mehr.
+- **Immortal**-Gegenstände (rot) haben 6 bis 7 Eigenschaften, davon 1 bis 7 GA, und 2 bis 4 passive Effekte. Den ersten bekommst du für den Sieg über Saturn, weitere gibt es im Neuen Spiel+.
+- Jede Gottheit hat je nach Leben 3 Phasen (Saturn 4) und 4 bis 5 eigene Angriffe. Der Name des Angriffs steht unter der Lebensleiste.
+- Im Lauf der Kampagne werden es immer mehr Monster.
+
+## Neues Spiel+
+
+Nach dem Ende der Kampagne erscheint links unter dem Porträt die Schaltfläche **Neues Spiel+**. Dein Held behält alles und die Kampagne beginnt von vorn, insgesamt fünfmal (NG+1 bis NG+5). Jeder Durchgang bringt stärkere und schnellere Gegner, mehr Elitegegner, Götter mit mehr Leben und kürzeren Pausen zwischen den Angriffen sowie bessere Beute. Die höchste Heldenstufe ist 200. Der letzte Durchgang lässt sich wiederholen.
+
+## Speichern
+
+- **Spiel speichern:** Esc → Spiel speichern. Du gibst dem Spielstand einen Namen, es gibt 24 Plätze und ältere kannst du überschreiben. F5 speichert sofort auf einen festen Platz pro Charakter.
+- **Spiel laden:** im Hauptmenü, über Esc oder F9. Du spielst dort weiter, wo du gespeichert hast, mit demselben Leben, derselben Ausrüstung und aufgedeckten Karte.
+- Gewöhnliche Gegner erscheinen nach dem Laden wieder, die Umgebung deines Helden ist aber leer. Siegel, Relikte und besiegte Götter bleiben, wie sie waren.
+- Speicherst du mitten in einem Kampf gegen eine Gottheit, beginnst du am letzten Tor davor.
+- Das Spiel speichert nebenbei auch selbst. Im Menü machst du mit Weiterspielen dort weiter.
+- Alles liegt im Browser. Löschst du dessen Daten, sind auch die Spielstände weg. Die Taste 💾 in der Liste speichert das Spiel in eine Datei, die du später oder auf einem anderen Computer mit Aus Datei laden öffnest.
+
+## Grafik
+
+Wenn das Spiel ruckelt, senke die Qualität unter Esc → Einstellungen und Steuerung. Bei niedriger Bildrate verringert das Spiel zuerst selbst die Bildauflösung und erst danach die Qualität. Stellst du die Qualität von Hand um, gilt wieder die volle Auflösung.
+
+## Für Entwickler
+
+Führe `npm install` aus. Der Quellcode liegt in `src/`, gebaut wird mit `node build.mjs`. Ein Bot, der die Kampagne durchspielt: `node tools/bot.mjs war 14` (war, ran, mag, nec), auch mit Neuem Spiel+ bis NG+5: `node tools/bot.mjs war 14 .12 5`. Modelltest: `node tools/rigs.mjs`, Speichertest: `node tools/ulozenie.mjs`, Test der Fähigkeiten, Gegenstände und Götterangriffe: `node tools/ucinky.mjs`, Test der Fähigkeitenbäume: `node tools/stromy.mjs [Klasse]`, Prüfung der Übersetzungen: `node tools/texty.mjs`.
+
+Die Texte im Code sind slowakisch und werden von `src/jazyk.js` anhand des Wörterbuchs `src/slova.js` übersetzt (Zeile = Slowakisch|Englisch|Deutsch). Götterangriffe stehen in `src/boss2.js`, Effekte der Gegenstände in `src/efekty.js` und `src/poklady.js`. Fähigkeitenbäume: Daten in `src/strom.js`, Regeln in `src/mechaniky.js`, Fenster in `src/ui_strom.js`. Die äußeren Sternbilder sind in `src/hviezdy.js`, die Bilder der Fähigkeiten in `src/ikony.js` und `src/ikony_data.js`. Die Miniaturen der Gegenstände modelliert und fotografiert `src/predmety.js`. Den Schwierigkeitsgrad von Neues Spiel+ bestimmt `NGX` in `src/sim.js`.
+
+Die Animationen der Figuren sind in `src/anim.js`, die Effekte in `src/fx.js` und `src/viewfx.js`. Die ursprüngliche Version des Spiels findest du im Verlauf unter dem Tag `v1.0`.
+
+Waffen, Rüstungen, Säulen und Gebäude wurden mit Sculta modelliert (npm-Paket `sculta-3d`, Lizenz GPL-3.0). Zum Spielen wird es nicht gebraucht. Die Modellvorlagen liegen in `tools/sculta/`, neu erzeugen: `node tools/sculta/modely.mjs <Pfad zu sculta.mjs>` und danach `node build.mjs`.
+
+## 3D-Modelle der Figuren
+
+Die Körper der Figuren, Götter und Monster entstanden aus frei lizenzierten Sketchfab-Modellen (vereinfacht, umgefärbt, neu zusammengesetzt). Dieselbe Liste steht im Spiel: Einstellungen → Urheber der Modelle und Symbole.
+
+- [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
+- [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
+- [Rigged for UE4 - Spartan - free](https://sketchfab.com/3d-models/666f485199db43488b14035f2a3840bf), Andy Woodhead, CC BY 4.0
+- [Rigged for UE4 - Roman - free](https://sketchfab.com/3d-models/a488272c15cc4aa5898c28e5141e939d), Andy Woodhead, CC BY 4.0
+- [Half Elf Mage(2nd attempt)](https://sketchfab.com/3d-models/409a1fecc0f24126bab317b2e0f837c7), Yijun Ling, CC BY 4.0
+- [Kalimsher the lich](https://sketchfab.com/3d-models/24931c7aec9143919c64eedaaa498b69), antoinepavia, CC BY 4.0
+- [Skeleton animated](https://sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3), danielmclogan, CC BY 4.0
+- [The Mummy](https://sketchfab.com/3d-models/39aa60338db4419abd5bd512babb56f1), apsmassi, CC BY 4.0
+- [Cyclops Rig](https://sketchfab.com/3d-models/e5cc86878c314f5bae6d7268bb7541d9), DM-913, CC BY 4.0
+- [Cultist Tpose](https://sketchfab.com/3d-models/4ed6ff150848409b99ef64f6d61310a9), DJMaesen, CC BY 4.0
+- [Draconic Sorceress Character Rig](https://sketchfab.com/3d-models/5b9b6ce9036448b59abaf0d2def71441), DM-913, CC BY 4.0
+- [Nyra Woman Warrior](https://sketchfab.com/3d-models/01bbc93349804dcfb8bc068787b92f69), Arion Digital, CC BY 4.0
+- [Anubis_Base](https://sketchfab.com/3d-models/d712ce1fd8624b9a89af030080eb5103), Odlab, CC BY 4.0
+- [Druid clothes](https://sketchfab.com/3d-models/9d4331e7b7524146a5a01aeb9a302a06), ArtLeaving, CC BY 4.0
+- [Anubis](https://sketchfab.com/3d-models/0aac3a69de084c4eaf74e56600a57981), emmarubyjohnson, CC BY 4.0
+- [Goddess Woman A-Pose](https://sketchfab.com/3d-models/5702fcf2e11c48bc83f31793084cf0ac), ChloeRobynSmith, CC BY 4.0
+- [Female Knight Model](https://sketchfab.com/3d-models/28f5b2cf36ef4d42a582bb8847b69642), Desmond.Ballantyne, CC BY 4.0
+- [Stylized gladiator](https://sketchfab.com/3d-models/3e1879586d17416d8dcb54494047d62b), count_zero, CC BY 4.0
+- [Anubis God Desert](https://sketchfab.com/3d-models/33feefd16e864dc69e24da951f450cf6), RSanmartin, CC BY 4.0
+- [Scary warrior](https://sketchfab.com/3d-models/41ac1507e51445ebb86c1b3c41c06b50), Domindik, CC BY 4.0
+- [Egyption Pharaoh](https://sketchfab.com/3d-models/6cada8c0f1c44379a03748f4347a222b), David Buchmiller, CC BY 4.0
+- [Satyr](https://sketchfab.com/3d-models/9fd46f3ade2c4e6aaeb42f323ae26aec), sleepwalker77, CC BY 4.0
+- [Minotaur](https://sketchfab.com/3d-models/5a81bafb78ed4fd3a6cc7794198f818f), sleepwalker77, CC BY 4.0
+- [Dwarf Blacksmith](https://sketchfab.com/3d-models/e48bfff956ef483cb987890dc856c8b5), JanPohl, CC BY 4.0
+- [Zeus or Poseidon from the Artemision](https://sketchfab.com/3d-models/d4876aa609304682945145debedfc77e), SMK – National Gallery of Denmark, CC0
+- [Zeus](https://sketchfab.com/3d-models/782f99eadca041b8b52d9e0a2c6f4e3f), LZ Creation, CC BY 4.0
+- [The Emperor Augustus](https://sketchfab.com/3d-models/63a44fbcb9394b8999a92cc751525dc9), Geoffrey Marchal, CC BY 4.0
+- [Golden eagle](https://sketchfab.com/3d-models/dd0552b1f93b441cbdd626a5b2abebbf), Virtual Museums of Małopolska, CC0
+- [Crocodile Head](https://sketchfab.com/3d-models/889ef0150eef4eee90616feb34deb53d), Jeffrey Tuhtan, CC BY 4.0
+- [Crocodile Free](https://sketchfab.com/3d-models/5dc01e4327be4864840d110d7b7f4428), animated3d.us, CC BY 4.0
+- [Free strong lioness - 4k](https://sketchfab.com/3d-models/84d56e6cfcf247cb8fe468312f371677), Pebegou, CC BY 4.0
+- [Magic Wolf](https://sketchfab.com/3d-models/2b183ca4a3984c1385856ca864c7508c), alice.duarte13, CC BY 4.0
+- [Fully Rigged IK/FK Wolf](https://sketchfab.com/3d-models/e96cb4ad45ef4766a02a305ce8d652b8), stephenmmichie, CC BY 4.0
+- [Hell Hound](https://sketchfab.com/3d-models/23cc6fa23e6b41f49f3467986ca1e61e), Mateus Schwaab, CC BY 4.0
+- [Summoned Golem](https://sketchfab.com/3d-models/6f887a60131b497b8e67e43303014edd), Rafael Morais, CC BY 4.0
+- [Scary Ghost - #3December2020 Day18](https://sketchfab.com/3d-models/317f12294b6f4fd5ba6a99153caf99e6), LordDiego, CC BY 4.0
+- [White Eagle Animation Fast Fly](https://sketchfab.com/3d-models/30203bf39e5145f19c79e83c550139d3), GremorySaiyan, CC BY 4.0
+- [Scorpion](https://sketchfab.com/3d-models/4c0fd62d33ab4d2592ee0a1d985a480d), anthonyvanoo, CC BY 4.0
+- [Beetle  Stylized](https://sketchfab.com/3d-models/24b35ef164dd4db3ad3c0f228b4af6b3), Daniel Roman, CC BY 4.0
+- [Crab](https://sketchfab.com/3d-models/30d04d3330954635b834decc10ac0903), kakyoinl, CC BY 4.0
+- [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
+
+Die fertigen Modelle liegen in `modely/real` und werden mit `node tools/real/zbal.mjs` und danach `node build.mjs` ins Spiel gepackt. Welche Figur welchen Körper hat, bestimmt `src/vzhlad.js`.
+
+## Symbole der Fähigkeiten
+
+[Painterly Spell Icons, Teile 1 bis 4](https://opengameart.org/content/painterly-spell-icons-part-1), J. W. Bjerk (eleazzaar), www.jwbjerk.com/art, CC BY 3.0 (verkleinert). Die Bilder der Gegenstände, Verbündeten, Flaschen und Schaltflächen wurden für dieses Spiel erstellt.
+
+## Musik
+
+Die Stücke wurden eigens für dieses Spiel komponiert und berechnet, ohne fremde Aufnahmen. Die Partituren stehen in `tools/hudba/skladby.py`, die Instrumente in `tools/hudba/nastroje.py`. Nach einer Änderung führe `bash tools/hudba/sprav.sh` aus (benötigt Python mit numpy und ffmpeg) und danach `node build.mjs`. Der Player ist `src/hudba.js`, Hörproben sind in `hudba/ukazky.html`.
