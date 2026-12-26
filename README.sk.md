@@ -23,10 +23,14 @@ Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 1
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Padlá Akropola"><br><sub>Padlá Akropola</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Dážď ohnivých šípov v Lese križovatiek"><br><sub>Dážď ohnivých šípov v Lese križovatiek</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Ľadové čepele vyrážajú pod letiacim šípom"><br><sub>Ľadové čepele vyrážajú pod letiacim šípom</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="Výbuch odhodí nepriateľov"><br><sub>Výbuch odhodí nepriateľov</sub></td>
+</tr>
 </table>
 
 Autor hry: Samuel, 24. 12. 2026  
-edited by Samuel 24.12.2026
+edited by Samuel 25.12.2026
 
 **Spustenie:** dvojklik na `Hraj.bat` alebo `index.html` (Chrome, Edge alebo Firefox). Internet netreba. Hra sa zapne po anglicky, slovenčinu alebo nemčinu zvolíš v hlavnom menu alebo v nastaveniach.
 
@@ -43,7 +47,7 @@ edited by Samuel 24.12.2026
 | X | zdvihnúť korisť naokolo |
 | T | portál do mesta |
 | I, C, K, P, M | inventár, postava, schopnosti, súhvezdia, mapa |
-| Tab / Alt | veľká mapa / názvy všetkej koristi |
+| Tab / Alt | veľká mapa (približuje sa kolieskom) / názvy všetkej koristi |
 | F5 / F9 | rýchlo uložiť hru / načítať hru |
 | Esc | pauza, uloženie, načítanie a nastavenia |
 
@@ -58,6 +62,7 @@ edited by Samuel 24.12.2026
 
 - Schopnosti idú do úrovne 20 (v každej Novej hre+ o 2 vyššie). Na úrovniach 5, 10 a 15 dostanú vylepšenie, na 20 vrcholnú formu.
 - Každá zo 28 schopností má vlastný strom: 3 podoby po dvoch vylepšeniach, 3 živly, 3 pasívky a na konci veľmi silný vrchol. Odomykajú sa bodmi majstrovstva: jeden za úroveň, ďalšie za porazených bohov a za Novú hru+. Zapnutá je vždy jedna podoba a jeden živel, medzi odomknutými sa prepína zadarmo.
+- Body sa dajú odoberať aj po jednom: úroveň schopnosti tlačidlom Odobrať, bod v strome schopnosti a hviezda pravým klikom. Každé odobratie stojí polovicu úrovne hrdinu v zlate.
 - Súhvezdia (P) majú 151 hviezd. Mapa sa ťahá myšou a približuje kolieskom. Hviezdy na okraji sa dajú vylepšovať opakovane.
 - Vlastnosť s hviezdičkou ★ je GA (greater affix): je o polovicu silnejšia než obyčajná.
 - Keď prejdeš myšou na predmet, vedľa neho uvidíš ten, čo máš na sebe, s vlastnosťami aj rozdielom po výmene.
@@ -81,6 +86,8 @@ Po dohratí kampane sa vľavo pod portrétom objaví tlačidlo **Nová hra+**. H
 
 ## Grafika
 
+Svet používa normálové mapy, zatienenie kútov (ambient occlusion), mäkké tiene, presvitanie kože a listov, svetlo na okrajoch postáv, odrazy na vode a leštenej dlažbe, svetelné vzory vo vode, jemnú prízemnú hmlu, bloom a tónovanie ACES. Plášte sa hýbu ako skutočná látka a výbuchy odhadzujú nepriateľov od svojho stredu. Stredná kvalita vynechá najnáročnejšie z nich, nízka vypne aj tiene a bloom.
+
 Ak hra seká, zníž kvalitu v Esc → Nastavenia a ovládanie. Pri nízkej plynulosti hra najprv sama zníži rozlíšenie obrazu a až potom kvalitu. Ručným prepnutím kvality sa rozlíšenie vráti na plné.
 
 ## Pre úpravy
@@ -89,13 +96,13 @@ Ak hra seká, zníž kvalitu v Esc → Nastavenia a ovládanie. Pri nízkej plyn
 
 Texty sú v kóde po slovensky a prekladá ich `src/jazyk.js` podľa slovníka `src/slova.js` (riadok = slovensky|anglicky|nemecky). Útoky bohov sú v `src/boss2.js`, účinky predmetov v `src/efekty.js` a `src/poklady.js`. Stromy schopností: údaje `src/strom.js`, pravidlá `src/mechaniky.js`, okná `src/ui_strom.js`. Vonkajšie súhvezdia sú v `src/hviezdy.js`, obrázky schopností v `src/ikony.js` a `src/ikony_data.js`. Miniatúry predmetov modeluje a fotí `src/predmety.js`. Obťažnosť Novej hry+ určuje `NGX` v `src/sim.js`.
 
-Animácie postáv sú v `src/anim.js`, efekty v `src/fx.js` a `src/viewfx.js`. Pôvodná verzia hry je v histórii pod značkou `v1.0`.
+Animácie postáv sú v `src/anim.js`, efekty v `src/fx.js`, `src/viewfx.js` a `src/ucinky3d.js`, látka v `src/latka.js`, odhadzovanie nepriateľov v `src/let.js`, zvuky v `src/zvuky.js`, mapa v `src/mapa.js`, okolie v `src/okolie.js`, `src/okolie_rim.js` a `src/vnutro.js`. Pôvodná verzia hry je v histórii pod značkou `v1.0`.
 
 Zbrane, zbroj, stĺpy a stavby sú vymodelované nástrojom Sculta (npm balík `sculta-3d`, licencia GPL-3.0). Hra ho na beh nepotrebuje. Predpisy modelov sú v `tools/sculta/`, nové vygenerovanie: `node tools/sculta/modely.mjs <cesta k sculta.mjs>` a potom `node build.mjs`.
 
 ## 3D modely postáv
 
-Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (zjednodušené, prefarbené, poskladané). Rovnaký zoznam je v hre: Nastavenia → Autori modelov a ikon.
+Telá postáv, bohov a príšer, brány a kusy ľadu, skál a kostí v efektoch vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (zjednodušené, prefarbené, poskladané). Rovnaký zoznam je v hre: Nastavenia → Autori modelov a ikon.
 
 - [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
 - [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
@@ -138,6 +145,12 @@ Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov 
 - [Beetle  Stylized](https://sketchfab.com/3d-models/24b35ef164dd4db3ad3c0f228b4af6b3), Daniel Roman, CC BY 4.0
 - [Crab](https://sketchfab.com/3d-models/30d04d3330954635b834decc10ac0903), kakyoinl, CC BY 4.0
 - [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
+- [Magic Portal](https://sketchfab.com/3d-models/dc447f04768a4bfe8932d976bd2b1677), Nick Broad, CC BY 4.0
+- [Lowpoly Rocks - Free Download](https://sketchfab.com/3d-models/c5da5675001f4bec9ecfbc8343453417), Loïc Norgeot, CC BY 4.0
+- [Stalagmites, Collums and Stalacites](https://sketchfab.com/3d-models/3e06d8e13be64faf85d6ba6a1049b769), RBG_illustrations, CC BY 4.0
+- [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
+- [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
+- [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
 
 Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mjs` a potom `node build.mjs`. Ktorá postava má ktoré telo určuje `src/vzhlad.js`.
 
@@ -147,4 +160,4 @@ Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mj
 
 ## Hudba
 
-Skladby sú zložené a vypočítané priamo pre túto hru, bez cudzích nahrávok. Partitúry sú v `tools/hudba/skladby.py`, nástroje v `tools/hudba/nastroje.py`. Po zmene spusti `bash tools/hudba/sprav.sh` (treba Python s numpy a ffmpeg) a potom `node build.mjs`. Prehrávač je `src/hudba.js`, ukážky sú v `hudba/ukazky.html`.
+Skladby sú zložené a vypočítané priamo pre túto hru, bez cudzích nahrávok. Partitúry sú v `tools/hudba/piesne/` (každá skladba má svoj súbor), nástroje v `tools/hudba/kniznica.py`. Skladbu vyrobíš cez `python -X utf8 tools/hudba/sprav.py <skladba>` (treba Python s numpy a ffmpeg), do hry ich zabalí `--zbal` a potom `node build.mjs`. Čo kde hrá, určuje `src/hudba_zoznam.js`, prehrávač je `src/hudba.js`. Skladieb je 37: 6 pre menu a mestá, 12 pre oblasti, 18 pre bohov a víťazná znelka. V starších verziách Safari (približne pred 18.4) môže hra bežať bez hudby.

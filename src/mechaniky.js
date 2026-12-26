@@ -1,11 +1,11 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Mechaniky stromov schopností: odrazy, návraty, živly, ohrady, dvojníci… =====
 import { R, TAU, clamp, hyp, d2, angTo, angDiff } from './util.js'; import { effect } from './efekty.js'; import { CLASSES } from './data.js'; import { mods, applyMods } from './strom.js';
 export const PF = ['ric', 'ricd', 'bmr', 'bmd', 'wav', 'orb', 'frag', 'hx', 'hch', 'emit', 'ebx', 'skip', 'pfx'];
 // schopnosť aj so všetkým, čo jej dali úrovne a strom
 export function skillOf(g, i) {
-  const h = g.hero, base = CLASSES[h.cls].skills[i], r = g.rank(i), s = { ...base, rank: r, multP: 0 }, l = []; for (const [q, , m] of base.up) if (r >= q) l.push(m); l.push(...mods(base.id, (h.tr || {})[i])); s.pls = s.pulse ? [s.pulse] : []; s.volx = []; s.tfl = []; s.cfl = [];
+  const h = g.hero, base = CLASSES[h.cls].skills[i], r = g.rank(i), s = { ...base, rank: r, multP: 0 }, l = []; for (const [q, , m] of base.up) if (r >= q) l.push(m); l.push(...mods(base.id, (h.tr || {})[i], r)); s.pls = s.pulse ? [s.pulse] : []; s.volx = []; s.tfl = []; s.cfl = [];
   const L = l.map(m => { let o = m; for (const k in m) { const T = { pulse: 'pls', pulse2: 'pls', volp2: 'volx', volp3: 'volx', tfx: 'tfl', tfx2: 'tfl', cfx: 'cfl', cfx2: 'cfl' }[k]; if (T) { s[T].push(m[k]); if (o === m) o = { ...m }; delete o[k]; } } return o; }); applyMods(s, L); const M = s._mul;
   if (s.el) { s.elx = s.type = s.el; } if (s.bag2) { s.bag = { ...s.bag }; for (const k in s.bag2) s.bag[k] = (s.bag[k] || 0) + s.bag2[k]; } if (s.k === 'proj') s.n += Math.round(g.st.b.proj);
   for (const k in s._set) s[k] = s._set[k]; for (const k in M) if (k !== 'dm' && s[k]) s[k] *= M[k];

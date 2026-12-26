@@ -147,6 +147,12 @@ export const POVOD = [
   "https://sketchfab.com/3d-models/2b183ca4a3984c1385856ca864c7508c"
  ],
  [
+  "Magic Portal",
+  "Nick Broad",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/dc447f04768a4bfe8932d976bd2b1677"
+ ],
+ [
   "Minotaur",
   "sleepwalker77",
   "CC BY 4.0",
@@ -253,5 +259,35 @@ export const POVOD = [
   "J. W. Bjerk (eleazzaar)",
   "CC BY 3.0",
   "https://opengameart.org/content/painterly-spell-icons-part-1"
+ ],
+ [
+  "Lowpoly Rocks - Free Download",
+  "Loïc Norgeot",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/c5da5675001f4bec9ecfbc8343453417"
+ ],
+ [
+  "Stalagmites, Collums and Stalacites",
+  "RBG_illustrations",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/3e06d8e13be64faf85d6ba6a1049b769"
+ ],
+ [
+  "Stylized Crystals",
+  "Citron Legacy",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126"
+ ],
+ [
+  "The Journey Crystals",
+  "austin",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d"
+ ],
+ [
+  "LowPoly Skull",
+  "rubaun",
+  "CC BY 4.0",
+  "https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81"
  ]
 ];

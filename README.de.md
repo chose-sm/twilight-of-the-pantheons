@@ -23,10 +23,14 @@ Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Die gefallene Akropolis"><br><sub>Die gefallene Akropolis</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Feuerpfeilregen im Wald der Kreuzwege"><br><sub>Feuerpfeilregen im Wald der Kreuzwege</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Eisklingen brechen unter dem Eispfeil hervor"><br><sub>Eisklingen brechen unter dem Eispfeil hervor</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="Eine Explosion schleudert Gegner weg"><br><sub>Eine Explosion schleudert Gegner weg</sub></td>
+</tr>
 </table>
 
 Spiel von Samuel, 24. 12. 2026  
-edited by Samuel 24.12.2026
+edited by Samuel 25.12.2026
 
 **Starten:** Doppelklick auf `Hraj.bat` oder `index.html` (Chrome, Edge oder Firefox). Internet ist nicht nötig. Das Spiel startet auf Englisch, Slowakisch oder Deutsch wählst du im Hauptmenü oder in den Einstellungen.
 
@@ -43,7 +47,7 @@ edited by Samuel 24.12.2026
 | X | Beute in der Nähe aufheben |
 | T | Portal in die Stadt |
 | I, C, K, P, M | Inventar, Charakter, Fähigkeiten, Sternbilder, Karte |
-| Tab / Alt | große Karte / Namen aller Beutestücke |
+| Tab / Alt | große Karte (Zoom mit dem Mausrad) / Namen aller Beutestücke |
 | F5 / F9 | schnell speichern / Spiel laden |
 | Esc | Pause, Speichern, Laden und Einstellungen |
 
@@ -58,6 +62,7 @@ edited by Samuel 24.12.2026
 
 - Fähigkeiten gehen bis Stufe 20 (in jedem Neuen Spiel+ 2 Stufen höher). Auf Stufe 5, 10 und 15 werden sie verbessert, auf 20 erreichen sie ihre höchste Form.
 - Jede der 28 Fähigkeiten hat einen eigenen Baum: 3 Formen mit je zwei Verbesserungen, 3 Elemente, 3 passive Boni und am Ende eine sehr starke Krönung. Du schaltest sie mit Meisterschaftspunkten frei: einer pro Stufe, weitere für besiegte Götter und für Neues Spiel+. Aktiv sind immer eine Form und ein Element, der Wechsel zwischen freigeschalteten ist kostenlos.
+- Punkte lassen sich auch einzeln zurücknehmen: Fähigkeitsstufen mit der Schaltfläche Entfernen, Punkte im Fähigkeitenbaum und Sterne mit einem Rechtsklick. Jedes Entfernen kostet die Hälfte der Heldenstufe in Gold.
 - Die Sternbilder (P) haben 151 Sterne. Die Karte ziehst du mit der Maus und zoomst mit dem Mausrad. Die Sterne am Rand lassen sich mehrfach verbessern.
 - Eine Eigenschaft mit Stern ★ ist ein GA (Greater Affix): Sie ist um die Hälfte stärker als eine normale.
 - Fährst du mit der Maus über einen Gegenstand, siehst du daneben den angelegten, mit Eigenschaften und dem Unterschied nach dem Tausch.
@@ -81,6 +86,8 @@ Nach dem Ende der Kampagne erscheint links unter dem Porträt die Schaltfläche 
 
 ## Grafik
 
+Die Welt nutzt Normal Maps, Ambient Occlusion, weiche Schatten, durchscheinende Haut und Blätter, Randlicht, Spiegelungen auf Wasser und polierten Böden, Lichtmuster im Wasser, leichten Bodennebel, Bloom und ACES-Tonemapping. Umhänge bewegen sich wie echter Stoff, und Explosionen schleudern Gegner von ihrem Zentrum weg. Die mittlere Qualität lässt die aufwendigsten davon weg, die niedrige schaltet auch Schatten und Bloom ab.
+
 Wenn das Spiel ruckelt, senke die Qualität unter Esc → Einstellungen und Steuerung. Bei niedriger Bildrate verringert das Spiel zuerst selbst die Bildauflösung und erst danach die Qualität. Stellst du die Qualität von Hand um, gilt wieder die volle Auflösung.
 
 ## Für Entwickler
@@ -89,13 +96,13 @@ Führe `npm install` aus. Der Quellcode liegt in `src/`, gebaut wird mit `node b
 
 Die Texte im Code sind slowakisch und werden von `src/jazyk.js` anhand des Wörterbuchs `src/slova.js` übersetzt (Zeile = Slowakisch|Englisch|Deutsch). Götterangriffe stehen in `src/boss2.js`, Effekte der Gegenstände in `src/efekty.js` und `src/poklady.js`. Fähigkeitenbäume: Daten in `src/strom.js`, Regeln in `src/mechaniky.js`, Fenster in `src/ui_strom.js`. Die äußeren Sternbilder sind in `src/hviezdy.js`, die Bilder der Fähigkeiten in `src/ikony.js` und `src/ikony_data.js`. Die Miniaturen der Gegenstände modelliert und fotografiert `src/predmety.js`. Den Schwierigkeitsgrad von Neues Spiel+ bestimmt `NGX` in `src/sim.js`.
 
-Die Animationen der Figuren sind in `src/anim.js`, die Effekte in `src/fx.js` und `src/viewfx.js`. Die ursprüngliche Version des Spiels findest du im Verlauf unter dem Tag `v1.0`.
+Die Animationen der Figuren sind in `src/anim.js`, die Effekte in `src/fx.js`, `src/viewfx.js` und `src/ucinky3d.js`, der Stoff in `src/latka.js`, weggeschleuderte Gegner in `src/let.js`, die Klänge in `src/zvuky.js`, die Karte in `src/mapa.js`, die Umgebung in `src/okolie.js`, `src/okolie_rim.js` und `src/vnutro.js`. Die ursprüngliche Version des Spiels findest du im Verlauf unter dem Tag `v1.0`.
 
 Waffen, Rüstungen, Säulen und Gebäude wurden mit Sculta modelliert (npm-Paket `sculta-3d`, Lizenz GPL-3.0). Zum Spielen wird es nicht gebraucht. Die Modellvorlagen liegen in `tools/sculta/`, neu erzeugen: `node tools/sculta/modely.mjs <Pfad zu sculta.mjs>` und danach `node build.mjs`.
 
 ## 3D-Modelle der Figuren
 
-Die Körper der Figuren, Götter und Monster entstanden aus frei lizenzierten Sketchfab-Modellen (vereinfacht, umgefärbt, neu zusammengesetzt). Dieselbe Liste steht im Spiel: Einstellungen → Urheber der Modelle und Symbole.
+Die Körper der Figuren, Götter und Monster, die Tore sowie die Eis-, Fels- und Knochenstücke in den Effekten entstanden aus frei lizenzierten Sketchfab-Modellen (vereinfacht, umgefärbt, neu zusammengesetzt). Dieselbe Liste steht im Spiel: Einstellungen → Urheber der Modelle und Symbole.
 
 - [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
 - [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
@@ -138,6 +145,12 @@ Die Körper der Figuren, Götter und Monster entstanden aus frei lizenzierten Sk
 - [Beetle  Stylized](https://sketchfab.com/3d-models/24b35ef164dd4db3ad3c0f228b4af6b3), Daniel Roman, CC BY 4.0
 - [Crab](https://sketchfab.com/3d-models/30d04d3330954635b834decc10ac0903), kakyoinl, CC BY 4.0
 - [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
+- [Magic Portal](https://sketchfab.com/3d-models/dc447f04768a4bfe8932d976bd2b1677), Nick Broad, CC BY 4.0
+- [Lowpoly Rocks - Free Download](https://sketchfab.com/3d-models/c5da5675001f4bec9ecfbc8343453417), Loïc Norgeot, CC BY 4.0
+- [Stalagmites, Collums and Stalacites](https://sketchfab.com/3d-models/3e06d8e13be64faf85d6ba6a1049b769), RBG_illustrations, CC BY 4.0
+- [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
+- [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
+- [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
 
 Die fertigen Modelle liegen in `modely/real` und werden mit `node tools/real/zbal.mjs` und danach `node build.mjs` ins Spiel gepackt. Welche Figur welchen Körper hat, bestimmt `src/vzhlad.js`.
 
@@ -147,4 +160,4 @@ Die fertigen Modelle liegen in `modely/real` und werden mit `node tools/real/zba
 
 ## Musik
 
-Die Stücke wurden eigens für dieses Spiel komponiert und berechnet, ohne fremde Aufnahmen. Die Partituren stehen in `tools/hudba/skladby.py`, die Instrumente in `tools/hudba/nastroje.py`. Nach einer Änderung führe `bash tools/hudba/sprav.sh` aus (benötigt Python mit numpy und ffmpeg) und danach `node build.mjs`. Der Player ist `src/hudba.js`, Hörproben sind in `hudba/ukazky.html`.
+Die Stücke wurden eigens für dieses Spiel komponiert und berechnet, ohne fremde Aufnahmen. Die Partituren stehen in `tools/hudba/piesne/` (eine Datei pro Stück), die Instrumente in `tools/hudba/kniznica.py`. Ein Stück erzeugst du mit `python -X utf8 tools/hudba/sprav.py <Stück>` (benötigt Python mit numpy und ffmpeg), ins Spiel packst du sie mit `--zbal` und danach `node build.mjs`. Welches Stück wo läuft, steht in `src/hudba_zoznam.js`, der Player ist `src/hudba.js`. Es gibt 37 Stücke: 6 für Menü und Städte, 12 für die Gebiete, 18 für die Götter und eine Siegesmelodie. In älteren Safari-Versionen (etwa vor 18.4) läuft das Spiel möglicherweise ohne Musik.

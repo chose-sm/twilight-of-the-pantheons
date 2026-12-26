@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 import { LOOKS, TOWNS } from './looks.js'; import { Tr, LANG, dec } from './jazyk.js'; import { outer } from './hviezdy.js';
 // ===== Všetky herné dáta =====
 export const TITLE = 'Súmrak Panteónov';
@@ -16,7 +16,8 @@ export const STATS = {
   sk: ['ku všetkým schopnostiam', 0], bossd: ['poškodenie bossom', 1], dr: ['znížené prijaté poškodenie', 1], minion: ['poškodenie privolaných', 1],
   flask: ['účinok fľaštičiek', 1], rollcd: ['rýchlejší úskok', 1], xp: ['získané skúsenosti', 1],
 };
-export const statText = (k, v) => { const s = STATS[k]; return `${v >= 0 ? '+' : ''}${dec(Math.abs(v) >= 100 ? Math.round(v) : s[1] || Number.isInteger(v) ? Math.round(v * 10) / 10 : v.toFixed(1))}${s[1] ? LANG === 'en' ? '%' : ' %' : ''} ${Tr(s[0])}`; };
+// projektily sa hre započítajú len celé, úrovne schopností na dve desatinné miesta
+export const statText = (k, v) => { const s = STATS[k]; return `${v >= 0 ? '+' : ''}${dec(k === 'proj' ? Math.round(v) : k === 'sk' ? Math.round(v * 100) / 100 : Math.abs(v) >= 100 ? Math.round(v) : s[1] || Number.isInteger(v) ? Math.round(v * 10) / 10 : v.toFixed(1))}${s[1] ? LANG === 'en' ? '%' : ' %' : ''} ${Tr(s[0])}`; };
 export const TYPES = { phys: ['Fyzické', '#e8dcc0'], fire: ['Oheň', '#ff7a2a'], cold: ['Ľad', '#7fd4ff'], light: ['Blesk', '#ffe95a'], pois: ['Jed', '#8fe04a'] };
 
 // ---- Triedy a schopnosti ----
@@ -76,7 +77,6 @@ export const CLASSES = {
     ],
   },
 };
-export const SLOTKEYS = ['LMB', 'RMB', 'Q', 'E', 'R', 'F', 'G'];
 
 // ---- Pasívne súhvezdia ----
 const ARMS = [
@@ -372,7 +372,7 @@ export const TALK = [ // rozhovor pred zónou podľa počtu porazených bossov
   'Počuješ? Zvony v meste bijú rôzne hodiny. Nikto ich nezladil. Znamená to, že čas zasa patrí všetkým.',
 ];
 export const ENDING = ['Saturn sa rozsypal na piesok a každé zrnko bolo niečí deň.', 'V Heliopolise po deväťdesiatich dňoch zapadlo slnko. V Delfách sa Pýthia prvýkrát netušila, čo bude zajtra, a smiala sa. V Ríme nikto nič nezbadal, ako to v Ríme býva.', 'Iskra v tebe dohorela. Ostal po nej obyčajný tep. Bije presne raz za sekundu.', 'Ďakujeme za hranie.'];
-export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Červené plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.', 'Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.'];
+export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Oranžové plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.', 'Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.'];
 // ---- názvy zložené z viacerých slov ----
 const WHEN = { hit: '{0} % šanca pri zásahu', kill: '{0} % šanca pri zabití', crit: '{0} % šanca pri kritickom zásahu', hurt: '{0} % šanca pri zranení', roll: 'Pri úskoku' };
 export const procText = (q) => q.txt ? Tr(q.txt) : `${Tr(WHEN[q.on], Math.round(q.ch * 100))}: ${Tr(q.e)}${q.icd >= 1.5 ? ` (${Tr('najviac raz za {0} s', q.icd)})` : ''}`;
@@ -381,8 +381,14 @@ export function itName(it) {
   if (it.rar === 1) { const b = (BASES[it.ico] || []).filter(q => n.startsWith(q)).sort((x, y) => y.length - x.length)[0]; return b ? n === b ? Tr(b) : Tr(b) + ' ' + Tr(n.slice(b.length + 1)) : Tr(n); }
   const a = RARE_A.find(q => n.startsWith(q + ' ')); return a ? Tr(a) + ' ' + Tr(n.slice(a.length + 1)) : Tr(n);
 }
+// prívlastky elity podľa rodu mena (nemecké prídavné mená majú v slovníku tvar bez koncovky)
+const FSK = ['mummy', 'cobra', 'hyena', 'harpy', 'gorgon', 'lampad', 'vestal', 'ushabti', 'strix'], FDE = [...FSK, 'crab', 'ember'], low = (s) => s[0].toLowerCase() + s.slice(1);
+export function eliteName(id, mods, n) {
+  const F = (LANG === 'de' ? FDE : FSK).includes(id), l = mods.map(k => Tr(ELITE[k])); if (LANG === 'en') return [...l, n].join(' ');
+  return l.map((a, i) => { if (LANG === 'de') a += F ? 'e' : 'er'; else if (F) a = a.replace(/ý$/, 'á').replace(/y$/, 'a'); return i ? low(a) : a; }).join(' ') + ' ' + (LANG === 'sk' || /^[\p{L}]+er? \p{Lu}/u.test(n) ? low(n) : n);
+}
 export function mobName(m) {
   if (!m) return ''; if (m.named) return Tr('{0}, strážca pečate', m.nm); if (m.boss || !m.mods || !m.mods.length) return Tr(m.name);
-  const l = m.mods.map(k => Tr(ELITE[k])), n = Tr(m.d.name); return LANG === 'de' ? `${n} (${l.join(', ')})` : l.join(' ') + ' ' + (LANG === 'sk' ? n.toLowerCase() : n);
+  return eliteName(m.def, m.mods, Tr(m.d.name));
 }
 ZONES.forEach((z, i) => { z.th.look = LOOKS[i]; }); ACTS.forEach((a, i) => { a.th.look = TOWNS[i]; });

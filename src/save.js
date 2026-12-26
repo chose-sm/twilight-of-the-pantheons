@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Ukladanie a načítanie hry =====
 import { CLASSES, ACTS, ZONES, NODES, TITLE } from './data.js'; import { Tr, LANG } from './jazyk.js';
 const KS = 'sumrak_ulozene', MAXS = 24, IC = { war: '⚔️', ran: '🏹', mag: '🔥', nec: '💀' };
@@ -19,7 +19,7 @@ export function locOf(g) {
 export function restore(g) {
   const h = g.hero, l = h.loc; if (!l || l.z == null || !ZONES[l.z]) { g.ret = l && l.ret && ZONES[l.ret.z] ? l.ret : null; g.enterTown(l && ACTS[l.town] ? l.town : h.act || 0); return; }
   g.enterZone(l.z, l.wp || 0); if (l.seen) try { unpack(l.seen, g.L.seen); } catch (e) { /* poškodená mapa sa jednoducho objaví znova */ }
-  if (l.x != null && g.L.flag[g.L.i(l.x, l.z2)] === 1) { g.place(l.x, l.z2); g.p.hp = Math.max(1, Math.min(g.st.mhp, l.hp || 1)); g.p.mp = Math.min(g.st.mmp, l.mp || 0); g.p.fl = l.fl == null ? 3 : l.fl; g.p.fm = l.fm == null ? 3 : l.fm; const near = (m) => !m.boss && !m.named && Math.hypot(m.x - l.x, m.z - l.z2) < 13; for (let i = g.mobs.length - 1; i >= 0; i--) if (near(g.mobs[i])) g.mobs.splice(i, 1); g.p.inv = 2; }
+  if (l.x != null && g.L.flag[g.L.i(l.x, l.z2)]) { g.place(l.x, l.z2); g.p.hp = Math.max(1, Math.min(g.st.mhp, l.hp || 1)); g.p.mp = Math.min(g.st.mmp, l.mp || 0); g.p.fl = l.fl == null ? 3 : l.fl; g.p.fm = l.fm == null ? 3 : l.fm; const near = (m) => !m.boss && !m.named && Math.hypot(m.x - l.x, m.z - l.z2) < 13; for (let i = g.mobs.length - 1; i >= 0; i--) if (near(g.mobs[i])) g.mobs.splice(i, 1); g.p.inv = 2; }
 }
 export const Slots = {
   all() { try { const a = JSON.parse(localStorage.getItem(KS)); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
@@ -35,7 +35,8 @@ export function snapshot(app, name, id) {
 export function toFile(s) { const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'sumrak-panteonov', v: 1, ...s })], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `Sumrak_${s.h.name}_uroven${s.h.lvl}.json`.replace(/[^\p{L}\p{N}_.-]/gu, '_'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
 const plain = (o) => !!o && typeof o === 'object' && !Array.isArray(o), num = (v) => typeof v === 'number' && isFinite(v) && v >= 0, tri = (a) => Array.isArray(a) && a.length === 3 && a.every(num);
 // polia pridané neskôr v starších súboroch chýbajú (doplní ich hra), no ak tam sú, musia sedieť
-const extra = (h) => (h.tr == null || plain(h.tr) && Object.entries(h.tr).every(([k, t]) => CLASSES[h.cls].skills[k] && plain(t) && tri(t.u) && tri(t.b) && tri(t.p) && t.u.every(v => Number.isInteger(v) && v <= 3) && t.b.every(v => v <= 1) && t.p.every(v => Number.isInteger(v) && v <= 5) && [t.f, t.e].every(v => Number.isInteger(v) && v >= -1 && v < 3))) && (h.inf == null || plain(h.inf) && Object.entries(h.inf).every(([k, v]) => NODES[k] && num(v))) && ['ng', 'ngm', 'again'].every(k => h[k] == null || num(h[k]));
+const int = (v, m = 1e9) => Number.isInteger(v) && v >= 0 && v <= m;
+const extra = (h) => h.ranks.length === 7 && h.ranks.every(v => int(v, 30)) && h.nodes.every(k => int(k) && NODES[k] && NODES[k].t !== 4) && h.nodes.includes(0) && new Set(h.nodes).size === h.nodes.length && ['sp', 'pp'].every(k => h[k] == null || int(h[k])) && (h.tr == null || plain(h.tr) && Object.entries(h.tr).every(([k, t]) => /^[0-6]$/.test(k) && plain(t) && int(t.x || 0, 1) && tri(t.u) && tri(t.b) && tri(t.p) && t.u.every(v => int(v, 3)) && t.b.every(v => int(v, 1)) && t.p.every(v => int(v, 5)) && [t.f, t.e].every(v => Number.isInteger(v) && v >= -1 && v < 3))) && (h.inf == null || plain(h.inf) && Object.entries(h.inf).every(([k, v]) => NODES[k] && NODES[k].t === 4 && int(v, 25))) && ['ng', 'ngm', 'again', 'gold', 'ess'].every(k => h[k] == null || num(h[k])) && (h.act == null || int(h.act, 2));
 export function fromText(t) {
   const o = JSON.parse(t, (k, v) => typeof v === 'string' && k !== 'img' ? v.replace(/[<>]/g, '') : v), h = o && o.h; if (!o || o.app !== 'sumrak-panteonov' || !h || !CLASSES[h.cls] || !(h.lvl >= 1) || !['inv', 'stash', 'ranks', 'nodes', 'boons', 'done'].every(k => Array.isArray(h[k])) || !['eq', 'wps', 'seals', 'relics', 'seen'].every(k => h[k] && typeof h[k] === 'object') || !extra(h)) throw new Error('zlý súbor');
   return { id: newId(), n: String(o.n || h.name).slice(0, 40), t: +o.t || Date.now(), img: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]*$/.test(o.img) ? o.img : '', h };

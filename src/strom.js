@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Stromy schopností: každá má tri podoby, tri živly, tri pasívky a jeden vrchol =====
 // kľúče úprav: číslo sa pripočíta, '*k' násobí, '=k' nastaví, xs = účinky navyše (pozri efekty.js)
 const D = (k) => [`+${k} % poškodenie`, { multP: k / 100 }], A = (k) => [`Oblasť +${k} %`, { '*r': 1 + k / 100, '*explode': 1 + k / 100, '*range': 1 + k / 100 }], C = (k) => [`Prebíjanie −${k} %`, { '*cd': 1 - k / 100 }], T = (k) => [`+${k} % trvanie`, { '*dur': 1 + k / 100 }];
@@ -192,9 +192,11 @@ export const spent = (t) => t.u.reduce((a, v) => a + [0, 1, 2, 4][v], 0) + t.b.r
 export const tpAll = (h) => h.lvl - 1 + (h.again ? 90 : Math.min(5, h.ng || 0) * 15 + (h.done || []).length); // bod za úroveň a za každého boha
 export const tpFree = (h) => { let n = tpAll(h); for (const k in h.tr || {}) n -= spent(h.tr[k]); return n; };
 // všetky úpravy, ktoré strom dáva schopnosti
-export function mods(id, t) {
+export const ER = 5; // živel potrebuje celkovú úroveň 5, vrchol XR
+export const live = (n, r) => n === 'e' ? r >= ER : n === 'x' ? r >= XR : true;
+export function mods(id, t, r = 99) {
   const Q = TREE[id], l = []; if (!t || !Q) return l; if (t.f >= 0 && t.u[t.f]) { const f = Q.f[t.f]; l.push(f.mod); for (let k = 1; k < t.u[t.f]; k++) l.push(f.up[k - 1][1]); }
-  if (t.e >= 0 && t.b[t.e]) l.push({ el: Q.el[t.e] }); t.p.forEach((v, k) => { if (v) { const P = PAS[Q.pas[k]]; l.push(P[4](Math.round(P[3] * v * 100) / 100)); } }); if (t.x) l.push(Q.ult.mod); return l;
+  if (t.e >= 0 && t.b[t.e] && live('e', r)) l.push({ el: Q.el[t.e] }); t.p.forEach((v, k) => { if (v) { const P = PAS[Q.pas[k]]; l.push(P[4](Math.round(P[3] * v * 100) / 100)); } }); if (t.x && live('x', r)) l.push(Q.ult.mod); return l;
 }
 const BAGS = ['aft', 'aft2', 'bag2'];
 export function applyMods(s, l) {

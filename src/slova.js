@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Slovník: slovensky|anglicky|nemecky =====
 export const SLOVA = {};
 for (const l of `
@@ -116,7 +116,7 @@ Klikni na tovar, ktorý chceš kúpiť. Ponuka sa obnoví po novej úrovni.|Clic
 Nemáš dosť zlata alebo miesta|Not enough gold or space|Nicht genug Gold oder Platz
 Hazard s osudom|Gamble with fate|Glücksspiel mit dem Schicksal
 Neznámy predmet za|An unknown item for|Ein unbekannter Gegenstand für
-Aspoň magický, s kúskom šťastia legendárny.|At least magic, legendary with a bit of luck.|Mindestens magisch, mit etwas Glück legendär.
+Aspoň magický, s kúskom šťastia legendárny.|(at least magic, legendary with a bit of luck)|(mindestens magisch, mit etwas Glück legendär)
 Obnoviť ponuku|Refresh stock|Angebot erneuern
 Vyber predmet v inventári alebo vo výstroji. Esenciu získaš rozoberaním predmetov (pravý klik) a z elitných nepriateľov.|Choose an item from your inventory or equipment. Essence comes from salvaging items (right click) and from elite enemies.|Wähle einen Gegenstand aus Inventar oder Ausrüstung. Essenz erhältst du durch Zerlegen (Rechtsklick) und von Elitegegnern.
 Maximálne vylepšené|Fully upgraded|Voll verbessert
@@ -176,7 +176,7 @@ Nízka|Low|Niedrig
 Stredná|Medium|Mittel
 Vysoká|High|Hoch
 Autori 3D modelov|3D model credits|Urheber der 3D-Modelle
-Telá postáv, bohov a príšer vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (upravené, zjednodušené a poskladané pre túto hru). Ďakujeme autorom.|The bodies of the characters, gods and monsters were made from freely licensed Sketchfab models (edited, simplified and assembled for this game). Thank you to their authors.|Die Körper der Figuren, Götter und Monster entstanden aus frei lizenzierten Sketchfab-Modellen (für dieses Spiel bearbeitet, vereinfacht und zusammengesetzt). Danke an die Urheber.
+Telá postáv, bohov a príšer, brány a kusy ľadu, skál a kostí v efektoch vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (upravené, zjednodušené a poskladané pre túto hru). Ďakujeme autorom.|The bodies of the characters, gods and monsters, the gates and the ice, rock and bone pieces in the effects were made from freely licensed Sketchfab models (edited, simplified and assembled for this game). Thank you to their authors.|Die Körper der Figuren, Götter und Monster, die Tore sowie die Eis-, Fels- und Knochenstücke in den Effekten entstanden aus frei lizenzierten Sketchfab-Modellen (für dieses Spiel bearbeitet, vereinfacht und zusammengesetzt). Danke an die Urheber.
 Hudba a zvuky vznikli priamo pre túto hru.|The music and sounds were made for this game.|Musik und Geräusche entstanden eigens für dieses Spiel.
 Nastavenia a ovládanie|Settings and controls|Einstellungen und Steuerung
 Uložiť a odísť do menu|Save and quit to menu|Speichern und zum Menü
@@ -254,7 +254,21 @@ Oltár hnevu|Shrine of Wrath|Schrein des Zorns
 Oltár vetra|Shrine of Wind|Schrein des Windes
 Oltár kameňa|Shrine of Stone|Schrein des Steins
 Oltár šťasteny|Shrine of Fortune|Schrein des Glücks
-Inventár je plný|Your inventory is full|Dein Inventar ist voll
+Hrdina|Hero|Held
+Boss|Boss|Boss
+Rozprávač|Storyteller|Erzähler
+Truhlica na predmety|Stash|Truhe
+Elitný nepriateľ|Elite enemy|Elitegegner
+Nepriateľ|Enemy|Gegner
+Truhlica je plná|The stash is full|Die Truhe ist voll
+Spojenec|Ally|Verbündeter
+Na pomoc ti prišli prízračné kosti|Spectral bones have come to your aid|Geisterknochen eilen dir zu Hilfe
+Na pomoc ti prišli prízračné kosti ({0})|Spectral bones have come to your aid ({0})|Geisterknochen eilen dir zu Hilfe ({0})
+Na pomoc ti prišli prízrační legionári|Spectral legionaries have come to your aid|Geisterlegionäre eilen dir zu Hilfe
+Na pomoc ti prišli prízrační legionári ({0})|Spectral legionaries have come to your aid ({0})|Geisterlegionäre eilen dir zu Hilfe ({0})
+Inventár je plný. Predmet ostal na zemi.|Inventory is full. The item stays on the ground.|Inventar voll. Der Gegenstand bleibt liegen.
+Nablízku neleží žiadny predmet|No items lying nearby|Keine Gegenstände in der Nähe
+Inventár je plný. Na zemi ostalo vecí: {0}|Inventory is full. Items left on the ground: {0}|Inventar voll. Liegen gebliebene Gegenstände: {0}
 Kliatba zlomená|Curse broken|Fluch gebrochen
 Boh je chránený. Pobi jeho stráž!|The god is shielded. Slay the guards!|Der Gott ist geschützt. Töte seine Wachen!
 Krokodílie čeľuste|Crocodile Jaws|Krokodilkiefer
@@ -1003,6 +1017,7 @@ Trojzubec|Trident|Dreizack
 Hlboká krv|Deep Blood|Tiefes Blut
 Príliv|High Tide|Flut
 Potopa|The Deluge|Sintflut
+Potopa! Do stredu!|The Deluge! Get to the centre!|Die Sintflut! In die Mitte!
 Hekaté|Hecate|Hekate
 Trojtvará|The Threefold|Die Dreigestaltige
 Tri cesty máš pred sebou. Na konci každej stojím ja.|Three roads lie before you. I stand at the end of each.|Drei Wege liegen vor dir. Am Ende eines jeden stehe ich.
@@ -1163,7 +1178,7 @@ V Heliopolise po deväťdesiatich dňoch zapadlo slnko. V Delfách sa Pýthia pr
 Iskra v tebe dohorela. Ostal po nej obyčajný tep. Bije presne raz za sekundu.|The Spark in you burned out. It left behind an ordinary heartbeat. It beats exactly once a second.|Der Funke in dir ist verglüht. Geblieben ist ein gewöhnlicher Herzschlag. Er schlägt genau einmal pro Sekunde.
 Ďakujeme za hranie.|Thank you for playing.|Danke fürs Spielen.
 Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.|Dodging (space bar) makes you invulnerable for a moment. Use it to leap over shockwaves.|Ausweichen (Leertaste) macht dich kurz unverwundbar. Überspringe damit Druckwellen.
-Červené plochy na zemi ukazujú, kam dopadne úder.|Red areas on the ground show where a blow will land.|Rote Flächen am Boden zeigen, wo ein Schlag landet.
+Oranžové plochy na zemi ukazujú, kam dopadne úder.|Orange areas on the ground show where a blow will land.|Orangefarbene Flächen am Boden zeigen, wo ein Schlag landet.
 Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.|Skills gain an upgrade at levels 5, 10 and 15. At level 20 they turn into their ultimate form.|Fähigkeiten werden auf Stufe 5, 10 und 15 verbessert. Auf Stufe 20 erreichen sie ihre höchste Form.
 Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.|The smith can upgrade an item and reforge its properties.|Der Schmied kann Gegenstände verbessern und ihre Eigenschaften umschmieden.
 Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.|T opens a portal to town. When you return, you continue where you left off.|Mit T öffnest du ein Portal in die Stadt. Danach machst du dort weiter, wo du aufgehört hast.
@@ -1675,4 +1690,31 @@ Za každý bod sa bonus pripočíta znova.|Each point adds the bonus again.|Jede
 Najvyšší stupeň|Highest rank|Höchster Rang
 Klik: ďalší stupeň|Click: next rank|Klick: nächster Rang
 Hviezd na ceste sem: {0}|Stars on the way here: {0}|Sterne bis hierher: {0}
+Odobrať|Remove|Entfernen
+Spí|Asleep|Ruht
+Nemáš dosť zlata, treba {0} zl.|Not enough gold, you need {0}.|Nicht genug Gold, du brauchst {0}.
+Najprv odober ďalšie vylepšenie tejto podoby.|Remove this form's next upgrade first.|Entferne zuerst die nächste Verbesserung dieser Form.
+Odomknutý vrchol potrebuje v strome {0} bodov. Najprv odober vrchol.|The unlocked capstone needs {0} points in the tree. Remove the capstone first.|Die freigeschaltete Baumkrone braucht {0} Punkte im Baum. Entferne zuerst die Baumkrone.
+Prvá úroveň tejto schopnosti je základ, odobrať sa nedá.|The first level of this skill is basic and cannot be removed.|Die erste Stufe dieser Fähigkeit gehört zur Grundausstattung und lässt sich nicht entfernen.
+Túto schopnosť ešte nemáš naučenú.|You have not learned this skill yet.|Du hast diese Fähigkeit noch nicht erlernt.
+Najprv odober body v strome tejto schopnosti.|Remove the points in this skill's tree first.|Entferne zuerst die Punkte im Baum dieser Fähigkeit.
+Odoberie jednu úroveň a vráti bod schopností ({0} zl.).|Removes one level and returns a skill point ({0} gold).|Entfernt eine Stufe und gibt einen Fähigkeitspunkt zurück ({0} Gold).
+Dostupné od úrovne postavy {0}.|Available from character level {0}.|Verfügbar ab Charakterstufe {0}.
+Schopnosť má najvyššiu úroveň.|This skill is at its highest level.|Diese Fähigkeit hat die höchste Stufe.
+Nemáš voľný bod schopností.|You have no free skill point.|Du hast keinen freien Fähigkeitspunkt.
+V tomto strome nemáš žiadne body.|You have no points in this tree.|Du hast keine Punkte in diesem Baum.
+Pravý klik: odobrať bod ({0} zl.)|Right click: remove point ({0} gold)|Rechtsklick: Punkt entfernen ({0} Gold)
+Pravý klik: odobrať hviezdu ({0} zl.)|Right click: remove star ({0} gold)|Rechtsklick: Stern entfernen ({0} Gold)
+Pravý klik: odobrať ({0} zl.)|Right click: remove ({0} gold)|Rechtsklick: entfernen ({0} Gold)
+Spí: treba celkovú úroveň schopnosti {0}, máš {1}.|Asleep: needs total skill level {0}, you have {1}.|Ruht: braucht Gesamtstufe {0}, du hast {1}.
+Ťahaj myšou: posun · Koliesko: priblíženie · Pravý klik: odobrať bod|Drag: move · Wheel: zoom · Right click: remove point|Ziehen: bewegen · Mausrad: Zoom · Rechtsklick: Punkt entfernen
+Ešte nemáš čo zabudnúť.|There is nothing to forget yet.|Es gibt noch nichts zu verlernen.
+Vráti všetky hviezdy, body schopností aj body majstrovstva.|Returns all stars, skill points and mastery points.|Gibt alle Sterne, Fähigkeits- und Meisterschaftspunkte zurück.
+Odobrať sa nedá, odpojili by sa ďalšie hviezdy: {0}.|Cannot be removed, other stars would be cut off: {0}.|Nicht entfernbar, weitere Sterne würden abgetrennt: {0}.
+Zaspí vrchol stromu: {0} ({1})|Capstone falls asleep: {0} ({1})|Baumkrone ruht dann: {0} ({1})
+Zaspí živel: {0} ({1})|Element falls asleep: {0} ({1})|Element ruht dann: {0} ({1})
+Bonus ku všetkým schopnostiam|Bonus to all skills|Bonus auf alle Fähigkeiten
+Projektily navyše|Extra projectiles|Zusätzliche Geschosse
+{0}: vrchol stromu zaspal, treba úroveň {1}|{0}: capstone fell asleep, level {1} needed|{0}: Baumkrone ruht, Stufe {1} nötig
+{0}: živel zaspal, treba úroveň {1}|{0}: element fell asleep, level {1} needed|{0}: Element ruht, Stufe {1} nötig
 `.trim().split('\n')) { const p = l.split('|'); SLOVA[p[0]] = [p[1], p[2]]; }

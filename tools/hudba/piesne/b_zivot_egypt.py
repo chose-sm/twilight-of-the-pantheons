@@ -1,0 +1,28 @@
+# created by Samuel 26.12.2026
+# Boj o život, Egypt: hlavný motív hry vo frygickej dur, najrýchlejší. Rohy a krik -> úprk -> beh o dych -> motív -> srdce skoro zastane -> motív o tón vyššie -> posledný útok
+from kniznica import *
+META=dict(id='b_zivot_egypt',nazov='Kým dýcham',druh='boss',akt=0,poradie=6)
+BPM=166; TAKTY=48; METRUM=(4,4); DOZVUK=2.3; MIESTNOST='chram'
+MOE="D4:2 A4:2|Bb4:1 A4:1 F#4:2|G4:2 F#4:1 Eb4:1|Eb4:3 C4:1|D4:2 A4:2|D5:1.5 C5:.5 Bb4:1 A4:1|G4:2 Eb4:1 C4:1|D4:4"; ME='D D Eb Cm D Gm Cm D'.split()
+BEH="G4:1 A4:.5 Bb4:.5 D5:2|Eb5:1 D5:.5 Bb4:.5 G4:2|C5:1 Bb4:.5 C5:.5 Eb5:2|D5:1 C5:.5 Bb4:.5 A4:2|G4:1 A4:.5 Bb4:.5 D5:1 G5:1|F5:1.5 D5:.5 Bb4:2|G5:1 F5:.5 Eb5:.5 Bb4:2|A4:1 F#4:1 A4:1 D5:1"
+UPR="D3:.5 D3:.5 Eb3:.5 D3:.5 F#3:1 Eb3:1|D3:.5 D3:.5 F#3:.5 G3:.5 A3:2|Eb3:.5 Eb3:.5 G3:.5 Eb3:.5 Bb3:1 A3:1|G3:1 F#3:.5 Eb3:.5 D3:2|G3:.5 G3:.5 A3:.5 G3:.5 Bb3:1 A3:1|C4:1 Bb3:.5 A3:.5 G3:2|Eb3:.5 Eb3:.5 G3:.5 Bb3:.5 C4:1 Bb3:1|A3:1 F#3:1 D3:1 r:1"
+def cval(s,a,n,g=1): b=s.t(a); beat(s,'taiko','X..X..X.X..X.xX.X..X..X.X.X.XxXx',b,n,.52*g,ks=2,vyplet=4); beat(s,'dum','X.....X.X..x....',b,n,.4*g,-.3); beat(s,'tek','..x.xgx...x.xrxx',b,n,.36*g,.45); beat(s,'snare','....X..g..g.X..x',b,n,.42*g,.1)
+def rovno(s,a,n,g=1): b=s.t(a); beat(s,'taiko','X.x.X.x.X.x.X.xxX.x.X.x.XxX.XXXX',b,n,.52*g,ks=2); beat(s,'snare','..x...x...x...xrX.x...x...x.x.xr',b,n,.42*g,.1); beat(s,'vojna','X...X...X...X.x.',b,n,.38*g,-.3); beat(s,'sis','x.o.x.o.x.o.x.o.',b,n,.22*g,.5)
+def zloz(s):
+    A=chords('D D Eb D Gm Gm Eb D'); B=chords('Gm Eb Cm D Gm Bb Eb D'); t=s.t
+    # 1–4 rohy, krik, útok
+    hit(s,0,1.,0,'D'); vykrik(s,chords('D D Eb D'),0,(0,1.5),1.,.19); rohy(s,"r:.5 D3:1.5 A3:2|A3:3 r:1|r:.5 Eb3:1.5 Bb3:2|A3:3 r:1",0,1.,.34); cval(s,0,4,.95); osti(s,chords('D D Eb D'),0,'AabAabAcAabAabCb',.17,38,.92,octs=(0,12)); stab(s,chords('D D Eb D'),0,(0,1.5),.95,.1); fill(s,t(3)+2,2,'tom',.5); rise(s,t(4),4,.32)
+    # 5–12 úprk
+    hit(s,t(4),.75,0,'D'); sect(s,'bra',UPR,t(4),(.9,.98),.17,octs=(0,-12),akc=.35); sect(s,'cel',UPR,t(4),.9,.12,octs=(0,),akc=.3); osti(s,A,t(4),'AaaaAabaAaaaAcba',.14,50,.85,octs=(0,)); cval(s,4,8); vykrik(s,A,t(4),(2,3),.88,.11); sing(s,'aul',"r:4|r:4|r:4|r:2 A4:.5 Bb4:.5 C5:.5 D5:.5|Bb4:1.5 r:2.5|r:2 G4:.5 A4:.5 Bb4:.5 D5:.5|G5:2 Eb5:1 Bb4:1|A4:2 r:2",t(4),.92,.25,.2,.35,ozd=.4); fill(s,t(11)+2,2,'mix',.42)
+    # 13–20 beh o dych
+    rev(s,t(12),4,.3); hit(s,t(12),.75,0,'Gm'); sect(s,'str',BEH,t(12),(.88,.98),.15,octs=(0,12)); sect(s,'tru',BEH,t(12),(.8,.95),.11); sect(s,'hrn',"D4:4|Bb3:4|G3:2 C4:2|F#3:2 A3:2|Bb3:4|D4:2 F4:2|Bb3:2 G3:2|F#3:2 D4:2",t(12),.88,.15,bus='h'); zbor(s,B,t(12),(.6,.9),.18,58,fraza=2); osti(s,B,t(12),'AabAabAcAabAabCb',.14,38,.85,octs=(0,12)); cval(s,12,8); timp(s,B,t(12),'X.....X...x.x.x.',.32); stab(s,B[4:],t(16),(0,1.5),.9,.08); fill(s,t(19)+2,2,'tom',.45)
+    # 21–28 motív prvý raz: zbor a rohy, sláčiky kričia odpoveď
+    hit(s,t(20),.8,0,'D'); sect(s,'bra',MOE,t(20),(.92,1.),.17,octs=(0,-12),akc=.25); sect(s,'ah',MOE,t(20),.92,.21,12,octs=(0,-12),send=.5); osti(s,ME,t(20),'AcbcAcbcAcbcDcba',.15,38,.88,octs=(0,12)); rovno(s,20,8); sect(s,'str',"r:4|r:2 D5:1 F#5:1|G5:2 r:2|r:2 C5:.5 Eb5:.5 G5:1|F#5:2 r:2|r:2 Bb5:1 A5:1|G5:2 Eb5:2|F#5:1 A5:1 D5:2",t(20),.92,.12,octs=(0,)); timp(s,ME,t(20),'X...x...X...x.x.',.32); s.stop(t(28)-.6,t(28))
+    # 29–33 na kolenách: tep, jeden hlas, dych
+    raz(s,'imp',t(28),.9,.9,send=.6); raz(s,'tam',t(28),.4,.8,send=.65); beat(s,'odaiko','X..x............',t(28),5,.5,0,.35,dyn=(1,.7)); dron(s,26,t(28),20,.16,.42); sing(s,'hlas',"r:4|D4:2 A4:2|Bb4:1 A4:1 F#4:2|G4:2 F#4:1 Eb4:1|D4:3 r:1",t(28),.75,.42,0,.6,ozd=.3); pads(s,chords('D D D Eb D'),t(28),(.2,.4),'str',.09,57,bas=False,siroko=True); beat(s,'tick','x...x...x...x...',t(28),5,.2,.4,.5,hum=1)
+    # 34–37 vstaň: tep zrýchľuje, zbor ťahá hore
+    G=chords('Eb Cm Am B'); beat(s,'taiko','X..x....X..x....X..xX..xX..xX..xXxXxXxXxXxXxXxXxXXXXXXXXXXXXXXXX',t(33),4,.53,ks=2,dyn=(.65,1.05)); beat(s,'snare','g.g.g.g.g.g.g.g.gogogogogogogogooxoxoxoxoxoxoxoxxxxxXxXxXXXXrrrr',t(33),4,.43,.1); osti(s,G,t(33),'AabAabAcAabAabCb',.17,38,.94,octs=(0,12),dyn=(.55,1.1)); sect(s,'bra',"Eb3:3 G3:1|G3:3 C4:1|C4:2 E4:2|D#4:1 F#4:3",t(33),(.5,1.),.17,octs=(0,-12)); zbor(s,G,t(33),(.5,1.),.2,59,fraza=4,morph=(.1,1)); tremolo(s,G,t(33),(.35,1.),.12,64); vykrik(s,G[2:],t(35),(0,1,2),.95,.13); rise(s,t(37),14,.45); s.stop(t(37)-.6,t(37),okrem=('rise',))
+    # 38–45 motív o tón vyššie, každý hlas, čo ešte dýcha
+    s.tonina(2); hit(s,t(37),1.,0,'D'); sect(s,'bra',MOE,t(37),1.,.18,octs=(0,-12),akc=.3); sect(s,'str',MOE,t(37),1.,.13,12,octs=(0,12)); sect(s,'ah',MOE,t(37),1.,.18,12,octs=(0,),send=.5); zbor(s,ME,t(37),(.9,1.),.19,61,fraza=4,morph=(.6,1)); osti(s,ME,t(37),'AcbAcbAcAcbAcbDc',.15,38,.94,octs=(0,12)); rovno(s,37,4,1.05); cval(s,41,4,1.06); timp(s,ME,t(37),'X...x...X...x.xx',.35); sect(s,'tru',"r:4|r:2 D5:.5 D5:.5 F#5:1|G5:1 Eb5:1 Bb4:2|r:2 C5:.5 Eb5:.5 G5:1|F#5:2 A4:2|r:2 D5:1 G5:1|Eb5:1 G5:1 C5:2|F#5:1.5 A4:.5 D5:2",t(37),.98,.12); vykrik(s,ME[4:],t(41),(0,1.5),.95,.12); hit(s,t(41),.7,0,'D'); beat(s,'cym','X'+'.'*31,t(37),8,.2,.2,.5); s.tonina(0)
+    # 46–48 posledný útok, z E padá späť k D
+    R=chords('Am Gm A'); hit(s,t(45),.7,0,'Am'); sect(s,'str',"A4:1 C5:1 E5:2|D5:1 Bb4:1 G4:2|C#5:1 E5:1 A5:1 r:1",t(45),1.,.14,octs=(0,12)); sect(s,'bra',"A3:1 E3:1 C3:2|G3:1 D3:1 Bb2:2|A2:1 C#3:1 E3:1 r:1",t(45),1.,.18,octs=(0,-12),akc=.35); osti(s,R,t(45),'AabAabAcAabAabCb',.17,38,.95,octs=(0,12)); stab(s,R[:2],t(45),(0,1.5,2.5),.97,.1); vykrik(s,R[:2],t(45),(2.5,),1.,.16); cval(s,45,2,1.06); fill(s,t(47),3.25,'mix',.52); vykrik(s,['A'],t(47),(0,1,2),1.,.17); s.stop(t(48)-.7,t(48))

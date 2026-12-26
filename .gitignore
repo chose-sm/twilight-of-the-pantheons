@@ -3,3 +3,6 @@ src_zaloha_*/
 zdielanie/
 ulozene_hry/
 Sumrak_*.json
+tools/hudba/von/
+__pycache__/
+/hudba/

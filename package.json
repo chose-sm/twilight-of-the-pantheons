@@ -1,6 +1,6 @@
 {
   "name": "sumrak-panteonov",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Súmrak Panteónov – akčné RPG",
   "scripts": {
     "build": "node build.mjs",

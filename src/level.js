@@ -1,6 +1,8 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Generátor plošinových máp =====
 import { rng, clamp, hyp } from './util.js';
+import { furnish } from './vnutro.js';
 export const CELL = 2;
 const S = 28, LW = 6, LH = 5, M = 14;
 export class Level {
@@ -162,6 +164,7 @@ function tryGen(seed, th, opt) {
   L.reach = Uint8Array.from(L.flow, v => v >= 0 ? 1 : 0);
   // pozadie vo voľných uzloch
   for (let gx = -1; gx <= LW; gx++) for (let gz = -1; gz <= LH; gz++) if (!nodes.has(key(gx, gz)) && (inb(gx, gz) ? R.chance(.75) : R.chance(.5))) L.back.push({ type: R.pick(th.back), x: (M + gx * S + S / 2 + R.int(-3, 3)) * CELL, z: (M + gz * S + S / 2 + R.int(-3, 3)) * CELL, s: R.range(.8, 1.35), r: R.pick([0, 1, 2, 3]) * Math.PI / 2 });
+  furnish(L); // pevné zostavy vnútri miestností (vlastná náhoda, až po všetkých kontrolách)
   return L;
 }
 function decorate(L, R, th) {
@@ -186,5 +189,6 @@ export function genTown(seed, th) {
   const q = th.look && th.look.mode === 'beach' ? .4 : 1; const c = mk(45, 45, 9, 9, 2, 'oct', 'start', 1, 1), n = mk(45, 25, 6, 6, 2 + 3 * q, 'circ', 'portal', 1, 0), e = mk(65, 45, 6, 6, 2 + 1.5 * q, 'oct', 'smith', 2, 1), s = mk(45, 65, 5, 5, 2 - 1.5 * q, 'circ', 'story', 1, 2), o = mk(25, 45, 6, 6, 2 + 1.5 * q, 'oct', 'shop', 0, 1);
   corridor(L, c, n, 1); corridor(L, c, e, 1); corridor(L, c, s, 1); corridor(L, c, o, 1); L.start = c; decorate(L, R, th); L.spots = { portal: n, smith: e, story: s, shop: o };
   for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, q = R.range(66, 88); L.back.push({ type: R.pick(th.back), x: 90 + Math.sin(a) * q, z: 90 + Math.cos(a) * q, s: R.range(.8, 1.4), r: R.int(0, 3) * Math.PI / 2 }); }
+  furnish(L);
   return L;
 }

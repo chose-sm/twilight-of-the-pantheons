@@ -36,6 +36,13 @@ export function ringArt(r, px, k = 1) { // okrúhly rám mapy / portrétu, priem
   const s = scene(r), b = new PB({ dl: LM.metal }); b.add(tor(.1), BZ, [0, 0, 0], [2.2, 2.2, 1.6]); b.add(tor(.03), GO, [0, 0, .1], [2.06, 2.06, 1.5]); b.add(tor(.025), GO, [0, 0, .08], [2.35, 2.35, 1.5]); const n = 32 * k; for (let i = 0; i < n; i++) { const a = i / n * TAU; b.add(ball(1), i % (n / 4) ? BZD : GO, [Math.sin(a) * 1.11, Math.cos(a) * 1.11, .09], i % (n / 4) ? .075 : .01); } for (let i = 0; i < 4; i++) { const a = i / 4 * TAU, q = (g, c, r0, sz, o = 0, e = 0, l) => b.add(g, c, [Math.sin(a + o) * r0, Math.cos(a + o) * r0, .13], sz, [0, 0, -a - o * 2.4], e, l); q(ball(1), GO, 1.13, [.3, .22, .14]); q(ball(1), i ? 0x2f7f8c : 0xb03018, 1.14, [.15, .13, .16], 0, .3, -1); q(cone(4), BZ, 1.26, [.16, .16, .1]); q(ball(1), BZ, 1.12, [.24, .13, .1], .2); q(ball(1), BZ, 1.12, [.24, .13, .1], -.2); q(ball(1), GO, 1.12, [.16, .08, .09], .34); q(ball(1), GO, 1.12, [.16, .08, .09], -.34); }
   s.add(new T.Mesh(b.geo(), entMat(0xffd8a0, .12))); return shot(r, s, ortho(2.7, 2.7), px * 2, px * 2);
 }
+// tenký rám mapy: otvor zaberá skoro celé políčko (priemer 2 z 2,24)
+export function mapRingArt(r, px) {
+  const s = scene(r), b = new PB({ dl: LM.metal }); b.add(tor(.034), BZ, [0, 0, 0], [2.07, 2.07, 1.6]); b.add(tor(.012), GO, [0, 0, .07], [2.015, 2.015, 1.5]);
+  for (let i = 0; i < 48; i++) { const a = i / 48 * TAU; if (i % 12) b.add(ball(1), BZD, [Math.sin(a) * 1.035, Math.cos(a) * 1.035, .05], .022); }
+  for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; b.add(ball(1), GO, [Math.sin(a) * 1.045, Math.cos(a) * 1.045, .08], [.12, .1, .07], [0, 0, -a]); b.add(ball(1), i ? 0x2f7f8c : 0xb03018, [Math.sin(a) * 1.045, Math.cos(a) * 1.045, .13], [.06, .052, .06], [0, 0, -a], .3, -1); }
+  s.add(new T.Mesh(b.geo(), entMat(0xffd8a0, .12))); return shot(r, s, ortho(2.19, 2.19), px, px);
+}
 export function portraitArt(r, spec, px) { const s = scene(r), g = makeRig(spec, entMat(0xffd8a0, .35)); s.add(g.root); g.root.rotation.y = -.35; g.root.updateMatrixWorld(true); const p = new T.Vector3(); (g.parts.head || g.root).getWorldPosition(p); if (g.real) p.y += .12; const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(p.x, p.y + .12, p.z + 2.05); c.lookAt(p.x, p.y + .03, p.z); c.updateMatrixWorld(true); return shot(r, s, c, px * 2, px * 2); }
 // ---- fľaštičky s elixírom: sklo, tekutina, bronzový golier, korok ----
 export function flaskArt(r, hp) {

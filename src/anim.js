@@ -1,4 +1,5 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Pohyb postáv: kľúčové pózy, prelínanie, inverzná kinematika nôh, zotrvačnosť =====
 import * as T from 'three';
 import { lerp, clamp, TAU, angDiff } from './util.js';
@@ -101,7 +102,7 @@ export function animate(r, a, time, dt, e = {}) {
   A.trail = !!(A.clip && A.clip.d.tr && u > A.clip.d.tr[0] && u < A.clip.d.tr[1]) || s === 'spin' || (s === 'dash' && P.wpn);
   if (dt > 0) { spring(A, 'fx', 0, 17, .42, dt); spring(A, 'fz', 0, 17, .42, dt); spring(A, 'fy', 0, 15, .4, dt); }
   if (r.kind === 'hum' || r.kind === 'naga') human(r, P, A, s, u, t, T1, time, dt, e); else beast[r.kind] && beast[r.kind](r, P, A, s, u, t, time, dt, e);
-  r.flush();
+  r.flush(); if (r.cl) r.cl.step(r, A, time, dt, e.boss); if (r.sway) r.sway(A, dt);
 }
 function begin(r, A, a, e, time) {
   const s = a.s; A.from.set(A.cur); const ry = CH.r + 1; if (A.from[ry] > Math.PI || A.from[ry] < -Math.PI) A.from[ry] -= Math.round(A.from[ry] / TAU) * TAU; if (A.s === 'roll') A.from[CH.r] = 0; A.bt = 0; A.bT = BLEND[s] || .14; A.s = s; let n = null;
@@ -110,7 +111,7 @@ function begin(r, A, a, e, time) {
   else if (s === 'cast') n = SKC[a.sk] || (a.sk ? (A.n++ % 2 ? 'F2' : 'F1') : ['F3', 'CALL', 'F2'][(A.n++ + (A.seed * 3 | 0)) % 3]);
   else if (s === 'shoot') n = r.s.wpn !== 'bow' ? 'THROW' : a.T * (a.at || .5) > .36 ? 'B1' : 'B0';
   else if (s === 'roar') n = 'ROAR'; else if (s === 'leap') n = 'LEAP';
-  else if (s === 'die') n = e.boss && !e.clone ? 'DBOSS' : e.dieK || 'DB';
+  else if (s === 'die') n = e.boss && !e.clone ? 'DBOSS' : e.dead3 && e.dead3.rag ? null : e.dieK || 'DB';
   A.clip = n ? comp(n, A.st, A.sid) : null; A.dir = A.clip && A.clip.d.d || 1; A.tl = A.clip && A.clip.d.tl || 0; if (s === 'die') A.from.set(A.cur);
 }
 // ---- krok ----
@@ -121,7 +122,7 @@ function loco(A, o, dt, naga) {
   o[3] = (.08 + .17 * rw + (rw > .5 ? Math.min(.14, (v - 5) * .02) : 0)) * k; o[4] = -c * lerp(.12, .26, rw) * k; o[5] = -dx * .14 - Math.sin(TAU * A.ph) * .04; if (naga) { o[1] = Math.sin(TAU * A.ph * 2) * .03; o[4] = Math.sin(TAU * A.ph) * .22; o[5] = Math.cos(TAU * A.ph) * .08; }
 }
 function human(r, P, A, s, u, t, T1, time, dt, e) {
-  const o = A.tg, st = A.st, naga = r.kind === 'naga', id = A.seed * 20; let mv = clamp((A.v - .25) / 1.1, 0, 1); if (s === 'die' || s === 'roll' || s === 'dash' || s === 'leap') mv = 0; if (mv > 0) loco(A, LO, dt, naga); else A.foot = 0;
+  const o = A.tg, st = A.st, naga = r.kind === 'naga', id = A.seed * 20; let mv = clamp((A.v - .25) / 1.1, 0, 1); if (s === 'die' || s === 'roll' || s === 'dash' || s === 'leap' || e.hf || e.hl) mv = 0; if (mv > 0) loco(A, LO, dt, naga); else A.foot = 0;
   // --- základ
   if (A.clip) evalClip(A.clip, u, o); else o.set(st);
   const br = Math.sin(time * 1.9 + id), sway = Math.sin(time * .8 + id * 2);
@@ -142,6 +143,7 @@ function human(r, P, A, s, u, t, T1, time, dt, e) {
     o[3] += (A.af || 0) * mv; o[5] -= clamp(A.av * .035, -.24, .24) * mv;
   } else o[3] += clamp((A.af || 0) * .8, -.2, .1) * (s === 'idle' ? 1 : 0);
   if (e.st && e.st.stun > 0 && s !== 'die') { const q = time * 5 + id; o[3] += .18 + Math.sin(q) * .1; o[5] += Math.cos(q) * .14; o[CH.h + 1] += Math.sin(q * 1.3) * .4; o[CH.aR] = .1; o[CH.aL] = .1; o[CH.eR] = o[CH.eL] = -.2; o[1] -= .06; }
+  if (e.hf || e.hl) hodene(o, e.hf || 0, e.hl || 0, time, A.seed);
   // --- prelínanie
   const c = A.cur, k = A.bt >= A.bT ? 1 : sm(A.bt / A.bT); if (k >= 1) c.set(o); else { const f = A.from; for (let i = 0; i < N; i++) c[i] = f[i] + (o[i] - f[i]) * k; }
   // --- na kosti
@@ -154,11 +156,23 @@ function human(r, P, A, s, u, t, T1, time, dt, e) {
   }
   if (P.legL) { const hy = .87 + c[1], tw = c[4] * .3, s2 = Math.sin(tw) * hx, c2 = Math.cos(tw) * hx; leg(P.legR, P.shinR, c[0] - c2, hy, c[2] + s2, c[CH.fR] * (kb > 1.2 ? 1.25 : 1), c[CH.fR + 1], c[CH.fR + 2], tw - .12); leg(P.legL, P.shinL, c[0] + c2, hy, c[2] - s2, c[CH.fL] * (kb > 1.2 ? 1.25 : 1), c[CH.fL + 1], c[CH.fL + 2], tw + .12); }
   if (r.sw) { const w = s === 'roar' ? 1 + Math.min(1, t / .8) * .55 + Math.sin(time * 40) * .04 : 1; r.inner.scale.setScalar(r.sw * w); } // pred výbuchom sa nafúkne
-  // --- plášť, krídla, chvost
-  if (P.cape && dt > 0) { const fw = clamp((A.lz || 0) / sc0(r) * .115, -.1, 1.05), up = s === 'leap' || s === 'dash' ? .7 : 0, tg = Math.max(.05, fw + up - c[3] * .55 + (s === 'spin' ? .8 : 0)), fl = .03 + Math.min(.13, A.v * .017) + up * .1, side = clamp(-A.av * .05 - (c[4] - (A.oy || 0)) / dt * .03 + (A.lx || 0) * .04, -.5, .5); let j = 0; for (const n of [P.cape, P.c1, P.c2, P.c3]) { if (!n) break; const w = [.52, .2, .17, .15][j]; n.rotation.x = clamp(spring(A, 'cx' + j, tg * w + Math.sin(time * (3 + A.v * .9) - j * 1.05 + id) * fl * (j ? 1 : .4), 13 - j * 1.6, .5, Math.min(dt, .033)), j ? -.35 : -.02, 1.3); n.rotation.z = clamp(spring(A, 'cz' + j, side * (j ? .3 : .45), 11 - j, .45, Math.min(dt, .033)), -.6, .6); j++; } }
+  // --- krídla, chvost (plášť a rúcho rieši latka.js po postavení kostí)
   A.oy = c[4]; if (P.wgL) { const f = s === 'leap' || s === 'channel' || s === 'dash' ? 1 : s === 'roar' || s === 'slam' ? .7 : 0; A.wg = lerp(A.wg || 0, f, 1 - Math.exp(-dt * 8)); const q = Math.sin(time * lerp(1.8, 9, A.wg)) * lerp(.1, .42, A.wg); P.wgL.rotation.set(0, -.12 - q - A.wg * .1, A.wg * .3 + q * .3); P.wgR.rotation.set(0, .12 + q + A.wg * .1, -A.wg * .3 - q * .3); }
   if (P.tl0) { const w = 3 + A.v * 1.2, am = .16 + Math.min(.2, A.v * .03); P.tl0.rotation.y = Math.sin(time * w + id) * am - c[4] * .5; P.tl1.rotation.y = Math.sin(time * w + id - 1) * am * 1.5 - c[4] * .5; P.tl0.rotation.x = -c[3] * .5; P.tl1.rotation.x = Math.sin(time * 1.3) * .08; }
   if (P.seg) { const f0 = s === 'die' ? .1 : 1; for (let i = 0; i < P.seg.length; i++) { const m = P.seg[i], f = i / 7, wv = Math.sin(time * 1.8 * f0 + A.ph * TAU - i * .85) * (.1 + .14 * mv) * f, wd = .4 * (1 - f * .75); m.position.set(wv * 1.6 + c[0] * (1 - f), (i === 0 ? .62 : i === 1 ? .36 : .18) + (i < 2 ? c[1] * .5 : 0), i < 2 ? .02 * i + c[2] * .5 : -i * .24 + .35); m.scale.set(wd, i < 2 ? .4 : .34, wd); m.rotation.set(i < 2 ? .15 + c[3] * .3 : Math.PI / 2, 0, i < 2 ? 0 : wv * 1.4); } }
+}
+// hodené telo: vo vzduchu končatiny vejú za trupom, na zemi ostanú rozhodené (trup naklápa render.js)
+function hodene(o, f, l, time, seed) {
+  const w = time * 17 + seed * 9, d = seed > .5 ? 1 : -1, mix = (i, v, k) => { o[i] += (v - o[i]) * k; }, v3 = (i, x, y, z, k) => { mix(i, x, k); mix(i + 1, y, k); mix(i + 2, z, k); };
+  if (f > 0) {
+    v3(CH.aR, -2.1 + Math.sin(w) * .7, 0, -1 - Math.sin(w * .7) * .3, f); v3(CH.aL, -1.6 + Math.sin(w + 2.2) * .8, 0, 1.1 + Math.cos(w * .8) * .3, f); mix(CH.eR, -.7, f); mix(CH.eL, -.5, f);
+    v3(CH.fR, -.24, .34 + Math.sin(w * .8) * .14, .34, f); v3(CH.fL, .22, .2 + Math.sin(w * .8 + 2.5) * .14, -.06, f); mix(1, 0, f); mix(3, .34 + Math.sin(w * .5) * .12, f); mix(5, .2 * d, f); mix(CH.h, -.55, f); mix(CH.h + 1, .3 * d, f);
+  }
+  const k = l * (1 - f);
+  if (k > 0) {
+    v3(CH.aR, -.1, 0, d > 0 ? -1.25 : -2.5, k); v3(CH.aL, -.05, 0, d > 0 ? 2.3 : 1.05, k); mix(CH.eR, -.45, k); mix(CH.eL, -.7, k); v3(CH.fR, -.3, 0, .08 * d, k); v3(CH.fL, .26, .1, .2, k);
+    mix(1, 0, k); mix(3, -.08, k); mix(4, .16 * d, k); mix(5, .1 * d, k); mix(CH.h, .1, k); mix(CH.h + 1, .7 * d, k); mix(CH.th, 0, k);
+  }
 }
 const sc0 = (r) => Math.max(.5, r.root.scale.x);
 function hand2(P, w, g2, al) { // ľavá ruka drží násadu

@@ -1,9 +1,10 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Skladač modelov: hladké tvary zo vzdialenostných polí, materiálové vrstvy =====
 import * as T from 'three';
-import { TX, FADE } from './terrain.js';
+import { TX, FADE } from './terrain.js'; import { GX, EFF } from './gx.js';
 const V = new T.Vector3(), V2 = new T.Vector3(), M4 = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), C = new T.Color(), N3 = new T.Matrix3();
-export const LM = { none: -1, skin: 0, scales: 1, metal: 2, cloth: 3, wood: 4, fur: 5, stone: 6, bone: 7 };
+export const LM = { none: -1, skin: 0, scales: 1, metal: 2, cloth: 3, wood: 4, fur: 5, stone: 6, bone: 7, fire: -2, crystal: -3, portal: -4, lava: -5 };
 const gc = {}, G = (k, t, f) => { if (gc[k]) return gc[k]; let g = f(); if (g.index) g = g.toNonIndexed(); g.userData.t = t; return gc[k] = g; };
 export const box = () => G('box', { k: 'b' }, () => new T.BoxGeometry(1, 1, 1));
 export const cyl = (t = 1, n = 8) => G('cyl' + t + n, { k: 'c', t }, () => new T.CylinderGeometry(.5 * t, .5, 1, n <= 4 ? n : Math.max(n, 14)));
@@ -45,11 +46,61 @@ export class PB {
   geo() { this.mesh(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('glow', new T.Float32BufferAttribute(this.g, 1)); g.setAttribute('ml', new T.Float32BufferAttribute(this.l, 1)); g.computeBoundingSphere(); return g; }
   get empty() { return !this.p.length && !Object.keys(this.gr).length; }
 }
+// ---- svetlo sveta: beží len v scéne s hmlou, preto ikony, HUD a náhľad postavy ostávajú nedotknuté ----
+// žiara: jadro prepáli bloom, okraj ostane sýty; oheň, kryštál a brána majú vlastnú kresbu podľa vrstvy (LM.fire, crystal, portal, lava)
+const ZIARA = `if(vG>.3){vec3 V=normalize(vViewPosition),c=totalEmissiveRadiance-eK; c/=max(.02,max(c.r,max(c.g,c.b))); float nv=clamp(dot(normalize(normal),V),0.,1.),g=min(vG,3.2),k; vec3 ov=vec3(dot(m0,V),dot(m1,V),dot(m2,V));
+ if(vL<-4.5){vec3 q=vO*(vG<1.?1.05:.3); float w=texture(wt,vec2(q.x+q.z*.6,q.y+q.z*.5)+vec2(0.,tt*.004)).b,a=texture(wt,vec2(q.z-q.x*.7,q.y-q.x*.4)*.8-vec2(tt*.006,0.)).a; k=smoothstep(.42,.72,a); if(vG<1.){w=smoothstep(.12,.6,w)*.8; k*=.55;} totalEmissiveRadiance=mix(c*c,c,k)*(w*1.9+k*k*1.5+.05)+vec3(1.,.8,.5)*w*k*.8; diffuseColor.rgb=vec3(.035,.026,.024)*(1.+a);}
+ else if(vL<-3.5){vec2 q=vO.xy*.34; float a=texture(wt,q+vec2(tt*.05,-tt*.09)).a,b=texture(wt,q*1.9+vec2(a*.5,-tt*.16)).b,w=texture(wt,q*.8-vec2(tt*.04,tt*.03)+a*.3).b; k=.12+a*a*.55+b*w*2.6+b*.35; totalEmissiveRadiance=c*k*1.25+vec3(1.)*pow(b*w,2.)*1.5;}
+ else if(vL<-2.5){vec3 q=vO-ov*.16; float w=texture(wt,vec2(q.x+q.z*.7,q.y*.55)*.42+.13*vG).b,a=texture(wt,vec2(q.z-q.x*.6,q.y*.6)*.23+.4).a; float e=pow(1.-nv,2.5); w*=w; k=.06+smoothstep(.35,.8,a)*.6+w*.7+e*.8+nv*nv*nv*.5; totalEmissiveRadiance=mix(c*c,c,min(1.,k+.2))*k*1.45+vec3(1.)*w*w*nv*.7; diffuseColor.rgb*=.35;}
+ else if(vL<-1.5){totalEmissiveRadiance=mix(c*c,mix(c,vec3(1.,.95,.85),.22*fH*fH),smoothstep(.1,.5,fH))*(1.05+fH*fH*2.1); diffuseColor.rgb*=0.;}
+ else{float n=texture(wt,vec2(vO.x+vO.z,vO.y)*.35+vec2(0.,-tt*.03)).a; float sl=smoothstep(3.3,3.9,vG); g=mix(g,2.,sl); k=mix(mix(.34,.95,sl),1.3,nv*nv)*(.7+n*.6); totalEmissiveRadiance=mix(totalEmissiveRadiance,(mix(c*c,c,min(1.,k))+vec3(1.,.96,.9)*pow(nv,5.)*.25)*g*k,smoothstep(.3,.8,vG)); diffuseColor.rgb*=1.-.75*smoothstep(.3,1.,vG);}}\n`;
+// okrajové svetlo a presvit; oS = tieň hodený niečím iným než vlastným telom (jedno čítanie mapy), th = koľko metrov hmoty je smerom k slnku
+const SVET = `#include <lights_fragment_begin>
+#if defined(SVET)&&NUM_DIR_LIGHTS>0
+ {vec3 L=directLight.direction,Sc=directionalLights[0].color,V=geometryViewDir,up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz; float nl=dot(normal,L),nv=saturate(dot(normal,V)),oS=1.,th=.12;
+#if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0
+ {vec3 q=vDirectionalShadowCoord[0].xyz; if(q.z<1.&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){th=max(q.z-unpackRGBAToDepth(texture2D(directionalShadowMap[0],q.xy))+VLAST,0.)*109.; oS=smoothstep(2.8,1.3,th);}}
+#endif
+ vec3 al=diffuseColor.rgb; float fr=pow(1.-nv,3.2)*(1.-min(vG,1.));
+#if RIMP
+ {float m=max(reflectedLight.directDiffuse.r,max(reflectedLight.directDiffuse.g,reflectedLight.directDiffuse.b)); if(m>.9)reflectedLight.directDiffuse*=(.9+(m-.9)/(1.+(m-.9)*1.6))/m; reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(4.));}
+#else
+ irradiance=irradiance*1.55+Sc*.05;
+#endif
+#ifdef LIST
+ if(mL<-.5){float t=exp(-th*.9); reflectedLight.directDiffuse+=Sc*al*RECIPROCAL_PI*(vec3(1.15,1.2,.42)*saturate(-nl*.8+.25)*t*.9+(saturate((nl+.4)/1.4)-saturate(nl))*oS*.5);}
+#else
+ float cl=smoothstep(2.4,2.6,vL)*step(vL,3.6);
+#ifdef REAL
+ cl=max(cl,step(18.4,vL)*step(vL,19.6)*.6);
+#endif
+ if(sk>.01){vec3 k=vec3(.5,.2,.11),w=saturate((vec3(nl)+k)/(1.+k))-saturate(nl); vec3 sc=mix(al,vec3(dot(al,vec3(.4,.5,.1))),.25)*vec3(1.05,.6,.46); reflectedLight.directDiffuse+=Sc*oS*w*sc*sk*.29;
+#ifdef DOUBLE_SIDED
+ reflectedLight.directDiffuse+=Sc*al*vec3(1.2,.32,.16)*exp(-th*16.)*saturate(.3-nl)*sk*.085;
+#endif
+ }
+ if(cl>.01){float t=saturate(-nl)*exp(-th*3.)*.34; reflectedLight.directDiffuse+=Sc*al*vec3(1.15,.95,.75)*t*cl*oS*RECIPROCAL_PI*2.;}
+#endif
+ vec3 rt=.3+.7*al; reflectedLight.directSpecular+=Sc*oS*rt*fr*smoothstep(-.4,.45,nl)*RIM;
+#if NUM_HEMI_LIGHTS>0
+ reflectedLight.directSpecular+=hemisphereLights[0].skyColor*rt*fr*saturate(dot(normal,up)*.6+.4)*RIM*1.7;
+#endif
+ }
+#endif`;
+// postavy prijímajú tieň lacným filtrom: na pohyblivom tele rozdiel nevidno a dav by stál 2-3 ms
+// voda: sieť svetla pod hladinou, slabé odlesky tesne nad ňou a mokrý pás na predmetoch
+const KAUST = `#ifdef SVET
+ if(vL<-4.5||(vL<-1.5&&vL>-2.5)){reflectedLight.directSpecular*=0.; reflectedLight.indirectSpecular*=0.;}
+#endif
+#if defined(SVET)&&NUM_DIR_LIGHTS>0
+ if(uWl>-900.){float sb=uWl-vW.y; if(sb>-1.3){vec3 S=uSun; vec2 u=sb>0.?vW.xz+S.xz/max(S.y,.3)*sb*.4:(vW.xz+vec2(vW.y*.9,-vW.y*.7))*.8; u+=sin(u.yx*1.1+tt*vec2(.7,.6))*.12; vec3 c=vec3(kca(u,0.),kca(u,.0022),kca(u,.0044)); c=c*c*2.6+c*.3; reflectedLight.directDiffuse+=c*(sb>0.?smoothstep(0.,.35,sb)*exp(-sb*.42)*1.6:exp(sb*2.6)*.3)*directLight.color*(diffuseColor.rgb*.65+.03)*(.35+.65*saturate(dot(normal,directLight.direction)+.35));}}
+#endif`;
 export const uP = { value: new T.Vector3() }, uCam = { value: new T.Vector3() };
+const HQ = { get value() { return EFF.soft; } }; // jemný druhý reliéf kameňa len na vysokej kvalite
 export function entMat(rim = 0, rimP = 0, fade = false, o = {}) {
-  const tx = o.tx || TX, m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0, side: o.side || T.FrontSide }); m.userData.u = { uFlash: { value: 0 }, uFC: { value: new T.Color(1, 1, 1) }, uRim: { value: new T.Color(rim) }, uRP: { value: rimP }, uDis: { value: 0 }, uGl: { value: 1 } };
+  const tx = o.tx || TX, m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0, side: o.side || T.FrontSide }); if (m.side === T.FrontSide) m.shadowSide = T.FrontSide; m.userData.u = { uFlash: { value: 0 }, uFC: { value: new T.Color(1, 1, 1) }, uRim: { value: new T.Color(rim) }, uRP: { value: rimP }, uDis: { value: 0 }, uGl: { value: 1 } };
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, m.userData.u, { uP, uCam, da: tx.da, dn: tx.dn, tt: TX.time }); const RL = m.userData.real; s.vertexShader = (RL ? '#define REAL\nvarying vec2 vU;\n' : '') + 'attribute float glow,ml; varying float vG; flat varying float vL; varying vec3 vW,vO,vON; flat varying vec3 m0,m1,m2; uniform float tt;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    Object.assign(s.uniforms, m.userData.u, { uP, uCam, da: tx.da, dn: tx.dn, tt: TX.time, wt: TX.wt, uWl: GX.wl, uSun: GX.sunD, uHq: HQ }); const RL = m.userData.real; s.vertexShader = (RL ? '#define REAL\nvarying vec2 vU;\n' : '') + 'attribute float glow,ml; varying float vG; flat varying float vL; varying vec3 vW,vO,vON; flat varying vec3 m0,m1,m2; uniform float tt;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
  vG=glow; vL=ml; vO=position; vON=normal;
 #ifdef REAL
  vU=uv;
@@ -62,21 +113,48 @@ export function entMat(rim = 0, rimP = 0, fade = false, o = {}) {
 #else
  mat3 mw=mat3(modelViewMatrix);
 #endif
- m0=normalize(mw[0]); m1=normalize(mw[1]); m2=normalize(mw[2]);`).replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;');
-    s.fragmentShader = (RL ? '#define REAL\nvarying vec2 vU; uniform sampler2D uCM,uNM; uniform vec3 uTC,uTM; uniform float uTA; vec4 rN=vec4(.5,.5,.2,1.);\n' : '') + `precision highp sampler2DArray; uniform sampler2DArray da,dn; uniform float uFlash,uRP,uDis,uGl; uniform vec3 uFC,uRim,uP,uCam; varying float vG; flat varying float vL; varying vec3 vW,vO,vON; flat varying vec3 m0,m1,m2; float h3(vec3 p){return fract(sin(dot(floor(p*14.),vec3(12.9,78.2,37.7)))*43758.5);}
-vec4 dN=vec4(0.,0.,.7,1.); vec3 dB=vec3(0.);\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ m0=normalize(mw[0]); m1=normalize(mw[1]); m2=normalize(mw[2]);`).replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;').replace('#include <shadowmap_vertex>', '#include <shadowmap_vertex>\n#if defined(USE_SKINNING)&&defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0\n vDirectionalShadowCoord[0].z-=.0032;\n#endif');
+    const DEF = `#if defined(USE_FOG)&&(${fade ? 1 : 0}||!defined(USE_INSTANCING))\n#define SVET\n#endif\n#define RIMP ${fade ? 1 : 0}\n${fade ? '' : '#define POSTAVA\n'}uniform float uHq;\n#define RIM ${fade ? '.09' : '.2'}\n#define VLAST ${fade ? '0.' : '.0032'}\n${o.wind ? '#define LIST\n' : ''}uniform sampler2D wt; uniform float tt,uWl; uniform vec3 uSun; float kca(vec2 u,float o){return min(texture(wt,u*.19+vec2(tt*.021,-tt*.015)+o).b,texture(wt,u.yx*.153-vec2(tt*.017,tt*.022)-o*.8).b);}\n`; s.fragmentShader = DEF + (RL ? '#define REAL\nvarying vec2 vU; uniform sampler2D uCM,uNM; uniform vec3 uTC,uTM; uniform float uTA,uEK,uMt; vec4 rN=vec4(.5,.5,.2,1.);\n' : '') + `precision highp sampler2DArray; uniform sampler2DArray da,dn; uniform float uFlash,uRP,uDis,uGl; uniform vec3 uFC,uRim,uP,uCam; varying float vG; flat varying float vL; varying vec3 vW,vO,vON; flat varying vec3 m0,m1,m2; float h3(vec3 p){return fract(sin(dot(floor(p*14.),vec3(12.9,78.2,37.7)))*43758.5);}
+vec4 dN=vec4(0.,0.,.7,1.); vec3 dB=vec3(0.); float sk=0.,fH=0.,wT=0.;\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
  float dv=0.; if(uDis>0.){dv=h3(vO)*.35+h3(vO*.31)*.65; if(dv<uDis*1.02)discard;} ${fade ? FADE : ''}
- float mL=floor(vL+.5);
-#ifdef REAL
- bool rl=mL>8.5; float dK=1.; if(rl){vec4 tc=texture2D(uCM,vU); if(tc.a<.5)discard; rN=texture2D(uNM,vU); if(mL>18.5){mL-=10.; tc.rgb=mix(tc.rgb,uTC*dot(tc.rgb,vec3(.35,.5,.15))*2.6,uTA);} diffuseColor.rgb*=tc.rgb; mL-=10.; dK=.45;} diffuseColor.rgb*=uTM; vec3 d0=diffuseColor.rgb;
+ float mL=floor(vL+.5); vec3 eK=vec3(0.);
+#ifdef SVET
+ sk=mL>-.5&&mL<.5?1.:0.;
+ if(vL<-1.5&&vL>-2.5){float h=clamp(1.-(vG-.35)/2.65,0.,1.); vec2 q=vec2(vO.x+vO.z,vO.y-vO.x*.2)*.33; float n=texture(wt,q+vec2(0.,-tt*.42)).a*.65+texture(wt,q*2.3+vec2(.3,-tt*.8)).a*.35; float e=1.-abs(dot(normalize(vNormal),normalize(vViewPosition))); fH=clamp(1.14-h+(n-.52)*3.*(.35+h)-e*e*(.75-.35*h),0.,1.); if(fH<.12)discard;}
 #endif
- if(mL>-.5){float sc=mL<.5?1.3:mL<1.5?1.5:mL<2.5?1.1:mL<3.5?1.:mL<4.5?.6:mL<5.5?1.5:mL<6.5?.36:1.4; vec3 aw=abs(vON); aw=pow(aw,vec3(4.)); aw/=aw.x+aw.y+aw.z+1e-5; vec3 q=vO*sc; vec4 c1=texture(da,vec3(q.zy,mL)),c2=texture(da,vec3(q.xy,mL)),c3=texture(da,vec3(q.xz,mL)); vec4 n1=texture(dn,vec3(q.zy,mL)),n2=texture(dn,vec3(q.xy,mL)),n3=texture(dn,vec3(q.xz,mL)); vec4 dC=c1*aw.x+c2*aw.z+c3*aw.y; dN=n1*aw.x+n2*aw.z+n3*aw.y; n1.xy=n1.xy*2.-1.; n2.xy=n2.xy*2.-1.; n3.xy=n3.xy*2.-1.; dB=vec3(0.,n1.y,n1.x)*aw.x+vec3(n2.x,n2.y,0.)*aw.z+vec3(n3.x,0.,n3.y)*aw.y; diffuseColor.rgb*=dC.rgb*2.05; diffuseColor.rgb*=mix(1.,dN.w,.5);
+#ifdef REAL
+ bool rl=mL>8.5; float dK=1.; if(rl){vec4 tc=texture2D(uCM,vU); if(tc.a<.5)discard; rN=texture2D(uNM,vU); if(mL>18.5){mL-=10.; tc.rgb=mix(tc.rgb,uTC*dot(tc.rgb,vec3(.35,.5,.15))*2.6,uTA);}
+#ifdef SVET
+ if(fract(vL+.01)>.2){float s=(tc.r-min(tc.g,tc.b))/max(tc.r,.01); sk=max(smoothstep(.1,.5,s)*smoothstep(.97,.9,s)*step(tc.g*.9,tc.r),step(tc.r*1.15,tc.g))*smoothstep(.015,.06,max(tc.r,tc.g))*(1.-smoothstep(.48,.54,rN.b));}
+ if(uEK>0.){float m=max(tc.r,max(tc.g,tc.b)); eK=tc.rgb*smoothstep(.45,.75,1.-min(tc.r,min(tc.g,tc.b))/max(m,.01))*smoothstep(.22,.6,m)*uEK;}
+#endif
+ diffuseColor.rgb*=tc.rgb; mL-=10.; dK=.45; if(uMt>.9&&mL<0.){mL=6.; dK=.95;}} diffuseColor.rgb*=uTM; eK*=uTM/max(uTM.r,max(uTM.g,uTM.b)); vec3 d0=diffuseColor.rgb;
+#endif
+ if(mL>-.5){float sc=mL<.5?1.3:mL<1.5?1.5:mL<2.5?1.1:mL<3.5?1.:mL<4.5?.6:mL<5.5?1.5:mL<6.5?.36:1.4;
+#ifdef REAL
+ if(rl&&uMt>.9)sc=.62;
+#endif
+ vec3 aw=abs(vON); aw=pow(aw,vec3(4.)); aw/=aw.x+aw.y+aw.z+1e-5; vec3 q=vO*sc; vec4 c1=texture(da,vec3(q.zy,mL)),c2=texture(da,vec3(q.xy,mL)),c3=texture(da,vec3(q.xz,mL)); vec4 n1=texture(dn,vec3(q.zy,mL)),n2=texture(dn,vec3(q.xy,mL)),n3=texture(dn,vec3(q.xz,mL)); vec4 dC=c1*aw.x+c2*aw.z+c3*aw.y; dN=n1*aw.x+n2*aw.z+n3*aw.y; n1.xy=n1.xy*2.-1.; n2.xy=n2.xy*2.-1.; n3.xy=n3.xy*2.-1.; dB=vec3(0.,n1.y,n1.x)*aw.x+vec3(n2.x,n2.y,0.)*aw.z+vec3(n3.x,0.,n3.y)*aw.y; diffuseColor.rgb*=dC.rgb*2.05; diffuseColor.rgb*=mix(1.,dN.w,.5);
+#ifdef SVET
+ dB*=mL<.5?.8:mL<2.5?1.1:mL<3.5?1.25:mL<6.5?1.45:1.2;
+#if defined(USE_SHADOWMAP)&&RIMP
+ if(uHq>.5&&mL>3.5&&mL<6.5&&mL!=5.){vec3 r=vO*sc*.27+.31; vec4 a1=texture(dn,vec3(r.zy,mL)),a2=texture(dn,vec3(r.xy,mL)),a3=texture(dn,vec3(r.xz,mL)); a1.xy=a1.xy*2.-1.; a2.xy=a2.xy*2.-1.; a3.xy=a3.xy*2.-1.; dB+=(vec3(0.,a1.y,a1.x)*aw.x+vec3(a2.x,a2.y,0.)*aw.z+vec3(a3.x,0.,a3.y)*aw.y)*.7; diffuseColor.rgb*=mix(.72,1.08,a1.w*aw.x+a2.w*aw.z+a3.w*aw.y);}
+#endif
+#endif
 #ifdef REAL
  diffuseColor.rgb=mix(d0,diffuseColor.rgb,dK); dB*=dK;
+#ifdef SVET
+ if(rl&&uMt>.9){vec3 r=vO*1.7+.2; vec4 a1=texture(dn,vec3(r.zy,6.)),a2=texture(dn,vec3(r.xy,6.)),a3=texture(dn,vec3(r.xz,6.)); a1.xy=a1.xy*2.-1.; a2.xy=a2.xy*2.-1.; a3.xy=a3.xy*2.-1.; dB=dB*1.5+(vec3(0.,a1.y,a1.x)*aw.x+vec3(a2.x,a2.y,0.)*aw.z+vec3(a3.x,0.,a3.y)*aw.y)*1.3; float gw=a1.w*aw.x+a2.w*aw.z+a3.w*aw.y; dN.w*=mix(.75,1.,gw); diffuseColor.rgb*=mix(.6,1.12,gw);}
+ if(rl&&uMt>.9&&uEK>0.){diffuseColor.rgb*=.5; float w=smoothstep(.37,.25,dot(dC.rgb,vec3(.333)))*(.55+.45*sin(tt*1.7+vO.x*2.+vO.z*3.)); eK+=mix(vec3(1.,.13,.015),vec3(1.,.5,.12),w)*w*uEK*2.2;}
 #endif
-}`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mL<-.5?.6:mL>1.5&&mL<2.5?clamp(dN.z*.62-.12,.16,.8):mL<.5?.62:clamp(dN.z+.08,.4,1.);\n#ifdef REAL\n float rM=rl?smoothstep(.48,.54,rN.b):0.; if(rl)roughnessFactor=clamp(rM>.5?1.-(rN.b-.568)/.43:1.-rN.b/.43,.2,1.);\n#endif').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mL>1.5&&mL<2.5?.88:0.;\n#ifdef REAL\n if(rl)metalnessFactor=rM*.92;\n#endif')
-      .replace('#include <normal_fragment_maps>', '\n#ifdef REAL\n {vec3 nb=normalize(vNormal)*(vL>8.5?faceDirection:1.); if(rl){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition); vec2 a=dFdx(vU),b=dFdy(vU); vec3 q1=cross(py,nb),q0=cross(nb,px),tg=q1*a.x+q0*b.x,bt=q1*a.y+q0*b.y; float dt=max(dot(tg,tg),dot(bt,bt)),k=dt==0.?0.:inversesqrt(dt); vec2 mn=(rN.xy*2.-1.)*1.25; nb=normalize(tg*(mn.x*k)-bt*(mn.y*k)+nb*sqrt(max(.05,1.-dot(rN.xy*2.-1.,rN.xy*2.-1.))));} normal=normalize(nb+(m0*dB.x+m1*dB.y+m2*dB.z)*1.1);} if(!(dot(normal,normal)>.5))normal=normalize(vViewPosition);\n#else\n{vec3 on=normalize(vON+dB*1.1); normal=normalize(m0*on.x+m1*on.y+m2*on.z)*(vL<-.5?1.:faceDirection);}\n#endif').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if(!(gl_FragColor.r+gl_FragColor.g+gl_FragColor.b<1e5))gl_FragColor=vec4(0.,0.,0.,1.);').replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=dN.w; reflectedLight.indirectSpecular*=dN.w;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n \n#ifdef REAL\n totalEmissiveRadiance+=(rl?diffuseColor.rgb:vColor)*vG*uGl;\n#else\n totalEmissiveRadiance+=vColor*vG*uGl;\n#endif\n {float f=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),3.); totalEmissiveRadiance+=uRim*f*uRP*.6;} totalEmissiveRadiance+=uFC*uFlash; if(uDis>0.){float q=1.-smoothstep(uDis,uDis+.14,dv); totalEmissiveRadiance+=(uRim*2.4+vec3(.9,.36,.08))*q*q*1.6;}');
+#endif
+}
+#if defined(SVET)&&RIMP
+ if(uWl>-900.&&vG<.3){wT=1.-smoothstep(uWl+.02,uWl+.24+dN.z*.2,vW.y); diffuseColor.rgb*=mix(vec3(1.),vec3(.62,.6,.58),wT);}
+#endif
+`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mL<-.5?.6:mL>1.5&&mL<2.5?clamp(dN.z*.62-.12,.16,.8):mL<.5?.62:clamp(dN.z+.08,.4,1.);\n#ifdef REAL\n float rM=rl?smoothstep(.48,.54,rN.b):0.; if(rl)roughnessFactor=clamp(rM>.5?1.-(rN.b-.568)/.43:1.-rN.b/.43,.2,1.); if(rl){roughnessFactor=mix(roughnessFactor,.94,uMt); if(uMt>.9)rM=0.;}\n#endif\n#ifdef SVET\n if(mL>1.5&&mL<2.5)roughnessFactor=max(.14,roughnessFactor*.82); if(sk>0.)roughnessFactor=mix(roughnessFactor,clamp(roughnessFactor*.9+.02,.42,.7),sk); roughnessFactor=mix(roughnessFactor,.2,wT*.8);\n#endif').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mL>1.5&&mL<2.5?.88:0.;\n#ifdef REAL\n if(rl)metalnessFactor=rM*.92;\n#endif')
+      .replace('#include <normal_fragment_maps>', '\n#ifdef REAL\n {vec3 nb=normalize(vNormal)*(vL>8.5?faceDirection:1.); if(rl){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition); vec2 a=dFdx(vU),b=dFdy(vU); vec3 q1=cross(py,nb),q0=cross(nb,px),tg=q1*a.x+q0*b.x,bt=q1*a.y+q0*b.y; float dt=max(dot(tg,tg),dot(bt,bt)),k=dt==0.?0.:inversesqrt(dt); vec2 mn=(rN.xy*2.-1.)*1.25; nb=normalize(tg*(mn.x*k)-bt*(mn.y*k)+nb*sqrt(max(.05,1.-dot(rN.xy*2.-1.,rN.xy*2.-1.))));} normal=normalize(nb+(m0*dB.x+m1*dB.y+m2*dB.z)*1.1);} if(!(dot(normal,normal)>.5))normal=normalize(vViewPosition);\n#else\n{vec3 on=normalize(vON+dB*1.1); normal=normalize(m0*on.x+m1*on.y+m2*on.z)*(vL<-.5?1.:faceDirection);}\n#endif').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if(!(gl_FragColor.r+gl_FragColor.g+gl_FragColor.b<1e5))gl_FragColor=vec4(0.,0.,0.,1.);').replace('#include <lights_fragment_begin>', SVET).replace('#include <shadowmap_pars_fragment>', (x) => fade ? x : T.ShaderChunk.shadowmap_pars_fragment.split('shadowRadius > 1.5').join('false')).replace('#include <aomap_fragment>', KAUST + '\nreflectedLight.indirectDiffuse*=dN.w; reflectedLight.indirectSpecular*=dN.w;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=eK;\n#ifdef REAL\n totalEmissiveRadiance+=(rl?diffuseColor.rgb:vColor)*vG*uGl;\n#else\n totalEmissiveRadiance+=vColor*vG*uGl;\n#endif\n#ifdef SVET\n' + ZIARA + '#endif\n {float f=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),3.); totalEmissiveRadiance+=uRim*f*uRP*.6;} totalEmissiveRadiance+=uFC*uFlash; if(uDis>0.){float q=1.-smoothstep(uDis,uDis+.14,dv); totalEmissiveRadiance+=(uRim*2.4+vec3(.9,.36,.08))*q*q*1.6;}');
   }; m.customProgramCacheKey = () => 'ent' + fade + (o.wind ? 'w' : '') + (m.userData.real ? 'R' : ''); return m;
 }

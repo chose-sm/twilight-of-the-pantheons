@@ -1,4 +1,5 @@
 // created by Samuel 24.12.2026
+// edited by Samuel 25.12.2026
 // ===== Unikátne útoky bohov. Každý boh má vlastné štyri (Saturn päť) a od druhej fázy ožíva aj jeho aréna. =====
 import { R, TAU, hyp, angTo, d2, clamp } from './util.js';
 const S = Math.sin, C = Math.cos;
@@ -17,7 +18,7 @@ export function help(g, b, km = 1) {
     // pás naprieč celou arénou, posunutý o „o“ od stredu
     band: (a, o, w, d, m, e) => h.line(c.x + C(a) * o - S(a) * (h.D + 2), c.z - S(a) * o - C(a) * (h.D + 2), a, h.D * 2 + 4, w, d, m, e), half: (a, sd, d, m) => h.band(a, sd * (h.D + 2) / 2, h.D + 2, d, m),
     go: (x, z) => { const q = h.keep(x, z); g.ev('blink', { x: b.x, z: b.z, x2: q.x, z2: q.z, big: 1 }); b.x = q.x; b.z = q.z; b.y = g.L.hAt(q.x, q.z); b.rot = angTo(b, g.p); g.snd('portal'); },
-    *dash(a, len, w = .6) { b.rot = a; h.an('roar', w); b.rot = a; g.addArea({ shape: 'line', x: b.x, z: b.z, ang: a, len, w: b.r * 2 + 1.2, delay: w, tele: 1, dmg: 0, type: ty, team: 1 }); yield w; b.anim = { s: 'run', t: 0, T: 1 }; b.dash = { a, sp: 32, t: len / 32 }; g.snd('roll'); yield len / 32 + .12; },
+    *dash(a, len, w = .6) { b.rot = a; h.an('roar', w); b.rot = a; g.addArea({ shape: 'line', x: b.x, z: b.z, ang: a, len, w: b.r * 2 + 2.2, delay: w, tele: 1, dmg: 0, type: ty, team: 1 }); yield w; b.anim = { s: 'run', t: 0, T: 1 }; b.dash = { a, sp: 32, t: len / 32 }; g.snd('roll'); yield len / 32 + .12; },
     // stena striel s medzerou
     wall: (a, sp, gap, n = 15, m = .7) => { const w = h.D * 2 / n, i0 = Math.floor(R() * (n - gap)); for (let k = 0; k < n; k++) if (k < i0 || k >= i0 + gap) { const o = (k - (n - 1) / 2) * w; h.shot(c.x + C(a) * o - S(a) * h.D * .95, c.z - S(a) * o - C(a) * h.D * .95, a, sp, m, { life: h.D * 2 / sp, ghost: 1 }); } g.snd('c' + ty); },
   }; return h;

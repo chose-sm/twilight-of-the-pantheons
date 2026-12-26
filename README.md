@@ -23,10 +23,14 @@ An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zon
 <td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="The Fallen Acropolis"><br><sub>The Fallen Acropolis</sub></td>
 <td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Rain of fire arrows in the Forest of Crossroads"><br><sub>Rain of fire arrows in the Forest of Crossroads</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Ice blades rise under the flying ice arrow"><br><sub>Ice blades rise under the flying ice arrow</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="An explosion throws enemies away"><br><sub>An explosion throws enemies away</sub></td>
+</tr>
 </table>
 
 Game by Samuel, 24 December 2026  
-edited by Samuel 24.12.2026
+edited by Samuel 25.12.2026
 
 **How to start:** double-click `Hraj.bat` or `index.html` (Chrome, Edge or Firefox). No internet needed. The game starts in English. You can switch to Slovak or German in the main menu or in the settings.
 
@@ -43,7 +47,7 @@ edited by Samuel 24.12.2026
 | X | pick up nearby loot |
 | T | town portal |
 | I, C, K, P, M | inventory, character, skills, constellations, map |
-| Tab / Alt | large map / names of all loot |
+| Tab / Alt | large map (zoom with the wheel) / names of all loot |
 | F5 / F9 | quick save / load game |
 | Esc | pause, save, load and settings |
 
@@ -58,6 +62,7 @@ edited by Samuel 24.12.2026
 
 - Skills go up to level 20 (2 more in every New Game+). They improve at levels 5, 10 and 15 and reach their ultimate form at 20.
 - Each of the 28 skills has its own tree: 3 forms with two upgrades each, 3 elements, 3 passives and a very powerful capstone at the end. You unlock them with mastery points: one per level, more for defeated gods and for New Game+. One form and one element are active at a time, and switching between unlocked ones is free.
+- You can take points back one at a time: skill levels with the Remove button, points in a skill's tree and stars with a right click. Each removal costs half of your hero's level in gold.
 - The constellations (P) hold 151 stars. Drag the map with the mouse and zoom with the wheel. The stars at the edge can be upgraded repeatedly.
 - A property with a star ★ is a GA (greater affix): it is half again as strong as a normal one.
 - Hover over an item to see the one you are wearing next to it, with its properties and what would change after swapping.
@@ -81,6 +86,8 @@ Once you finish the campaign, a **New Game+** button appears on the left below y
 
 ## Graphics
 
+The world uses normal maps, ambient occlusion, soft shadows, light passing through skin and leaves, rim light, reflections on water and polished floors, water caustics, light ground fog, bloom and ACES tone mapping. Capes move as real cloth, and explosions throw enemies away from their centre. Medium quality leaves out the most demanding of these, low quality turns off shadows and bloom as well.
+
 If the game stutters, lower the quality in Esc → Settings and controls. When the frame rate is low, the game first lowers the picture resolution on its own and only then the quality. Changing the quality by hand brings back the full resolution.
 
 ## For developers
@@ -89,13 +96,13 @@ Run `npm install`. The source is in `src/`, build it with `node build.mjs`. A bo
 
 The texts in the code are in Slovak and are translated by `src/jazyk.js` using the dictionary `src/slova.js` (line = Slovak|English|German). God attacks are in `src/boss2.js`, item effects in `src/efekty.js` and `src/poklady.js`. Skill trees: data in `src/strom.js`, rules in `src/mechaniky.js`, windows in `src/ui_strom.js`. The outer constellations are in `src/hviezdy.js`, skill pictures in `src/ikony.js` and `src/ikony_data.js`. Item miniatures are modelled and photographed by `src/predmety.js`. New Game+ difficulty is set by `NGX` in `src/sim.js`.
 
-Character animations are in `src/anim.js`, effects in `src/fx.js` and `src/viewfx.js`. The original version of the game is in the history under the tag `v1.0`.
+Character animations are in `src/anim.js`, effects in `src/fx.js`, `src/viewfx.js` and `src/ucinky3d.js`, cloth in `src/latka.js`, thrown enemies in `src/let.js`, sounds in `src/zvuky.js`, the map in `src/mapa.js`, the surroundings in `src/okolie.js`, `src/okolie_rim.js` and `src/vnutro.js`. The original version of the game is in the history under the tag `v1.0`.
 
 Weapons, armour, columns and buildings were modelled with Sculta (npm package `sculta-3d`, GPL-3.0 licence). The game does not need it to run. The model recipes are in `tools/sculta/`, to generate them again: `node tools/sculta/modely.mjs <path to sculta.mjs>` and then `node build.mjs`.
 
 ## 3D character models
 
-The bodies of the characters, gods and monsters were made from freely licensed Sketchfab models (simplified, recoloured, reassembled). The same list is in the game: Settings → Model and icon credits.
+The bodies of the characters, gods and monsters, the gates and the ice, rock and bone pieces in the effects were made from freely licensed Sketchfab models (simplified, recoloured, reassembled). The same list is in the game: Settings → Model and icon credits.
 
 - [Weekly 37 Harpy cleanup](https://sketchfab.com/3d-models/756739260dc04c4b89bc38f31683eb27), CaffeinePainter, CC BY 4.0
 - [Colossal-marble-bust-of-zeus](https://sketchfab.com/3d-models/9866170380b64c12936050e87c66dd30), Dragon22245, CC BY 4.0
@@ -138,6 +145,12 @@ The bodies of the characters, gods and monsters were made from freely licensed S
 - [Beetle  Stylized](https://sketchfab.com/3d-models/24b35ef164dd4db3ad3c0f228b4af6b3), Daniel Roman, CC BY 4.0
 - [Crab](https://sketchfab.com/3d-models/30d04d3330954635b834decc10ac0903), kakyoinl, CC BY 4.0
 - [Lava Elemental](https://sketchfab.com/3d-models/193bccb25d544a0a92dcbbaf21d7d75a), ikreinin, CC BY 4.0
+- [Magic Portal](https://sketchfab.com/3d-models/dc447f04768a4bfe8932d976bd2b1677), Nick Broad, CC BY 4.0
+- [Lowpoly Rocks - Free Download](https://sketchfab.com/3d-models/c5da5675001f4bec9ecfbc8343453417), Loïc Norgeot, CC BY 4.0
+- [Stalagmites, Collums and Stalacites](https://sketchfab.com/3d-models/3e06d8e13be64faf85d6ba6a1049b769), RBG_illustrations, CC BY 4.0
+- [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
+- [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
+- [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
 
 The finished models are in `modely/real`. They are packed into the game with `node tools/real/zbal.mjs` and then `node build.mjs`. `src/vzhlad.js` decides which character uses which body.
 
@@ -147,4 +160,4 @@ The finished models are in `modely/real`. They are packed into the game with `no
 
 ## Music
 
-The tracks were composed and computed for this game, without any third-party recordings. The scores are in `tools/hudba/skladby.py`, the instruments in `tools/hudba/nastroje.py`. After a change run `bash tools/hudba/sprav.sh` (needs Python with numpy and ffmpeg) and then `node build.mjs`. The player is `src/hudba.js`, samples are in `hudba/ukazky.html`.
+The tracks were composed and computed for this game, without any third-party recordings. The scores are in `tools/hudba/piesne/` (one file per song), the instruments in `tools/hudba/kniznica.py`. To render a song: `python -X utf8 tools/hudba/sprav.py <song>` (needs Python with numpy and ffmpeg), to pack them into the game: `--zbal` and then `node build.mjs`. Which song plays where is set in `src/hudba_zoznam.js`, the player is `src/hudba.js`. There are 37 tracks: 6 for the menu and towns, 12 for the zones and 18 for the gods, plus a victory theme. Older versions of Safari (before about 18.4) may play the game without music.
