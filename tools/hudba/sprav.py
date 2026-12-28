@@ -2,7 +2,7 @@
 """Výroba hudby: python -X utf8 sprav.py <id ...|vsetky> [--zbal] [--ukazky] [-j 6]
   <id>      vykreslí skladby z piesne/<id>.py, zmeria ich a zapíše wav + png + json do VON (premenná prostredia, predvolene tools/hudba/von/)
   --zbal    všetky skladby z piesne/ zakóduje do Ogg Opus a zapíše src/hudba_data.js (chýbajúce alebo zastarané najprv vykreslí);
-            premenná KBPS=52k,36k zmenší dáta, HUDBA_ZASOBA=<priečinok> zrýchli opakovanú výrobu
+            premenná KBPS=56k,40k zväčší kvalitu aj dáta (predvolene 40k,28k), HUDBA_ZASOBA=<priečinok> zrýchli opakovanú výrobu
   --ukazky  mp3 na počúvanie + hudba/ukazky.html (iný priečinok: premenná UKAZKY)"""
 import os,sys; os.environ.setdefault('OPENBLAS_NUM_THREADS','1'); os.environ.setdefault('OMP_NUM_THREADS','1')
 import json,time,wave,zlib,struct,base64,hashlib,subprocess,importlib.util,html,argparse,traceback
@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor,as_completed
 TU=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,TU); sys.dont_write_bytecode=True
 import numpy as np; import kniznica as K; from kniznica import SR,F,lufs,lra,spicka,filt,S
 KOREN=os.path.dirname(os.path.dirname(TU)); VON=os.path.abspath(os.environ.get('VON') or os.path.join(TU,'von')); PIESNE=os.path.join(TU,'piesne')
-KBPS=(os.environ.get('KBPS') or '56k,40k').split(',')  # dátový tok základu a bojovej vrstvy
+KBPS=(os.environ.get('KBPS') or '40k,28k').split(',')  # dátový tok základu a bojovej vrstvy
 DLZKA={'lobby':(78,97),'zona':(68,80),'boss':(63,77),'koniec':(8,20)}
 PASMA=((20,60),(60,120),(120,250),(250,500),(500,1000),(1000,2000),(2000,4000),(4000,8000),(8000,16000)); NAZVY='<60 60 120 250 500 1k 2k 4k 8k+'.split()
 db=lambda p:10*np.log10(np.maximum(p,1e-12))

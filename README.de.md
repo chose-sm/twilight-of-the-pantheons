@@ -2,9 +2,11 @@
 
 🌐 [ENG](README.md) · [SK](README.sk.md) · **DE**
 
-<p align="center"><img src="obrazky/0-obalka.jpg" alt="Dämmerung der Pantheons" width="630"></p>
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Dämmerung der Pantheons" width="860"></p>
 
-**▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+
+Vorherige Version 3.0: [auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons) · [Quelldateien und Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases/tag/v3.0)
 
 Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 28 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 151 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
 
@@ -12,20 +14,24 @@ Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, der letzte Boss"><br><sub>Saturn, der letzte Boss</sub></td>
-<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Vergleich mit einem Immortal-Schwert"><br><sub>Vergleich mit einem Immortal-Schwert</sub></td>
+<td width="50%" align="center"><img src="obrazky/1-mapa-sveta.jpg" alt="Neue gemalte Weltkarte"><br><sub>Neue gemalte Weltkarte</sub></td>
+<td width="50%" align="center"><img src="obrazky/2-meteority.jpg" alt="Meteore und Blitze im Tal der Könige"><br><sub>Meteore und Blitze im Tal der Könige</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Fähigkeitenbaum"><br><sub>Fähigkeitenbaum</sub></td>
-<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Sternbilder"><br><sub>Sternbilder</sub></td>
+<td width="50%" align="center"><img src="obrazky/3-lovkyna.jpg" alt="Die Jägerin an den Ufern des Nils"><br><sub>Die Jägerin an den Ufern des Nils</sub></td>
+<td width="50%" align="center"><img src="obrazky/4-Sobek.jpg" alt="Kampf gegen Sobek"><br><sub>Kampf gegen Sobek</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Die gefallene Akropolis"><br><sub>Die gefallene Akropolis</sub></td>
-<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Feuerpfeilregen im Wald der Kreuzwege"><br><sub>Feuerpfeilregen im Wald der Kreuzwege</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Oaza-Heliopolis.jpg" alt="Oase Heliopolis"><br><sub>Oase Heliopolis</sub></td>
+<td width="50%" align="center"><img src="obrazky/6-knaz-Anubisa.jpg" alt="Der Anubispriester"><br><sub>Der Anubispriester</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Eisklingen brechen unter dem Eispfeil hervor"><br><sub>Eisklingen brechen unter dem Eispfeil hervor</sub></td>
-<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="Eine Explosion schleudert Gegner weg"><br><sub>Eine Explosion schleudert Gegner weg</sub></td>
+<td width="50%" align="center"><img src="obrazky/7-inventar.jpg" alt="Inventar und ein Immortal-Gegenstand"><br><sub>Inventar und ein Immortal-Gegenstand</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-strom-schopnosti.jpg" alt="Fähigkeitenbaum"><br><sub>Fähigkeitenbaum</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Sternbilder"><br><sub>Sternbilder</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisken an der Sonnenpyramide"><br><sub>Obelisken an der Sonnenpyramide</sub></td>
 </tr>
 </table>
 
@@ -33,6 +39,19 @@ Spiel von Samuel, 24. 12. 2026
 edited by Samuel 25.12.2026
 
 **Starten:** Doppelklick auf `Hraj.bat` oder `index.html` (Chrome, Edge oder Firefox). Internet ist nicht nötig. Das Spiel startet auf Englisch, Slowakisch oder Deutsch wählst du im Hauptmenü oder in den Einstellungen.
+
+## Neu in 4.0 Beta
+
+Ägypten ist jetzt eine große offene Insel. **Griechenland und Rom spielen sich noch wie in Version 3.0** und werden in Version 4.1 zu Inseln. Dies ist eine Beta, es können Fehler auftreten.
+
+- eine zusammenhängende Insel mit 5 Regionen und 6 Siedlungen, ohne Laden zwischen den Regionen
+- 16 Nebenaufgaben, ein Tagebuch (J) und eine zuschaltbare Linie zum Ziel auf der Minikarte (N)
+- jede Region hat ein eigenes Hindernis: Schleusenräder, ein in Gräbern versteckter Schlüssel, Pfeiler, Spiegel mit Lichtstrahl, Seelenfeuer
+- die Bewohner sprechen in der Sprache des Spiels
+- Gegenstände lassen sich mit der Maus ziehen, neue Bäume, Teiche und Tiere, sanftere Angriffswarnungen
+- eine neue gemalte Weltkarte und Laden mit Prozentanzeige
+
+**Spielstände aus 3.0:** Version 4.0 hat eigene Spielstände. Öffne in 3.0 Spiel laden, sichere den Helden mit 💾 in eine Datei und nutze in 4.0 Aus Datei laden.
 
 ## Steuerung
 
@@ -46,14 +65,15 @@ edited by Samuel 25.12.2026
 | 1 / 2 | Lebensflasche / Manaflasche |
 | X | Beute in der Nähe aufheben |
 | T | Portal in die Stadt |
-| I, C, K, P, M | Inventar, Charakter, Fähigkeiten, Sternbilder, Karte |
+| I, C, K, P, M, J | Inventar, Charakter, Fähigkeiten, Sternbilder, Karte, Tagebuch |
+| N | Linie zum Ziel auf der Minikarte |
 | Tab / Alt | große Karte (Zoom mit dem Mausrad) / Namen aller Beutestücke |
 | F5 / F9 | schnell speichern / Spiel laden |
 | Esc | Pause, Speichern, Laden und Einstellungen |
 
 ## So wird gespielt
 
-1. Zerbrich in jedem Gebiet drei **Siegel der Zeit**. Jedes wird von einem Wächter mit eigenem Namen beschützt.
+1. Überwinde in Ägypten das Hindernis jeder Region (das Tagebuch, J, verrät wie). Zerbrich in Griechenland und Rom in jedem Gebiet drei **Siegel der Zeit**. Jedes wird von einem Wächter mit eigenem Namen beschützt.
 2. Danach öffnet sich das Heiligtum der Gottheit. Wähle nach dem Sieg eines von drei Geschenken und geh durch das Portal weiter.
 3. Verbessere in der Stadt deine Ausrüstung beim Schmied, kaufe ein und verteile Fähigkeits- und Sternbildpunkte.
 4. Tore in einem Gebiet leuchten auf, wenn du vorbeigehst. Du kannst zwischen ihnen reisen und stehst nach dem Tod dort wieder auf.
@@ -151,6 +171,9 @@ Die Körper der Figuren, Götter und Monster, die Tore sowie die Eis-, Fels- und
 - [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
 - [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
 - [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
+- [Namaqualand Boulder 03, 05, Namaqualand Stones 01](https://polyhaven.com/models/rocks), Poly Haven, CC0
+
+Die Palme, der Feigenbaum, der Kaktus und das Urzeitkrokodil stammen aus der 3D-Bibliothek von Windows (Microsoft 3D Viewer).
 
 Die fertigen Modelle liegen in `modely/real` und werden mit `node tools/real/zbal.mjs` und danach `node build.mjs` ins Spiel gepackt. Welche Figur welchen Körper hat, bestimmt `src/vzhlad.js`.
 
@@ -161,3 +184,20 @@ Die fertigen Modelle liegen in `modely/real` und werden mit `node tools/real/zba
 ## Musik
 
 Die Stücke wurden eigens für dieses Spiel komponiert und berechnet, ohne fremde Aufnahmen. Die Partituren stehen in `tools/hudba/piesne/` (eine Datei pro Stück), die Instrumente in `tools/hudba/kniznica.py`. Ein Stück erzeugst du mit `python -X utf8 tools/hudba/sprav.py <Stück>` (benötigt Python mit numpy und ffmpeg), ins Spiel packst du sie mit `--zbal` und danach `node build.mjs`. Welches Stück wo läuft, steht in `src/hudba_zoznam.js`, der Player ist `src/hudba.js`. Es gibt 37 Stücke: 6 für Menü und Städte, 12 für die Gebiete, 18 für die Götter und eine Siegesmelodie. In älteren Safari-Versionen (etwa vor 18.4) läuft das Spiel möglicherweise ohne Musik.
+
+## Klänge
+
+Die Klänge von Meteoriten, Fenstern und Ausrüstung sind aus freien Aufnahmen zusammengesetzt. Die Sätze der Bewohner sprechen synthetische Stimmen, ihre Laute ohne Worte sind Aufnahmen echter Menschen. Die übrigen Klänge erzeugt das Spiel selbst:
+
+- [Chunky Explosion](https://opengameart.org/content/chunky-explosion), Joth, CC0
+- [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx), rubberduck, CC0
+- [75 CC0 breaking / falling / hit SFX](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx), rubberduck, CC0
+- [Fireball](https://opengameart.org/content/fireball-1), Julien Matthey, CC0
+- [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects), Kenney, CC0
+- [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx), rubberduck, CC0
+- [Voice Pack / Merchant](https://opengameart.org/content/voice-pack%E2%94%82merchant), Alba MacKenna, CC BY 4.0
+- [Voice clip packs for visual novels and RPGs](https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs), cicifyre, CC0
+- [Chatterbox Slovak (synthetic voice model, based on Resemble AI Chatterbox)](https://huggingface.co/pekiskol/chatterbox-tts-slovak), pekiskol, MIT
+- [Thorsten-Voice (synthetic voice, German)](https://github.com/thorstenMueller/Thorsten-Voice), Thorsten Müller, CC0
+- [Kerstin (synthetic voice, German)](https://github.com/rhasspy/dataset-voice-kerstin), rhasspy, CC0
+- [Norman, John, Kristin (synthetic voices, English)](https://librivox.org), LibriVox, Public domain

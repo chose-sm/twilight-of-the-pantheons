@@ -1,4 +1,5 @@
 // created by Samuel 26.12.2026
+// edited by Samuel 26.12.2026
 // ===== Scény okolia: prvé dve dejstvá a ich mestá =====
 // Zmluva: populate volá sceny(F, api) pre dejstvá 0 a 1, scenyRim(F, api) pre dejstvo 2.
 // api = { R, put, occ, mark, mats, lk, L }: R vlastná náhoda, put(geo, mat, x, y, z, s, ry, {sh, c, rx, rz}),
@@ -22,7 +23,7 @@ const cyl = (t = 1, n = 8) => { const m = n <= 4 ? n : clamp(n, 7, 10); return l
 const tor = (r = .12, a = TAU) => lp('t' + r + '_' + a, { k: 'x' }, () => new T.TorusGeometry(.5, r, 3, 12, a));
 
 // ---- farby zóny ----
-const pal = (lk, th) => ({ k: LOOKS.indexOf(lk) + '_' + TOWNS.indexOf(lk), st: dk(lk.tr, 1.08), sd: dk(lk.tr, .72), lt: dk(lk.tp, 1.14), tr: th.trim, tc: th.torch, nm: new T.Color(th.trim).lerp(new T.Color(dk(lk.tr, .9)), .86).getHex(), gold: 0xd8b050, wood: 0x7a5a38, wd: 0x4a3526, dark: 0x140f0c, iron: 0x35302e, bone: 0xaea288, red: 0x8a2a20, lin: 0xcabc9a, clay: 0xa8603a, clay2: 0x7e452a, leaf: 0x55702e, fl: dk(lk.tp, .9), fd: dk(lk.tp, .66), water: dk(lk.shal || lk.tr, .75) });
+export const pal = (lk, th) => ({ k: LOOKS.indexOf(lk) + '_' + TOWNS.indexOf(lk), st: dk(lk.tr, 1.08), sd: dk(lk.tr, .72), lt: dk(lk.tp, 1.14), tr: th.trim, tc: th.torch, nm: new T.Color(th.trim).lerp(new T.Color(dk(lk.tr, .9)), .86).getHex(), gold: 0xd8b050, wood: 0x7a5a38, wd: 0x4a3526, dark: 0x140f0c, iron: 0x35302e, bone: 0xaea288, red: 0x8a2a20, lin: 0xcabc9a, clay: 0xa8603a, clay2: 0x7e452a, leaf: 0x55702e, fl: dk(lk.tp, .9), fd: dk(lk.tp, .66), water: dk(lk.shal || lk.tr, .75) });
 
 // ---- stavebné prvky ----
 const bx = (b, c, x, y, z, w, h, d, ry = 0, rx = 0, rz = 0, la = ST, g = 0) => b.add(box(), c, [x, y, z], [w, h, d], [rx, ry, rz], g, la);
@@ -67,7 +68,7 @@ const fq = (b, c, x0, z0, x1, z1, y, la = ST) => { b.tri3([x0, y, z0], [x0, y, z
 const ring = (b, c, r0, r1, y, n = 24, a0 = 0, a1 = TAU, gap = 0, g = 0, la = ST) => { for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / n, e = a0 + (a1 - a0) * (i + 1 - gap) / n, p = (r, t) => [Math.sin(t) * r, y, Math.cos(t) * r]; b.tri3(p(r0, a), p(r1, a), p(r1, e), c, g, la); b.tri3(p(r0, a), p(r1, e), p(r0, e), c, g, la); } };
 
 // ---- kusy scén: meno -> [polomer, výška, stavba] ; x = šírka, +z = predná strana ----
-const G = {
+export const G = {
   egwall: [2.6, 3.2, (b, P, R) => { const h = wall(b, P, R, 5.2, 3); for (let i = 0; i < 3; i++) { const x = -1.5 + i * 1.5; if (h[Math.round((x + 2.6) / 5.2 * (h.length - 1))] > 1.7) { figure(b, i % 2 ? P.sd : P.tr, x, .35, .34, 1.15, i % 2 ? -1 : 1); if (R.chance(.7)) glyphs(b, P.sd, x + .72, .35, 1.7, .33, R); } } bx(b, P.tr, 0, .2, .33, 5.1, .09, .06); bx(b, P.gold, 0, .31, .33, 5.1, .05, .05); for (const s of [1, -1]) { cy(b, P.lt, s * 2.9, 1.5, .05, .34, 3, .82, 14); cy(b, P.tr, s * 2.9, 2.75, .05, .33, .14, 1, 14); cy(b, P.lt, s * 2.9, 3.2, .05, .3, .45, 1.5, 14); bx(b, P.st, s * 2.9, 3.5, .05, .85, .16, .85); } rubble(b, P.st, R, 14, 3, .7, .3, .05); }],
   tomb: [2.8, 4, (b, P, R) => { base(b, P.sd, 5.6, 2.2, .1); for (const s of [1, -1]) { for (let j = 0; j < 7; j++) bx(b, j % 3 ? P.lt : P.st, s * (1.75 - j * .045), .28 + j * .46, 0, 1.6 - j * .05, .45, 1.3 - j * .06); cy(b, P.lt, s * .92, 1.3, .66, .2, 2.5, .85, 12); cy(b, P.tr, s * .92, 2.45, .66, .22, .18, 1.3, 12); figure(b, P.sd, s * 1.75, .75, .66, 1.25, -s); } bx(b, P.dark, 0, 1.25, -.25, 1.7, 2.45, .3, 0, 0, 0, NO); bx(b, P.st, 0, 2.75, .2, 2.7, .42, 1.1); b.add(gu(-1), P.gold, [0, 2.8, .79], [.36, .36, .12], [0, 0, 0], .25, ME); for (const s of [1, -1]) bx(b, P.gold, s * .5, 2.8, .77, .62, .1, .05, 0, 0, s * -.14, ME); for (let j = 0; j < 3; j++) bx(b, P.st, 0, 3.12 + j * .2, .05 + j * .09, 4.4 + j * .3, .2, 1.1 + j * .12); for (let j = 0; j < 3; j++) bx(b, P.st, 0, .08 - j * .07, .95 + j * .28, 2.2 + j * .3, .12, .3); rubble(b, P.st, R, 10, 2.8, 1.1, .3, .12); }],
   stele: [.8, 2.2, (b, P, R) => { base(b, P.sd, 1.5, .8); bx(b, P.lt, 0, .9, 0, 1.05, 1.6, .28); cy(b, P.lt, 0, 1.68, 0, .525, .28, 1, 18, Math.PI / 2); b.add(gu(-1), P.gold, [0, 1.82, .15], [.3, .3, .07], [0, 0, 0], .15, ME); glyphs(b, P.sd, -.25, .4, 1.45, .15, R); glyphs(b, P.sd, .25, .4, 1.45, .15, R); rubble(b, P.st, R, 6, 1, .6, .2); }],
@@ -170,7 +171,7 @@ const LG = {
 // ---- zostavy pre zóny ----
 // tall = vysoké za krajom (len odvrátená strana), mid = stredné okolo nich, low = nízke pri prednom okraji,
 // cl = drobnosti na kraji schodnej plochy, gr = pestrosť zeme, veg/vlow = porast vysoký a nízky, land = dominanta zóny [kus, mierka]
-const Z = [
+export const Z = [
   { tall: ['egwall', 'shrine', 'tent', 'stele'], mid: ['tent', 'kose', 'nets', 'vrecia', 'obetne', 'murik', 'fallcol', 'head'], low: ['kose', 'vrecia', 'murik', 'zvalina'], water: ['boat', 'dock'], cl: ['cl_dzbany', 'cl_kos', 'cl_sut'], gr: ['oblazky', 'stopy', 'slabs', 'oblazky'], veg: ['palm', 'papyrus', 'reed', 'bush'], vlow: ['reed', 'fern', 'tuft', 'flora:15792360', 'papyrus:s'], land: [['colossus', 1.9], ['pylon', 1.6]] },
   { tall: ['tomb', 'scaffold', 'stele', 'colossus', 'egwall', 'digs'], mid: ['digs', 'canopic', 'scaffold', 'obetne', 'fallcol', 'stele', 'kose', 'zvalina', 'head', 'murik'], low: ['zvalina', 'murik', 'kostry', 'obetne', 'kose'], cl: ['cl_dzbany', 'cl_sut', 'cl_lebky', 'cl_obet'], gr: ['oblazky', 'slabs', 'cracks', 'stopy'], veg: ['deadtree', 'dry', 'bush'], vlow: ['dry', 'tuft', 'dry'], land: [['tomb', 1.9], ['colossus', 2]] },
   { tall: ['lion', 'banner', 'egwall', 'shrine'], mid: ['beer', 'lion', 'fallcol', 'obetne', 'zvalina', 'murik', 'beer'], low: ['zvalina', 'obetne', 'murik', 'vrecia'], cl: ['cl_dzbany', 'cl_sut', 'cl_obet', 'cl_lebky'], gr: ['oblazky', 'slabs', 'stopy', 'cracks'], veg: ['deadtree', 'dry', 'reed'], vlow: ['dry', 'tuft', 'mak'], land: [['lion', 2.6], ['pylon', 1.7]] },
@@ -187,19 +188,19 @@ const TW = [
   { tall: ['tent', 'altar', 'shrine', 'laundry'], mid: ['tent', 'well', 'vineyard', 'pithoi', 'kose', 'vrecia', 'drums', 'obetne'], low: ['kose', 'vrecia', 'murik'], cl: ['cl_dzbany', 'cl_kos', 'cl_sut'], gr: ['slabs', 'petals', 'oblazky'], veg: ['olive', 'cypressrow', 'bush'], vlow: ['mak', 'brectan', 'tuft', 'fern'], land: [['chram', 1.4], ['theatre', 1.3]] },
 ];
 // porast: [polomer, výška, mierka od, do, na zemi]
-const VEG = {
+export const VEG = {
   palm: [1, 5, .8, 1.05], olive: [1.5, 3.6, .8, 1.05], tree: [1.4, 4.2, .75, 1], cypress: [.8, 5, .75, 1.05], cypressrow: [2.2, 5, .7, .95], deadtree: [1.2, 3.4, .7, 1.05], bush: [.8, 1, .8, 1.35], laurel: [.8, 1, .8, 1.3], dry: [.6, .9, .8, 1.3], reed: [.7, 1.9, .7, 1.05], papyrus: [.8, 2.3, .8, 1.05], 'papyrus:s': [.5, 1, .38, .45],
   fern: [.7, .4, .85, 1.3], asph: [.6, .7, .8, 1.15], mak: [.8, .4, .85, 1.2], brectan: [.9, .5, .8, 1.15], tuft: [.4, .45, 1.1, 1.8], flora: [.7, .25, 1, 1.5],
 };
 const DET_ = (g) => { g.userData.det = 1; return g; };
 let T_P;
-const geoOf = (name, v, P) => mk('sc' + name + v + '|' + P.k, () => { const b = new PB({ dl: ST }), R = rng(name.length * 131 + name.charCodeAt(0) * 7 + name.charCodeAt(name.length - 1) * 31 + v * 977 + 5); if (LG[name]) LG[name](b, R); else G[name][2](b, P, R); const g = b.geo(); g.name = name + v; g.userData.ok = 1; if (name.startsWith('cl_') || G[name] && G[name][1] < .1 || name === 'lily') g.userData.det = 1; return g; });
-const vegGeo = (kind, v, lk) => {
+export const geoOf = (name, v, P) => mk('sc' + name + v + '|' + P.k, () => { const b = new PB({ dl: ST }), R = rng(name.length * 131 + name.charCodeAt(0) * 7 + name.charCodeAt(name.length - 1) * 31 + v * 977 + 5); if (LG[name]) LG[name](b, R); else G[name][2](b, P, R); const g = b.geo(); g.name = name + v; g.userData.ok = 1; if (name.startsWith('cl_') || G[name] && G[name][1] < .1 || name === 'lily') g.userData.det = 1; return g; });
+export const vegGeo = (kind, v, lk, P = T_P) => {
   const [n, arg] = kind.split(':');
   if (n === 'tuft') { const g = tuftGeo(lk.gc, lk.grass > .5 ? dk(lk.gc, .8) : 0xb0a060); return DET_(g); }
   if (n === 'flora') return DET_(heapGeo('flora', +arg));
   // nízke byliny sa na nízkej a strednej kvalite nekreslia
-  if (LG[n]) { const g = geoOf(n, v, T_P); return (VEG[kind] || VEG[n])[1] <= .9 ? DET_(g) : g; }
+  if (LG[n]) { const g = geoOf(n, v, P); return (VEG[kind] || VEG[n])[1] <= .9 ? DET_(g) : g; }
   if (n === 'laurel') return plantGeo('bush', v, 0x3f6a34);
   if (n === 'bush') return plantGeo('bush', v, lk.grass > .5 ? lk.gc : 0x6a7a34);
   if (n === 'cypressrow') return plantGeo('cypress', v);
@@ -212,7 +213,7 @@ const TR = new WeakMap(), ATR = [['position', 3], ['normal', 3], ['color', 3], [
   t = ids.map(l => { const o = { n: l.length * 3 }; for (const [k, z] of ATR) { const src = g.attributes[k].array, d = o[k] = new Float32Array(o.n * z), w = 3 * z; for (let q = 0; q < l.length; q++) for (let c = 0; c < w; c++) d[q * w + c] = src[l[q] * z + c]; }
     const col = o.color, c8 = o.c8 = new Uint8Array(o.n * 4); for (let v = 0; v < o.n; v++) { c8[v * 4] = Math.min(255, col[v * 3] * 255 + .5); c8[v * 4 + 1] = Math.min(255, col[v * 3 + 1] * 255 + .5); c8[v * 4 + 2] = Math.min(255, col[v * 3 + 2] * 255 + .5); c8[v * 4 + 3] = 255; } return o; }); TR.set(g, t); return t; };
 // normály a farby v bajtoch: o tretinu menej pamäte a rýchlejšie nahratie do grafickej karty
-function merge(list) {
+export function merge(list) {
   let n = 0; for (const [g] of list) for (const t of tris(g)) n += t.n;
   const P = new Float32Array(n * 3), N = new Int8Array(n * 4), K = new Uint8Array(n * 4), G = new Float32Array(n), ML = new Float32Array(n), end = []; let o = 0, x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
   for (let cl = 0; cl < 3; cl++) { for (const [g, M] of list) { const t = tris(g)[cl], p = t.position, q = t.normal, e = M.elements, a = e[0], c = e[8], d = e[2], f = e[10], h = e[5], tx = e[12], ty = e[13], tz = e[14], ix = 1 / (a * a + d * d), iy = 1 / (h * h), iz = 1 / (c * c + f * f);

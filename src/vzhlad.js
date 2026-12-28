@@ -1,12 +1,12 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 27.12.2026
 // ===== Ktoré realistické telo patrí ktorej postave =====
 import { MOBS, BOSSES, ACTS } from './data.js';
 // n = telo, b = iný druh kostry, tc = farba látok, tm = celkový nádych, br = jas, s = veľkosť, w = šírka, ex = doplnky, sk = farba hadieho chvosta, ek = žiara sýtych miest textúry (runy, žeravé pukliny, oči), mt = matnosť (1 = drsný kameň bez kovu)
 export const IM = {
   // Egypt
   skel: { n: 'kost' }, skelb: { n: 'kost', tm: 0xd8e0e8 }, mummy: { n: 'mumia' }, jackal: { n: 'sakal', tc: 0x2f7a6a }, priest: { n: 'farao' }, ushabti: { n: 'usebti' }, scorp: { n: 'skorpion', s: 1.05 }, cobra: { n: 'hadi', ek: 1.8, br: 2.2, sk: 0x443826 }, hyena: { n: 'hyena', s: 1.05 },
-  scarab: { n: 'skarab', s: 1.05 },
+  scarab: { n: 'skarab', s: 1.05 }, croc: { n: 'kroko', s: .32, br: 1.35 },
   // Grécko
   satyr: { n: 'satyr', tc: 0x7a5230 }, satyrb: { n: 'satyr', tc: 0x4a6a3a, tm: 0xd8d8c8 }, harpy: { n: 'harpya' }, cyclops: { n: 'kyklop', tm: 0xe8c8a8, br: 1.6, mt: .7 }, mino: { n: 'mino', w: 1.12, tc: 0x8a2a1a }, gorgon: { n: 'gorgona', ex: ['hady'], tc: 0x8a7a50, sk: 0x4a6a34 }, hoplite: { n: 'spart', tc: 0x4a6a9a, tm: 0xd0d4d8 }, shade: { n: 'prizrak', tm: 0xb0f0d8, br: 7 }, hound: { n: 'pes', s: 1.1, br: 2.6 }, lampad: { n: 'bohyna', tc: 0x6a4a9a }, triton: { n: 'triton', tc: 0x3a6a7a, sk: 0x2f6a6a },
   crab: { n: 'krab', s: .98, br: .8 },

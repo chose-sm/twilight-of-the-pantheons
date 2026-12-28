@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 28.12.2026
 // Autori použitých 3D modelov (licencie CC BY 4.0 a CC0, zdroj Sketchfab) a maľovaných ikon schopností (CC BY 3.0, OpenGameArt): [názov, autor, licencia, odkaz]
 export const POVOD = [
  [
@@ -289,5 +289,89 @@ export const POVOD = [
   "rubaun",
   "CC BY 4.0",
   "https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81"
+ ],
+ [
+  "Chunky Explosion",
+  "Joth",
+  "CC0",
+  "https://opengameart.org/content/chunky-explosion"
+ ],
+ [
+  "25 CC0 bang / firework SFX",
+  "rubberduck",
+  "CC0",
+  "https://opengameart.org/content/25-cc0-bang-firework-sfx"
+ ],
+ [
+  "75 CC0 breaking / falling / hit SFX",
+  "rubberduck",
+  "CC0",
+  "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+ ],
+ [
+  "Fireball",
+  "Julien Matthey",
+  "CC0",
+  "https://opengameart.org/content/fireball-1"
+ ],
+ [
+  "50 RPG sound effects",
+  "Kenney",
+  "CC0",
+  "https://opengameart.org/content/50-rpg-sound-effects"
+ ],
+ [
+  "80 CC0 RPG SFX",
+  "rubberduck",
+  "CC0",
+  "https://opengameart.org/content/80-cc0-rpg-sfx"
+ ],
+ [
+  "Voice Pack | Merchant",
+  "Alba MacKenna",
+  "CC BY 4.0",
+  "https://opengameart.org/content/voice-pack%E2%94%82merchant"
+ ],
+ [
+  "Voice clip packs for visual novels and RPGs",
+  "cicifyre",
+  "CC0",
+  "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs"
+ ],
+ [
+  "Chatterbox Slovak (synthetic voice model, based on Resemble AI Chatterbox)",
+  "pekiskol",
+  "MIT",
+  "https://huggingface.co/pekiskol/chatterbox-tts-slovak"
+ ],
+ [
+  "Thorsten-Voice (synthetic voice, German)",
+  "Thorsten Müller",
+  "CC0",
+  "https://github.com/thorstenMueller/Thorsten-Voice"
+ ],
+ [
+  "Kerstin (synthetic voice, German)",
+  "rhasspy",
+  "CC0",
+  "https://github.com/rhasspy/dataset-voice-kerstin"
+ ],
+ [
+  "Norman, John, Kristin (synthetic voices, English)",
+  "LibriVox",
+  "Public domain",
+  "https://librivox.org"
+ ],
+ [
+  "Namaqualand Boulder 03, 05, Namaqualand Stones 01",
+  "Poly Haven",
+  "CC0",
+  "https://polyhaven.com/models/rocks"
+ ],
+ [
+  "Palm, fig tree, cactus, prehistoric crocodile",
+  "Microsoft",
+  "3D Viewer library (Windows)",
+  "https://en.wikipedia.org/wiki/Microsoft_3D_Viewer"
  ]
 ];

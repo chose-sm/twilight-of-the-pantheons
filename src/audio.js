@@ -1,15 +1,17 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 27.12.2026
 // ===== Prehrávanie zvukov (skladá ich zvuky.js) a výber hudby =====
-import { Music } from './hudba.js'; import { SADY } from './hudba_zoznam.js'; import { steps, NAMES, VARIANTS } from './zvuky.js';
+import { VETY_SK, VETY_EN, VETY_DE, BEZ } from './hlasy_data.js'; import { Music } from './hudba.js'; import { SADY } from './hudba_zoznam.js'; import { steps, NAMES, VARIANTS } from './zvuky.js'; import { NAHR } from './nahravky_data.js'; import { OKNA } from './nahravky_okna_data.js';
+// zvuky, ktoré existujú len ako nahrávka: názov -> počet obmien
+const OV = {}; for (const k in OKNA) { const n = k.slice(0, -1); OV[n] = (OV[n] || 0) + 1; } const VAR = (n) => OV[n] || VARIANTS(n);
 const MG = 1.28; // hlasitosť hudby pri posúvači na maxime
 const SR = 32000; // vzorkovanie zvukov: nad 16 kHz v nich nič nie je, skladajú sa o tretinu rýchlejšie
 // hlasitosť každého zvuku; ostatné: rozptyl výšky, o koľko a na ako dlho stíši hudbu, big = mimo kompresora (hlboké údery ostanú celé)
-const LV = { hit: .9, crit: 1.3, swing: .22, cphys: .3, bow: .42, cfire: .36, ccold: .36, clight: .34, cpois: .42, boom: .75, hurt: .5, death: .7, roll: .2, gold: .2, pick: .34, equip: .34, orb: .2, flask: .24, legend: .55, chest: .55, urn: .7, smith: .42, node: .25, err: .25, ui: .2, lvl: .42, portal: .55, boss: .66, roar: .48, bossdie: .8, charge: .7, seal1: 1.1, seal2: 1.4, seal3: 1.75, gate: 1 };
-const BIG = { boss: 1, bossdie: 1, death: 1, seal1: 1, seal2: 1, seal3: 1, gate: 1 }, JIT = { hit: .09, crit: .07, swing: .1, cphys: .08, bow: .06, cfire: .07, ccold: .07, clight: .08, cpois: .08, boom: .08, hurt: .07, roll: .08, gold: .06, pick: .05, equip: .04, urn: .08, roar: .08, ui: .03 };
-const DUCK = { seal1: [3.2, .34], seal2: [3.9, .3], seal3: [2.6, .24], gate: [4.4, .24], charge: [2.2, .6], legend: [1.4, .66], lvl: [1.6, .66] }, GAP = { hit: .05, crit: .06, swing: .07, gold: .05, hurt: .12, bow: .05, boom: .09, urn: .06, cfire: .08, ccold: .08, clight: .08, cpois: .08, cphys: .07, charge: .3, roar: .25, portal: .2 };
+const LV = { hit: .9, swing: .22, cphys: .3, bow: .24, meteor: .5, cfire: .36, ccold: .36, clight: .34, cpois: .42, boom: .75, hurt: .5, death: .7, roll: .2, gold: .2, pick: .34, equip: .34, orb: .2, flask: .24, legend: .55, chest: .55, urn: .7, smith: .42, node: .25, err: .25, ui: .2, lvl: .42, portal: .55, boss: .66, roar: .48, bossdie: .8, charge: .7, seal1: 1.1, seal2: 1.4, seal3: 1.75, gate: 1, koleso: .6, voda: .7, pad: 1.05, kluc: .55, stlp: .75, zrkadlo: .42, luc: .6, ohen: .6, velkabrana: 1.05, kuzlo: .3, hviezdy: .3, zvitok: .55, dennik: .5, zbroj: .85, zbrojd: .42, zbran: .6, palica: .55, sperk: .42, mince: .62, peniaz: .42, klik: .2 };
+const BIG = { boss: 1, bossdie: 1, death: 1, seal1: 1, seal2: 1, seal3: 1, gate: 1, pad: 1, velkabrana: 1 }, JIT = { hit: .09, swing: .1, cphys: .08, bow: .1, meteor: .05, cfire: .07, ccold: .07, clight: .08, cpois: .08, boom: .08, hurt: .07, roll: .08, gold: .06, pick: .05, equip: .04, urn: .08, roar: .08, ui: .03, stlp: .07, koleso: .04, zrkadlo: .04 };
+const DUCK = { seal1: [3.2, .34], seal2: [3.9, .3], seal3: [2.6, .24], gate: [4.4, .24], velkabrana: [4.6, .24], pad: [1.6, .5], voda: [2.2, .6], charge: [2.2, .6], legend: [1.4, .66], lvl: [1.6, .66] }, GAP = { hit: .05, swing: .07, gold: .05, hurt: .12, bow: .05, meteor: .13, boom: .09, urn: .06, cfire: .08, ccold: .08, clight: .08, cpois: .08, cphys: .07, charge: .3, roar: .25, portal: .2, stlp: .12, koleso: .2 };
 export class Audio {
-  constructor() { this.vs = .6; this.vm = .45; this.last = {}; this.bufs = {}; this.jobs = {}; this.vi = {}; this.nv = 0; this.act = this.z = 0; this.mode = 'menu'; }
+  constructor() { this.vs = .6; this.vm = .45; this.last = {}; this.bufs = {}; this.jobs = {}; this.vi = {}; this.op = {}; this.nv = 0; this.act = this.z = 0; this.mode = 'menu'; }
   start() {
     if (this.c) { if (this.c.state !== 'running' && !document.hidden) this.c.resume().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let c; try { c = new AC({ sampleRate: 48000 }); } catch (e) { c = new AC(); } this.c = c; const G = (v, to) => { const g = c.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
     // spoločný koniec: mäkký strop bez pumpovania (do 0,8 nemení nič) a brána pre skrytú kartu
@@ -18,7 +20,7 @@ export class Audio {
     this.mg = G(this.vm * MG, sum); this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 2e4; this.lp.Q.value = .4; this.lp.connect(this.mg); this.pg = G(1, this.lp); this.dk = G(1, this.pg); const lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 9; lim.ratio.value = 3; lim.attack.value = .008; lim.release.value = .3; lim.connect(this.dk); // hudba má vlastnú cestu, efekty ju nestláčajú
     const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.nb = b;
     const ir = c.createBuffer(2, c.sampleRate * 2.6, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const q = ir.getChannelData(ch); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 2.8); } this.rv = c.createConvolver(); this.rv.buffer = ir; this.rv.connect(G(.5, this.out)); this.ss = G(.22, this.rv); this.sg.connect(this.ss);
-    this.bg.connect(G(.1, this.rv)); this.mu = new Music(c, lim, (t) => this.impact(t)); this.tm = setInterval(() => this.sched(), 90); this.warm(); document.addEventListener('visibilitychange', () => this.vis());
+    this.bg.connect(G(.1, this.rv)); this.mu = new Music(c, lim, (t) => this.impact(t)); this.tm = setInterval(() => this.sched(), 90); this.warm(); this.nahravky(); document.addEventListener('visibilitychange', () => this.vis());
   }
   to(p, v, s = .03) { p.setTargetAtTime(v, this.c.currentTime, s); }
   vol() { if (!this.c) return; this.to(this.sg.gain, this.vs * .55); this.to(this.bg.gain, this.vs * .55); this.to(this.mg.gain, this.vm * MG); }
@@ -31,11 +33,15 @@ export class Audio {
     const k = n + v; if (this.bufs[k]) return this.bufs[k]; const it = (this.jobs[k] || (this.jobs[k] = steps(n, SR, v))), end = ms && performance.now() + ms; let r; do r = it.next(); while (!r.done && (!ms || performance.now() < end)); if (!r.done) return null;
     delete this.jobs[k]; const d = r.value, b = this.bufs[k] = this.c.createBuffer(2, d[0].length, SR); b.getChannelData(0).set(d[0]); b.getChannelData(1).set(d[1]); return b;
   }
-  warm() { const q = []; for (const n of [...NAMES].sort((a, b) => /^(seal|gate)/.test(b) - /^(seal|gate)/.test(a))) for (let v = 0; v < VARIANTS(n); v++) q.push([n, v]); const go = () => { if (!q.length) return; if (this.buf(q[0][0], q[0][1], 7)) q.shift(); this.wt = setTimeout(go, 12); }; this.wt = setTimeout(go, 300); } // po kúskoch na pozadí, nech nič nesekne
+  // nahrávky meteoritu nahradia skladanú verziu; kým sa rozbalia (alebo keby to nešlo), hrá skladaná
+  nahravky() { const V = { ...NAHR, ...OKNA }; for (const n in V) { const s = atob(V[n]), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); this.c.decodeAudioData(u.buffer).then(b => { this.bufs[n] = b; delete this.jobs[n]; }).catch(() => {}); } }
+  // tichý šum padajúcej skaly, skončí presne pri dopade o T sekúnd
+  let(T) { const b = this.bufs.let; if (!b || this.vs <= 0 || T < .4 || this.nv > 26) return; const c = this.c, t = c.currentTime; if (t - (this.lt || -9) < .5) return; this.lt = t; const s = c.createBufferSource(), a = c.createGain(), d = Math.min(b.duration, T); s.buffer = b; a.gain.value = .075; s.connect(a); a.connect(this.sg); this.nv++; s.onended = () => { this.nv--; a.disconnect(); }; s.start(t + T - d, b.duration - d); }
+  warm() { const q = []; for (const n of [...NAMES].sort((a, b) => /^(seal|gate)/.test(b) - /^(seal|gate)/.test(a))) for (let v = 0; v < VARIANTS(n); v++) q.push([n, v]); const go = () => { if (!q.length) return; if (this.buf(q[0][0], q[0][1], 3)) q.shift(); this.wt = setTimeout(go, 16); }; this.wt = setTimeout(go, 300); } // po kúskoch na pozadí, nech nič nesekne
   sfx(n) {
-    if (!this.c || this.vs <= 0 || !VARIANTS(n)) return; if (n.startsWith('seal') && !this.bufs[n + 0]) { const alt = ['seal2', 'seal1', 'boom'].find(x => this.bufs[x + 0]) || 'boom'; this.duck(DUCK[n][0] / 2, DUCK[n][1]); n = alt; } // ešte nie je poskladaný: zaznie hotová kratšia náhrada, nič nečaká
+    if (!this.c || this.vs <= 0 || !VAR(n)) return; if (n.startsWith('seal') && !this.bufs[n + 0]) { const alt = ['seal2', 'seal1', 'boom'].find(x => this.bufs[x + 0]) || 'boom'; this.duck(DUCK[n][0] / 2, DUCK[n][1]); n = alt; } // ešte nie je poskladaný: zaznie hotová kratšia náhrada, nič nečaká
     const c = this.c, t = c.currentTime; if (this.last[n] != null && t - this.last[n] < (GAP[n] || .04)) return; this.last[n] = t; if (this.nv > 26 && !BIG[n]) return;
-    const N = VARIANTS(n), v = this.vi[n] = ((this.vi[n] | 0) + 1 + (N > 2 && Math.random() < .5 ? 1 : 0)) % N, s = c.createBufferSource(), a = c.createGain(), j = JIT[n] || 0; s.buffer = this.buf(n, v); s.playbackRate.value = 1 + (Math.random() - .5) * 2 * j; a.gain.value = LV[n]; s.connect(a); a.connect(BIG[n] ? this.bg : this.sg); this.nv++; s.onended = () => { this.nv--; a.disconnect(); if (this.gs && this.gs.s === s) this.gs = null; }; s.start(t); if (n === 'gate') this.gs = { s, a };
+    const N = VAR(n), v = this.vi[n] = ((this.vi[n] | 0) + 1 + (N > 2 && Math.random() < .5 ? 1 : 0)) % N; if (OV[n] && !this.bufs[n + v]) return; const s = c.createBufferSource(), a = c.createGain(), j = JIT[n] || 0; s.buffer = this.buf(n, v); s.playbackRate.value = 1 + (Math.random() - .5) * 2 * j; a.gain.value = LV[n]; if (n === 'bow' || n === 'meteor') { const q = this.op[n] || (this.op[n] = { t: -9, k: 1 }); q.k = t - q.t < .9 ? Math.max(.5, q.k * .86) : 1; q.t = t; a.gain.value *= q.k * (.85 + Math.random() * .3); } s.connect(a); a.connect(BIG[n] ? this.bg : this.sg); this.nv++; s.onended = () => { this.nv--; a.disconnect(); if (this.gs && this.gs.s === s) this.gs = null; }; s.start(t); if (n === 'gate') this.gs = { s, a };
     if (DUCK[n]) this.duck(DUCK[n][0], DUCK[n][1]);
   }
   gateOff() { const q = this.gs; if (!q) return; this.gs = null; this.to(q.a.gain, 0, .12); q.s.stop(this.c.currentTime + .7); } // odchod z oblasti: brána dohrá do ticha
@@ -48,5 +54,12 @@ export class Audio {
     m.fight = F; m.pre = this.nextB ? m.avail(SADY.b[this.nextB])[0] : null; if (!m.held || !zone) { if (boss) m.place('b' + this.boss, boss, { ph: this.ph, n: this.pn }); else if (zone || M === 'boss') m.place('z' + this.z, SADY.z[this.z] || SADY.z[0]); else if (M === 'town') m.place('l' + this.act, SADY.lobby[this.act]); else m.place('lm', SADY.menu); }
     m.layer(F || M === 'boss' ? 1 : 0, F ? .35 : 1.4); m.tick();
   }
+  // hlas postavy: veta v jazyku hry, alebo (keď veta nahrávku nemá) krátky zvuk bez slov; naraz hovorí len jeden
+  hlas(k, typ, lang) {
+    const c = this.c, vh = this.vh == null ? .8 : this.vh; if (!c || vh <= 0 || c.state !== 'running') return 0; const V = { sk: VETY_SK, en: VETY_EN, de: VETY_DE }[lang] || VETY_EN; let id = lang + '.' + k, d = k && V[k]; if (!d) { const l = Object.keys(BEZ).filter(n => n.startsWith(typ + '_')); if (!l.length) return 0; this.bi = (this.bi | 0) + 1; id = l[this.bi % l.length]; d = BEZ[id]; }
+    const H = this.hl || (this.hl = {}), n = this.hn = (this.hn | 0) + 1; this.ticho(); const hraj = (b) => { if (n !== this.hn || this.c.state !== 'running') return; const s = c.createBufferSource(), a = c.createGain(); s.buffer = b; a.gain.value = vh * .62; s.connect(a); a.connect(this.out); a.connect(this.ss); s.start(); this.hs = { s, a }; s.onended = () => { a.disconnect(); if (this.hs && this.hs.s === s) this.hs = null; }; this.duck(b.duration, .72); };
+    if (H[id]) hraj(H[id]); else { const s = atob(d), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); c.decodeAudioData(u.buffer).then(b => { H[id] = b; hraj(b); }).catch(() => {}); } return d === V[k] ? 1 : 2;
+  }
+  ticho() { const q = this.hs; if (!q) return; this.hs = null; this.to(q.a.gain, 0, .04); try { q.s.stop(this.c.currentTime + .25); } catch (e) { /* už dohral */ } }
   win() { if (this.mu && this.vm > 0) this.mu.sting(); }
 }

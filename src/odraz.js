@@ -1,4 +1,5 @@
 // created by Samuel 25.12.2026
+// edited by Samuel 26.12.2026
 // ===== Zrkadlo pre vodu a leštenú dlažbu: jeden odraz za snímku v polovičnom rozlíšení =====
 import * as T from 'three';
 import { GX, TEX0 } from './gx.js';
@@ -12,7 +13,9 @@ export class Mirror {
   get tex() { return this.on ? this.rt.texture : TEX0; }
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); }
   // pevné telesá krajiny majú polohu gule spočítanú vopred
-  setWorld(L, lk) { const F = this.F = L._F; this.water = F.wl > -900; this.pol = this.water ? 1 : lk.refl || 0; this.H = this.water ? F.wl + .02 : -999; this.K = 0; this.on = false; this.st.length = 0; this.v.lv.traverse(o => { if (o.isMesh && o.castShadow && !(o.material.userData && o.material.userData.U)) { let b = o.boundingSphere; if (!o.isInstancedMesh) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; } v1.copy(b.center).applyMatrix4(o.matrixWorld); this.st.push({ o, x: v1.x, y: v1.y, z: v1.z, r: b.radius * o.matrixWorld.getMaxScaleOnAxis() }); } }); }
+  setWorld(L, lk) { const F = this.F = L._F; this.water = F.wl > -900; this.pol = this.water ? 1 : lk.refl || 0; this.H = this.water ? F.wl + .02 : -999; this.K = 0; this.on = false; this.collect(); }
+  // zoznam pevných telies (na ostrove sa mení so sektormi)
+  collect() { this.st.length = 0; this.v.lv.traverse(o => { if (o.isMesh && o.castShadow && !(o.material.userData && o.material.userData.U)) { let b = o.boundingSphere; if (!o.isInstancedMesh) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; } if (!b) return; v1.copy(b.center).applyMatrix4(o.matrixWorld); this.st.push({ o, x: v1.x, y: v1.y, z: v1.z, r: b.radius * o.matrixWorld.getMaxScaleOnAxis() }); } }); }
   // kde v zábere naozaj leží voda alebo dlažba: hrubá mriežka lúčov z kamery na zrkadliacu rovinu
   look() {
     const C = this.v.cam, F = this.F, g = this.g, W = F.hw, D = F.hh, H = this.H, e = C.matrixWorld.elements, ky = Math.tan(C.fov * Math.PI / 360), kx = ky * C.aspect; let n = 0;

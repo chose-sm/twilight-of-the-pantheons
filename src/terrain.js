@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 26.12.2026
 // ===== Terén: hladká krajina nad mriežkou, pobrežie, voda =====
 import * as T from 'three';
 import { CELL } from './level.js';
@@ -69,7 +69,20 @@ export const FADE = `if(vW.y>uP.y+1.){vec3 d=uP+vec3(0.,1.,0.)-uCam; float L=len
 // sieť svetla z vody: menšie z dvoch bežiacich vlnení, farby trochu rozídené; u v metroch
 const CAUS = `float ca1(vec2 u,float o,vec2 dx,vec2 dy){float a=textureGrad(wt,u*.19+vec2(tt*.021,-tt*.015)+o,dx*.19,dy*.19).b,b=textureGrad(wt,u.yx*.153-vec2(tt*.017,tt*.022)-o*.8,dx.yx*.153,dy.yx*.153).b; return min(a,b);}
 vec3 caus(vec2 u,vec2 dx,vec2 dy){u+=sin(u.yx*1.1+tt*vec2(.7,.6))*.12; vec3 c=vec3(ca1(u,0.,dx,dy),ca1(u,.0022,dx,dy),ca1(u,.0044,dx,dy)); return c*c*2.6+c*.3;}`;
-export function terrainMat(F, uP, uCam) {
+// ostrov: päť oblastí v jednom materiáli; vR = váhy oblastí 0-3 (štvrtá je zvyšok), textúry dvoch najsilnejších sa prelínajú v škvrnách, farby plynule
+function oblasti(s, U, regs) {
+  U.LA = { value: regs.map(l => LAY[l.a]) }; U.LB = { value: regs.map(l => LAY[l.b]) }; U.LP = { value: regs.map(l => LAY[l.p]) }; for (const [n, k] of [['TA', 'ta'], ['TB', 'tb'], ['TP', 'tp'], ['TR', 'tr']]) U[n] = { value: regs.map(l => lin(l[k])) }; Object.assign(s.uniforms, U);
+  s.vertexShader = 'attribute vec4 rw; varying vec4 vR;\n' + s.vertexShader.replace('vA=at;', 'vA=at; vR=rw;');
+  const R = (a, b) => { if (s.fragmentShader.split(a).length !== 2) console.error('TERÉN: chýba ' + a); s.fragmentShader = s.fragmentShader.replace(a, () => b); };
+  R('uniform float La,Lb,Lp,wl,tt,mgr,rH,rK,pol,hq; uniform vec3 Ta,Tb,Tp,Tr,uP,uCam,sunD,sunC;', 'uniform float wl,tt,mgr,rH,rK,pol,hq; uniform vec3 uP,uCam,sunD,sunC; uniform float LA[5],LB[5],LP[5]; uniform vec3 TA[5],TB[5],TP[5],TR[5]; varying vec4 vR; float La,Lb,Lp,La2,Lb2,Lp2,rk; vec3 Ta,Tb,Tp,Tr;');
+  R('// veľké plochy:', `{float W[5]; W[0]=vR.x; W[1]=vR.y; W[2]=vR.z; W[3]=vR.w; W[4]=max(0.,1.-dot(vR,vec4(1.))); int i=0; for(int q=1;q<5;q++)if(W[q]>W[i])i=q; int j=i==0?1:0; for(int q=0;q<5;q++)if(q!=i&&W[q]>W[j])j=q; int a=min(i,j),b=max(i,j); float t=W[b]/max(W[a]+W[b],1e-4); float nz=texture(wt,vW.xz*.021).a-.5+(texture(wt,vW.zx*.083).a-.5)*.45; rk=smoothstep(.36,.64,t+nz*.9*smoothstep(0.,.18,t)*smoothstep(1.,.82,t));
+ La=rk>.999?LA[b]:LA[a]; La2=rk<.001?La:LA[b]; Lb=rk>.999?LB[b]:LB[a]; Lb2=rk<.001?Lb:LB[b]; Lp=rk>.999?LP[b]:LP[a]; Lp2=rk<.001?Lp:LP[b];
+ Ta=mix(TA[a],TA[b],t); Tb=mix(TB[a],TB[b],t); Tp=mix(TP[a],TP[b],t); Tr=mix(TR[a],TR[b],t);}
+ // veľké plochy:`);
+  R('if(wb>.035)smp(Lb,uv*1.13+.37,dx*1.13,dy*1.13,cB,nB); if(wp>.06)smp(Lp,uv*.82+.11,dx*.82,dy*.82,cP,nP);', `if(wb>.035)smp(Lb,uv*1.13+.37,dx*1.13,dy*1.13,cB,nB); if(wp>.06)smp(Lp,uv*.82+.11,dx*.82,dy*.82,cP,nP);
+ {vec4 e,f; if(La2!=La&&wb<.96){smp(La2,uv,dx,dy,e,f); cA=mix(cA,e,rk); nA=mix(nA,f,rk);} if(Lb2!=Lb&&wb>.035){smp(Lb2,uv*1.13+.37,dx*1.13,dy*1.13,e,f); cB=mix(cB,e,rk); nB=mix(nB,f,rk);} if(Lp2!=Lp&&wp>.06){smp(Lp2,uv*.82+.11,dx*.82,dy*.82,e,f); cP=mix(cP,e,rk); nP=mix(nP,f,rk);}}`);
+}
+export function terrainMat(F, uP, uCam, regs) {
   const lk = F.lk, m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, shadowSide: T.FrontSide }), U = { ta: TX.ta, tn: TX.tn, wt: TX.wt, tt: TX.time, uP, uCam, La: { value: LAY[lk.a] }, Lb: { value: LAY[lk.b] }, Lp: { value: LAY[lk.p] }, Ta: { value: lin(lk.ta) }, Tb: { value: lin(lk.tb) }, Tp: { value: lin(lk.tp) }, Tr: { value: lin(lk.tr) }, wl: { value: F.wl }, mgr: { value: lk.grass ? 1 : 0 }, rf: GX.rf, rs: GX.rs, rH: GX.rH, rK: GX.rK, sunD: GX.sunD, sunC: GX.sunC, hq: HQ, pol: { value: lk.mode === 'beach' ? 0 : lk.refl || 0 } };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec4 at; varying vec4 vA; varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vA=at; vW=position; vN2=normal;');
@@ -118,18 +131,18 @@ ${CAUS}
  #endif`)
       .replace('#include <opaque_fragment>', `{float up=vW.y-rH, on=pow(rK,.6)*(pol>0.?shi/pol*smoothstep(.13,.04,abs(up)):wl>-900.&&up>-.03?wet*.5:0.); if(on>.01){vec2 q=gl_FragCoord.xy/rs; q.x=1.-q.x; q.y-=2.*max(0.,up)/cd; q+=vec2(-1.,1.)*(wn.xz-N.xz)*.018; vec4 z=textureLod(rf,q,0.)*.3; for(int i=0;i<4;i++){float a=float(i)*1.571+.6; z+=textureLod(rf,q+vec2(cos(a),sin(a)*1.6)*.0028,0.)*.175;} float nv=max(dot(normalize(wn),normalize(uCam-vW)),0.),k=on*(.62+.38*pow(1.-nv,2.))*oc; outgoingLight=outgoingLight*(1.-min(1.,z.a*1.6)*k)+z.rgb*k;}}
 #include <opaque_fragment>`);
-  }; m.customProgramCacheKey = () => 'terr'; m.userData.U = U; return m;
+    if (regs) oblasti(s, U, regs);
+  }; m.customProgramCacheKey = () => regs ? 'terr5' : 'terr'; m.userData.U = U; return m;
 }
-export function waterMesh(F) {
-  const lk = F.lk, d = new Uint16Array(F.hf.length); for (let i = 0; i < d.length; i++) d[i] = T.DataUtils.toHalfFloat(F.hf[i]); const t = new T.DataTexture(d, F.hw, F.hh, T.RedFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true;
-  const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, lights: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), hm: { value: t }, sz: { value: new T.Vector2(F.hw, F.hh) }, wt: TX.wt, tt: TX.time, rf: GX.rf, rs: GX.rs, rK: GX.rK, hq: HQ, wl: { value: F.wl }, dc: { value: lin(lk.deep) }, sc: { value: lin(lk.shal) }, sky: { value: lin(lk.sky[0]) }, sk2: { value: lin(lk.sky[1]) }, sd: { value: new T.Vector3(...lk.sunDir).normalize() }, sn: { value: lin(lk.sun).multiplyScalar(lk.si) }, en: { value: lk.env }, fc: { value: lin(lk.fog) }, fr: { value: new T.Vector2(30, lk.far) } },
+export function waterMat(F, t) {
+  const lk = F.lk; return new T.ShaderMaterial({ transparent: true, depthWrite: false, lights: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), hm: { value: t }, sz: { value: new T.Vector2(F.hw, F.hh) }, org: { value: new T.Vector2() }, wt: TX.wt, tt: TX.time, rf: GX.rf, rs: GX.rs, rK: GX.rK, hq: HQ, wl: { value: F.wl }, dc: { value: lin(lk.deep) }, sc: { value: lin(lk.shal) }, dc2: { value: lin(lk.deep) }, sc2: { value: lin(lk.shal) }, sky: { value: lin(lk.sky[0]) }, sk2: { value: lin(lk.sky[1]) }, sd: { value: new T.Vector3(...lk.sunDir).normalize() }, sn: { value: lin(lk.sun).multiplyScalar(lk.si) }, en: { value: lk.env }, fc: { value: lin(lk.fog) }, fr: { value: new T.Vector2(30, lk.far) } },
     vertexShader: `varying vec3 w;
 #include <common>
 #include <shadowmap_pars_vertex>
 void main(){vec4 worldPosition=modelMatrix*vec4(position,1.); w=worldPosition.xyz; vec3 transformedNormal=(viewMatrix*vec4(0.,1.,0.,0.)).xyz; gl_Position=projectionMatrix*viewMatrix*worldPosition;
 #include <shadowmap_vertex>
 }`,
-    fragmentShader: `varying vec3 w; uniform sampler2D hm,wt,rf; uniform vec2 sz,fr,rs; uniform float tt,wl,rK,en,hq; uniform vec3 dc,sc,sky,sk2,sd,sn,fc;
+    fragmentShader: `varying vec3 w; uniform sampler2D hm,wt,rf; uniform vec2 sz,fr,rs,org; uniform float tt,wl,rK,en,hq; uniform vec3 dc,sc,dc2,sc2,sky,sk2,sd,sn,fc;
 #include <common>
 #include <packing>
 #include <lights_pars_begin>
@@ -142,9 +155,9 @@ float shw(vec2 g){
  return 1.;
 #endif
 }
-void main(){vec2 p=w.xz; vec2 q=p/sz; float hh=q.x<0.||q.y<0.||q.x>1.||q.y>1.?wl-8.:texture2D(hm,q).r; vec4 a=texture2D(wt,p*.055+vec2(tt*.011,tt*.007)), b=texture2D(wt,p*.13-vec2(tt*.014,-tt*.01)), c=texture2D(wt,p*.021+vec2(-tt*.004,tt*.003)), e=texture2D(wt,p*.31+vec2(tt*.02,-tt*.024));
+void main(){vec2 p=w.xz; vec2 q=(p-org)/sz; vec2 hg=q.x<0.||q.y<0.||q.x>1.||q.y>1.?vec2(wl-8.,0.):texture2D(hm,q).rg; float hh=hg.x; vec4 a=texture2D(wt,p*.055+vec2(tt*.011,tt*.007)), b=texture2D(wt,p*.13-vec2(tt*.014,-tt*.01)), c=texture2D(wt,p*.021+vec2(-tt*.004,tt*.003)), e=texture2D(wt,p*.31+vec2(tt*.02,-tt*.024));
  float swash=sin(tt*.55+c.a*9.+p.x*.05)*.07; float d=wl+swash-hh; vec2 g=(a.xy+b.xy+c.xy*1.3+e.xy*.6)-1.95; vec3 n=normalize(vec3(g.x*.55,1.,g.y*.55)); vec3 v=normalize(cameraPosition-w); float dd=max(d,0.),sh=shw(g);
- float nv=max(dot(n,v),0.),fre=.03+.97*pow(1.-nv,5.); vec3 body=mix(sc,dc,1.-exp(-dd*.62)); float al=1.-exp(-dd*1.05); al=clamp(al*.96+.05,0.,.97);
+ float nv=max(dot(n,v),0.),fre=.03+.97*pow(1.-nv,5.); vec3 body=mix(mix(sc,sc2,hg.y),mix(dc,dc2,hg.y),1.-exp(-dd*.62)); float al=1.-exp(-dd*1.05); al=clamp(al*.96+.05,0.,.97);
  vec3 r=reflect(-v,n); vec3 sk=mix(sk2,sky,smoothstep(0.,.7,r.y)); float ndl=max(dot(n,sd),0.);
  vec3 col=body*(.5+.4*ndl*(.25+.75*sh)); float fa=fre*.75; col=mix(col,sk,fa); al=max(al,fa);
  // odraz tiel: strmý pohľad by ho skoro nevidel, preto má umelé minimum
@@ -156,6 +169,9 @@ void main(){vec2 p=w.xz; vec2 q=p/sz; float hh=q.x<0.||q.y<0.||q.x>1.||q.y>1.?wl
  vec3 hv=normalize(v+sd); float gl=1.-smoothstep(.9,.985,hv.y),sp=pow(max(dot(n,hv),0.),420.)*(.12+1.4*gl); if(hq>.5){vec2 e2=texture2D(wt,p*.73+vec2(-tt*.05,tt*.043)).xy-.5, e3=texture2D(wt,p.yx*.47+vec2(tt*.038,tt*.031)).xy-.5; vec3 ns=normalize(vec3(g.x*.5+(e2.x+e3.y)*1.15,1.,g.y*.5+(e2.y+e3.x)*1.15)); float hs=max(dot(ns,hv),0.),tw=smoothstep(.72-.37*gl,.95-.2*gl,fract(c.a*13.+a.a*7.+tt*.35)); sp+=pow(hs,1500.+2500.*(1.-gl))*7.*tw+pow(hs,40.)*.035*gl;}
  col+=sn*sp*sh*(1.-fo)*smoothstep(0.,.25,d);
  float fg=smoothstep(fr.x,fr.y,length(w-cameraPosition)); col=mix(col,fc,fg); al=mix(al,1.,fg*step(0.,d)); gl_FragColor=vec4(col,al); }` });
-  const o = new T.Mesh(new T.PlaneGeometry(900, 900), m); o.rotation.x = -Math.PI / 2; o.position.set(F.hw / 2, F.wl + .02, F.hh / 2); o.renderOrder = 1; o.receiveShadow = true; o.userData.tex = t; return o;
+}
+export function waterMesh(F) {
+  const d = new Uint16Array(F.hf.length); for (let i = 0; i < d.length; i++) d[i] = T.DataUtils.toHalfFloat(F.hf[i]); const t = new T.DataTexture(d, F.hw, F.hh, T.RedFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true;
+  const m = waterMat(F, t), o = new T.Mesh(new T.PlaneGeometry(900, 900), m); o.rotation.x = -Math.PI / 2; o.position.set(F.hw / 2, F.wl + .02, F.hh / 2); o.renderOrder = 1; o.receiveShadow = true; o.userData.tex = t; return o;
 }
 void rng;

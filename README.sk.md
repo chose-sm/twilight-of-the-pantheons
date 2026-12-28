@@ -2,9 +2,11 @@
 
 🌐 [ENG](README.md) · **SK** · [DE](README.de.md)
 
-<p align="center"><img src="obrazky/0-obalka.jpg" alt="Súmrak Panteónov" width="630"></p>
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Súmrak Panteónov" width="860"></p>
 
-**▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+
+Predchádzajúca verzia 3.0: [hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons) · [zdrojové súbory a stiahnutie](https://github.com/chose-sm/twilight-of-the-pantheons/releases/tag/v3.0)
 
 Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
 
@@ -12,20 +14,24 @@ Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 1
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, posledný boss"><br><sub>Saturn, posledný boss</sub></td>
-<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Porovnanie predmetov s mečom Immortal"><br><sub>Porovnanie predmetov s mečom Immortal</sub></td>
+<td width="50%" align="center"><img src="obrazky/1-mapa-sveta.jpg" alt="Nová maľovaná mapa sveta"><br><sub>Nová maľovaná mapa sveta</sub></td>
+<td width="50%" align="center"><img src="obrazky/2-meteority.jpg" alt="Meteority a blesky v Údolí kráľov"><br><sub>Meteority a blesky v Údolí kráľov</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Strom schopností"><br><sub>Strom schopností</sub></td>
-<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Súhvezdia"><br><sub>Súhvezdia</sub></td>
+<td width="50%" align="center"><img src="obrazky/3-lovkyna.jpg" alt="Lovkyňa na brehoch Nílu"><br><sub>Lovkyňa na brehoch Nílu</sub></td>
+<td width="50%" align="center"><img src="obrazky/4-Sobek.jpg" alt="Súboj so Sobekom"><br><sub>Súboj so Sobekom</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="Padlá Akropola"><br><sub>Padlá Akropola</sub></td>
-<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Dážď ohnivých šípov v Lese križovatiek"><br><sub>Dážď ohnivých šípov v Lese križovatiek</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Oaza-Heliopolis.jpg" alt="Oáza Heliopolis"><br><sub>Oáza Heliopolis</sub></td>
+<td width="50%" align="center"><img src="obrazky/6-knaz-Anubisa.jpg" alt="Anubisov kňaz"><br><sub>Anubisov kňaz</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Ľadové čepele vyrážajú pod letiacim šípom"><br><sub>Ľadové čepele vyrážajú pod letiacim šípom</sub></td>
-<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="Výbuch odhodí nepriateľov"><br><sub>Výbuch odhodí nepriateľov</sub></td>
+<td width="50%" align="center"><img src="obrazky/7-inventar.jpg" alt="Inventár a predmet Immortal"><br><sub>Inventár a predmet Immortal</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-strom-schopnosti.jpg" alt="Strom schopností"><br><sub>Strom schopností</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Súhvezdia"><br><sub>Súhvezdia</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisky pri Slnečnej pyramíde"><br><sub>Obelisky pri Slnečnej pyramíde</sub></td>
 </tr>
 </table>
 
@@ -33,6 +39,19 @@ Autor hry: Samuel, 24. 12. 2026
 edited by Samuel 25.12.2026
 
 **Spustenie:** dvojklik na `Hraj.bat` alebo `index.html` (Chrome, Edge alebo Firefox). Internet netreba. Hra sa zapne po anglicky, slovenčinu alebo nemčinu zvolíš v hlavnom menu alebo v nastaveniach.
+
+## Čo je nové v 4.0 beta
+
+Egypt je teraz jeden veľký otvorený ostrov. **Grécko a Rím sa hrajú ako vo verzii 3.0**, ostrovmi sa stanú vo verzii 4.1. Je to beta, preto sa môžu objaviť chyby.
+
+- jeden súvislý ostrov s 5 krajmi a 6 osadami, medzi krajmi sa nič nenačítava
+- 16 vedľajších úloh, denník (J) a voliteľná čiara k cieľu na mapke (N)
+- každý kraj má vlastnú prekážku: stavidlové kolesá, kľúč ukrytý v hrobkách, piliere, zrkadlá s lúčom svetla, ohne duší
+- obyvatelia hovoria v jazyku hry
+- predmety sa dajú prenášať myšou, nové stromy, jazierka a zvieratá, jemnejšie varovania pred útokmi
+- nová maľovaná mapa sveta a načítavanie s percentami
+
+**Uložené hry z 3.0:** verzia 4.0 má vlastné uložené hry. V 3.0 otvor Načítať hru, ulož hrdinu do súboru cez 💾 a v 4.0 použi Načítať zo súboru.
 
 ## Ovládanie
 
@@ -46,14 +65,15 @@ edited by Samuel 25.12.2026
 | 1 / 2 | fľaška života / many |
 | X | zdvihnúť korisť naokolo |
 | T | portál do mesta |
-| I, C, K, P, M | inventár, postava, schopnosti, súhvezdia, mapa |
+| I, C, K, P, M, J | inventár, postava, schopnosti, súhvezdia, mapa, denník |
+| N | čiara k cieľu na mapke |
 | Tab / Alt | veľká mapa (približuje sa kolieskom) / názvy všetkej koristi |
 | F5 / F9 | rýchlo uložiť hru / načítať hru |
 | Esc | pauza, uloženie, načítanie a nastavenia |
 
 ## Ako sa hrá
 
-1. V každej zóne rozbi tri **Pečate času**. Každú stráži pomenovaný strážca.
+1. V Egypte prekonaj prekážku každého kraja (ako na to, prezradí denník, J). V každej zóne Grécka a Ríma rozbi tri **Pečate času**. Každú stráži pomenovaný strážca.
 2. Otvorí sa svätyňa s bohom. Po výhre si vyber jeden z troch darov a prejdi portálom ďalej.
 3. V meste vylepši výbavu u kováča, nakúp a rozdaj body schopností a súhvezdí.
 4. Brány v zóne sa zapália, keď prejdeš okolo. Dá sa cez ne cestovať a po smrti pri nich vstaneš.
@@ -151,6 +171,9 @@ Telá postáv, bohov a príšer, brány a kusy ľadu, skál a kostí v efektoch 
 - [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
 - [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
 - [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
+- [Namaqualand Boulder 03, 05, Namaqualand Stones 01](https://polyhaven.com/models/rocks), Poly Haven, CC0
+
+Palma, figovník, kaktus a praveký krokodíl sú z 3D knižnice vo Windowse (Microsoft 3D Viewer).
 
 Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mjs` a potom `node build.mjs`. Ktorá postava má ktoré telo určuje `src/vzhlad.js`.
 
@@ -161,3 +184,20 @@ Hotové modely sú v `modely/real`, do hry sa balia cez `node tools/real/zbal.mj
 ## Hudba
 
 Skladby sú zložené a vypočítané priamo pre túto hru, bez cudzích nahrávok. Partitúry sú v `tools/hudba/piesne/` (každá skladba má svoj súbor), nástroje v `tools/hudba/kniznica.py`. Skladbu vyrobíš cez `python -X utf8 tools/hudba/sprav.py <skladba>` (treba Python s numpy a ffmpeg), do hry ich zabalí `--zbal` a potom `node build.mjs`. Čo kde hrá, určuje `src/hudba_zoznam.js`, prehrávač je `src/hudba.js`. Skladieb je 37: 6 pre menu a mestá, 12 pre oblasti, 18 pre bohov a víťazná znelka. V starších verziách Safari (približne pred 18.4) môže hra bežať bez hudby.
+
+## Zvuky
+
+Zvuky meteoritu, okien a výstroja sú zložené z voľných nahrávok. Vety obyvateľov hovoria syntetické hlasy, zvuky bez slov sú nahrávky skutočných ľudí. Ostatné zvuky si hra vytvára sama:
+
+- [Chunky Explosion](https://opengameart.org/content/chunky-explosion), Joth, CC0
+- [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx), rubberduck, CC0
+- [75 CC0 breaking / falling / hit SFX](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx), rubberduck, CC0
+- [Fireball](https://opengameart.org/content/fireball-1), Julien Matthey, CC0
+- [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects), Kenney, CC0
+- [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx), rubberduck, CC0
+- [Voice Pack / Merchant](https://opengameart.org/content/voice-pack%E2%94%82merchant), Alba MacKenna, CC BY 4.0
+- [Voice clip packs for visual novels and RPGs](https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs), cicifyre, CC0
+- [Chatterbox Slovak (synthetic voice model, based on Resemble AI Chatterbox)](https://huggingface.co/pekiskol/chatterbox-tts-slovak), pekiskol, MIT
+- [Thorsten-Voice (synthetic voice, German)](https://github.com/thorstenMueller/Thorsten-Voice), Thorsten Müller, CC0
+- [Kerstin (synthetic voice, German)](https://github.com/rhasspy/dataset-voice-kerstin), rhasspy, CC0
+- [Norman, John, Kristin (synthetic voices, English)](https://librivox.org), LibriVox, Public domain

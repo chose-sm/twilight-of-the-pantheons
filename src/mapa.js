@@ -1,8 +1,10 @@
 // created by Samuel 26.12.2026
+// edited by Samuel 27.12.2026
 // ===== Mapa: malá v rohu a veľká cez TAB =====
 // Zem sa raz predkreslí do plátna (hladké obrysy miestností), hmla je mäkká maska 1 px na políčko; každú snímku sa len
 // otočí a posunie hotový obraz a pridajú sa značky z predkreslených obrázkov, takže sa nič neprideľuje.
-import { CELL } from './level.js'; import { ZONES, ACTS, BOSSES } from './data.js'; import { Tr, LANG } from './jazyk.js'; import { clamp } from './util.js';
+import { markOf } from './ulohy.js'; import { CELL } from './level.js'; import { ZONES, ACTS, BOSSES } from './data.js'; import { Tr, LANG } from './jazyk.js'; import { clamp, hyp } from './util.js';
+import { Navigacia } from './navigacia.js'; import { OstrovMapa } from './mapa_hlavna.js'; import { Okno } from './mapa_svet.js';
 
 const RT = Math.SQRT1_2, TAU = Math.PI * 2;
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -10,7 +12,7 @@ const rgb = (n, k = 1, a = 1) => `rgba(${Math.min(255, (n >> 16 & 255) * k) | 0}
 const mix = (a, b, t) => { let o = 0; for (let s = 16; s >= 0; s -= 8) o |= ((a >> s & 255) * (1 - t) + (b >> s & 255) * t) << s; return o; };
 
 // obrysy poľa (pochodujúce štvorce nad stredmi políčok) a ich vyhladenie
-function contour(L, is, smooth) {
+export function contour(L, is, smooth) {
   const w = L.w, h = L.h, W = w + 2, adj = new Map(), pt = new Map();
   const at = (i, j) => i >= 0 && j >= 0 && i < w && j < h && is(j * w + i) ? 1 : 0;
   const edge = (i, j, v) => { const id = ((j + 1) * W + i + 1) * 2 + v; if (!pt.has(id)) pt.set(id, v ? [i + .5, j + 1] : [i + 1, j + .5]); return id; };
@@ -36,7 +38,7 @@ function contour(L, is, smooth) {
 
 // značky stromov, stĺpov a ostatných prekážok
 const PROP = [[/palm|tree|olive|cypress|reed|coral|mushroom/, 'tree'], [/torch|brazier/, 'fire'], [/col|pillar|obelisk|st(\.|$)|banner|anchor|hourglass|gate/, 'post'], [/crystal|rock|skull|drums|rubble/, 'rock'], [/well|jars|urn|amphora|ashman/, 'round']];
-function props(x, L, lw, floor) {
+export function props(x, L, lw, floor) {
   x.lineWidth = lw;
   for (const p of L.props) {
     if (p.type.startsWith('vn.none')) continue; const t = (PROP.find(q => q[0].test(p.type.replace(/^vn\./, ''))) || [0, 'box'])[1], a = p.x / CELL, b = p.z / CELL;
@@ -69,23 +71,33 @@ const ICO = {
   relic: (x) => { P(x, [0, -.86, .72, -.2, 0, .86, -.72, -.2]); FS(x, '#50ffd0'); x.fillStyle = '#d8fff4'; P(x, [0, -.86, .28, -.2, 0, .86, -.28, -.2]); x.fill(); },
   shop: (x) => { x.beginPath(); x.moveTo(-.24, -.4); x.bezierCurveTo(-1.1, .2, -.9, .84, 0, .84); x.bezierCurveTo(.9, .84, 1.1, .2, .24, -.4); x.closePath(); FS(x, '#90ff90'); P(x, [-.24, -.42, -.46, -.82, 0, -.68, .46, -.82, .24, -.42]); FS(x, '#90ff90'); x.beginPath(); x.arc(0, .26, .24, 0, TAU); x.fillStyle = '#1c5a20'; x.fill(); },
   smith: (x) => { P(x, [-.92, -.34, -.42, -.46, .8, -.46, .8, -.16, .32, -.02, .22, .34, .58, .48, .58, .76, -.46, .76, -.46, .48, -.12, .34, -.22, -.02, -.6, -.06]); FS(x, '#90ff90'); },
-  story: (x) => { x.beginPath(); x.arc(0, 0, .8, 0, TAU); FS(x, '#90ff90'); x.fillStyle = '#10400f'; x.fillRect(-.12, -.52, .24, .66); x.fillRect(-.12, .28, .24, .24); },
+  knaz: (x) => { x.beginPath(); x.ellipse(0, -.42, .34, .46, 0, 0, TAU); x.moveTo(-.12, 0); x.rect(-.62, -.02, 1.24, .3); x.rect(-.15, 0, .3, .94); x.lineWidth = .46; x.strokeStyle = 'rgba(8,4,2,.92)'; x.stroke(); x.beginPath(); x.ellipse(0, -.42, .34, .46, 0, 0, TAU); x.lineWidth = .24; x.strokeStyle = '#ffe07a'; x.stroke(); x.fillStyle = '#ffe07a'; x.fillRect(-.62, -.02, 1.24, .3); x.fillRect(-.15, -.02, .3, .96); },
+  uloha: (x) => { x.beginPath(); x.arc(0, 0, .82, 0, TAU); FS(x, '#90ff90'); x.fillStyle = '#10400f'; x.fillRect(-.13, -.54, .26, .68); x.fillRect(-.13, .28, .26, .26); },
+  hotova: (x) => { x.beginPath(); x.arc(0, 0, .82, 0, TAU); FS(x, '#90ff90'); x.beginPath(); x.arc(0, -.2, .26, Math.PI, Math.PI * .5 + TAU); x.lineTo(0, .2); x.lineWidth = .24; x.strokeStyle = '#10400f'; x.stroke(); x.fillStyle = '#10400f'; x.fillRect(-.13, .34, .26, .24); },
   boss: (x) => { x.beginPath(); x.arc(0, -.14, .72, Math.PI * .8, Math.PI * .2); x.lineTo(.4, .44); x.lineTo(.4, .8); x.lineTo(-.4, .8); x.lineTo(-.4, .44); x.closePath(); FS(x, '#ff6090'); x.fillStyle = '#2a0410'; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * .3, -.08, .2, 0, TAU); x.fill(); } P(x, [0, .12, .12, .34, -.12, .34]); x.fill(); x.fillRect(-.14, .52, .07, .28); x.fillRect(.07, .52, .07, .28); },
   mob: pip('#ff4a3a'), elite: (x) => { P(x, [0, -.86, .86, 0, 0, .86, -.86, 0]); FS(x, '#ffd040'); }, bmob: dot('#ff40a0', .9),  ally: pip('#4cf0a0'),
   // hrot kvapky mieri hore = smer pohľadu
+  cil: (x) => { x.shadowColor = '#ffd060'; x.shadowBlur = x.canvas.width * .2; P(x, [0, -.98, .27, -.27, .98, 0, .27, .27, 0, .98, -.27, .27, -.98, 0, -.27, -.27]); FS(x, '#ffd45a'); x.shadowBlur = 0; x.beginPath(); x.arc(0, 0, .2, 0, TAU); x.fillStyle = '#fff6d0'; x.fill(); },
+  quest: (x) => { x.beginPath(); x.arc(0, 0, .82, 0, TAU); FS(x, '#f0b030'); x.fillStyle = '#3a2000'; x.fillRect(-.14, -.56, .28, .68); x.fillRect(-.14, .28, .28, .28); },
+  side: (x) => { x.beginPath(); x.arc(0, 0, .72, 0, TAU); FS(x, '#cfd8e4'); x.fillStyle = '#202c3c'; x.fillRect(-.13, -.48, .26, .58); x.fillRect(-.13, .24, .26, .25); },
+  lock: (x) => { x.beginPath(); x.arc(0, -.24, .42, Math.PI, 0); x.lineTo(.42, .1); x.lineTo(.2, .1); x.lineTo(.2, -.24); x.arc(0, -.24, .2, 0, Math.PI, true); x.lineTo(-.2, .1); x.lineTo(-.42, .1); x.closePath(); FS(x, '#c8b080'); P(x, [-.68, 0, .68, 0, .68, .82, -.68, .82]); FS(x, '#e0563a'); x.fillStyle = '#2a0c04'; x.fillRect(-.1, .22, .2, .34); },
+  open: gate('#8fe08a', '#eaffdc'),
   me: (x) => { x.beginPath(); x.moveTo(0, -.95); x.bezierCurveTo(.16, -.55, .56, -.18, .56, .22); x.arc(0, .22, .56, 0, Math.PI); x.bezierCurveTo(-.56, -.18, -.16, -.55, 0, -.95); x.closePath(); x.shadowColor = '#7fd8ff'; x.shadowBlur = x.canvas.width * .22; x.fillStyle = '#fff'; x.fill(); x.shadowBlur = 0; x.stroke(); const g = x.createLinearGradient(0, -.9, 0, .8); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#9fd8f0'); x.fillStyle = g; x.fill(); },
 };
 // veľkosť značky v CSS px na malej mape
-const SIZE = { wp: 17, portal: 17, exit: 19, seal: 15, chest: 13, gold: 14, cursed: 14, stash: 14, shrine: 15, relic: 14, shop: 15, smith: 16, story: 14, boss: 18, mob: 8, elite: 12, bmob: 14, ally: 8, me: 27 };
-const LEGEND = [['me', 'Hrdina'], ['wp', 'Brána svetov'], ['exit', 'Portál ďalej'], ['seal', 'Pečať času'], ['boss', 'Boss'], ['chest', 'Truhlica'], ['cursed', 'Prekliata truhlica'], ['shrine', 'Oltár'], ['relic', 'Relikvia zabudnutých'], ['shop', 'Obchod'], ['smith', 'Kováčska dielňa'], ['story', 'Rozprávač'], ['stash', 'Truhlica na predmety'], ['elite', 'Elitný nepriateľ'], ['mob', 'Nepriateľ'], ['ally', 'Spojenec']];
+const SIZE = { wp: 17, portal: 17, exit: 19, seal: 15, chest: 13, gold: 14, cursed: 14, stash: 14, shrine: 15, relic: 14, shop: 15, smith: 16, knaz: 18, uloha: 15, hotova: 15, cil: 19, quest: 15, side: 13, lock: 16, open: 16, boss: 18, mob: 8, elite: 12, bmob: 14, ally: 8, me: 27 };
+const LEGEND = [['me', 'Hrdina'], ['wp', 'Brána svetov'], ['exit', 'Portál ďalej'], ['seal', 'Pečať času'], ['boss', 'Boss'], ['chest', 'Truhlica'], ['cursed', 'Prekliata truhlica'], ['shrine', 'Oltár'], ['relic', 'Relikvia zabudnutých'], ['shop', 'Obchod'], ['smith', 'Kováčska dielňa'], ['knaz', 'Kňažka'], ['uloha', 'Človek s úlohou'], ['hotova', 'Čaká na teba'], ['stash', 'Truhlica na predmety'], ['elite', 'Elitný nepriateľ'], ['mob', 'Nepriateľ'], ['ally', 'Spojenec'], ['cil', 'Cieľ cesty'], ['quest', 'Úloha'], ['lock', 'Zatvorená brána']];
 const LI = Object.fromEntries(LEGEND.map((q, i) => [q[0], i]));
-const kindOf = (u) => u.kind === 'npc' ? u.role === 'smith' ? 'smith' : u.role === 'shop' ? 'shop' : 'story' : u.kind === 'chest' ? u.gold ? 'gold' : u.cursed ? 'cursed' : 'chest' : u.kind;
-const NAMED = { wp: 1, portal: 1, exit: 1, seal: 1, relic: 1, shrine: 1, shop: 1, smith: 1, story: 1, stash: 1, gold: 1, cursed: 1 };
+// človek bez úlohy na mape značku nemá
+const clovek = (u, g) => { const t = g.time; if (u._mk === undefined || Math.abs(t - u._mt) > .4) { const m = markOf(g, u.q); u._mt = t; u._mk = m === '!' ? 'uloha' : m === '?' ? 'hotova' : null; } return u._mk; };
+const kindOf = (u, g) => u.kind === 'npc' ? u.role === 'smith' ? 'smith' : u.role === 'shop' ? 'shop' : u.role === 'ulohy' ? clovek(u, g) : 'knaz' : u.kind === 'chest' ? u.gold ? 'gold' : u.cursed ? 'cursed' : 'chest' : u.kind;
+const NAMED = { wp: 1, portal: 1, exit: 1, seal: 1, relic: 1, shrine: 1, shop: 1, smith: 1, knaz: 1, stash: 1, gold: 1, cursed: 1 };
 
 export class Mapa {
   constructor(ui) {
+    this.nav = new Navigacia(); this.tl = 0; this.ost = new OstrovMapa(this); this.okno = new Okno(ui);
     this.ui = ui; this.L = null; this.zoom = 1; this.layer = [null, null]; this.sp = {}; this.names = new Map(); this.rect = new Float32Array(160); this.nr = 0;
-    addEventListener('wheel', (e) => { if (ui.big && ui.app.g && e.target && e.target.id === 'gl') { e.stopImmediatePropagation(); this.zoom = clamp(this.zoom - Math.sign(e.deltaY) * .12, .6, 2); } }, { capture: true, passive: true });
+    addEventListener('wheel', (e) => { if (ui.big && ui.app.g && e.target && e.target.id === 'gl') { e.stopImmediatePropagation(); if (ui.app.g.w.open) return this.ost.wheel(e); this.zoom = clamp(this.zoom - Math.sign(e.deltaY) * .12, .6, 2); } }, { capture: true, passive: true });
   }
   // ---------- predkreslenie ----------
   level(L) {
@@ -164,9 +176,9 @@ export class Mapa {
   // len to, čo v tejto zóne alebo meste naozaj je (bitová maska nad LEGEND)
   present() {
     const g = this.ui.g, U = g.uses, M = g.mobs; let m = 1 | (g.allies.length ? 1 << LI.ally : 0);
-    for (let i = 0; i < U.length; i++) { const u = U[i]; if (!u.used || u.kind === 'wp') m |= 1 << LI[kindOf(u)]; }
+    for (let i = 0; i < U.length; i++) { const u = U[i]; if (!u.used || u.kind === 'wp') { const q = LI[kindOf(u, g)]; if (q != null) m |= 1 << q; } }
     if (!g.w.town) { if (g.L.boss && !g.hero.done.includes(g.w.z)) m |= 1 << LI.boss; for (let i = 0; i < M.length; i++) if (M[i].hp > 0 && !M[i].boss && M[i].def !== 'urn') m |= 1 << (M[i].el ? LI.elite : LI.mob); }
-    return m;
+    if (this.nav.goal && !g.w.town) m |= 1 << LI.cil; return m;
   }
   legend(dpr, fs) {
     const has = this.present(); if (this.lgM === has && this.lgF === fs && this.lgL === LANG) return this.lg; this.lgM = has; this.lgF = fs; this.lgL = LANG;
@@ -177,10 +189,14 @@ export class Mapa {
   // ---------- snímka ----------
   draw() {
     const g = this.ui.g, L = g.L; if (L !== this.L) this.level(L);
+    // cesta k cieľu (každú snímku, hľadanie má svoj strop); keď je vypnutá, nič sa nehľadá ani nekreslí
+    const t = performance.now(), dt = this.tl ? Math.min(.1, (t - this.tl) / 1000) : .016; this.tl = t; this.now = t / 1000; if (this.ui.app.opt.hint !== 0) this.nav.update(g, dt); else if (this.nav.L) this.nav.reset(null);
+    this.why(g, t);
     const mini = this.mm || (this.mm = document.getElementById('mini')), big = this.bm || (this.bm = document.getElementById('bigmap')), box = this.box || (this.box = document.getElementById('mapbox'));
     const on = !!this.ui.big; if (this.on !== on) { this.on = on; big.style.display = on ? 'block' : 'none'; box.style.visibility = on ? 'hidden' : ''; }
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    if (on) this.render(big, 1, clamp(innerHeight / 120, 5, 10), innerWidth, innerHeight, dpr); else this.render(mini, 0, 3.7, mini.clientWidth || 228, mini.clientHeight || 228, dpr);
+    const dpr = Math.min(3, window.devicePixelRatio || 1); this.okno.frame(dpr); const isle = !!g.w.open; this.ost.tab(on && isle, big);
+    if (isle) { if (on) this.ost.big(big, dpr); else this.ost.mini(mini, dpr); }
+    else if (on) this.render(big, 1, clamp(innerHeight / 120, 5, 10), innerWidth, innerHeight, dpr); else this.render(mini, 0, 3.7, mini.clientWidth || 228, mini.clientHeight || 228, dpr);
   }
   render(cv, n, S, cw, ch, dpr) {
     const g = this.ui.g, L = this.L, W = Math.round(cw * dpr), H = Math.round(ch * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -191,16 +207,45 @@ export class Mapa {
     const k = dpr * (n ? clamp(ch / 1080 * 1.45, 1.1, 2) : 1), dk = n ? dpr * clamp(ch / 1080 * 1.3, 1, 1.8) : dpr, town = g.w.town, U = g.uses; this.nr = 0; this.fs = Math.round(clamp(ch / 1080 * 15, 12.5, 22) * dpr);
     // veľká mapa: zvýraznená miestnosť s hrdinom (len už odkrytá časť) a tmavý závoj pod mapou
     if (n) { const i = L.i(g.p.x, g.p.z), id = i < 0 ? -1 : L.room[i]; if (id >= 0) { let p = l.rooms.get(id); if (!p) l.rooms.set(id, p = contour(L, (q) => L.flag[q] > 0 && L.room[q] === id, 6)); x.globalCompositeOperation = 'source-atop'; x.setTransform(c, c, -c, c, W / 2 - c * (px - pz), H / 2 - c * (px + pz)); x.fillStyle = 'rgba(255,226,150,.17)'; x.fill(p, 'evenodd'); x.setTransform(1, 0, 0, 1, 0, 0); } x.globalCompositeOperation = 'destination-over'; x.fillStyle = 'rgba(8,5,3,.36)'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'destination-out'; const r = H * .24, h = x.createRadialGradient(W / 2, H / 2, r * .25, W / 2, H / 2, r); h.addColorStop(0, 'rgba(0,0,0,.6)'); h.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = h; x.fillRect(W / 2 - r, H / 2 - r, r * 2, r * 2); x.globalCompositeOperation = 'source-over'; } // okolo hrdinu je mapa priehľadnejšia, nech vidno boj
-    for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.used && u.kind !== 'wp' || !town && !L.seen[L.i(u.x, u.z)]) continue; this.mark(kindOf(u), u.x, u.z, k); }
+    for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.used && u.kind !== 'wp' || !town && !L.seen[L.i(u.x, u.z)]) continue; { const q = kindOf(u, g); if (q) this.mark(q, u.x, u.z, k); } }
     let boss = null; const M = g.mobs; for (let i = 0; i < M.length; i++) { const m = M[i]; if (m.hp <= 0 || m.def === 'urn' || (m.D || 99) >= 26 || !town && !L.seen[L.i(m.x, m.z)]) continue; if (m.boss) boss = m; else if (!m.el) this.mark('mob', m.x, m.z, dk); }
     const A = g.allies; for (let i = 0; i < A.length; i++) this.mark('ally', A[i].x, A[i].z, dk);
     for (let i = 0; i < M.length; i++) { const m = M[i]; if (m.el && !m.boss && m.hp > 0 && (m.D || 99) < 26 && (town || L.seen[L.i(m.x, m.z)])) this.mark('elite', m.x, m.z, k); }
     if (L.boss && L.seen[L.i(L.boss.x, L.boss.z)] && !g.hero.done.includes(g.w.z)) { const at = boss || L.boss; if (boss) this.mark('bmob', at.x, at.z, k * 1.5); this.mark('boss', at.x, at.z, k); }
     if (n) { const r = 16 * k, R = this.rect; R[0] = W / 2 - r; R[1] = H / 2 - r; R[2] = R[3] = r * 2; this.nr = 4; this.labels(k, dpr, boss || L.boss); } // mená sa vyhnú kvapke
+    this.route((wx, wz) => { const a = wx / CELL - px, b = wz / CELL - pz; return [W / 2 + (a - b) * c, H / 2 + (a + b) * c]; }, x, dpr * (n ? 1.35 : 1));
+    this.goal((wx, wz) => { const a = wx / CELL - px, b = wz / CELL - pz; return [W / 2 + (a - b) * c, H / 2 + (a + b) * c]; }, x, k, dpr, n ? null : Math.min(W, H) / 2 - 13 * dpr, W, H);
     // kvapka: špic ukazuje, kam je hrdina otočený (rot = atan2(dx, dz), mapa je otočená o 45°)
     const me = this.sprite('me', Math.round(SIZE.me * (n ? dpr * clamp(ch / 1080 * 1.35, 1.1, 1.9) : k))), t = 5 * Math.PI / 4 - g.p.rot, cs = Math.cos(t), sn = Math.sin(t); x.setTransform(cs, sn, -sn, cs, W / 2, H / 2); x.drawImage(me, -me.width / 2, -me.height / 2); x.setTransform(1, 0, 0, 1, 0, 0);
     if (n && cw >= 900 && ch >= 560) { const lg = this.legend(dpr, this.fs); x.drawImage(lg, 14 * dpr, Math.round((H - lg.height) / 2)); }
   }
+  // zatvorená cesta: pod sledovanou úlohou povie, čo treba urobiť najprv
+  why(g, t) {
+    if (t - (this.wt || 0) < 250) return; this.wt = t; const n = this.nav, txt = g.w.open && !g.boss && n.has && n.blocked && n.why ? Tr('Cesta je zatvorená. Najprv: {0}', n.why) : '';
+    let d = this.wd; if (!d || !d.isConnected) { if (!txt) return; d = this.wd = document.createElement('div'); d.id = 'navwhy'; document.getElementById('hud').append(d); }
+    d.hidden = !txt; if (!txt) return; if (d.textContent !== txt) d.textContent = txt; const q = document.getElementById('quest'); d.style.top = (q.offsetTop + q.offsetHeight + 6) + 'px';
+  }
+  // čiara k cieľu: tmavý lem, zlatá niť a po nej pomaly tečúce iskry smerom k cieľu
+  route(P, x, k) {
+    const nv = this.nav; if (!nv.has || this.ui.g.boss) return; const q = nv.pts; let [ax, ay] = P(nv.x, nv.z);
+    const path = new Path2D(); path.moveTo(ax, ay);
+    for (let i = nv.from(); i < nv.n; i++) { const [X, Y] = P(q[i * 2], q[i * 2 + 1]); if (Math.abs(X - ax) + Math.abs(Y - ay) < 3 * k && i < nv.n - 1) continue; path.lineTo(X, Y); ax = X; ay = Y; }
+    x.save(); x.lineJoin = x.lineCap = 'round';
+    x.strokeStyle = 'rgba(38,20,2,.62)'; x.lineWidth = 5 * k; x.stroke(path);
+    x.strokeStyle = 'rgba(238,188,74,.94)'; x.lineWidth = 2.6 * k; x.stroke(path);
+    x.setLineDash([1.5 * k, 11 * k]); x.lineDashOffset = -(this.now * 14 * k % (12.5 * k)); x.strokeStyle = '#fff5cc'; x.lineWidth = 2.6 * k; x.stroke(path);
+    x.restore();
+  }
+  // cieľ: hviezdička na mieste, mimo malej mapy na okraji so vzdialenosťou
+  goal(P, x, k, dpr, rim, W, H) {
+    const G = this.nav.goal; if (!G || this.ui.g.boss) return; let [X, Y] = P(G.x, G.z); const dx = X - W / 2, dy = Y - H / 2, d = hyp(dx, dy), out = rim && d > rim;
+    if (out) { X = W / 2 + dx / d * rim; Y = H / 2 + dy / d * rim; }
+    const sp = this.sprite('cil', Math.round(SIZE.cil * k * (out ? .85 : 1 + Math.sin(this.now * 3.2) * .09)));
+    if (out) { const a = Math.atan2(dy, dx), r = 11 * dpr; x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); x.moveTo(r + 3 * dpr, 0); x.lineTo(r - 4 * dpr, -5 * dpr); x.lineTo(r - 4 * dpr, 5 * dpr); x.closePath(); x.fillStyle = '#ffd45a'; x.strokeStyle = 'rgba(8,4,2,.92)'; x.lineWidth = 1.6 * dpr; x.stroke(); x.fill(); x.restore(); }
+    x.drawImage(sp, X - sp.width / 2, Y - sp.height / 2);
+    if (out) { const t = this.text(Tr('{0} m', Math.round(this.dist() / 5) * 5), Math.round(11.5 * dpr), '#ffe6b0'); x.drawImage(t, Math.round(X - dx / d * 24 * dpr - t.width / 2), Math.round(Y - dy / d * 22 * dpr - t.height / 2)); }
+  }
+  dist() { const n = this.nav, g = this.ui.g; return n.has && !n.blocked ? n.left() : hyp(n.goal.x - g.p.x, n.goal.z - g.p.z); }
   mark(name, wx, wz, k) {
     const a = wx / CELL - this.px, b = wz / CELL - this.pz, c = this.s * RT, X = this.ox + (a - b) * c, Y = this.oy + (a + b) * c, sp = this.sprite(name, Math.round(SIZE[name] * k));
     if (X > -sp.width && Y > -sp.height && X < this.W + sp.width && Y < this.H + sp.height) this.cx.drawImage(sp, Math.round(X - sp.width / 2), Math.round(Y - sp.height / 2));
@@ -213,7 +258,8 @@ export class Mapa {
       for (let j = 0, moved = 0; j < this.nr; j += 4) if (X < R[j] + R[j + 2] && X + t.width > R[j] && Y < R[j + 1] + R[j + 3] && Y + t.height * .8 > R[j + 1]) { if (moved++ > 2) return; Y = R[j + 1] + R[j + 3]; j = -4; }
       if (this.nr < R.length) { R[this.nr++] = X; R[this.nr++] = Y; R[this.nr++] = t.width; R[this.nr++] = t.height * .8; } this.cx.drawImage(t, Math.round(X), Math.round(Y));
     };
-    for (let i = 0; i < U.length; i++) { const u = U[i], kind = kindOf(u); if (!NAMED[kind] || u.used && u.kind !== 'wp' || !g.w.town && !L.seen[L.i(u.x, u.z)]) continue; let e = u._mn; if (!e || e.l !== LANG || e.d !== fs) e = u._mn = { l: LANG, d: fs, t: this.text(Tr(u.label), fs, u.kind === 'npc' ? '#c0f8b8' : '#ffe6b0') }; put(e.t, u.x, u.z, SIZE[kind] * k * .4); }
+    for (let i = 0; i < U.length; i++) { const u = U[i], kind = kindOf(u, g); if (!NAMED[kind] || u.used && u.kind !== 'wp' || !g.w.town && !L.seen[L.i(u.x, u.z)]) continue; let e = u._mn; if (!e || e.l !== LANG || e.d !== fs) e = u._mn = { l: LANG, d: fs, t: this.text(Tr(u.label), fs, u.kind === 'npc' ? '#c0f8b8' : '#ffe6b0') }; put(e.t, u.x, u.z, SIZE[kind] * k * .4); }
     if (L.boss && L.seen[L.i(L.boss.x, L.boss.z)] && !g.hero.done.includes(g.w.z)) { if (!this.bt || this.bt.l !== LANG || this.bt.L !== L || this.bt.d !== fs) this.bt = { l: LANG, L, d: fs, t: this.text(Tr(BOSSES[ZONES[g.w.z].boss].name), fs, '#ffb0c8') }; put(this.bt.t, at.x, at.z, SIZE.boss * k * .4); }
   }
 }
+export { SIZE, LEGEND, LI, kindOf };

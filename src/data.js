@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 27.12.2026
 import { LOOKS, TOWNS } from './looks.js'; import { Tr, LANG, dec } from './jazyk.js'; import { outer } from './hviezdy.js';
 // ===== Všetky herné dáta =====
 export const TITLE = 'Súmrak Panteónov';
@@ -51,7 +51,7 @@ export const CLASSES = {
     ],
   },
   mag: {
-    name: 'Mág Heliopolu', res: 'Mana', desc: 'Vládca živlov. Krehký, no jeho kúzla menia bojisko na popol.', wpn: 'staff', hp: .9, mp: 1.5, arm: .8, range: 14,
+    name: 'Mág Heliopolu', res: 'Mana', desc: 'Živly na povel. Krehké telo, no kúzla menia bojisko na popol.', wpn: 'staff', hp: .9, mp: 1.5, arm: .8, range: 14,
     col: { skin: 0x9b6a45, cloth: 0x27408c, metal: 0xe0b84c },
     skills: [
       S('m0', 'Iskra', '✨', 1, -4, 0, .95, 'light', 'proj', 'Iskra, ktorá sama vyhľadáva cieľ. Dopĺňa manu.', { n: 1, speed: 20, t: .42, model: 'spark', home: 3 }, [[5, '+1 iskra', { n: 1, spread: .25 }], [10, '+35 % poškodenie', { multP: .35 }], [15, '+1 iskra', { n: 1 }], [20, 'Kráľovská iskra: každý štvrtý výstrel vypustí reťazový blesk cez desať cieľov', { x20: { every: 4, at: 'aim', do: 'chain', m: 1.3, n: 10 } }]]),
@@ -172,6 +172,7 @@ export const MOBS = {
   priest: M('Kňaz chaosu', 'caster', 1, 1.2, 4, 'fire', { b: 'hum', head: 'hood', skin: 0x7a4a30, cloth: 0x7a1f1a, metal: 0xd8a83a, wpn: 'staff', robe: 1, glow: 0xff6a2a }),
   ushabti: M('Socha ušebti', 'slam', 3.4, 1.8, 3, 'phys', { b: 'hum', head: 'pharaoh', skin: 0x3f8a8a, cloth: 0x2a5f6a, metal: 0xd8a83a, bulk: 1.5, s: 1.45, glow: 0x5affff }),
   cobra: M('Kráľovská kobra', 'ranged', .9, 1, 4.6, 'pois', { b: 'naga', head: 'cobra', skin: 0x6a7a2a, metal: 0xd8c05a }),
+  croc: M('Praveký krokodíl', 'charge', 2.9, 1.5, 4.4, 'phys', { b: 'quad', skin: 0x6a5a34, metal: 0x3a3020, s: 1.35 }),
   hyena: M('Hyena púšte', 'swarm', .6, .7, 7.2, 'phys', { b: 'quad', skin: 0x9a7a4a, metal: 0x4a3520, s: .95 }),
   satyr: M('Satyr', 'melee', 1, 1, 5.2, 'phys', { b: 'hum', head: 'goat', skin: 0x9a5f3a, cloth: 0x5a3a20, metal: 0x8a6a4a, wpn: 'axe' }),
   satyrb: M('Satyrí lovec', 'ranged', .85, .9, 5, 'phys', { b: 'hum', head: 'goat', skin: 0x8a5535, cloth: 0x3a5a2a, metal: 0x8a6a4a, wpn: 'bow' }),
@@ -229,7 +230,7 @@ export const BOSSES = {
     [[['beam', {}], ['aimed', { n: 5 }], ['meteors', { n: 6 }]], [['beam', { n: 2 }], ['cross', {}], ['ring', { n: 16, w: 2 }], ['meteors', { n: 8 }]], [['safe', {}], ['beam', { n: 4 }], ['spiral', { arms: 4 }], ['cross', { n: 3 }]]],
     [['Slnečný kotúč', { fire: 15, light: 15 }], ['Zlatý úsvit', { hpr: 8, res: 6 }], ['Zenit', { critd: 25, crit: 3 }]]),
   set: B('set', 'Sutech', 'Kráľ chaosu', 'light', 0xe04aff, 1.25, { b: 'hum', head: 'set', skin: 0x7a2a2a, cloth: 0x3a1a3a, metal: 0xc04a3a, bulk: 1.35, s: 2.2, wpn: 'axe', skirt: 1, cape: 0x5a1a1a, glow: 0xe04aff },
-    'Zabil som vlastného brata. Prečo by som mal šetriť teba?', 'Hlupák... Saturn už je hore... Už zjedol... Olymp...',
+    'Zabil som vlastného brata. Prečo by som mal šetriť teba?', 'Čo za bláhovosť... Saturn už je hore... Už zjedol... Olymp...',
     [[['charge', { n: 2 }], ['tornado', {}], ['bite', {}], ['aimed', { n: 5 }]], [['clones', {}], ['tornado', { n: 4 }], ['cross', { n: 2 }], ['leap', { n: 2 }]], [['pull', {}], ['tornado', { n: 5 }], ['spiral', { arms: 3 }], ['safe', {}], ['charge', { n: 3 }], ['summon', { u: 'ushabti', n: 2 }]]],
     [['Pán búrok', { light: 20, as: 4 }], ['Bratovražda', { bossd: 22 }], ['Srdce chaosu', { dmg: 10, critd: 20 }]]),
   poseidon: B('poseidon', 'Poseidón', 'Otriasač zeme', 'cold', 0x3aa0ff, 1.05, { b: 'hum', head: 'beard', skin: 0x7aa8b0, cloth: 0x1f4f8a, metal: 0x9ad8e0, bulk: 1.5, s: 2.1, wpn: 'trident', skirt: 1, crown: 1, hair: 0xb0e0e0 },
@@ -245,11 +246,11 @@ export const BOSSES = {
     [[['charge', {}], ['bite', {}], ['cross', {}], ['aimed', { n: 5 }]], [['shield', { u: 'hoplite', n: 3 }], ['charge', { n: 2 }], ['cross', { n: 2 }], ['ring', { n: 18 }]], [['shield', { u: 'hoplite', n: 4 }], ['charge', { n: 4 }], ['cross', { n: 3 }], ['beam', { n: 2 }]]],
     [['Aegis', { dr: 5, armp: 15 }], ['Stratég', { bossd: 15, cdr: 5 }], ['Sova múdrosti', { sk: 1 }]]),
   hades: B('hades', 'Hádes', 'Kráľ podsvetia', 'pois', 0x4aff9a, 1.15, { b: 'hum', head: 'beard', skin: 0x7a8a90, cloth: 0x1a1a26, metal: 0x4a8a7a, bulk: 1.35, s: 2.15, wpn: 'scythe', robe: 1, crown: 1, cape: 0x15151f, hair: 0x202028, glow: 0x4aff9a },
-    'Vitaj doma. Všetci sem raz prídu, ty si len netrpezlivý.', 'Brána... ostáva... otvorená...',
+    'Vitaj doma. Všetci sem raz prídu, len ty sa nevieš dočkať.', 'Brána... ostáva... otvorená...',
     [[['cone', {}], ['pools', { n: 5 }], ['summon', { u: 'shade', n: 3 }], ['aimed', { n: 5 }]], [['blink', {}], ['cone', { n: 3 }], ['spiral', { arms: 2 }], ['summon', { u: 'hound', n: 4 }]], [['safe', {}], ['cone', { n: 3 }], ['pull', {}], ['pools', { n: 9 }], ['ring', { n: 24, w: 3 }]]],
     [['Neviditeľná prilba', { evade: 7 }], ['Bohatstvo hlbín', { gf: 60, mf: 25 }], ['Pán duší', { hok: 20, minion: 35, pois: 12 }]]),
   zeus: B('zeus', 'Zeus', 'Vládca hromu', 'light', 0x8ad0ff, 1.15, { b: 'hum', head: 'beard', skin: 0xd0a888, cloth: 0xf0f0f0, metal: 0xffd860, bulk: 1.55, s: 2.3, wpn: 'bolt', skirt: 1, crown: 1, cape: 0x3a5aa0, hair: 0xf0f0f8, glow: 0x8ad0ff },
-    'Smrteľník na Olympe! Titani padli za menej!', 'Otče... čo si to... so mnou... urobil...',
+    'Smrteľná krv na Olympe! Titani padli za menej!', 'Otče... čo si to... so mnou... urobil...',
     [[['storm', {}], ['aimed', { n: 5 }], ['cross', {}], ['slam', {}]], [['storm', { n: 10 }], ['cross', { n: 3 }], ['leap', { n: 2 }], ['ring', { n: 20, w: 2 }]], [['safe', { n: 2 }], ['storm', { n: 13 }], ['beam', { n: 3 }], ['spiral', { arms: 4 }], ['leap', { n: 3 }]]],
     [['Hromovládca', { light: 28 }], ['Kráľovská krv', { hpp: 8, dmg: 8, res: 4 }], ['Blesková ruka', { as: 10 }]]),
   vulcan: B('vulcan', 'Vulcanus', 'Kováč skazy', 'fire', 0xff6a1a, 1.1, { b: 'hum', head: 'beard', skin: 0x8a4a30, cloth: 0x3a2a20, metal: 0x5a5a60, bulk: 1.8, s: 2.15, wpn: 'hammer', skirt: 1, hair: 0x3a1a10, glow: 0xff6a1a },
@@ -261,7 +262,7 @@ export const BOSSES = {
     [[['aimed', { n: 7 }], ['charge', {}], ['traps', {}], ['blink', {}]], [['volley', {}], ['summon', { u: 'wolf', n: 5 }], ['blink', {}], ['cross', { n: 2 }]], [['volley', { n: 5 }], ['traps', { n: 9 }], ['blink', { n: 2 }], ['spiral', { arms: 3 }], ['ring', { n: 24, w: 2 }]]],
     [['Strieborný luk', { proj: 1 }], ['Krok jelenice', { ms: 7, rollcd: 20 }], ['Mesačný svit', { cold: 20, crit: 4 }]]),
   janus: B('janus', 'Ianus', 'Dvojtvárny strážca brán', 'light', 0xc07aff, 1.1, { b: 'hum', head: 'janus', skin: 0xc8c0b0, cloth: 0x5a3a7a, metal: 0xe0c060, bulk: 1.2, s: 2.1, wpn: 'staff', robe: 1, glow: 0xc07aff },
-    'Každú bránu, ktorou si prešiel, som ti otvoril ja. Aj tú jeho. Odpusť mi to, alebo zomri.', 'Posledná brána... je otvorená. Choď... a zavri ju za sebou.',
+    'Každú bránu na tvojej ceste som ti otvoril ja. Aj tú jeho. Odpusť mi to, alebo zomri.', 'Posledná brána... je otvorená. Choď... a zavri ju za sebou.',
     [[['blink', { n: 2 }], ['aimed', { n: 5 }], ['cross', {}]], [['clones', { n: 2 }], ['blink', { n: 3 }], ['spiral', { arms: 2 }], ['pull', {}]], [['clones', { n: 3 }], ['cross', { n: 4 }], ['blink', { n: 3 }], ['safe', { n: 2 }], ['ring', { n: 26, w: 3 }]]],
     [['Dve tváre', { dmg: 8, dr: 4 }], ['Kľúč brán', { cdr: 12 }], ['Nový začiatok', { flask: 40, hpr: 8 }]]),
   mars: B('mars', 'Mars', 'Boh légií', 'phys', 0xff3a3a, 1.2, { b: 'hum', head: 'centurion', skin: 0xb07a5a, cloth: 0xa01a1a, metal: 0xd8b050, bulk: 1.6, s: 2.25, wpn: 'sword', off: 'scutum', skirt: 1, cape: 0xb01a1a, glow: 0xff3a2a },
@@ -269,7 +270,7 @@ export const BOSSES = {
     [[['charge', { n: 2 }], ['bite', {}], ['claws', {}], ['slam', {}]], [['shield', { u: 'legion', n: 4 }], ['charge', { n: 3 }], ['leap', { n: 2 }], ['volley', {}]], [['claws', {}], ['leap', { n: 4 }], ['charge', { n: 4 }], ['summon', { u: 'gladi', n: 3 }], ['wave', { n: 3 }], ['volley', { n: 5 }]]],
     [['Triumf', { dmg: 15 }], ['Korytnačka', { armp: 25, dr: 4 }], ['Bojová horúčka', { as: 7, ls: 1.5 }]]),
   saturn: B('saturn', 'Saturn', 'Požierač času', 'light', 0xffc040, 1.7, { b: 'hum', head: 'saturn', skin: 0x6a5a50, cloth: 0x1a1420, metal: 0xffc850, bulk: 1.7, s: 2.8, wpn: 'scythe', robe: 1, cape: 0x120a18, crown: 1, hair: 0x9a9090, glow: 0xffb030 },
-    'Zjedol som vlastné deti. Zjem aj hodinu, v ktorej si sa narodil.', 'Čas... ide... ďalej... bezo mňa...',
+    'Zjedol som vlastné deti. Zjem aj hodinu tvojho narodenia.', 'Čas... ide... ďalej... bezo mňa...',
     [[['clock', {}], ['cone', {}], ['aimed', { n: 7 }], ['pools', { n: 6 }]], [['clock', { n: 2 }], ['pull', {}], ['clones', { n: 2 }], ['spiral', { arms: 3 }], ['summon', { u: 'chrono', n: 4 }]], [['safe', { n: 2 }], ['storm', { n: 10 }], ['tides', { n: 2 }], ['meteors', { n: 12 }], ['leap', { n: 2 }]], [['clock', { n: 3 }], ['safe', { n: 3 }], ['spiral', { arms: 5 }], ['cone', { n: 4 }], ['ring', { n: 28, w: 4 }], ['cross', { n: 4 }]]],
     [['Zlatý vek', { dmg: 20, hpp: 10 }], ['Mimo času', { cdr: 15, as: 8 }], ['Úroda', { mf: 60, xp: 15, sk: 1 }]]),
 };
@@ -297,7 +298,7 @@ export const RELICS = {
 // ---- Zóny ----
 const T = (o) => o;
 export const ZONES = [
-  { act: 0, name: 'Brehy Nílu', lvl: 1, boss: 'sobek', mobs: ['skel', 'scarab', 'cobra', 'hyena', 'skelb'], hazard: null,
+  { act: 0, name: 'Brehy Nílu', lvl: 1, boss: 'sobek', mobs: ['skel', 'scarab', 'cobra', 'hyena', 'skelb', 'croc'], hazard: null,
     th: T({ floor: 'sand', fc: 0xd8b880, wall: 0xb08a58, trim: 0x3f8f8a, under: 'water', uc: [0x0f5a5a, 0x4fc0a8], fog: 0x9fc0a8, far: 120, sun: 0xffe0a8, si: 2.9, hemi: [0xbfe0e0, 0x7a6040, 1.1], torch: 0xffa040, props: ['column', 'palm', 'palm', 'reed', 'urnbig'], back: ['pyramid', 'obelisk', 'sphinx', 'palms'], air: 'mote' }),
     story: 'Níl stúpa a neklesá. Kto sa napije, zabudne, ktorý je rok. Sobek už nepozná vlastných kňazov.', goal: 'Rozbi tri Pečate času a poraz Sobeka.' },
   { act: 0, name: 'Údolie kráľov', lvl: 3, boss: 'anubis', mobs: ['mummy', 'skel', 'skelb', 'scarab', 'jackal'], hazard: null,
@@ -337,7 +338,7 @@ export const ZONES = [
     story: 'Mesiac sa v jazere Nemi odráža dvakrát. Druhý odraz strieľa šípy.', goal: 'Rozbi tri Pečate času a poraz Dianu.' },
   { act: 2, name: 'Fórum tisícich brán', lvl: 26, boss: 'janus', mobs: ['legion', 'augur', 'lemur', 'pilum', 'strix', 'golden', 'chrono'], hazard: 'void',
     th: T({ floor: 'marble', fc: 0xb0a4b8, wall: 0x6a5a80, trim: 0xe0b850, under: 'stars', uc: [0x0a0418, 0x6a30b0], fog: 0x201038, far: 95, sun: 0xe0c0ff, si: 2.1, hemi: [0x8a70c0, 0x302040, 1.15], torch: 0xc070ff, props: ['romancol', 'gate', 'augst', 'banner'], back: ['arch', 'arch', 'temple'], air: 'soul' }),
-    story: 'Ianus drží kľúče od každej brány, ktorou si prešiel. Vrátane tej, za ktorou bol väznený Saturn.', goal: 'Rozbi tri Pečate času a postav sa Ianovi.' },
+    story: 'Ianus drží kľúče od každej brány na tvojej ceste. Vrátane tej, za ktorou bol väznený Saturn.', goal: 'Rozbi tri Pečate času a postav sa Ianovi.' },
   { act: 2, name: 'Krvavé Koloseum', lvl: 28, boss: 'mars', mobs: ['gladi', 'legion', 'centur', 'pilum', 'wolf', 'golem', 'augur'], hazard: 'spear',
     th: T({ floor: 'sand', fc: 0xc09870, wall: 0x9a7a5a, trim: 0xb02a20, under: 'fog', uc: [0x2a0a08, 0x8a3a20], fog: 0x6a3a28, far: 100, tele: 0xfff27a, sun: 0xffc890, si: 2.7, hemi: [0xe0a880, 0x503020, 1.0], torch: 0xff8030, props: ['romancol', 'banner', 'banner', 'weaponrack', 'marsst'], back: ['arch', 'arch', 'ruincol'], air: 'sand' }),
     story: 'Dav na tribúnach je mŕtvy už storočia. Aj tak kričí. Palec ukazuje nadol od rána.', goal: 'Rozbi tri Pečate času a poraz Marsa.' },
@@ -354,7 +355,7 @@ export const ACTS = [
     th: { ...ZONES[11].th, floor: 'stone', fc: 0xb09a80, fog: 0x8a7078, sun: 0xffc8a0, si: 2.6, far: 120, hemi: [0xd8b0b0, 0x504038, 1.1], torch: 0xffa050, props: ['romancol', 'cypress', 'amphora', 'banner'], air: 'mote' }, npcs: [['Sibyla, prorokyňa', 'story', { b: 'hum', head: 'hood', skin: 0xc8a890, cloth: 0x6a1f3a, metal: 0xd8b050, robe: 1, glow: 0xffc060 }], ['Crassus, obchodník', 'shop', { b: 'hum', head: 'bald', skin: 0xd0a080, cloth: 0xf0ece0, metal: 0xb01a3a, robe: 1, bulk: 1.5 }], ['Livia, zbrojárka', 'smith', { b: 'hum', head: 'tiara', skin: 0xc89070, cloth: 0x7a2a20, metal: 0xb0b0b8, wpn: 'hammer', skirt: 1, hair: 0x5a2a1a }]] },
 ];
 export const TALK = [ // rozhovor pred zónou podľa počtu porazených bossov
-  'Prešiel si púšťou bez vody a tvoj tieň sa neskracuje. Takže je to pravda: máš v sebe Iskru. Sobek zaplavil dolné brehy. V jeho svätyni sú tri Pečate času. Rozbi ich, inak ho nezraníš.',
+  'Púšť bez vody je za tebou a tvoj tieň sa neskracuje. Takže je to pravda: máš v sebe Iskru. Sobek zaplavil dolné brehy. V jeho svätyni sú tri Pečate času. Rozbi ich, inak ho nezraníš.',
   'Voda klesá, videla som to z terasy. Teraz sa však hýbu hroby. Anubis váži srdcia živých. Choď, kým sa nedostane k môjmu.',
   'Anubis bol najláskavejší z nich. Pamätaj si ho takého. Sachmet láskavá nebola nikdy, ani pred Prachom. Neukazuj jej chrbát.',
   'Deväťdesiat dní bez noci. Deti už nevedia, čo sú hviezdy. Ra nie je zlý, len vystrašený. Boh, ktorý sa bojí, je však horší než ten, ktorý zúri.',
@@ -363,16 +364,16 @@ export const TALK = [ // rozhovor pred zónou podľa počtu porazených bossov
   'Počula som, že more dýcha. Dobre. V lese za Delfami stojí Hekaté na každej križovatke naraz. Neodpovedaj, keď ťa osloví menom.',
   'Hekaté mi kedysi držala lampáš. Hore na Akropole je to horšie: Aténa vypočítala, že ľudstvo prehrá, a tak ho chce poraziť prvá.',
   'Pre Aténu budem plakať neskôr. Hádova brána je otvorená dokorán a mŕtvi si pýtajú cestu domov. Zíď dolu. Neobzeraj sa.',
-  'Bol si v Háde a vrátil si sa. To zvládli štyria a jeden z nich sa obzrel. Zostáva Zeus. Je to syn, ktorý raz už otca porazil. Preto ho Saturn zlomil prvého.',
+  'Zostup do Hádu aj návrat sú za tebou. To zvládli štyria a jeden z nich sa obzrel. Zostáva Zeus. Je to syn, ktorý raz už otca porazil. Preto ho Saturn zlomil prvého.',
   'Čítala som o tebe v knihe, ktorú som spálila. Vulcanus kuje pre Saturna zuby. Áno, zuby. Pompeje za to zaplatili. Zastav výheň.',
   'Kladivo stíchlo. Diana loví v háji pri Nemi všetko, čo má tep. Ty ho máš hlasný.',
   'Teraz pravda, ktorej sa nikto nepotešil. Saturna väznila brána a každú bránu stráži Ianus. Otvoril ju sám. Choď na Fórum a opýtaj sa ho prečo.',
   'Ianus videl budúcnosť, kde Saturn umrie, len ak ho niekto pustí von. Takže ťa vlastne poslal on. Medzi tebou a trónom už stojí iba Mars. Dav ho miluje.',
-  'Mars padol v stoji, ako chcel. Teraz už len on. Saturn ti ponúkne čas: roky, ľudí, ktorých si stratil. Neber si ani minútu.',
+  'Mars padol v stoji, ako chcel. Teraz už len on. Saturn ti ponúkne čas: roky a stratených blízkych. Neber si ani minútu.',
   'Počuješ? Zvony v meste bijú rôzne hodiny. Nikto ich nezladil. Znamená to, že čas zasa patrí všetkým.',
 ];
 export const ENDING = ['Saturn sa rozsypal na piesok a každé zrnko bolo niečí deň.', 'V Heliopolise po deväťdesiatich dňoch zapadlo slnko. V Delfách sa Pýthia prvýkrát netušila, čo bude zajtra, a smiala sa. V Ríme nikto nič nezbadal, ako to v Ríme býva.', 'Iskra v tebe dohorela. Ostal po nej obyčajný tep. Bije presne raz za sekundu.', 'Ďakujeme za hranie.'];
-export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Oranžové plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.', 'Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.'];
+export const TIPS = ['Úskok (medzerník) ťa na okamih urobí nezraniteľným. Preskoč ním rázové vlny.', 'Oranžové plochy na zemi ukazujú, kam dopadne úder.', 'Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.', 'Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.', 'Klávesa T otvorí portál do mesta. Po návrate pokračuješ z toho istého miesta.', 'V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.', 'Fľaštičky sa dopĺňajú zabíjaním.', 'Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.', 'Elitní nepriatelia majú farebnú auru a lepšiu korisť.', 'Klávesou X zdvihneš všetku korisť okolo seba.', 'Ružová žiara znamená predmet triedy Chaos. Sú rovnako silné ako božské, len oveľa divokejšie.', 'Červená žiara znamená predmet triedy Immortal. Padá až v Novej hre+ a nesie dve až štyri pasívne schopnosti. Vlastnosti s hviezdičkou sú o polovicu silnejšie.'];
 // ---- názvy zložené z viacerých slov ----
 const WHEN = { hit: '{0} % šanca pri zásahu', kill: '{0} % šanca pri zabití', crit: '{0} % šanca pri kritickom zásahu', hurt: '{0} % šanca pri zranení', roll: 'Pri úskoku' };
 export const procText = (q) => q.txt ? Tr(q.txt) : `${Tr(WHEN[q.on], Math.round(q.ch * 100))}: ${Tr(q.e)}${q.icd >= 1.5 ? ` (${Tr('najviac raz za {0} s', q.icd)})` : ''}`;
@@ -388,7 +389,7 @@ export function eliteName(id, mods, n) {
   return l.map((a, i) => { if (LANG === 'de') a += F ? 'e' : 'er'; else if (F) a = a.replace(/ý$/, 'á').replace(/y$/, 'a'); return i ? low(a) : a; }).join(' ') + ' ' + (LANG === 'sk' || /^[\p{L}]+er? \p{Lu}/u.test(n) ? low(n) : n);
 }
 export function mobName(m) {
-  if (!m) return ''; if (m.named) return Tr('{0}, strážca pečate', m.nm); if (m.boss || !m.mods || !m.mods.length) return Tr(m.name);
+  if (!m) return ''; if (m.named) return m.uq ? Tr(m.nm) : Tr('{0}, strážca pečate', m.nm); if (m.boss || !m.mods || !m.mods.length) return Tr(m.name);
   return eliteName(m.def, m.mods, Tr(m.d.name));
 }
 ZONES.forEach((z, i) => { z.th.look = LOOKS[i]; }); ACTS.forEach((a, i) => { a.th.look = TOWNS[i]; });

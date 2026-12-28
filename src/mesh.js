@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 27.12.2026
 // ===== Skladač modelov: hladké tvary zo vzdialenostných polí, materiálové vrstvy =====
 import * as T from 'three';
 import { TX, FADE } from './terrain.js'; import { GX, EFF } from './gx.js';
@@ -107,7 +107,7 @@ export function entMat(rim = 0, rimP = 0, fade = false, o = {}) {
 #endif
 #ifdef USE_INSTANCING
  mat3 mw=mat3(modelViewMatrix)*mat3(instanceMatrix); vO*=length(instanceMatrix[0].xyz);
- ${o.wind ? 'float sw=sin(tt*1.6+instanceMatrix[3].x*.35+instanceMatrix[3].z*.3+position.x*1.3)*.5+sin(tt*3.7+instanceMatrix[3].x+position.z*2.)*.2; transformed.xz+=vec2(sw,sw*.6)*.035*max(0.,position.y-.2)*step(ml,-.5);' : ''}
+ ${o.wind ? 'float sw=sin(tt*1.6+instanceMatrix[3].x*.35+instanceMatrix[3].z*.3+position.x*1.3)*.5+sin(tt*3.7+instanceMatrix[3].x+position.z*2.)*.2; transformed.xz+=vec2(sw,sw*.6)*.035*max(0.,min(position.y,3.)-.2)*(step(ml,-.5)+step(8.5,ml)*step(ml,9.4));' : ''}
 #elif defined(USE_SKINNING)
  mat3 mw=mat3(modelViewMatrix)*mat3(boneMatX);
 #else

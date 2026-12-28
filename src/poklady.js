@@ -66,7 +66,7 @@ export const IMMORTAL = [
   U('Koža nemejského leva', 'chest', 0, { hp: 112, arm: 75, dr: 7.5 }, P('hurt', .24, 'stomp', 'phys', 2.8, 'dupnutie, pred ktorým kľakajú hory', { r: 9, icd: 1.6 }), 'Lev ju nosil lepšie. Raz.'),
   U('Rúcho Fénixa', 'chest', 0, { hpp: 10, fire: 26, dmg: 18, hpr: 8 }, P('hurt', .18, 'rain', 'fire', .7, 'dážď žeravého popola', { n: 3, r: 5, icd: 3 }), 'Prať pri tisíc stupňoch.'),
   U('Päste Herkula', 'gloves', 0, { dmg: 20, critd: 38, as: 8, hp: 56 }, P('crit', .14, 'wave', 'phys', 2, 'päť drvivých vĺn', { n: 5, icd: 1.4 }), 'Dvanásť úloh má za sebou. Trinásta stojí pred tebou.'),
-  U('Merkúrove sandále', 'boots', 0, { ms: 30, cdr: 10, evade: 6, as: 8 }, P('roll', 1, 'ring', 'light', 1.9, 'veniec štrnástich bleskov', { n: 14, icd: 1 }), 'Doručené skôr, než si objednal.'),
+  U('Merkúrove sandále', 'boots', 0, { ms: 30, cdr: 10, evade: 6, as: 8 }, P('roll', 1, 'ring', 'light', 1.9, 'veniec štrnástich bleskov', { n: 14, icd: 1 }), 'Doručené ešte pred objednávkou.'),
   U('Izidina slza', 'amulet', 0, { hpp: 10, cdr: 10, sk: 1 }, P('hurt', .2, 'frost', 'cold', 2.1, 'ľadová záplava, ktorá znehybní okolie', { r: 13, icd: 3.5 }), 'Z jednej bol Níl. Toto je tá druhá.'),
   U('Gordický uzol', 'amulet', 0, { dmg: 18, aoe: 19, crit: 6 }, P('kill', .16, 'any', 'fire', 2, 'katastrofa podľa nálady bohov', { icd: 1.6 }), 'Mečom to už skúšali. Uzol sa len zasmial.'),
   U('Uroboros', 'ring', 0, { dmg: 15, as: 9, ls: 2.5 }, P('hit', .06, 'vortex', 'pois', 2.1, 'had, ktorý zje celé okolie', { r: 10, icd: 2.5 }), 'Začína sa tam, kde sa končí. Preto sa nekončí.'),

@@ -16,5 +16,24 @@
   <div class="orb mp"><div class="fill"></div><span></span></div><div class="art"></div></div>
  <div id="pt"><div class="im"></div><div class="rg"></div><u></u><b></b><div id="menu-btns"></div><span class="ng" hidden></span><button id="ngp" hidden></button></div>
 </div>
-<div id="panels"></div><div id="tip" hidden></div><div id="modal" hidden></div><div id="fade"></div><div id="load"><b>Twilight of the Pantheons</b><i>Loading…</i></div>
+<div id="panels"></div><div id="tip" hidden></div><div id="modal" hidden></div><div id="fade"></div><div id="load"><b>Twilight of the Pantheons</b><i>Loading…</i><u><s></s></u><em>0 %</em></div>
+<script>
+// postup načítania v percentách a rozbalenie dát (zapisuje ich build.mjs)
+var $Q = [], $P = (function () {
+  var l = document.getElementById('load'), e = l.querySelector('em'), b = l.querySelector('s'), c = 0, g = 0, r = 0, j = 'en';
+  try { j = JSON.parse(localStorage.getItem('sumrak4_opt') || '{}').lang || j; } catch (x) { /* bez úložiska */ } l.querySelector('i').textContent = { sk: 'Načítavam hru', de: 'Das Spiel wird geladen' }[j] || 'Loading the game';
+  function pis() { e.textContent = Math.floor(c) + ' %'; b.style.width = c + '%'; }
+  function krok() { r = 0; c = Math.min(g, c + Math.max(1.5, (g - c) * .3)); pis(); if (c < g) r = requestAnimationFrame(krok); }
+  function P(v) { if (v <= g) return; g = Math.min(100, v); if (!r) r = requestAnimationFrame(krok); }
+  P.od = function (v) { c = g = v || 0; pis(); }; P.hned = function (v) { if (v > c) { c = v; g = Math.max(g, v); pis(); } }; P.koniec = function (f) { P(100); setTimeout(function () { c = g = 100; pis(); setTimeout(f, 120); }, 260); }; P.stav = function () { return c; }; return P;
+})(), SUMDATA = (function () {
+  var B = [0, 10, 13, 34, 60, 92], I = [-1, -1], S = ['', ''], x = 0;
+  return function (k) {
+    if (I[0] === k) return S[0]; if (I[1] === k) return S[1]; var q = $Q[k], n = q[0], s = q[1], a = new Uint8Array(n), o = 0, v = 0, m = 0, i, z, t = '';
+    for (i = 0; i < s.length; i++) { z = s.charCodeAt(i); if (z < 128) { v = v << 7 | z; m += 7; } else { v = v << 14 | B[(z >> 7) - 1] << 7 | z & 127; m += 14; } while (m >= 8) { m -= 8; if (o < n) a[o++] = v >> m & 255; } v &= (1 << m) - 1; }
+    for (i = 0; i < n; i += 24573) t += btoa(String.fromCharCode.apply(null, a.subarray(i, i + 24573))); x ^= 1; I[x] = k; return S[x] = t;
+  };
+})();
+</script>
+<!--DATA-->
 <script>/*JS*/</script></body></html>

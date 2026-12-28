@@ -1,10 +1,10 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 27.12.2026
 // ===== Herná logika (bez grafiky, beží aj v Node) =====
 import { dropSpot } from './veci.js'; import { vybuch, zasah, hod, krok, padaj } from './let.js';
 import { R, TAU, clamp, lerp, hyp, d2, angTo, angDiff } from './util.js';
 import { CLASSES, MOBS, BOSSES, ZONES, ACTS, NODES, ELITE, NAMED, STATS } from './data.js';
-import { genZone, genTown, CELL } from './level.js';
+import { genZone, genTown, CELL } from './level.js'; import { genIsland } from './ostrov.js'; import { placeTasks } from './prekazky.js'; import { placeQuests } from './ulohy.js';
 import * as I from './items.js';
 import { skillOf, skHit, skKill, projMove, projHit, projEnd, areaTick, fence, trail, fxOf, PF } from './mechaniky.js'; import { EMPTY, COST, PMAX, XR, XP_, ER, spent, tpFree, TREE } from './strom.js'; import { bossBrain, bossEnv } from './boss.js'; import { effect, spikes } from './efekty.js';
 // po úrovni K (koniec prvej kampane) rastie svet miernejšie, inak by čísla ušli
@@ -18,6 +18,7 @@ export const NGX = (n) => { n = Math.min(MAXNG, n || 0); return { hp: [1, 1.4, 2
 export const maxRank = (h) => MAXR + 2 * Math.min(MAXNG, h.ng || 0);
 let ID = 1;
 // hustota príšer: s každou zónou o niečo viac, vo Večnom cykle ešte viac
+export const NEAR = 130, MID = 210, WEAK = ['skel', 'scarab', 'hyena']; // okruh mierneho začiatku okolo mesta
 export const DENS = (w) => Math.min(1.7, 1 + (w.z || 0) * .05 + Math.max(0, (w.lvl || 0) - 32) * .01);
 export function newHero(name, cls) {
   const h = { v: 1, name, cls, lvl: 1, xp: 0, gold: 40, ess: 0, sp: 0, pp: 0, ranks: [1, 1, 0, 0, 0, 0, 0], nodes: [0], inv: [], eq: {}, stash: [], boons: [], wps: {}, seals: {}, relics: {}, done: [], ng: 0, time: 0, kills: 0, deaths: 0, seed: R.int(1, 1e8), act: 0, seen: {}, bossT: {}, tr: {}, inf: {}, ngm: 0 };
@@ -26,8 +27,9 @@ export function newHero(name, cls) {
 export class Game {
   constructor(hero) {
     if (hero.ng > MAXNG) { hero.again = (hero.again || 0) + hero.ng - MAXNG; for (const k of Object.keys(hero.relics)) if (k.endsWith('_' + hero.ng)) { hero.relics[k.replace(/_\d+$/, '_' + MAXNG)] = 1; delete hero.relics[k]; } hero.ng = MAXNG; }
+    hero.ng = hero.ng || 0; // staršie uloženia toto pole nemajú
     hero.tr = hero.tr || {}; hero.inf = hero.inf || {}; hero.ngm = Math.max(hero.ngm || 0, hero.ng || 0); this.X = NGX(hero.ng); this._sk = null; this.lb = 0;
-    this.hero = hero; this.evs = []; this.time = 0; this.zc = {}; this.buffs = []; this.cnt = {}; this.inp = { dir: null, aim: { x: 0, z: 0 }, use: [], roll: false };
+    this.hero = hero; this.evs = []; this.time = 0; this.zc = {}; this.useKind = {}; this._bus = {}; this.buffs = []; this.cnt = {}; this.inp = { dir: null, aim: { x: 0, z: 0 }, use: [], roll: false };
     this.p = { id: 0, x: 0, z: 0, y: 0, rot: 0, r: .5, hp: 1, mp: 1, cds: [0, 0, 0, 0, 0, 0, 0], fl: 3, fm: 3, flc: 0, fmc: 0, anim: { s: 'idle', t: 0, T: 1 }, statuses: {}, ch: {}, cdT: [] };
     this.recalc(); this.p.hp = this.st.mhp; this.p.mp = this.st.mmp;
   }
@@ -108,15 +110,18 @@ export class Game {
   slotFor(it) { return it.slot === 'ring' ? (!this.hero.eq.ring1 ? 'ring1' : !this.hero.eq.ring2 ? 'ring2' : this.cmpRing(it)) : it.slot; }
   cmpRing(it) { const e = this.hero.eq; return this.power({ ...e, ring1: it }) >= this.power({ ...e, ring2: it }) ? 'ring1' : 'ring2'; }
   gain(it) { const s = this.slotFor(it), a = this.power(), b = this.power({ ...this.hero.eq, [s]: it }); return Math.round((b / a - 1) * 1000) / 10; }
-  equip(it, slot) { const h = this.hero; slot = slot || this.slotFor(it); const k = h.inv.indexOf(it); if (k < 0) return; const o = h.eq[slot]; h.inv.splice(k, 1); if (o) h.inv.splice(k, 0, o); this.slept(() => { h.eq[slot] = it; this.recalc(); }); this.snd('equip'); this.ev('gear'); }
-  unequip(slot) { const h = this.hero; if (!h.eq[slot] || h.inv.length >= 48) return; h.inv.push(h.eq[slot]); this.slept(() => { h.eq[slot] = null; this.recalc(); }); this.snd('equip'); this.ev('gear'); }
-  sell(it) { const h = this.hero, k = h.inv.indexOf(it); if (k < 0) return; h.inv.splice(k, 1); h.gold += Math.round(I.value(it) * .5); this.snd('gold'); }
+  equip(it, slot) { const h = this.hero; slot = slot || this.slotFor(it); const k = h.inv.indexOf(it); if (k < 0) return; const o = h.eq[slot]; h.inv.splice(k, 1); if (o) h.inv.splice(k, 0, o); this.slept(() => { h.eq[slot] = it; this.recalc(); }); this.snd(this.zvuk(it)); this.ev('gear'); }
+  // čím predmet zaznie: čepeľ, drevo a koža, šperk alebo zbroj
+  zvuk(it) { const s = it.slot, w = this.hero.cls === 'war'; return s === 'weapon' ? w ? 'zbran' : 'palica' : s === 'off' && !w ? 'palica' : s === 'amulet' || s === 'ring' ? 'sperk' : 'zbroj'; }
+  presun(a, b) { const E = this.hero.eq; this.slept(() => { [E[a], E[b]] = [E[b], E[a]]; this.recalc(); }); this.snd(this.zvuk(E[b])); this.ev('gear'); } // prsteň z ruky na ruku
+  unequip(slot) { const h = this.hero; if (!h.eq[slot] || h.inv.length >= 48) return; h.inv.push(h.eq[slot]); this.slept(() => { h.eq[slot] = null; this.recalc(); }); this.snd('zbrojd'); this.ev('gear'); }
+  sell(it) { const h = this.hero, k = h.inv.indexOf(it); if (k < 0) return; h.inv.splice(k, 1); h.gold += Math.round(I.value(it) * .5); this.snd('peniaz'); }
   salvage(it) { const h = this.hero, k = h.inv.indexOf(it); if (k < 0) return; h.inv.splice(k, 1); h.ess += I.salv(it); this.snd('smith'); }
-  upgrade(it) { const c = I.upCost(it), h = this.hero; if (it.up >= 10 || h.gold < c.gold || h.ess < c.ess) { this.snd('err'); return false; } h.gold -= c.gold; h.ess -= c.ess; it.up++; this.recalc(); this.snd('smith'); return true; }
+  upgrade(it) { const c = I.upCost(it), h = this.hero; if (it.up >= 10 || h.gold < c.gold || h.ess < c.ess) { this.snd('err'); return false; } h.gold -= c.gold; h.ess -= c.ess; it.up++; this.recalc(); this.snd(this.zvuk(it)); return true; }
   reforge(it) { const c = I.reCost(it), h = this.hero; if (it.rar < 1 || it.rar > 2 || h.gold < c.gold || h.ess < c.ess) { this.snd('err'); return false; } h.gold -= c.gold; h.ess -= c.ess; I.rollAffixes(it, it.rar === 1 ? 2 : R.int(4, 5)); if (it.proc || it.procs || (it.rar === 2 && R.chance(.4))) { it.procs = null; I.addPass(it); } this.slept(() => this.recalc()); this.snd('smith'); return true; }
   restock() { const h = this.hero, a = h.act, l = Math.max(1, h.lvl); h.shop = []; for (let i = 0; i < 12; i++) { const it = I.makeItem(h.cls, l + R.int(-1, 1), a, l >= 10 && R.chance(.012) ? 5 : R.chance(.25) ? 2 : R.chance(.6) ? 1 : 0); it.price = Math.round(I.value(it) * 3); h.shop.push(it); } }
-  buy(it) { const h = this.hero; if (h.gold < it.price || h.inv.length >= 48) { this.snd('err'); return false; } h.gold -= it.price; h.shop.splice(h.shop.indexOf(it), 1); delete it.price; h.inv.push(it); this.snd('gold'); return true; }
-  gamble(slot) { const h = this.hero, c = this.gambleCost(); if (h.gold < c || h.inv.length >= 48) { this.snd('err'); return null; } h.gold -= c; const it = I.makeItem(h.cls, h.lvl + 1, h.act, h.ng && R.chance(.004 * h.ng) ? 6 : h.lvl >= 10 && R.chance(.02) ? 5 : R.chance(.06) ? 3 : R.chance(.35) ? 2 : 1, slot); h.inv.push(it); this.snd('gold'); return it; }
+  buy(it) { const h = this.hero; if (h.gold < it.price || h.inv.length >= 48) { this.snd('err'); return false; } h.gold -= it.price; h.shop.splice(h.shop.indexOf(it), 1); delete it.price; h.inv.push(it); this.snd('peniaz'); return true; }
+  gamble(slot) { const h = this.hero, c = this.gambleCost(); if (h.gold < c || h.inv.length >= 48) { this.snd('err'); return null; } h.gold -= c; const it = I.makeItem(h.cls, h.lvl + 1, h.act, h.ng && R.chance(.004 * h.ng) ? 6 : h.lvl >= 10 && R.chance(.02) ? 5 : R.chance(.06) ? 3 : R.chance(.35) ? 2 : 1, slot); h.inv.push(it); this.snd('peniaz'); return it; }
   gambleCost() { return Math.round(60 + this.hero.lvl * 28); }
   canNode(i) { const h = this.hero; if (NODES[i].t === 4) return h.pp > 0 && (h.inf[i] || 0) < INF && NODES[i].adj.some(a => h.nodes.includes(a)); return h.pp > 0 && !h.nodes.includes(i) && NODES[i].adj.some(a => h.nodes.includes(a)); }
   takeNode(i) { if (!this.canNode(i)) return false; this.hero.pp--; if (NODES[i].t === 4) this.hero.inf[i] = (this.hero.inf[i] || 0) + 1; else this.hero.nodes.push(i); this.recalc(); this.snd('node'); return true; }
@@ -125,12 +130,161 @@ export class Game {
   respec() { const h = this.hero, c = this.respecCost(); if (h.gold < c || h.nodes.length < 2 && !Object.keys(h.inf).length && !Object.keys(h.tr).length && !h.ranks.some((r, i) => r > this.rankBase(i))) { this.snd('err'); return false; } h.gold -= c; h.pp += h.nodes.length - 1; h.nodes = [0]; for (const k in h.inf) h.pp += h.inf[k]; h.inf = {}; h.tr = {}; h.ranks.forEach((r, i) => { const b = i < 2 ? 1 : 0; h.sp += r - b; h.ranks[i] = b; }); this.recalc(); for (const k in this.p.ch) this.chFix(+k); this.snd('node'); return true; }
   respecCost() { return this.hero.lvl * 40; }
   addXp(n) { const h = this.hero; if (h.lvl >= MAXL) return; h.xp += Math.round(n * (1 + this.st.b.xp / 100)); while (h.xp >= need(h.lvl) && h.lvl < MAXL) { h.xp -= need(h.lvl); h.lvl++; h.sp++; h.pp++; this.recalc(); this.p.hp = this.st.mhp; this.p.mp = this.st.mmp; this.ev('lvl', { x: this.p.x, z: this.p.z, l: h.lvl }); this.snd('lvl'); } }
+  // ---------- ostrov (Egypt ako otvorený svet) ----------
+  on(t, f) { const l = this._bus[t] || (this._bus[t] = []); l.push(f); return () => { const k = l.indexOf(f); if (k >= 0) l.splice(k, 1); }; }
+  emit(t, d = {}) { const l = this._bus[t]; if (l) for (const f of l.slice()) f(d); }
+  // bezpečné miesto: mesto alebo osada na ostrove
+  safe() { const w = this.w; return !!w && (w.town || !!w.open && !!this.inSite); }
+  siteAt(x, z, pad = 0) { for (const s of this.L.sites || []) if (hyp(x - s.x, z - s.z2) < s.r + pad) return s; return null; }
+  // svet Egypta, aj keď je hrdina práve v Grécku alebo Ríme (mapa ho ukazuje tak, ako ho má objavený)
+  egypt() { return this.w && this.w.open ? this.w : this.zc.e || (this.zc.e = this.buildIsland()); }
+  buildIsland() {
+    const h = this.hero, L = genIsland(h.seed % 100000 + h.ng * 7), w = { L, open: true, z: 0, act: 0, mobs: [], uses: [], drops: [], trig: [], name: ZONES[0].name, lvl: this.zlvl(0), camps: [] };
+    const prev = [this.w, this.L, this.mobs]; this.w = w; this.L = L; this.mobs = w.mobs; const rnd = R;
+    const q = (k, z) => L.poi.filter(p => p.kind === k && p.z === z), use = (kind, p, label, o) => { const u = this.mkUse(kind, p.x, p.z2, label, { reg: p.z, pid: p.id, ...o }); w.uses.push(u); return u; };
+    const solid = (u) => { const i = L.i(u.x, u.z); if (i >= 0) u.y = L.ht[i]; return u; };
+    for (let z = 0; z < 5; z++) {
+      for (const p of q('wp', z)) solid(use('wp', p, ['Brána: {0}', this.siteAt(p.x, p.z2, 8)?.name || ['začiatok', 'stred zóny', 'pred svätyňou'][p.n]], { wp: p.n, r: 3 }));
+      for (const p of q('chest', z)) solid(use('chest', p, 'Truhlica'));
+      for (const p of q('gold', z)) solid(use('chest', p, 'Zlatá truhlica', { gold: 1 }));
+      for (const p of q('cursed', z)) { const u = solid(use('chest', p, 'Prekliata truhlica', { cursed: 1, r: 2.8 })); u.area = { id: -9, x: p.x, z: p.z2, hw: 4, hh: 4 }; }
+      for (const p of q('relic', z)) solid(use('relic', p, 'Relikvia zabudnutých', { used: !!h.relics[z + '_' + h.ng], r: 2.8 }));
+      for (const p of q('shrine', z)) solid(use('shrine', p, 'Oltár', { r: 2.6, b: R.int(0, 3) }));
+    }
+    const A = ACTS[0], npc = {}; for (const [n, role, model] of A.npcs) npc[role] = [n, model];
+    for (const s of L.sites) {
+      const sp = s.spots, at = (role, label) => { if (!sp[role] || !npc[role]) return; const c = L.near(sp[role].x, sp[role].z); if (c < 0) return; w.uses.push(solid(this.mkUse('npc', L.cx(c), L.cz(c), label || npc[role][0], { role, model: npc[role][1], r: 3, site: s.id }))); };
+      const big = s.kind === 'city'; at('shop', big ? null : 'Obchodník'); if (s.kind !== 'village') at('smith', big ? null : 'Kováč'); if (big) at('story');
+      if (s.kind !== 'village' && sp.stash) { const c = L.near(sp.stash.x, sp.stash.z); if (c >= 0) w.uses.push(solid(this.mkUse('stash', L.cx(c), L.cz(c), 'Truhlica', { r: 2.6, site: s.id }))); }
+      { const c = L.near(s.x + 3, s.z2 + 3); if (c >= 0) w.uses.push(solid(this.mkUse('rest', L.cx(c), L.cz(c), 'Ohnisko: oddýchnuť si', { r: 2.4, site: s.id }))); }
+    }
+    this.fillIsland(w);
+    // prieskum mapy z uloženej hry
+    const seen = h.isl && h.isl.seen; if (typeof seen === 'string') unpackSeen(seen, L); this.znameMiesta(L);
+    [this.w, this.L, this.mobs] = prev; return w;
+  }
+  // hra z verzie 3.0: kraje porazených bohov a okolie objavených brán sú na mape ostrova odkryté
+  znameMiesta(L) {
+    const h = this.hero, T = h.isl && h.isl.task || {}, S = L.seen;
+    for (let z = 0; z < 5; z++) if (h.done.includes(z) && nedotknuta(T[z], h.ng || 0)) for (let i = 0; i < S.length; i++) if (L.reg[i] === z) S[i] = 1;
+    for (const p of L.poi) if (p.kind === 'wp' && (h.wps[p.z] || []).includes(p.n)) { const a = Math.floor(p.x / CELL), b = Math.floor(p.z2 / CELL), r = 16; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r && a + i >= 0 && b + j >= 0 && a + i < L.w && b + j < L.h) S[(b + j) * L.w + a + i] = 1; }
+  }
+  // príšery: tábory, strážcovia miest úloh, menovaní nepriatelia a urny; v každom kraji približne ako v pôvodnej zóne
+  fillIsland(w) {
+    const L = w.L, h = this.hero, TARGET = [222, 240, 268, 240, 268]; // prvý kraj má okolie mesta slabé, počet to vyrovná
+    for (let z = 0; z < 5; z++) {
+      const fw = { z, lvl: this.zlvl(z), mobs: w.mobs, act: 0 }, of = (k) => L.poi.filter(p => p.z === z && p.kind === k), n0 = w.mobs.length;
+      // mierny začiatok: do NEAR metrov od mesta len malé slabé skupinky ďaleko od seba, žiadne elity ani menovaní
+      const city = L.sites[0], nearC = (p, r = NEAR) => z === 0 && hyp(p.x - city.x, p.z2 - city.z2) < r, packs = [];
+      let soft = null; if (z === 0) for (const q of of('wheel')) if (!soft || hyp(q.x - city.x, q.z2 - city.z2) < hyp(soft.x - city.x, soft.z2 - city.z2)) soft = q;
+      const apart = (p) => packs.every(q => hyp(p.x - q.x, p.z2 - q.z2) >= 40);
+      if (soft) packs.push(soft);
+      for (const p of of('named')) if (nearC(p, MID)) { // menovaný sa presunie k vzdialenému táboru; keď voľný nie je, hocikam dosť ďaleko
+        const d = (q) => hyp(q.x - p.x, q.z2 - p.z2), c = of('camp').filter(q => !nearC(q, NEAR + 40)).sort((a, b) => nearC(a, MID) - nearC(b, MID) || d(a) - d(b)), far = c.find(q => of('named').every(o => hyp(o.x - q.x, o.z2 - q.z2) > 12)) || c[0];
+        if (far) { p.x = far.x; p.z2 = far.z2; } }
+      for (const p of of('named')) { const m = this.mkNamed(fw, { id: -9, x: p.x, z: p.z2, hw: 3, hh: 3 }, p); m.name = m.nm; m.zone = z; }
+      const camps = R.shuffle(of('camp').slice()).map(p => ({ id: p.id, z, x: p.x, z2: p.z2, packs: 0, elite: 0 })); w.camps.push(...camps);
+      const guards = L.poi.filter(p => p.z === z && ['wheel', 'tomb', 'pillar', 'mirror', 'fire', 'relic', 'gold'].includes(p.kind));
+      const far = [];
+      for (const c of camps) { if (!nearC(c)) { this.campPack(w, c); far.push(c); } else if (apart(c)) { c.weak = 1; packs.push(c); this.campPack(w, c); } }
+      for (const p of guards) if (p !== soft && !nearC(p, MID) && w.mobs.length - n0 < TARGET[z] - 6) this.campPack(w, { id: p.id, z, x: p.x, z2: p.z2, packs: 0, elite: p.kind === 'relic' ? 2 : p.kind === 'gold' ? 1 : 0 }, true);
+      // zvyšok do počtu sa rozdelí po táboroch od najvzdialenejšieho; bližšie ako MID najviac dve skupiny
+      const rest = far.slice().sort((a, b) => hyp(b.x - city.x, b.z2 - city.z2) - hyp(a.x - city.x, a.z2 - city.z2));
+      for (let k = 0; rest.length && w.mobs.length - n0 < TARGET[z] - 6 && k < 400; k++) { const c = rest[k % rest.length]; if (!nearC(c, MID) || c.packs < (k < 100 ? 2 : k < 200 ? 3 : 9)) this.campPack(w, c); }
+      for (let k = 0; k < 25 && camps.length; k++) { const c = R.pick(camps), a = R() * TAU, l = 3 + R() * 7, x = c.x + Math.sin(a) * l, zz = c.z2 + Math.cos(a) * l; if (L.free(x, zz, .5, L.hAt(x, zz))) { const m = this.mkMob('urn', x, zz, 1); m.zone = z; w.mobs.push(m); } }
+      // prepady pri niektorých truhliciach
+      for (const p of R.shuffle(of('chest').filter(p => !nearC(p))).slice(0, 2)) w.trig.push({ k: 'ambush', z, r: { id: -9, x: p.x, z: p.z2, hw: 7, hh: 7 } });
+      if (!h.done.includes(z)) { const Z = ZONES[z], room = L.regs[z].boss, b = this.mkBoss(Z.boss, room.x, room.z, this.zlvl(z) + 1); b.zone = z; w.mobs.push(b); }
+    }
+  }
+  campPack(w, c, guard) {
+    const fw = { z: c.z, lvl: this.zlvl(c.z), mobs: w.mobs, act: 0 }, out = this.mkPack(fw, { id: -9, x: c.x, z: c.z2, hw: 4, hh: 4 }, { at: { x: c.x, z: c.z2 }, elite: c.elite, weak: c.weak }); for (const m of out) { m.zone = c.z; if (!guard) m.camp = c.id; } c.packs++; return out;
+  }
+  // oddych v osade: vyčistené tábory mimo dohľadu sa znova obsadia
+  rest() {
+    const w = this.w; if (!w.open) return; const alive = new Set(); for (const m of w.mobs) if (m.hp > 0 && m.camp) alive.add(m.camp);
+    const was = R; void was; for (const c of w.camps) if (!alive.has(c.id) && hyp(c.x - this.p.x, c.z2 - this.p.z) > 60) { const n = c.packs; c.packs = 0; for (let k = 0; k < n; k++) this.campPack(w, c); }
+    const p = this.p; p.hp = this.st.mhp; p.mp = this.st.mmp; p.fl = p.fm = 3; this.msg('Oddych padol dobre. Do táborov sa vrátili nepriatelia.', '#ffe28a'); this.snd('orb'); this.ev('save');
+  }
+  // región, v ktorom hrdina stojí: od neho závisí úroveň, boss, hazard aj hudba
+  setRegion(z) {
+    const w = this.w, L = w.L, h = this.hero; w.z = z; w.lvl = this.zlvl(z); w.name = ZONES[z].name; L.boss = L.regs[z].boss; L.gate = L.regs[z].gate; L.barrier = L.barriers[z]; L.th = ZONES[z].th; L.start = { ...L.rooms[z], x: L.regs[z].start.x, z: L.regs[z].start.z };
+    if (!h.seals[z]) h.seals[z] = [0, 0, 0]; if (!h.wps[z]) h.wps[z] = [0];
+  }
+  regionNews(z) { this.ev('zone', { name: ZONES[z].name, sub: ['{0} · úroveň {1}', ACTS[0].name, this.zlvl(z)], z }); this.emit('enter', { region: z }); }
+  // pos: {z, wp} brána kraja, {site} osada, {x, z2} presné miesto
+  enterIsland(pos = {}) {
+    const h = this.hero; h.act = 0; if (!h.isl || typeof h.isl !== 'object') h.isl = {}; if (!h.isl.done || typeof h.isl.done !== 'object') h.isl.done = {};
+    let w = this.zc.e; if (!w) w = this.zc.e = this.buildIsland(); const L = w.L, same = this.w === w;
+    const site = pos.site && L.sites.find(s => s.id === pos.site);
+    let z = pos.z, x = null, zz = null;
+    if (site) { z = site.z; x = site.spots.portal.x; zz = site.spots.portal.z; }
+    else if (pos.x != null) { x = pos.x; zz = pos.z2; const i = L.i(x, zz); if (i < 0 || L.reg[i] === 255 || L.flag[i] !== 1) x = null; else z = L.reg[i]; }
+    if (z == null || !(z >= 0 && z < 5)) z = 0;
+    let wp = pos.wp || 0;
+    if (same) { this.projs = []; this.areas = []; this.allies = []; this.corpses = []; this.goal = null; this.path = null; this.cast = this.rollS = this.spin = this.vol = this.pull = null; }
+    else { this.w = w; this.L = L; this.mobs = w.mobs; this.uses = w.uses; }
+    if (!this.ret) w.uses = this.uses = w.uses.filter(u => u.kind !== 'portal'); // portál, ktorým sa už prešlo, v osade nezostane
+    this.setRegion(z);
+    if (x == null) { if (!h.wps[z].includes(wp)) wp = 0; const u = w.uses.find(u => u.kind === 'wp' && u.reg === z && u.wp === wp); x = u.x; zz = u.z + 2.5; this.lastWp = wp; this.lastReg = z; } else if (this.lastReg == null) { this.lastWp = 0; this.lastReg = z; }
+    for (let i = w.mobs.length - 1; i >= 0; i--) { const m = w.mobs[i]; if (m.boss && (m.dead || h.done.includes(m.zone))) w.mobs.splice(i, 1); else if (m.boss) this.resetBoss(m); else if (m.awake && m.hp > 0) this.calm(m); } this.boss = null;
+    if (!same) { this.setWorld(w); this.place(x, zz); if (!w.ready) { w.ready = true; placeTasks(this, w); placeQuests(this, w); } } else { this.place(x, zz); this.ev('tp'); }
+    this.inSite = this.siteAt(this.p.x, this.p.z); this._poi = null; this.flowT = 0; if (this.inSite) this.arrive(this.inSite, true);
+    this.regionNews(z); this.ev('save');
+  }
+  // ostrov: blink skočí len tam, kam sa dá rozumne dôjsť pešo (inak by obišiel brány krajov, chrámov a múry arén)
+  blinkReach(di) {
+    const L = this.L, p = this.p; if (!L.open) return null; let s = L.i(p.x, p.z); if (s >= 0 && L.flag[s] !== 1) s = L.near(p.x, p.z, 3);
+    const D = this._bd && this._bd.length === L.flag.length ? this._bd : (this._bd = new Int16Array(L.flag.length)); if (s < 0) D.fill(-1); else L.flood(L.cx(s), L.cz(s), Math.ceil(di * 2.5 / CELL) + 3, D); return D;
+  }
+  calm(m) { m.back = 0; m.awake = false; m.act = null; m.dash = null; m.jump = null; m.st = {}; m.x = m.hx; m.z = m.hz; m.y = this.L.hAt(m.x, m.z); m.anim = { s: 'idle', t: 0, T: 1 }; }
+  arrive(s, quiet) {
+    const h = this.hero, p = this.p; h.isl.home = s.id; if (!h.shop || h.shopL !== h.lvl) { this.restock(); h.shopL = h.lvl; } p.fl = p.fm = 3; p.dot = null; if (!quiet) { this.msg(s.name, '#ffe28a'); this.ev('save'); } this.emit('enter', { site: s.id });
+  }
+  updIsland(dt) {
+    const w = this.w, L = this.L, p = this.p, i = L.i(p.x, p.z), z = i < 0 ? 255 : L.reg[i];
+    if (z !== 255 && z !== w.z && !this.boss && !p.dead) { this.setRegion(z); this.regionNews(z); }
+    const s = this.siteAt(p.x, p.z); if (s !== this.inSite) { this.inSite = s; if (s && !p.dead) this.arrive(s); }
+    if ((this.poiT = (this.poiT || 0) - dt) <= 0) { this.poiT = .25; let q = null; for (const o of L.poi) if (Math.abs(o.x - p.x) < 12 && Math.abs(o.z2 - p.z) < 12 && hyp(o.x - p.x, o.z2 - p.z) < Math.max(3, o.r)) { q = o; break; } if (q !== this._poi) { this._poi = q; if (q) this.emit('enter', { poi: q.id }); } }
+    if (this.inSite) { p.hp = Math.min(this.st.mhp, p.hp + this.st.mhp * .06 * dt); p.mp = Math.min(this.st.mmp, p.mp + this.st.mmp * .06 * dt); }
+  }
+  // klávesa T na ostrove: vždy do hlavného mesta a portálom späť
+  hlavneMesto() { return this.L.sites.find(s => s.kind === 'city') || this.L.sites[0]; }
+  islandHome() {
+    const h = this.hero, p = this.p; const s = this.hlavneMesto(); if (this.inSite === s) { this.msg('Už si v meste', '#ffe28a'); return; }
+    this.ret = { isl: 1, z: this.w.z, x: p.x, z2: p.z }; this.snd('portal'); this.enterIsland({ site: s.id });
+    this.homePortal(p.x, p.z, p.y);
+  }
+  // voľné miesto pre portál blízko (x, z): okolo celej stavby sa dá prejsť a nič nezahradí
+  miestoPortalu(x, z) {
+    const L = this.L, S = Math.SQRT1_2, y = L.hAt(x, z); let best = null, bd = 1e9;
+    for (let j = -10; j <= 10; j++) for (let i = -10; i <= 10; i++) {
+      const X = x + i, Z = z + j, d = hyp(i, j) + Math.abs(i + j) * .6; if (d < 4 || d >= bd) continue; let ok = true;
+      for (const u of this.uses) if (hyp(u.x - X, u.z - Z) < (u.kind === 'wp' ? 7.2 : 4.2)) { ok = false; break; }
+      for (let u = -4.8; u <= 4.8 && ok; u += .8) for (let v = -2.8; v <= 2.8 && ok; v += .8) { const a = X + u * S + v * S, b = Z - u * S + v * S; if (!L.ok(a, b, y)) ok = false; }
+      if (ok) { bd = d; best = { x: X, z: Z }; }
+    }
+    return best || { x: x - 4, z: z + 1 };
+  }
+  // portál späť v hlavnom meste (po T aj po načítaní uloženej hry)
+  homePortal(x, z, y) {
+    if (x == null) { const L = this.L, s = this.hlavneMesto(), q = s.spots.portal, k = L.near(q.x, q.z, 9); x = k < 0 ? q.x : L.cx(k); z = k < 0 ? q.z : L.cz(k); y = L.hAt(x, z); }
+    this.w.uses = this.uses = this.w.uses.filter(u => u.kind !== 'portal'); const m = this.miestoPortalu(x, z); this.uses.push(this.mkUse('portal', m.x, m.z, ['Portál: {0}', ZONES[this.ret.z].name], { r: 3, y: this.L.hAt(m.x, m.z, y) }));
+  }
   // ---------- svety ----------
   zlvl(z) { return ZONES[z].lvl + this.hero.ng * 32; }
-  setWorld(w) { for (const l of this.later || []) if (l.keep) l.f(); this.w = w; this.L = w.L; this.mobs = w.mobs; this.uses = w.uses; this.drops = w.drops; this.projs = []; this.areas = []; this.allies = []; this.buffs = this.buffs.filter(f => f.bag); this.corpses = []; this.later = []; this.boss = null; this.goal = null; this.path = null; this.cast = null; this.rollS = null; this.spin = null; this.vol = null; this.pull = null; this.flowT = 0; this.ev('world'); }
+  // brány svetov a portály sú pevné stavby: dajú sa obísť, nie prejsť; rozmery podľa stavby v portal.js
+  bariery() {
+    const U = this.uses, w = this.w, A = w.open ? 0 : w.town ? w.act : ZONES[w.z].act, H = [2.86, 2.57, 3.28][A] || 2.86, S = Math.SQRT1_2, B = []; this._bu = U; this._bn = U.length;
+    for (const u of U) if (u.kind === 'wp' || u.kind === 'portal' || u.kind === 'exit') { const k = u.kind === 'exit' ? 1.345 : 1, o = u.kind === 'wp' ? .9 * S : 0; B.push({ x: u.x - o, z: u.z - o, c: S, s: S, hw: H * k, hd: .53 * k }); }
+    this.L.setBoxes(B); const p = this.p; // kto stojí tam, kde brána práve vyrástla, ustúpi pred ňu
+    if (p && B.length && !this.L.free(p.x, p.z, .45, this.L.hAt(p.x, p.z))) for (const b of B) { const dx = p.x - b.x, dz = p.z - b.z, v = dx * b.s + dz * b.c; if (Math.abs(dx * b.c - dz * b.s) > b.hw + .5 || Math.abs(v) > b.hd + .5) continue; for (const g of v < 0 ? [-1, 1] : [1, -1]) { const q = g * (b.hd + .6) - v, x = p.x + b.s * q, z = p.z + b.c * q; if (this.L.free(x, z, .45, this.L.hAt(x, z))) { p.x = x; p.z = z; p.y = this.L.hAt(x, z); break; } } }
+  }
+  setWorld(w) { for (const l of this.later || []) if (l.keep) l.f(); this.w = w; this.L = w.L; this.mobs = w.mobs; this.uses = w.uses; this.bariery(); this.drops = w.drops; this.projs = []; this.areas = []; this.allies = []; this.buffs = this.buffs.filter(f => f.bag); this.corpses = []; this.later = []; this.boss = null; this.goal = null; this.path = null; this.cast = null; this.rollS = null; this.spin = null; this.vol = null; this.pull = null; this.flowT = 0; this.ev('world'); }
   place(x, z) { const L = this.L, q = L.i(x, z); if (L.flag[q] === 2) { const n = L.near(x, z, 9); if (n >= 0) { x = L.cx(n); z = L.cz(n); } } const p = this.p; p.x = x; p.z = z; p.y = this.L.hAt(x, z); this.inp.aim = { x, z: z + 1 }; }
   enterTown(act, fromPortal) {
-    const h = this.hero; h.act = act; const k = 't' + act; let w = this.zc[k];
+    if (!act) { this.enterIsland({ site: 'z0_city' }); return; }
+    const h = this.hero; if (this.w && this.w.open && h.isl && !h.isl.greece) { h.isl.greece = 1; this.ev('ui', { open: 'act', act }); } h.act = act; this.inSite = null; const k = 't' + act; let w = this.zc[k];
     if (!w) {
       const L = genTown(77 + act * 31, ACTS[act].th); w = this.zc[k] = { L, town: true, act, mobs: [], uses: [], drops: [], name: ACTS[act].town }; const sp = L.spots;
       w.uses.push(this.mkUse('wp', sp.portal.x, sp.portal.z, 'Brána svetov', { r: 3, wp: -1 }));
@@ -138,16 +292,17 @@ export class Game {
       w.uses.push(this.mkUse('stash', L.start.x + 5, L.start.z - 5, 'Truhlica', { r: 2.6 }));
       for (const u of w.uses) { const c = L.near(u.x, u.z); if (u.kind !== 'wp') { u.x = L.cx(c); u.z = L.cz(c); L.flag[c] = 2; } }
     }
-    this.setWorld(w); w.uses = this.uses = w.uses.filter(u => u.kind !== 'portal'); if (this.ret) this.uses.push(this.mkUse('portal', L0(w).x - 4, L0(w).z + 5, ['Portál: {0}', ZONES[this.ret.z].name], { r: 2.4 }));
+    this.setWorld(w); w.uses = this.uses = w.uses.filter(u => u.kind !== 'portal'); if (this.ret) this.uses.push(this.mkUse('portal', L0(w).x - 4, L0(w).z + 5, ['Portál: {0}', ZONES[this.ret.z].name], { r: 3 }));
     this.place(w.L.start.x, w.L.start.z + (fromPortal ? 6 : 3)); this.p.hp = this.st.mhp; this.p.mp = this.st.mmp; this.p.fl = this.p.fm = 3; if (!h.shop || h.shopL !== h.lvl) { this.restock(); h.shopL = h.lvl; } this.ev('zone', { name: w.name, sub: ACTS[act].name }); this.ev('save');
   }
   mkUse(kind, x, z, label, o = {}) { return { id: ++ID, kind, x, z, y: 0, label, r: 2.4, used: false, ...o }; }
   enterZone(z, wp = 0, pos) {
+    if (z < 5) { this.enterIsland(pos ? { x: pos.x, z2: pos.z, z } : { z, wp }); return; } this.inSite = null;
     const h = this.hero, Z = ZONES[z]; h.act = Z.act; let w = this.zc[z]; if (!w) w = this.zc[z] = this.buildZone(z); this.setWorld(w);
     const wps = h.wps[z] || (h.wps[z] = [0]); if (!wps.includes(wp)) wp = 0; const u = this.uses.find(q => q.kind === 'wp' && q.wp === wp); this.lastWp = wp; if (pos) this.place(pos.x, pos.z); else this.place(u.x, u.z + 3 > 0 ? u.z + 2.5 : u.z);
     for (const m of this.mobs) if (m.boss) { this.resetBoss(m); } this.ev('zone', { name: Z.name, sub: ['{0} · úroveň {1}', ACTS[Z.act].name, this.zlvl(z)], z }); this.ev('save');
   }
-  toTown() { if (this.w.town || this.boss) return; this.ret = { z: this.w.z, x: this.p.x, z2: this.p.z }; this.snd('portal'); this.enterTown(ZONES[this.w.z].act, true); }
+  toTown() { if (this.w.town || this.boss) return; if (this.w.open) { this.islandHome(); return; } this.ret = { z: this.w.z, x: this.p.x, z2: this.p.z }; this.snd('portal'); this.enterTown(ZONES[this.w.z].act, true); }
   buildZone(z) {
     const h = this.hero, Z = ZONES[z], L = genZone(h.seed % 100000 + z * 137 + h.ng * 7, Z.th), lvl = this.zlvl(z), w = { L, z, act: Z.act, mobs: [], uses: [], drops: [], name: Z.name, lvl, trig: [] };
     const seals = h.seals[z] || (h.seals[z] = [0, 0, 0]); let sn = 0; const G = this, bossDead = h.done.includes(z);
@@ -177,22 +332,25 @@ export class Game {
   }
   elite(m, tier) { m.el = tier; const k = R.shuffle(Object.keys(ELITE)).slice(0, tier + (this.w && this.w.act > 1 ? 1 : 0) + (this.hero.ng >= 2 ? 1 : 0) + (this.hero.ng >= 4 ? 1 : 0)); m.mods = k; m.mhp *= tier === 2 ? 7 : 4; m.dmg *= tier === 2 ? 1.5 : 1.3; m.sc *= tier === 2 ? 1.35 : 1.22; m.r *= 1.2; if (k.includes('fast')) m.spd *= 1.35; if (k.includes('tank')) m.mhp *= 1.5; if (k.includes('might')) { m.dmg *= 1.35; m.sc *= 1.1; } m.hp = m.mhp; m.modT = 2; return m; }
   mkPack(w, r, o = {}) {
-    const Z = ZONES[w.z], early = w.z === 0 ? .75 : 1, id = o.id || R.pick(Z.mobs), d = MOBS[id], P = o.at || this.L.rndIn(r, R, 2), out = []; const swarm = d.ai === 'swarm' || d.ai === 'explode', big = d.hp >= 2.6;
+    const Z = ZONES[w.z], early = w.z === 0 ? .75 : 1, id = o.id || R.pick(o.weak ? WEAK : Z.mobs), d = MOBS[id], P = o.at || this.L.rndIn(r, R, 2), out = []; const swarm = d.ai === 'swarm' || d.ai === 'explode', big = d.hp >= 2.6;
     let list = []; const n = Math.max(1, Math.round((swarm ? R.int(6, 9) : big ? R.int(1, 2) : R.int(4, 6)) * early * DENS(w))); for (let k = 0; k < n; k++) list.push(id); if (big || R.chance(.5)) { const s = R.pick(Z.mobs); const sd = MOBS[s]; for (let k = sd.hp > 2.5 ? 1 : Math.round(R.int(2, 3) * DENS(w)); k > 0; k--) list.push(s); } list.length = Math.min(list.length, 15);
-    list.forEach((q, k) => { let x = P.x, zz = P.z; for (let t = 0; t < 12; t++) { const a = R() * TAU, l = R() * 4.5; const nx = P.x + Math.sin(a) * l, nz = P.z + Math.cos(a) * l; if (this.L.free(nx, nz, .6, this.L.hAt(P.x, P.z))) { x = nx; zz = nz; break; } } const m = this.mkMob(q, x, zz, w.lvl); m.mhp *= Math.pow(DENS(w), -.45); m.hp = m.mhp; if (k === 0 && (o.elite || R.chance(.14 + .03 * Math.min(MAXNG, this.hero.ng)))) this.elite(m, o.elite || 1); if (o.awake) { m.awake = true; m.born = .7; } w.mobs.push(m); out.push(m); });
+    if (o.weak) { list.length = 0; for (let k = R.int(3, 5); k > 0; k--) list.push(id); }
+    list.forEach((q, k) => { let x = P.x, zz = P.z; for (let t = 0; t < 12; t++) { const a = R() * TAU, l = R() * 4.5; const nx = P.x + Math.sin(a) * l, nz = P.z + Math.cos(a) * l; if (this.L.free(nx, nz, .6, this.L.hAt(P.x, P.z))) { x = nx; zz = nz; break; } } const m = this.mkMob(q, x, zz, w.lvl); m.mhp *= Math.pow(DENS(w), -.45); m.hp = m.mhp; if (k === 0 && !o.weak && (o.elite || R.chance(.14 + .03 * Math.min(MAXNG, this.hero.ng)))) this.elite(m, o.elite || 1); if (o.awake) { m.awake = true; m.born = .7; } w.mobs.push(m); out.push(m); });
     return out;
   }
-  mkNamed(w, r) { const id = R.pick(ZONES[w.z].mobs.filter(q => !['swarm', 'explode'].includes(MOBS[q].ai))), P = this.L.rndIn(r, R, 3), m = this.mkMob(id, P.x, P.z, w.lvl); this.elite(m, 2); m.mhp *= 1.7; m.hp = m.mhp; m.nm = R.pick(NAMED[w.act]); m.name = m.nm + ', strážca pečate'; m.named = true; w.mobs.push(m); return m; }
+  mkNamed(w, r, at) { const id = R.pick(ZONES[w.z].mobs.filter(q => !['swarm', 'explode'].includes(MOBS[q].ai))), P = at ? { x: at.x, z: at.z2 } : this.L.rndIn(r, R, 3), m = this.mkMob(id, P.x, P.z, w.lvl); this.elite(m, 2); m.mhp *= 1.7; m.hp = m.mhp; m.nm = R.pick(NAMED[w.act]); m.name = m.nm + ', strážca pečate'; m.named = true; w.mobs.push(m); return m; }
   mkBoss(id, x, z, lvl) { const B = BOSSES[id]; return { id: ++ID, boss: id, B, d: { model: B.model, ai: 'boss', type: B.type, name: B.name }, name: B.name, x, z, y: this.L.hAt(x, z), hx: x, hz: z, rot: 0, lvl, mhp: HP(lvl) * 115 * B.hp * (lvl < 3 ? .55 : lvl < 8 ? .8 : 1) * this.X.bhp, dmg: DM(lvl) * 1.38 * (B.dm || 1) * this.X.dmg, spd: 5.4 * this.X.spd, r: .62 * B.model.s, sc: B.model.s, cd: 1, anim: { s: 'idle', t: 0, T: 1 }, st: {}, el: 0, mods: [], ph: 0, hp: 0 }; }
-  resetBoss(m) { m.hp = m.mhp; m.x = m.hx; m.z = m.hz; m.y = this.L.hAt(m.x, m.z); m.ph = 0; m.co = m.co2 = null; m.sc = m.B.model.s; m.awake = false; m.inv = m.shieldOn = m.chase = m.face = false; m.st = {}; m.act = null; m.dash = null; m.jump = null; m.hide = false; m.anim = { s: 'idle', t: 0, T: 1 }; this.boss = null; if (this.hero.seals[this.w.z].every(s => s)) this.bar(this.L, false); }
+  resetBoss(m) { m.hp = m.mhp; m.x = m.hx; m.z = m.hz; m.y = this.L.hAt(m.x, m.z); m.ph = 0; m.co = m.co2 = null; m.sc = m.B.model.s; m.awake = false; m.inv = m.shieldOn = m.chase = m.face = false; m.st = {}; m.act = null; m.dash = null; m.jump = null; m.hide = false; m.anim = { s: 'idle', t: 0, T: 1 }; this.boss = null; if (m.zone != null) { const L = this.L, b = L.barrier; L.barrier = L.barriers[m.zone]; this.bar(L, false); L.barrier = b; } else if (this.hero.seals[this.w.z].every(s => s)) this.bar(this.L, false); }
   addMob(m) { this.mobs.push(m); return m; }
   // ---------- hlavný krok ----------
   update(dt) {
     dt = Math.min(dt, .05); this.time += dt; this.hero.time += dt; const p = this.p; this._sk = null; this.lb = Math.min(this.st.mhp * this.X.lee, this.lb + this.st.mhp * this.X.lee * dt);
     for (let i = this.later.length - 1; i >= 0; i--) { const l = this.later[i]; l.t -= dt; if (l.t <= 0) { this.later.splice(i, 1); l.f(); } }
+    if (this.uses !== this._bu || this.uses.length !== this._bn) this.bariery();
     if (!p.dead) this.updPlayer(dt); else p.anim.t += dt;
     this.flowT -= dt; if (this.flowT <= 0 && !this.w.town) { this.flowT = .25; this.L.flood(p.x, p.z, 30); this.see(); }
-    if (!this.w.town && !this.p.dead) for (const u of this.uses) if (u.kind === 'wp' && u.wp !== this.lastWp && d2(u, this.p) < 7) { this.lastWp = u.wp; const a = this.hero.wps[this.w.z]; if (!a.includes(u.wp)) { a.push(u.wp); this.msg('Brána prebudená', '#8fdcff'); this.snd('portal'); this.ev('save'); } }
+    if (this.w.open) this.updIsland(dt);
+    if (!this.w.town && !this.p.dead) for (const u of this.uses) if (u.kind === 'wp' && (u.wp !== this.lastWp || this.w.open && u.reg !== this.lastReg) && d2(u, this.p) < 7) { this.lastWp = u.wp; if (this.w.open) this.lastReg = u.reg; const rg = this.w.open ? u.reg : this.w.z, a = this.hero.wps[rg] || (this.hero.wps[rg] = [0]); if (!a.includes(u.wp)) { a.push(u.wp); this.msg('Brána prebudená', '#8fdcff'); this.snd('portal'); this.ev('save'); } }
     if (!this.w.town) { this.updMobs(dt); this.updAllies(dt); this.updProjs(dt); this.updAreas(dt); this.updTrig(dt); }
     this.updDrops(dt); for (let i = this.corpses.length - 1; i >= 0; i--) if ((this.corpses[i].t -= dt) <= 0) this.corpses.splice(i, 1);
   }
@@ -204,7 +362,7 @@ export class Game {
   buff(b) { this.buffs = this.buffs.filter(q => q.id !== b.id); this.buffs.push(b); this.recalc(); }
   updPlayer(dt) {
     const p = this.p, s = this.st, inp = this.inp; p.anim.t += dt; let ch = false;
-    for (const f of this.buffs) { f.t -= dt; if (f.pls && !this.w.town) for (const u of f.pls) if ((u.pt = (u.pt == null ? .6 : u.pt) - dt) <= 0) { u.pt = u.T; this.as(f.sk || null, () => { for (const q of u.l) effect(this, q, p.x, p.z, { m: f.dm }); }); } if (f.t <= 0) ch = true; } if (ch) { this.buffs = this.buffs.filter(f => f.t > 0); this.recalc(); }
+    for (const f of this.buffs) { f.t -= dt; if (f.pls && !this.safe()) for (const u of f.pls) if ((u.pt = (u.pt == null ? .6 : u.pt) - dt) <= 0) { u.pt = u.T; this.as(f.sk || null, () => { for (const q of u.l) effect(this, q, p.x, p.z, { m: f.dm }); }); } if (f.t <= 0) ch = true; } if (ch) { this.buffs = this.buffs.filter(f => f.t > 0); this.recalc(); }
     for (let i = 0; i < 7; i++) if (p.cds[i] > 0) p.cds[i] -= dt; p.rollCd = Math.max(0, (p.rollCd || 0) - dt); for (const k in p.ch) { const c = p.ch[k]; if (c && c.n < c.m && (c.t -= dt) <= 0) { c.n++; c.t = c.T; } }
     p.hp = Math.min(s.mhp, p.hp + s.hpr * dt); p.mp = Math.min(s.mmp, p.mp + s.mpr * dt); if (p.heal > 0) { const q = Math.min(p.heal, p.healR * dt); p.heal -= q; p.hp = Math.min(s.mhp, p.hp + q); }
     p.inv = Math.max(0, (p.inv || 0) - dt); p.slow = Math.max(0, (p.slow || 0) - dt);
@@ -218,7 +376,7 @@ export class Game {
     // zosielanie
     let sm = 1; if (this.cast) { const c = this.cast; c.t += dt * (c.fast || 1); sm = .3; if (!c.fired && c.t >= c.T * .5) { c.fired = true; this.fire(c); } if (c.t >= c.T) this.cast = null; }
     // výber schopnosti
-    if (!this.cast && !this.w.town) for (let i = 6; i >= 0; i--) if (inp.use[i] && this.tryCast(i)) { sm = .3; break; }
+    if (!this.cast && !this.safe()) for (let i = 6; i >= 0; i--) if (inp.use[i] && this.tryCast(i)) { sm = .3; break; }
     // pohyb
     if (inp.dir) { const q = this.goal && this.goal.d; if (q && !q.gone && d2(p, q) < 2.6) this.pick(q); this.goal = null; this.path = null; this.walk(inp.dir.x, inp.dir.z, dt, sm); }
     else if (this.goal && !this.cast) this.follow(dt);
@@ -232,10 +390,13 @@ export class Game {
     if (D < reach && (!g.m || C.range < 4 || D < 2.5 || this.L.shot(p.x, p.z, o.x, o.z))) { if (g.m) { this.inp.aim = { x: o.x, z: o.z }; this.tryCast(g.sk || 0); if (p.anim.s === 'run') p.anim = { s: 'idle', t: 0, T: 1 }; if (!g.hold) this.goal = null; return; } this.goal = null; if (g.u) this.use(g.u); if (g.d) this.pick(g.d); return; }
     this.pT -= dt; if (!this.path || (g.m && this.pT <= 0)) { this.pT = .4; this.path = this.L.path(p.x, p.z, o.x, o.z); if (!this.path) { this.goal = null; return; } }
     const n = this.path[0]; if (!n) { if (g.u && D < g.u.r + 2.5) this.use(g.u); this.goal = null; return; } const L = hyp(n.x - p.x, n.z - p.z), st = this.st.ms * dt; if (L <= st * 1.2) { this.L.move(p, n.x - p.x, n.z - p.z); this.path.shift(); return; }
-    const ox = p.x, oz = p.z; this.walk((n.x - p.x) / L, (n.z - p.z) / L, dt); if (hyp(p.x - ox, p.z - oz) < st * .15) { g.stuck = (g.stuck || 0) + 1; if (g.stuck > 12) { g.stuck = 0; g.re = (g.re || 0) + 1; this.path = null; if (g.re > 4) this.goal = null; } }
+    const ox = p.x, oz = p.z; let dx = (n.x - p.x) / L, dz = (n.z - p.z) / L;
+    // predmety úloh (kolesá, hrobky, stély…) nie sú v mriežke, trasa ich preto obíde po dotyčnici
+    for (const u of this.w.uses) { if (!u.solid || u === g.u || u.kind === 'pillar' && u.f <= 0) continue; const ux = u.x - p.x, uz = u.z - p.z, ud = hyp(ux, uz); if (ud > u.solid + .7 || ud < 1e-3 || ux * dx + uz * dz <= 0) continue; if (hyp(n.x - u.x, n.z - u.z) < u.solid + .3) { if (this.path.length > 1) this.path.shift(); else this.goal = null; return; } const cr = dx * uz - dz * ux; if (Math.abs(cr) >= u.solid + .15) continue; const k = cr > 0 ? 1 : -1, out = Math.max(0, u.solid + .1 - ud); dx = (k * uz - ux * out) / ud; dz = (-k * ux - uz * out) / ud; break; }
+    this.walk(dx, dz, dt); if (hyp(p.x - ox, p.z - oz) < st * .15) { g.stuck = (g.stuck || 0) + 1; if (g.stuck > 12) { g.stuck = 0; g.re = (g.re || 0) + 1; this.path = null; if (g.re > 4) this.goal = null; } }
   }
   tryCast(i) {
-    const p = this.p; if (this.cast || !this.hero.ranks[i] || p.cds[i] > 0 || this.w.town) return false; const s = this.skill(i); if (s.cost > 0 && p.mp < s.cost) { if (!this._nm || this.time - this._nm > 1.5) { this._nm = this.time; this.ev('nomana'); } return i !== 0 && this.inp.use[0] === undefined ? false : false; }
+    const p = this.p; if (this.cast || !this.hero.ranks[i] || p.cds[i] > 0 || this.safe()) return false; const s = this.skill(i); if (s.cost > 0 && p.mp < s.cost) { if (!this._nm || this.time - this._nm > 1.5) { this._nm = this.time; this.ev('nomana'); } return i !== 0 && this.inp.use[0] === undefined ? false : false; }
     if (this.spin && s.k !== 'dash') return false; if (s.cost > 0) p.mp -= s.cost; p.cds[i] = s.cd; p.cdT[i] = s.cd; if (s.chg) { const m = 1 + s.chg, c = p.ch[i] || (p.ch[i] = { n: m, t: s.cd }); c.m = m; c.T = s.cd; if (c.n < 1) { c.n = 1; c.t = s.cd; } if (c.n >= m) c.t = s.cd; c.n = Math.max(0, Math.min(m, c.n) - 1); if (c.n > 0) p.cds[i] = p.cdT[i] = .3; else p.cds[i] = c.t; } else if (p.ch[i]) { const c = p.ch[i]; c.m = 1; c.n = 0; c.t = c.T = s.cd; } p.rot = angTo(p, this.inp.aim); this.cast = { i, s, t: 0, T: s.t, fast: this.st.as, aim: { ...this.inp.aim } }; if (!this.spin) p.anim = { s: s.k === 'melee' ? (this.sw = !this.sw) ? 'atk' : 'atk2' : s.k === 'proj' && s.model !== 'arrow' && s.model !== 'icearrow' ? 'cast' : s.k === 'proj' ? 'shoot' : 'cast', t: 0, T: s.t / this.st.as, sk: s.id }; p.ctype = s.type; return true;
   }
   near(x, z, r) { const o = []; for (const m of this.mobs) if (m.hp > 0 && !m.hide && (m.x - x) ** 2 + (m.z - z) ** 2 < (r + m.r) ** 2) o.push(m); return o; }
@@ -252,11 +413,11 @@ export class Game {
       case 'proj': { const n = s.n, sp = s.spread || (n > 1 ? .16 : 0), E = {}; for (const k of PF) if (s[k]) { E[k] = s[k]; E.fx = 1; } if (s.psc) E.sc = s.psc; if (s.orb) { const O = this.projs.filter(q => q.orb); while (O.length > 12 - Math.min(12, n)) { const o = O.shift(); this.projs.splice(this.projs.indexOf(o), 1); } } for (let k = 0; k < n; k++) this.addProj({ ...E, ...(s.orb ? { life: 4, oa: a + k / n * TAU, ol: k % 2 * .9, ghost: 1 } : s.wav ? { wp: k * 1.3 } : {}), x: p.x, z: p.z, a: a + (k - (n - 1) / 2) * sp, sp: s.speed, r: s.pr || .4, ...(s.orb ? {} : { life: 24 / s.speed }), pierce: s.pierce || 0, dm: s.dm, type: s.type, team: 0, model: s.model, explode: s.explode, home: s.home, fz: s.fz, stun: s.stun, pool: s.pool, split: s.split }); break; }
       case 'dash': {
         const di = Math.min(s.dist, Math.max(3, D)), sx = p.x, sz = p.z; if (s.startNova) nova(sx, sz, s.r, s.dm); const end = () => { if (s.endNova) nova(p.x, p.z, Math.max(3, s.r), s.dm, { stun: s.st || .4 }); X('end', p.x, p.z); if (s.tb) trail(this, s, sx, sz, p.x, p.z); if (s.trail) this.addArea({ shape: 'line', x: sx, z: sz, ang: Math.atan2(p.x - sx, p.z - sz), len: Math.max(2, hyp(p.x - sx, p.z - sz)), w: 2.4, delay: .05, dur: 3.5, tick: .5, dm: s.dm * .16, type: 'fire', team: 0, fx: 'burn', pr: 1 }); if (s.after) this.buff({ id: s.id + 'a', name: s.name, ico: s.ico, t: 4, T: 4, bag: s.after }); };
-        if (s.blink) { let bx = p.x, bz = p.z; for (let k = 1; k <= 24; k++) { const x = p.x + Math.sin(a) * di * k / 24, z = p.z + Math.cos(a) * di * k / 24, i = this.L.i(x, z); if (i >= 0 && this.L.flag[i] === 1 && this.L.free(x, z, .45, this.L.hAt(x, z)) && Math.abs(this.L.hAt(x, z) - p.y) < 3.5) { bx = x; bz = z; } if (i >= 0 && this.L.flag[i] === 2 && this.L.barrier && this.L.barrier.cells.includes(i)) break; } this.ev('blink', { x: p.x, z: p.z, x2: bx, z2: bz }); p.x = bx; p.z = bz; p.y = this.L.hAt(bx, bz); p.inv = Math.max(p.inv, .3); end(); }
+        if (s.blink) { let bx = p.x, bz = p.z; const walk = this.blinkReach(di); for (let k = 1; k <= 24; k++) { const x = p.x + Math.sin(a) * di * k / 24, z = p.z + Math.cos(a) * di * k / 24, i = this.L.i(x, z); if (i >= 0 && this.L.flag[i] === 1 && this.L.free(x, z, .45, this.L.hAt(x, z)) && Math.abs(this.L.hAt(x, z) - p.y) < 3.5 && (!walk || walk[i] >= 0)) { bx = x; bz = z; } if (i >= 0 && this.L.flag[i] === 2 && this.L.barrier && this.L.barrier.cells.includes(i)) break; } this.ev('blink', { x: p.x, z: p.z, x2: bx, z2: bz }); p.x = bx; p.z = bz; p.y = this.L.hAt(bx, bz); p.inv = Math.max(p.inv, .3); end(); }
         else { const T = .26; this.rollS = { t: T, dx: Math.sin(a), dz: Math.cos(a), sp: di / T, hit: true, r: s.r, set: new Set(), sk: s, end }; p.inv = Math.max(p.inv, T + (s.inv ? .15 : .05)); p.anim = { s: 'dash', t: 0, T }; this.ev('trail', { type: s.type }); } this.cast = null; break;
       }
       case 'nova': nova(p.x, p.z, s.r, s.dm, { stun: s.stun, freeze: s.freeze, knock: 2 }); this.ev('shake', { a: .35 }); for (let k = 1; k <= (s.waves || 0); k++) this.after(.35 * k, () => { nova(p.x, p.z, s.r * 1.25, s.dm * .6, { stun: .4 }); this.snd('boom'); }); if (s.fence) fence(this, s, p.x, p.z, s.r, 5); if (s.aura) this.addArea({ shape: 'circle', x: p.x, z: p.z, r: s.r * .9, delay: .3, dur: s.aura * (s._mul.dur || 1), tick: .5, dm: s.dm * .22, type: s.type, team: 0, fx: fxOf(s.type), pr: 1, fol: p, afz: s.afz }); if (s.pool) this.addArea({ shape: 'circle', x: p.x, z: p.z, r: s.r, delay: .3, dur: 4, tick: .5, dm: s.dm * s.pool, type: 'fire', team: 0, fx: 'burn', pr: 1 }); break;
-      case 'target': { const L = Math.min(D, 16), x = p.x + Math.sin(a) * L, z = p.z + Math.cos(a) * L; const n = 1 + (s.n || 0); if (s.fxk === 'meteor') for (let k = 0; k < n; k++) { const ox = k ? R.range(-3.5, 3.5) : 0, oz = k ? R.range(-3.5, 3.5) : 0; this.ev('meteor', { x: x + ox, z: z + oz, r: s.r, T: s.delay + k * .25, type: s.type }); this.addArea({ shape: 'circle', x: x + ox, z: z + oz, r: s.r, delay: s.delay + k * .25, dm: s.dm * (k ? .6 : 1), type: s.type, team: 0, stun: .6, boom: 1 }); if (s.burnPool && !k) this.addArea({ shape: 'circle', x, z, r: s.r * .8, delay: s.delay + .1, dur: 3, tick: .5, dm: s.dm * .06, type: s.type, team: 0, fx: 'burn' }); } else { const put = () => this.addArea({ shape: 'circle', x, z, r: s.r, delay: .15, dur: s.dur, tick: s.tick / (s.curse ? 1 : this.st.as), dm: s.dm, type: s.type, team: 0, curse: s.curse, fx: s.fxk, seek: s.fol, afz: s.afz }); put(); if (s.dbl) this.after(s.dur * .6, put); } if (s.fence) this.after(s.delay ? s.delay * .6 : 0, () => fence(this, s, x, z, s.r * (s.delay ? 1.25 : 1.05), Math.max(3.5, s.dur || 5))); if (s.pool2) this.addArea({ shape: 'circle', x, z, r: s.r * 1.2, delay: s.delay || .3, dur: 5, tick: .5, dm: s.dm * s.pool2, type: s.type, team: 0, fx: fxOf(s.type), pr: 1 }); if (s.pool && s.fxk === 'rain') this.addArea({ shape: 'circle', x, z, r: s.r, delay: .4, dur: s.dur + 1, tick: .5, dm: s.dm * s.pool * 2, type: 'fire', team: 0, fx: 'burn', pr: 1 }); for (let k = 0; k < (s.rains || 0); k++) { const b = a + Math.PI / 2 + k * (s.rains > 2 ? TAU / s.rains : Math.PI); this.addArea({ shape: 'circle', x: x + Math.sin(b) * s.r * 1.4, z: z + Math.cos(b) * s.r * 1.4, r: s.r, delay: .3 + k * .2, dur: s.dur, tick: s.tick / this.st.as, dm: s.dm, type: s.type, team: 0, fx: s.fxk }); } break; }
+      case 'target': { const L = Math.min(D, 16), x = p.x + Math.sin(a) * L, z = p.z + Math.cos(a) * L; const n = 1 + (s.n || 0); if (s.fxk === 'meteor') for (let k = 0; k < n; k++) { const ox = k ? R.range(-3.5, 3.5) : 0, oz = k ? R.range(-3.5, 3.5) : 0; this.ev('meteor', { x: x + ox, z: z + oz, r: s.r, T: s.delay + k * .25, type: s.type }); this.addArea({ shape: 'circle', x: x + ox, z: z + oz, r: s.r, delay: s.delay + k * .25, dm: s.dm * (k ? .6 : 1), type: s.type, team: 0, stun: .6, boom: 1, zv: 'meteor' }); if (s.burnPool && !k) this.addArea({ shape: 'circle', x, z, r: s.r * .8, delay: s.delay + .1, dur: 3, tick: .5, dm: s.dm * .06, type: s.type, team: 0, fx: 'burn' }); } else { const put = () => this.addArea({ shape: 'circle', x, z, r: s.r, delay: .15, dur: s.dur, tick: s.tick / (s.curse ? 1 : this.st.as), dm: s.dm, type: s.type, team: 0, curse: s.curse, fx: s.fxk, seek: s.fol, afz: s.afz }); put(); if (s.dbl) this.after(s.dur * .6, put); } if (s.fence) this.after(s.delay ? s.delay * .6 : 0, () => fence(this, s, x, z, s.r * (s.delay ? 1.25 : 1.05), Math.max(3.5, s.dur || 5))); if (s.pool2) this.addArea({ shape: 'circle', x, z, r: s.r * 1.2, delay: s.delay || .3, dur: 5, tick: .5, dm: s.dm * s.pool2, type: s.type, team: 0, fx: fxOf(s.type), pr: 1 }); if (s.pool && s.fxk === 'rain') this.addArea({ shape: 'circle', x, z, r: s.r, delay: .4, dur: s.dur + 1, tick: .5, dm: s.dm * s.pool * 2, type: 'fire', team: 0, fx: 'burn', pr: 1 }); for (let k = 0; k < (s.rains || 0); k++) { const b = a + Math.PI / 2 + k * (s.rains > 2 ? TAU / s.rains : Math.PI); this.addArea({ shape: 'circle', x: x + Math.sin(b) * s.r * 1.4, z: z + Math.cos(b) * s.r * 1.4, r: s.r, delay: .3 + k * .2, dur: s.dur, tick: s.tick / this.st.as, dm: s.dm, type: s.type, team: 0, fx: s.fxk }); } break; }
       case 'spin': this.spin = { t: s.dur, k: 0, sk: s }; p.anim = { s: 'spin', t: 0, T: s.dur }; break;
       case 'buff': this.buff({ id: s.id, name: s.name, ico: s.ico, t: s.dur, T: s.dur, bag: s.bag, titan: s.titan, pls: s.pls.map(u => ({ ...u })), dm: s.dm, sk: s }); nova(p.x, p.z, s.r, s.dm, { knock: s.knock || 3, stun: s.stun }); if (s.heal) p.hp = Math.min(this.st.mhp, p.hp + this.st.mhp * s.heal); this.ev('shake', { a: .4 }); this.snd('roar'); break;
       case 'summon': { const same = this.allies.filter(q => q.unit === s.unit); while (same.length > s.max - s.n) { const o = same.shift(); if (!o) break; this.allies.splice(this.allies.indexOf(o), 1); } for (let k = 0; k < s.n; k++) { const an = R() * TAU, x = p.x + Math.sin(an) * 2, z = p.z + Math.cos(an) * 2, ok = this.L.free(x, z, .4, p.y); const m = this.mkMob('a_' + s.unit, ok ? x : p.x, ok ? z : p.z, 1); Object.assign(m, { ally: true, unit: s.unit, life: s.dur, dur: s.dur, dm: s.dm, type: s.type, leg: s.leg, stomper: s.stomper, sk: s }); if (s.leg && s.unit === 'wolf' && !s.psc) m.sc *= 1.4; if (s.psc) m.sc *= s.psc; this.allies.push(m); this.ev('spawn', { x: m.x, z: m.z, type: s.type }); } if (s.abuff) this.buff({ id: s.id + 'p', name: s.name, ico: s.ico, t: s.dur, T: s.dur, pls: [{ ...s.abuff }], dm: s.dm, sk: s }); break; }
@@ -273,9 +434,9 @@ export class Game {
   // ---------- poškodenie ----------
   hitMob(m, mult, type, o = {}) {
     if (m.hp <= 0 || m.hide) return; if (m.def === 'urn') { m.hp = 0; m.gone = true; this.ev('urn', { x: m.x, z: m.z }); this.snd('urn'); if (R.chance(.35)) this.drop('gold', m.x, m.z, this.goldAmt(m) * .7); else if (R.chance(.12)) this.drop('orb', m.x, m.z); return; }
-    if (m.inv) { this.ev('num', { x: m.x, z: m.z, y: m.y, txt: 'Imúnny', c: '#aaa' }); return; } m.awake = true; m.idleT = 0;
+    if (m.boss && !m.clone && this.w.open && this.boss !== m) return; if (m.inv) { this.ev('num', { x: m.x, z: m.z, y: m.y, txt: 'Imúnny', c: '#aaa' }); return; } m.awake = true; m.idleT = 0;
     const s = this.st, sk = o.sk === undefined ? this._sk : o.sk; let d = this.hitDmg(type, mult) * R.range(.88, 1.12); let crit = !o.proc && R() * 100 < s.crit + (sk && sk.crb || 0); if (crit) d *= s.critd; if (m.boss || m.named) d *= 1 + s.b.bossd / 100; if (m.st.shock > 0) d *= 1.2; if (m.st.curse > 0) d *= 1.35; if (m.st.vul > 0) d *= 1 + m.vulv / 100; if (m.st.vn > 0) d *= 1 + m.vnv / 100; if (sk) { m.lsk = sk; if (sk.bd && (m.boss || m.el)) d *= 1 + sk.bd / 100; if (sk.ex && m.hp < m.mhp * sk.ex) d *= 3; } else m.lsk = null; if (m.mods.includes('tank')) d *= .8; if (o.minion) d *= 1 + s.b.minion / 100;
-    m.hp -= d; m.flash = .12; this.ev('num', { x: m.x, z: m.z, y: m.y + 1.6 * m.sc, n: d, crit, type }); if (!o.quiet || R.chance(.3)) this.ev('hit', { x: m.x, z: m.z, y: m.y + .9 * m.sc, type, crit, m, me: o.me }); this.snd(crit ? 'crit' : 'hit');
+    m.hp -= d; m.flash = .12; this.ev('num', { x: m.x, z: m.z, y: m.y + 1.6 * m.sc, n: d, crit, type }); if (!o.quiet || R.chance(.3)) this.ev('hit', { x: m.x, z: m.z, y: m.y + .9 * m.sc, type, crit, m, me: o.me }); this.snd('hit');
     const e2 = sk && sk.elx === type ? 2 : 1; if (type === 'fire') this.dot(m, 'burn', d * .25 * e2, 3); if (type === 'pois') this.dot(m, 'pois', d * .4 * e2 * (sk && sk.bl ? 1 + sk.bl : 1), 4); else if (sk && (sk.bl || sk.elx === 'phys')) this.dot(m, 'blee', d * ((sk.bl || 0) * .5 + (sk.elx === 'phys' ? .5 : 0)), 4); if (type === 'cold') m.st.chill = 2.2; if (type === 'light' && R.chance(.4)) m.st.shock = 3;
     const cc = m.boss ? 0 : m.el ? .4 : 1; if (o.stun && cc) m.st.stun = Math.max(m.st.stun || 0, o.stun * cc); if (o.freeze) { m.st.chill = 3; if (cc) m.st.frz = o.freeze * cc; } zasah(this, m, o, mult, d, crit, cc);
     if (s.b.ls && !o.minion) this.leech(Math.min(d * s.b.ls / 100, s.mhp * .04)); if (sk) skHit(this, m, sk, type, o); if (!o.proc) { this.proc('hit', m); if (crit) this.proc('crit', m); }
@@ -286,16 +447,16 @@ export class Game {
   proc2(on, e) {
     const p = this.p;
     for (const q of this.procs) { if (q.on !== on || !R.chance(q.ch)) continue; const key = '_p' + (q.txt || q.on + q.e + (q.type || '')); if ((on !== 'roll' || q.icd) && this[key] > this.time) continue; this[key] = this.time + (q.icd || .3); const x = e.x, z = e.z;
-      if (q.do === 'nova') { this.ev('nova', { x, z, r: q.r, type: q.type }); for (const m of this.near(x, z, q.r)) this.hitMob(m, q.mult, q.type, { proc: 1 }); }
+      if (q.do === 'nova') { this.ev('nova', { x, z, r: q.r, type: q.type, bez: 1 }); for (const m of this.near(x, z, q.r)) this.hitMob(m, q.mult, q.type, { proc: 1 }); }
       else if (q.do === 'bolt') { const o = R() * TAU; for (let k = 0; k < q.n; k++) this.addProj({ x, z, a: o + k / q.n * TAU, sp: 17, r: .5, life: .8, pierce: 2, dm: q.mult, type: q.type, team: 0, model: 'bolt', proc: 1 }); }
       else if (q.do === 'chain') { let t = null, bd = 1e9; for (const m of this.near(x, z, 9)) if (m !== e) { const D = d2(m, e); if (D < bd) { bd = D; t = m; } } const mm = q.mult; let cur = e, hit = new Set([e]); for (let k = 0; k < q.n && t; k++) { hit.add(t); this.ev('arc', { x: cur.x, z: cur.z, x2: t.x, z2: t.z, type: q.type }); this.hitMob(t, mm, q.type, { proc: 1 }); cur = t; t = this.near(cur.x, cur.z, 8).find(m => !hit.has(m)); } if (e.hp > 0) this.hitMob(e, mm, q.type, { proc: 1 }); }
-      else if (q.do === 'meteor') { this.ev('meteor', { x, z, r: q.r, T: .6, type: q.type }); this.later.push({ t: .6, f: () => { this.ev('nova', { x, z, r: q.r, type: q.type }); this.snd('boom'); for (const m of this.near(x, z, q.r)) this.hitMob(m, q.mult, q.type, { proc: 1 }); } }); }
-      else if (q.do === 'heal') { this.p.hp = Math.min(this.st.mhp, this.p.hp + this.st.mhp * q.mult); this.ev('heal'); } else if (q.do === 'cdr') { this.p.cds.fill(0); this.ev('heal', { c: 1 }); } else if (q.do === 'gold') this.drop('gold', x, z, this.goldAmt(e) * 2); else effect(this, q, x, z, { a: on === 'crit' || on === 'hit' ? angTo(p, e) : null });
+      else if (q.do === 'meteor') { this.ev('meteor', { x, z, r: q.r, T: .6, type: q.type }); this.later.push({ t: .6, f: () => { this.ev('nova', { x, z, r: q.r, type: q.type }); this.snd('meteor'); for (const m of this.near(x, z, q.r)) this.hitMob(m, q.mult, q.type, { proc: 1 }); } }); }
+      else if (q.do === 'heal') { this.p.hp = Math.min(this.st.mhp, this.p.hp + this.st.mhp * q.mult); this.ev('heal'); } else if (q.do === 'cdr') { this.p.cds.fill(0); this.ev('heal', { c: 1 }); } else if (q.do === 'gold') this.drop('gold', x, z, this.goldAmt(e) * 2); else effect(this, { ...q, bez: 1 }, x, z, { a: on === 'crit' || on === 'hit' ? angTo(p, e) : null });
     }
   }
   goldAmt() { const l = this.w.lvl || 1; return Math.round((3 + l * 1.7) * R.range(.7, 1.4) * (1 + this.st.b.gf / 100)); }
   kill(m) {
-    if (m.dead) return; m.dead = true; m.hp = 0; hod(this, m); const s = this.st, p = this.p; this.ev('die', { m, x: m.x, z: m.z }); if (m.lsk && !m.noloot) skKill(this, m, m.lsk); if (m.clone || m.noloot) { this.ev('nova', { x: m.x, z: m.z, r: 2, type: m.d.type }); return; }
+    if (m.dead) return; m.dead = true; m.hp = 0; if (!m.ally) this.emit('kill', { m }); hod(this, m); const s = this.st, p = this.p; this.ev('die', { m, x: m.x, z: m.z }); if (m.lsk && !m.noloot) skKill(this, m, m.lsk); if (m.clone || m.noloot) { this.ev('nova', { x: m.x, z: m.z, r: 2, type: m.d.type }); return; }
     this.hero.kills++; this.corpses.push(m.cp = { x: m.x, z: m.z, t: 14 }); if (s.b.hok) p.hp = Math.min(s.mhp, p.hp + s.b.hok); this.proc('kill', m);
     const w = m.boss ? 30 : m.named ? 12 : m.el === 2 ? 8 : m.el ? 4 : 1; p.flc += w; p.fmc += w; while (p.flc >= 9) { p.flc -= 9; p.fl = Math.min(3, p.fl + 1); } while (p.fmc >= 9) { p.fmc -= 9; p.fm = Math.min(3, p.fm + 1); }
     if (m.boss) return this.bossDead(m); const l = m.lvl, act = this.w.act, mf = s.b.mf; let xp = XP(l) * (.55 + .45 * (m.d.hp || 1)) * (m.named ? 8 : m.el === 2 ? 6 : m.el ? 3.5 : Math.pow(DENS(this.w), -.35)); if (m.summoned) xp *= .3; this.addXp(xp); if (m.summoned && R.chance(.7)) return;
@@ -305,26 +466,27 @@ export class Game {
   }
   drop(kind, x, z, v, own) { const q = dropSpot(this, x, z, R()), d = { id: ++ID, kind, x: q.x, z: q.z, y: this.L.hAt(q.x, q.z, this.p.y), sx: x, sz: z, t: 0 }; if (kind === 'item') { d.item = v; d.own = own; if (v.rar >= 3 && !own) this.snd('legend'); } else d.n = Math.max(1, Math.round(v || 1)); this.drops.push(d); return d; }
   hurt(d, type, dot, src) {
-    const p = this.p, s = this.st; if (p.dead || this.god) return; if (!dot) { if (p.inv > 0) { return; } if (R() * 100 < s.evade) { this.ev('num', { x: p.x, z: p.z, y: p.y + 2, txt: 'Uhol si', c: '#cfe' }); return; } }
+    const p = this.p, s = this.st; if (p.dead || this.god || this.w.open && this.inSite) return; if (!dot) { if (p.inv > 0) { return; } if (R() * 100 < s.evade) { this.ev('num', { x: p.x, z: p.z, y: p.y + 2, txt: 'Úhyb', c: '#cfe' }); return; } }
     d *= R.range(.9, 1.1); d *= type === 'phys' ? 1 - s.mit : (1 - s.res[type] / 100) * (1 - s.mit * .35); d *= 1 - s.dr; p.hp -= d; p.lastHit = src || p.lastHit; if (!dot) { p.flash = .15; this.ev('phit', { x: p.x, z: p.z, y: p.y + 1, d: d / s.mhp, m: src }); this.snd('hurt'); this.proc('hurt', p); if (type === 'cold') p.slow = 1.2; if (type === 'pois') p.dot = { d: d * .15, t: 3, type }; if (type === 'fire') p.dot = { d: d * .2, t: 2, type }; if (src && src.hp > 0 && s.b.thorns) this.hitMob(src, s.b.thorns / 100, 'phys', { proc: 1 }); }
     if (p.hp <= 0) { p.hp = 0; p.dead = true; p.anim = { s: 'die', t: 0, T: 1 }; this.hero.deaths++; this.cast = this.spin = this.vol = this.rollS = null; this.goal = null; if (this.boss) this.w.mercy = Math.min(6, (this.w.mercy || 0) + 1); this.ev('dead', { by: p.lastHit }); this.snd('death'); }
   }
-  respawn() { const p = this.p, h = this.hero; p.dead = false; p.dot = null; p.hp = this.st.mhp; p.mp = this.st.mmp; p.fl = p.fm = 3; p.cds.fill(0); h.gold = Math.floor(h.gold * .95); p.anim = { s: 'idle', t: 0, T: 1 }; this.buffs = []; this.recalc(); this.enterZone(this.w.z, this.lastWp); p.inv = 2; const n = this.w.mercy; if (n) { this.buff({ id: 'mercy', name: 'Milosť Iskry', ico: '🕯️', t: 600, T: 600, bag: { dmg: n * 8, dr: n * 5 } }); this.msg('Milosť Iskry ťa posilňuje', '#ffe28a'); } }
+  respawn() { const p = this.p, h = this.hero; p.dead = false; p.dot = null; p.hp = this.st.mhp; p.mp = this.st.mmp; p.fl = p.fm = 3; p.cds.fill(0); h.gold = Math.floor(h.gold * .95); p.anim = { s: 'idle', t: 0, T: 1 }; this.buffs = []; this.recalc(); this.enterZone(this.w.open && this.lastReg != null ? this.lastReg : this.w.z, this.lastWp); p.inv = 2; const n = this.w.mercy; if (n) { this.buff({ id: 'mercy', name: 'Milosť Iskry', ico: '🕯️', t: 600, T: 600, bag: { dmg: n * 8, dr: n * 5 } }); this.msg('Milosť Iskry ťa posilňuje', '#ffe28a'); } }
   flask(k) { const p = this.p, s = this.st; if (p.dead) return; const f = 1 + s.b.flask / 100; if (k === 0) { if (p.fl < 1 || p.hp >= s.mhp) return; p.fl--; p.heal = s.mhp * .45 * f; p.healR = p.heal / 1.6; p.hp = Math.min(s.mhp, p.hp + s.mhp * .12 * f); } else { if (p.fm < 1 || p.mp >= s.mmp) return; p.fm--; p.mp = Math.min(s.mmp, p.mp + s.mmp * .6 * f); } this.snd('flask'); this.ev('heal', { m: k }); }
   // ---------- interakcie ----------
   use(u) {
-    const h = this.hero, p = this.p; if (u.used) return;
-    if (u.kind === 'wp') { if (!this.w.town) { const a = h.wps[this.w.z]; if (!a.includes(u.wp)) { a.push(u.wp); this.ev('save'); } this.lastWp = u.wp; } this.ev('ui', { open: 'map' }); this.snd('portal'); }
-    if (u.kind === 'npc') { this.ev('ui', { open: u.role, npc: u }); this.snd('ui'); } if (u.kind === 'stash') this.ev('ui', { open: 'stash' });
-    if (u.kind === 'portal') { const r = this.ret; this.ret = null; if (r) { this.enterZone(r.z, 0, { x: r.x, z: r.z2 }); this.snd('portal'); } }
+    const h = this.hero, p = this.p; if (u.used) return; this.emit('use', { u }); const own = this.useKind[u.kind]; if (own) return own(u);
+    if (u.kind === 'wp') { if (!this.w.town) { const rg = this.w.open ? u.reg : this.w.z, a = h.wps[rg] || (h.wps[rg] = [0]); if (!a.includes(u.wp)) { a.push(u.wp); this.ev('save'); this.snd('portal'); } this.lastWp = u.wp; if (this.w.open) this.lastReg = u.reg; } this.ev('ui', { open: 'map' }); }
+    if (u.kind === 'npc') { this.ev('ui', { open: u.role, npc: u }); } if (u.kind === 'stash') this.ev('ui', { open: 'stash' });
+    if (u.kind === 'portal') { const r = this.ret; this.ret = null; if (r) { if (r.isl) this.enterIsland({ x: r.x, z2: r.z2, z: r.z }); else this.enterZone(r.z, 0, r.z < 5 ? null : { x: r.x, z: r.z2 }); this.snd('portal'); } }
+    if (u.kind === 'rest') this.rest();
     if (u.kind === 'exit') this.nextZone();
     if (u.kind === 'seal') { if (u.guard && u.guard.hp > 0) { this.msg(u.guard.awake ? 'Pečať chráni jej strážca' : 'Strážca pečate sa prebúdza!', '#ff9a6a'); this.snd(u.guard.awake ? 'err' : 'roar'); u.guard.awake = true; return; } u.used = true; const s = h.seals[this.w.z]; s[u.i] = 1; const n = s.reduce((a, b) => a + b, 0); this.ev('seal', { x: u.x, z: u.z, n }); this.snd('seal' + n); this.msg(n < 3 ? ['Pečať času rozbitá ({0}/3)', n] : 'Všetky pečate padli. Brána do svätyne je otvorená!', '#ffe28a'); if (n === 3) this.bar(this.L, false); this.addXp(XP(this.w.lvl) * 12); this.ev('save'); }
-    if (u.kind === 'relic') { u.used = true; h.relics[this.w.z + '_' + h.ng] = 1; h.pp++; this.msg('Relikvia nájdená: +1 pasívny bod', '#7ff0d0'); this.snd('legend'); this.ev('nova', { x: u.x, z: u.z, r: 5, type: 'pois' }); for (let k = 0; k < 2; k++) this.drop('item', u.x, u.z, I.makeItem(h.cls, this.w.lvl + 1, this.w.act, 2)); this.ev('save'); }
+    if (u.kind === 'relic') { u.used = true; h.relics[(u.reg ?? this.w.z) + '_' + h.ng] = 1; h.pp++; this.msg('Relikvia nájdená: +1 pasívny bod', '#7ff0d0'); this.snd('legend'); this.ev('nova', { x: u.x, z: u.z, r: 5, type: 'pois' }); for (let k = 0; k < 2; k++) this.drop('item', u.x, u.z, I.makeItem(h.cls, this.w.lvl + 1, this.w.act, 2)); this.ev('save'); }
     if (u.kind === 'shrine') { u.used = true; const S = [['Oltár hnevu', '🔥', { dmg: 40 }], ['Oltár vetra', '🌬️', { ms: 30, as: 20 }], ['Oltár kameňa', '🗿', { dr: 25, armp: 50 }], ['Oltár šťasteny', '🍀', { mf: 120, gf: 100, crit: 10 }]][u.b]; this.buff({ id: 'shrine', name: S[0], ico: S[1], t: 90, T: 90, bag: S[2] }); p.hp = this.st.mhp; p.mp = this.st.mmp; p.fl = p.fm = 3; this.msg(S[0], '#ffe28a'); this.snd('lvl'); this.ev('nova', { x: u.x, z: u.z, r: 5, type: 'fire' }); }
-    if (u.kind === 'chest') { if (u.cursed) { u.used = true; this.msg('Truhlica bola prekliata!', '#ff7a7a'); this.snd('roar'); this.w.trig.push({ k: 'waves', r: this.L.rooms[u.room], n: 0, t: .8, u, live: [] }); return; } u.used = true; this.snd('chest'); this.chestLoot(u.x, u.z, u.gold ? 2 : 0); }
+    if (u.kind === 'chest') { if (u.cursed) { u.used = true; this.msg('Truhlica bola prekliata!', '#ff7a7a'); this.snd('roar'); this.w.trig.push({ k: 'waves', r: u.area || this.L.rooms[u.room], n: 0, t: .8, u, live: [] }); return; } u.used = true; this.snd('chest'); this.chestLoot(u.x, u.z, u.gold ? 2 : 0); }
   }
   chestLoot(x, z, q) { const l = this.w.lvl, a = this.w.act, c = this.hero.cls; for (let k = 0; k < 2 + q; k++) this.drop('gold', x, z, this.goldAmt() * (1.5 + q)); this.drop('item', x, z, I.makeItem(c, l, a, I.rollRar(this.st.b.mf, .5 + q, l))); if (q) { this.drop('item', x, z, I.makeItem(c, l + 1, a, 2)); this.drop('item', x, z, I.makeItem(c, l, a, I.rollRar(this.st.b.mf, 1, l))); this.drop('ess', x, z, R.int(2, 5)); if (R.chance(.15)) this.drop('item', x, z, I.makeItem(c, l + 1, a, 3)); if (l >= 8 && R.chance(.06)) this.drop('item', x, z, I.makeItem(c, l + 1, a, 5)); } }
-  pick(d) { const h = this.hero; if (d.gone) return false; if (d.kind === 'item') { if (h.inv.length >= 48) { this.msg('Inventár je plný. Predmet ostal na zemi.', '#ff9a6a'); this.snd('err'); return false; } h.inv.push(d.item); this.ev('got', { item: d.item }); this.snd('pick'); } else if (d.kind === 'gold') { h.gold += d.n; this.ev('num', { x: d.x, z: d.z, y: d.y + 1, txt: '+' + d.n, c: '#ffd75a' }); this.snd('gold'); } else if (d.kind === 'ess') { h.ess += d.n; this.ev('num', { x: d.x, z: d.z, y: d.y + 1, txt: ['+{0} esencia', d.n], c: '#7ff0d0' }); this.snd('pick'); } else { this.p.hp = Math.min(this.st.mhp, this.p.hp + this.st.mhp * .25); this.p.mp = Math.min(this.st.mmp, this.p.mp + this.st.mmp * .25); this.ev('heal'); this.snd('orb'); } d.gone = true; const k = this.drops.indexOf(d); if (k >= 0) this.drops.splice(k, 1); return true; }
+  pick(d) { const h = this.hero; if (d.gone) return false; if (d.kind === 'item') { if (h.inv.length >= 48) { this.msg('Inventár je plný. Predmet ostal na zemi.', '#ff9a6a'); this.snd('err'); return false; } h.inv.push(d.item); this.ev('got', { item: d.item }); this.emit('item', { item: d.item }); this.snd('pick'); } else if (d.kind === 'gold') { h.gold += d.n; this.ev('num', { x: d.x, z: d.z, y: d.y + 1, txt: '+' + d.n, c: '#ffd75a' }); this.snd('gold'); } else if (d.kind === 'ess') { h.ess += d.n; this.ev('num', { x: d.x, z: d.z, y: d.y + 1, txt: ['+{0} esencia', d.n], c: '#7ff0d0' }); this.snd('pick'); } else { this.p.hp = Math.min(this.st.mhp, this.p.hp + this.st.mhp * .25); this.p.mp = Math.min(this.st.mmp, this.p.mp + this.st.mmp * .25); this.ev('heal'); this.snd('orb'); } d.gone = true; const k = this.drops.indexOf(d); if (k >= 0) this.drops.splice(k, 1); return true; }
   pickAll(r = 9) { const l = this.drops.filter(d => d.kind === 'item' && d2(d, this.p) < r).sort((a, b) => d2(a, this.p) - d2(b, this.p)); if (!l.length) return this.msg('Nablízku neleží žiadny predmet', '#c8c0b0'); for (let k = 0; k < l.length; k++) if (this.hero.inv.length >= 48) { this.msg(['Inventár je plný. Na zemi ostalo vecí: {0}', l.length - k], '#ff9a6a'); this.snd('err'); break; } else this.pick(l[k]); }
   updDrops(dt) { const p = this.p; for (const d of this.drops.slice()) { d.t += dt; if (d.kind !== 'item' && d.t > .5 && !p.dead) { const D = d2(d, p); if (D < 4.5 && Math.abs(d.y - p.y) < 3) { d.x += (p.x - d.x) * dt * 9; d.z += (p.z - d.z) * dt * 9; d.y = lerp(d.y, p.y, dt * 5); } if (D < 1.1) this.pick(d); } } }
   updTrig(dt) {
@@ -336,21 +498,21 @@ export class Game {
       if (t.k === 'waves') { t.t -= dt; if (t.live.every(m => m.hp <= 0) && t.t > 1) t.t = 1; if (t.t <= 0) { if (t.n < 3) { t.n++; t.t = 16; for (let k = 0; k < (t.n > 1 ? 2 : 1); k++) for (const m of this.mkPack(w, t.r, { awake: 1, elite: t.n === 3 && !k ? 1 : 0 })) { t.live.push(m); this.ev('spawn', { x: m.x, z: m.z, type: m.d.type }); } this.msg(['Vlna {0}/3', t.n], '#ffb07a'); } else if (t.live.every(m => m.hp <= 0)) { t.done = true; this.chestLoot(t.u.x, t.u.z, 2); this.snd('chest'); this.msg('Kliatba zlomená', '#ffe28a'); } else t.t = 1; } }
     }
     // prostredie
-    if (Z.hazard && !this.boss && !p.dead && d2(p, L.start) > 26) { w.hz = (w.hz === undefined ? 8 : w.hz) - dt; if (w.hz <= 0) { w.hz = R.range(6, 10); const ty = { fire: 'fire', sun: 'fire', storm: 'light', wave: 'cold', light: 'light', soul: 'pois', void: 'cold', spear: 'phys' }[Z.hazard]; for (let k = 0; k < 4; k++) { const x = p.x + (k ? R.range(-7, 7) : 0), z = p.z + (k ? R.range(-7, 7) : 0); this.addArea({ shape: 'circle', x, z, r: 2.3, delay: 1.3 + k * .15, dmg: DM(w.lvl) * 1.3, type: ty, team: 1, boom: 1, sky: 1 }); } } }
+    if (Z.hazard && !this.boss && !p.dead && !this.safe() && d2(p, L.start) > 26) { w.hz = (w.hz === undefined ? 8 : w.hz) - dt; if (w.hz <= 0) { w.hz = R.range(6, 10); const ty = { fire: 'fire', sun: 'fire', storm: 'light', wave: 'cold', light: 'light', soul: 'pois', void: 'cold', spear: 'phys' }[Z.hazard]; for (let k = 0; k < 4; k++) { const x = p.x + (k ? R.range(-7, 7) : 0), z = p.z + (k ? R.range(-7, 7) : 0); this.addArea({ shape: 'circle', x, z, r: 2.3, delay: 1.3 + k * .15, dmg: DM(w.lvl) * 1.3, type: ty, team: 1, boom: 1, sky: 1 }); } } }
     // vstup do arény
-    const b = this.mobs.find(m => m.boss); if (b && b.hp > 0 && !this.boss && !p.dead && hyp(p.x - L.boss.x, p.z - L.boss.z) < L.boss.hw * CELL - 4) { this.boss = b; b.awake = true; b.co = bossBrain(this, b); b.co2 = bossEnv(this, b); b.wait = 2.6; b.wait2 = 9; b.anim = { s: 'roar', t: 0, T: 2.4 }; b.t0 = this.time; this.bar(L, true); this.projs = []; this.ev('boss', { b }); this.snd('boss'); }
+    const b = this.mobs.find(m => m.boss && (!w.open || m.zone === w.z)); if (b && b.hp > 0 && !this.boss && !p.dead && hyp(p.x - L.boss.x, p.z - L.boss.z) < L.boss.hw * CELL - 4) { this.boss = b; b.awake = true; b.co = bossBrain(this, b); b.co2 = bossEnv(this, b); b.wait = 2.6; b.wait2 = 9; b.anim = { s: 'roar', t: 0, T: 2.4 }; b.t0 = this.time; this.bar(L, true); this.projs = []; this.ev('boss', { b }); this.snd('boss'); }
   }
   bossPhase(b) { const n = b.B.ph.length, k = Math.floor((1 - b.hp / b.mhp) * n); if (k > b.ph && k < n) { b.ph = k; b.co = bossBrain(this, b); b.co2 = bossEnv(this, b); b.wait2 = 5; b.sc = b.B.model.s * (1 + k * .09); b.inv = true; b.wait = 1.8; b.act = b.dash = b.jump = null; b.hide = false; this.areas = this.areas.filter(a => a.team === 0); b.anim = { s: 'roar', t: 0, T: 1.7 }; this.later.push({ t: 1.6, f: () => { b.inv = false; } }); this.snd('roar'); this.ev('shake', { a: .7 }); this.ev('phase', { b, k, n }); this.ev('press', { x: b.x, z: b.z, r: 13, type: b.d.type }); this.ev('nova', { x: b.x, z: b.z, r: 8, type: b.d.type }); this.drop('orb', b.x, b.z); this.drop('orb', b.x, b.z); } }
   bossDead(b) {
-    const h = this.hero, z = this.w.z, Z = ZONES[z], first = !h.done.includes(z); this.ev('bossdead', { b, first, z }); this.snd('bossdie'); h.bossT[b.boss] = Math.round(this.time - (b.t0 || 0)); this.boss = null; this.bar(this.L, false); this.areas = this.areas.filter(a => a.team === 0); this.projs = []; for (const m of this.mobs) if (m.summoned || m.clone) { m.hp = 0; m.dead = true; this.ev('die', { m, x: m.x, z: m.z }); }
+    const h = this.hero, z = b.zone ?? this.w.z, Z = ZONES[z], first = !h.done.includes(z); this.ev('bossdead', { b, first, z }); this.snd('bossdie'); h.bossT[b.boss] = Math.round(this.time - (b.t0 || 0)); this.boss = null; this.bar(this.L, false); this.areas = this.areas.filter(a => a.team === 0); this.projs = []; for (const m of this.mobs) if (m.summoned || m.clone) { m.hp = 0; m.dead = true; this.ev('die', { m, x: m.x, z: m.z }); }
     this.addXp(XP(b.lvl) * 45); if (first) { h.done.push(z); h.pend = b.boss; this.drop('item', b.x, b.z, I.makeRelic(h.cls, b.boss, b.lvl, Z.act)); } else this.drop('item', b.x, b.z, I.makeItem(h.cls, b.lvl, Z.act, R.chance(.5) ? 3 : 2)); for (let k = 0; k < 4; k++) this.drop('item', b.x, b.z, I.makeItem(h.cls, b.lvl, Z.act, k < 2 ? 2 : I.rollRar(this.st.b.mf, 2, h.ng ? b.lvl : 0))); if (first && z % 5 === 4 || z > 1 && R.chance(.3)) this.drop('item', b.x, b.z, I.makeItem(h.cls, b.lvl + 1, Z.act, 5)); if (first && z === 14 || h.ng && R.chance(.2 + .1 * Math.min(MAXNG, h.ng))) this.drop('item', b.x, b.z, I.makeItem(h.cls, b.lvl + 1, Z.act, 6)); for (let k = 0; k < 6; k++) this.drop('gold', b.x, b.z, this.goldAmt() * 4); this.drop('ess', b.x, b.z, 8);
     let ex = b.hx, ez = b.hz; if (hyp(b.x - ex, b.z - ez) < 5) for (let k = 0; k < 16; k++) { const a = Math.PI + k * .3927, X = b.hx + Math.sin(a) * 6, Z = b.hz + Math.cos(a) * 6; if (hyp(b.x - X, b.z - Z) > 5 && this.L.free(X, Z, 1.4, this.L.hAt(b.hx, b.hz))) { ex = X; ez = Z; break; } } // portál bokom od koristi
-    this.later.push({ t: 3.3, keep: 1, f: () => this.uses.push(this.mkUse('exit', ex, ez, z === 14 ? 'Koniec času' : 'Portál ďalej', { r: 3 })) }); if (first) this.later.push({ t: 4.5, keep: 1, f: () => this.ev('ui', { open: 'boon', god: b.boss }) }); this.ev('save');
+    this.emit('boss', { z }); if (!this.w.open) this.later.push({ t: 3.3, keep: 1, f: () => this.uses.push(this.mkUse('exit', ex, ez, z === 14 ? 'Koniec času' : 'Portál ďalej', { r: 3 })) }); if (first) this.later.push({ t: 4.5, keep: 1, f: () => this.ev('ui', { open: 'boon', god: b.boss }) }); this.ev('save');
   }
   takeBoon(g, i) { this.hero.boons.push([g, i]); delete this.hero.pend; this.recalc(); this.snd('legend'); this.ev('save'); }
   nextZone() { const z = this.w.z; if (z === 14) { this.ev('ui', { open: 'ending' }); return; } this.ret = null; this.snd('portal'); const n = z + 1; if (!this.hero.wps[n]) this.hero.wps[n] = [0]; this.enterTown(ZONES[n].act); if (ZONES[n].act !== ZONES[z].act) this.ev('ui', { open: 'act', act: ZONES[n].act }); }
   canNG() { const h = this.hero; return h.done.length >= 15 && !this.boss; }
-  newGamePlus() { const h = this.hero; if (h.ng >= MAXNG) h.again = (h.again || 0) + 1; h.ng = Math.min(Math.max(MAXNG, h.ng), h.ng + 1); h.ngm = Math.max(h.ngm || 0, h.ng); this.X = NGX(h.ng); h.relics = Object.fromEntries(Object.entries(h.relics).filter(([k]) => !k.endsWith('_' + h.ng))); h.done = []; h.shop = null; h.wps = { 0: [0] }; h.seals = {}; this.zc = {}; this.ret = null; this.enterTown(0); }
+  newGamePlus() { const h = this.hero; if (h.ng >= MAXNG) h.again = (h.again || 0) + 1; h.ng = Math.min(Math.max(MAXNG, h.ng), h.ng + 1); h.ngm = Math.max(h.ngm || 0, h.ng); this.X = NGX(h.ng); h.relics = Object.fromEntries(Object.entries(h.relics).filter(([k]) => !k.endsWith('_' + h.ng))); h.done = []; h.shop = null; h.wps = { 0: [0] }; h.seals = {}; this.zc = {}; this.ret = null; h.isl = {}; this.useKind = {}; this._bus = {}; this.w = null; this.enterTown(0); }
   unlocked(z) { return z === 0 || this.hero.done.includes(z - 1); }
   // ---------- príšery ----------
   step(m, tx, tz, sp, dt) { // pohyb k cieľu cez pole vzdialeností
@@ -360,12 +522,13 @@ export class Game {
   updMobs(dt) {
     const p = this.p, act = []; let dead = 0;
     for (const m of this.mobs) {
-      if (m.hp <= 0) { dead++; m.deadT = (m.deadT || 0) + dt; if (m.dead3) padaj(this, m, dt); continue; } m.flash = Math.max(0, (m.flash || 0) - dt); if (m.def === 'urn') continue; const D = m.D = d2(m, p); if (m.awake && !m.boss && !m.jump && !m.dash && (m.rT = (m.rT || 0) + dt) > 1.5) { m.rT = 0; this.L.snap(m); if (m.named && hyp(m.x - m.hx, m.z - m.hz) > 34) { m.x = m.hx; m.z = m.hz; m.y = this.L.hAt(m.x, m.z); m.awake = false; } } if (D > 48 && !m.awake) continue; m.anim.t += dt; act.push(m); const s = m.st;
+      if (m.hp <= 0) { dead++; m.deadT = (m.deadT || 0) + dt; if (m.dead3) padaj(this, m, dt); continue; } m.flash = Math.max(0, (m.flash || 0) - dt); if (m.def === 'urn') continue; const D = m.D = d2(m, p); if (this.w.open && m.awake && !m.boss && !m.clone) { if (D > 45 || p.dead && D > 20) { this.calm(m); continue; } if (this.inSite) { const s = this.inSite, q = hyp(m.x - s.x, m.z - s.z2); if (q < s.r + 1.5) { this.L.move(m, (m.x - s.x) / (q || 1) * m.spd * dt, (m.z - s.z2) / (q || 1) * m.spd * dt); m.act = m.dash = m.jump = null; if (m.anim.s !== 'run') m.anim = { s: 'run', t: 0, T: 1 }; } else { m.anim.t += dt; if (m.anim.s === 'run') m.anim = { s: 'idle', t: 0, T: 1 }; } continue; } } if (m.awake && !m.boss && !m.jump && !m.dash && (m.rT = (m.rT || 0) + dt) > 1.5) { m.rT = 0; this.L.snap(m); if (m.named && hyp(m.x - m.hx, m.z - m.hz) > 34) m.back = 1; } if (D > 48 && !m.awake) continue; m.anim.t += dt; act.push(m); const s = m.st;
       for (const k of ['burn', 'pois', 'blee']) if (s[k] && s[k].t > 0) { s[k].t -= dt; const d = s[k].d * dt; if (!m.inv) { m.hp -= d; s[k].acc = (s[k].acc || 0) + d; if ((s[k].k = (s[k].k || 0) + dt) > .6) { this.ev('num', { x: m.x, z: m.z, y: m.y + 1.4 * m.sc, n: s[k].acc, type: k === 'burn' ? 'fire' : k === 'pois' ? 'pois' : 'phys', small: 1 }); s[k].k = 0; s[k].acc = 0; } if (m.hp <= 0) { this.kill(m); break; } } } if (m.hp <= 0) continue; if (m.boss && (s.burn || s.pois || s.blee)) this.bossPhase(m);
       for (const k of ['chill', 'shock', 'curse', 'vul', 'vn']) if (s[k] > 0) s[k] -= dt; if (m.kx || m.kz) { this.L.move(m, m.kx * dt, m.kz * dt); m.kx *= 1 - dt * 8; m.kz *= 1 - dt * 8; if (Math.abs(m.kx) + Math.abs(m.kz) < .3) m.kx = m.kz = 0; }
       if (m.air && krok(this, m, dt)) continue; if (m.born > 0) { m.born -= dt; continue; } if (s.frz > 0) { s.frz -= dt; m.anim.t -= dt; continue; } if (s.stun > 0) { s.stun -= dt; m.act = null; m.dash = null; continue; }
       if (m.boss || m.clone) { this.updBoss(m, dt); continue; }
-      if (!m.awake) { if (!p.dead && D < 15 && this.L.flow[this.L.i(m.x, m.z)] >= 0 || (D < 12 && this.L.shot(m.x, m.z, p.x, p.z) && ['ranged', 'caster'].includes(m.d.ai))) { m.awake = true; for (const o of this.mobs) if (o !== m && o.hp > 0 && !o.boss && d2(o, m) < 7) o.awake = true; } continue; }
+      if (m.back) { this.goHome(m, D, dt); continue; }
+      if (!m.awake) { if (!p.dead && !(this.w.open && this.inSite) && D < 15 && this.L.flow[this.L.i(m.x, m.z)] >= 0 || (D < 12 && this.L.shot(m.x, m.z, p.x, p.z) && ['ranged', 'caster'].includes(m.d.ai))) { m.awake = true; for (const o of this.mobs) if (o !== m && o.hp > 0 && !o.boss && d2(o, m) < 7) o.awake = true; } continue; }
       if (p.dead) { if (m.anim.s !== 'idle') m.anim = { s: 'idle', t: 0, T: 1 }; continue; } this.ai(m, D, dt);
     }
     for (let i = 0; i < act.length; i++) { const a = act[i]; if (!a.awake || a.hp <= 0 || a.boss || a.air) continue; for (let j = i + 1; j < act.length; j++) { const b = act[j]; if (b.hp <= 0 || b.air) continue; const dx = b.x - a.x, dz = b.z - a.z, q = (a.r + b.r) * .95, dd = dx * dx + dz * dz; if (dd < q * q && dd > 1e-4) { const D = Math.sqrt(dd), f = (q - D) * .4 / D; if (!b.boss) this.L.move(b, dx * f, dz * f, .4); this.L.move(a, -dx * f, -dz * f, .4); } } }
@@ -374,6 +537,15 @@ export class Game {
   strike(m, r, arc, mult = 1) { const p = this.p; if (hyp(p.x - m.x, p.z - m.z) < r + p.r && Math.abs(p.y - m.y) < 1.6 && Math.abs(angDiff(m.rot, angTo(m, p))) < arc / 2 + .3) { this.hurt(m.dmg * mult, m.d.type, false, m); if (m.mods.includes('vamp')) m.hp = Math.min(m.mhp, m.hp + m.mhp * (m.named ? .006 : m.el === 2 ? .012 : .03)); } }
   begin(m, s, T, f, at = .55) { m.act = { t: 0, T, at: T * at, f }; m.anim = { s, t: 0, T, at }; }
   shootAt(m, o = {}) { const p = this.p, a = angTo(m, p) + (o.off || 0); m.rot = angTo(m, p); const ty = m.d.type; this.addProj({ x: m.x + Math.sin(a) * .6, z: m.z + Math.cos(a) * .6, a, sp: o.sp || 13, r: o.r || .35, life: o.life || 2, dmg: m.dmg * (o.mult || .9), type: ty, team: 1, src: m, model: o.model || (ty === 'phys' ? 'arrow' : 'bolt'), home: o.home }); this.snd(ty === 'phys' ? 'bow' : 'c' + ty); }
+  // odtiahnutý menovaný nepriateľ sa vracia po svojich a lieči sa; presunie sa naraz, len keď ho nevidno
+  goHome(m, D, dt) {
+    const L = this.L; m.act = m.dash = m.jump = null; m.hp = Math.min(m.mhp, m.hp + m.mhp * .15 * dt);
+    if (D > 28) { this.calm(m); return; }
+    if ((m.backT = (m.backT || 0) - dt) <= 0 || !m.way || !m.way.length) { m.backT = 1; m.way = L.path(m.x, m.z, m.hx, m.hz) || [{ x: m.hx, z: m.hz }]; }
+    while (m.way.length > 1 && hyp(m.way[0].x - m.x, m.way[0].z - m.z) < .5) m.way.shift();
+    if (hyp(m.hx - m.x, m.hz - m.z) < 2) { m.back = 0; m.awake = false; m.way = null; m.anim = { s: 'idle', t: 0, T: 1 }; return; }
+    const a = Math.atan2(m.way[0].x - m.x, m.way[0].z - m.z), v = m.spd * 1.3 * dt; m.rot = lerpA(m.rot, a, dt * 9); L.move(m, Math.sin(a) * v, Math.cos(a) * v, Math.min(.6, m.r)); if (m.anim.s !== 'run') m.anim = { s: 'run', t: 0, T: 1 };
+  }
   ai(m, D, dt) {
     const p = this.p, ai = m.d.ai, L = this.L; m.cd -= dt * this.X.tempo;
     if (m.mods.length) { m.modT -= dt; if (m.modT <= 0 && D < 18) { m.modT = R.range(3.5, 5.5); if (m.mods.includes('ice')) { const o = R() * TAU; for (let k = 0; k < 8; k++) this.addProj({ x: m.x, z: m.z, a: o + k / 8 * TAU, sp: 9, r: .45, life: 2, dmg: m.dmg * .8, type: 'cold', team: 1, src: m, model: 'bolt' }); } if (m.mods.includes('storm')) for (let k = 0; k < 3; k++) this.addArea({ shape: 'circle', x: p.x + R.range(-4, 4) * (k ? 1 : .2), z: p.z + R.range(-4, 4) * (k ? 1 : .2), r: 2, delay: 1 + k * .2, dmg: m.dmg, type: 'light', team: 1, boom: 1, sky: 1 }); if (m.mods.includes('pois')) this.addArea({ shape: 'circle', x: m.x, z: m.z, r: 2.6, delay: .6, dur: 5, tick: .5, dmg: m.dmg * .3, type: 'pois', team: 1, fx: 'poison' }); if (m.mods.includes('tele') && D > 4) { const a = R() * TAU, x = p.x + Math.sin(a) * 2.5, z = p.z + Math.cos(a) * 2.5; if (L.free(x, z, .5, p.y)) { this.ev('blink', { x: m.x, z: m.z, x2: x, z2: z }); m.x = x; m.z = z; m.y = p.y; m.cd = .5; } } } }
@@ -430,7 +602,7 @@ export class Game {
   updAreas(dt) {
     const p = this.p; for (let i = this.areas.length - 1; i >= 0; i--) {
       const a = this.areas[i]; if (!a) continue; this._sk = a.team === 0 ? a.sk || null : null; if (a.tsh || a.seek || a.fence) areaTick(this, a, dt); if (a.trap) { a.life -= dt; a.arm = (a.arm || 0) + dt; if (a.life <= 0) { this.areas.splice(i, 1); continue; } if (a.arm > a.delay && this.near(a.x, a.z, a.trap).some(m => m.def !== 'urn')) { a.trap = 0; a.t = a.delay; this.ev('nova', { x: a.x, z: a.z, r: a.r, type: a.type }); this.snd('boom'); for (const m of this.near(a.x, a.z, a.r)) this.hitMob(m, a.dm * a.burst, a.type); if (a.tfl) for (const f of a.tfl) effect(this, { type: a.type, ...f }, a.x, a.z, { m: a.hm }); if (a.heads) effect(this, { do: 'souls', type: a.type, n: a.heads, m: .8 }, a.x, a.z, { m: a.hm }); a.dm *= .45; } else continue; }
-      a.t += a.team === 1 ? dt * this.tm : dt; if (a.t < a.delay) continue; if (a.src && a.src.hp <= 0 && !a.lit && a.shape !== 'circle') { this.areas.splice(i, 1); continue; } if (!a.lit) { a.lit = true; if (a.boom) { this.ev('nova', { x: a.x, z: a.z, r: a.r, type: a.type, sky: a.sky }); this.snd('boom'); } else if (a.team === 1 && !a.tele) this.ev('flash', { a }); if (a.onFire) a.onFire(a); }
+      a.t += a.team === 1 ? dt * this.tm : dt; if (a.t < a.delay) continue; if (a.src && a.src.hp <= 0 && !a.lit && a.shape !== 'circle') { this.areas.splice(i, 1); continue; } if (!a.lit) { a.lit = true; if (a.boom) { this.ev('nova', { x: a.x, z: a.z, r: a.r, type: a.type, sky: a.sky }); this.snd(a.zv || (a.sky ? 'meteor' : 'boom')); } else if (a.team === 1 && !a.tele) this.ev('flash', { a }); if (a.onFire) a.onFire(a); }
       if (a.tele) { this.areas.splice(i, 1); continue; } if (a.rotV) a.ang += a.rotV * dt; if (a.grow) a.r += a.grow * dt; if (a.fol) { a.x = a.fol.x; a.z = a.fol.z; } if (a.pull && !p.dead && d2(a, p) < a.r) { const g = angTo(p, a), D = d2(a, p); if (D > 1.5 && p.inv <= 0) this.L.move(p, Math.sin(g) * a.pull * dt, Math.cos(g) * a.pull * dt); }
       const once = !a.dur || a.grow || a.one, apply = () => { if (a.team === 0) { for (const m of this.mobs) if (m.hp > 0 && !m.hide && Math.abs(m.x - a.x) < 14 && this.inArea(a, m.x, m.z, m.r * .7)) { if (a.curse && m.def !== 'urn') m.st.curse = 1; this.hitMob(m, a.dm, a.type, { stun: a.stun, freeze: a.afz, quiet: !!a.dur, proc: a.pr || !!a.dur && R.chance(.7) }); } } else if (!p.dead && !(once && a.hit.has(p)) && this.inArea(a, p.x, p.z, p.r * .5)) { if (p.inv > 0) { if (a.grow) a.hit.add(p); return; } if (once) a.hit.add(p); if (a.dmg) this.hurt(a.dmg, a.type, false, a.src); if (a.slow) p.slow = .6; if (a.stun) p.stun = Math.max(p.stun || 0, a.stun); } };
       if (a.grow || a.one) apply(); else { a.k -= dt; if (a.k <= 0) { a.k += a.tick; apply(); } } if (a.t >= a.delay + a.dur) { const k = this.areas.indexOf(a); if (k >= 0) this.areas.splice(k, 1); }
@@ -438,5 +610,10 @@ export class Game {
   }
 }
 const L0 = (w) => w.L.start;
+// prieskum ostrova sa ukladá po štvorcoch 4×4 políčka
+// úloha kraja, na ktorú hráč nesiahol (boh padol ešte v staršej verzii)
+const nedotknuta = (t, ng) => { if (!t || typeof t !== 'object' || (t.n || 0) !== ng) return true; const nula = (a) => !Array.isArray(a) || a.every(v => !v); return nula(t.w) && nula(t.o) && nula(t.c) && !t.k && !t.b && !t.f && (!Array.isArray(t.p) || t.p.every(v => v === 1)); };
+export function packSeen(L) { const W = Math.ceil(L.w / 4), H = Math.ceil(L.h / 4), a = new Uint8Array(Math.ceil(W * H / 8)); for (let j = 0; j < L.h; j++) for (let i = 0; i < L.w; i++) if (L.seen[j * L.w + i]) { const k = (j >> 2) * W + (i >> 2); a[k >> 3] |= 1 << (k & 7); } return btoa(String.fromCharCode(...a)); }
+export function unpackSeen(s, L) { const W = Math.ceil(L.w / 4), H = Math.ceil(L.h / 4); let q; try { q = atob(s); } catch (e) { return; } if (q.length !== Math.ceil(W * H / 8)) return; for (let j = 0; j < L.h; j++) for (let i = 0; i < L.w; i++) { const k = (j >> 2) * W + (i >> 2); if (q.charCodeAt(k >> 3) >> (k & 7) & 1) L.seen[j * L.w + i] = 1; } }
 const at = (L, r) => { const p = L.rndIn(r, R, 2); return [p.x, p.z]; };
 export const lerpA = (a, b, t) => a + angDiff(a, b) * Math.min(1, t);

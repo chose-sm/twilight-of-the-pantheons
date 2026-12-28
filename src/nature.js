@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 26.12.2026
 // ===== Skaly, porast a drobnosti v krajine =====
 import * as T from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -13,7 +13,7 @@ const wrap = (p, n, c, l, g) => { const q = new T.BufferGeometry(); q.setAttribu
 // Jednoduchší tvar pre tieň: leží v tej istej geometrii za viditeľnou časťou a pri kreslení mapy tieňov sa len prepne rozsah, nie je to ďalšie kreslenie.
 const withSh = (g, p) => { const n = g.attributes.position.count, m = p.length / 3, q = new T.BufferGeometry(); for (const k in g.attributes) { const a = g.attributes[k], z = a.itemSize, b = new Float32Array((n + m) * z); b.set(a.array); if (k === 'position') b.set(p, n * z); else if (k === 'normal') for (let i = n; i < n + m; i++) b[i * 3 + 1] = 1; q.setAttribute(k, new T.BufferAttribute(b, z)); } q.setDrawRange(0, n); q.userData.vis = { start: 0, count: n }; q.userData.sh = { start: n, count: m }; q.computeBoundingSphere(); return q; };
 T.InstancedMesh.prototype.onBeforeShadow = function (r, o, c, s, g) { if (g.userData.sh) g.drawRange = g.userData.sh; }; T.InstancedMesh.prototype.onAfterShadow = function (r, o, c, s, g) { if (g.userData.sh) g.drawRange = g.userData.vis; };
-const rockSh = (v, det, tall = 1) => { const k = 'rs' + v + '_' + det + '_' + tall; return cache[k] || (cache[k] = withSh(rockGeo(v, det, tall), rockGeo(v, det > 9 ? 5 : 2, tall).attributes.position.array.map(x => x * .965))); };
+export const rockSh = (v, det, tall = 1) => { const k = 'rs' + v + '_' + det + '_' + tall; return cache[k] || (cache[k] = withSh(rockGeo(v, det, tall), rockGeo(v, det > 9 ? 5 : 2, tall).attributes.position.array.map(x => x * .965))); };
 // zvetraný balvan: guľa orezaná rovinami a rozrušená šumom
 export function rockGeo(v, det = 9, tall = 1) {
   const k = 'rk' + v + '_' + det + '_' + tall; if (cache[k]) return cache[k]; const R = rng(v * 991 + 7); let g = new T.IcosahedronGeometry(1, det); g.deleteAttribute('normal'); g.deleteAttribute('uv'); g = mergeVertices(g, 1e-4); const a = g.attributes.position, pl = []; for (let i = 0; i < 20; i++) { const q = new T.Vector3(R() - .5, (R() - .5) * (tall > 1.4 ? .5 : 1), R() - .5).normalize(); pl.push([q, R.range(.55, .92)]); } const p = new T.Vector3(), sx = R.range(.8, 1.25), sz = R.range(.8, 1.15);
@@ -75,7 +75,7 @@ export function bigGeo(t) {
 // koruny nesmú visieť nad schodnou plochou: vzorka bodov koruny (najnižší v každej štvorcovej bunke 35 cm)
 const hull = (g) => g.userData.hull || (g.userData.hull = (() => { const m = new Map(), p = g.attributes.position.array, n = (g.userData.vis ? g.userData.vis.count : g.attributes.position.count) * 3; for (let i = 0; i < n; i += 3) { if (p[i + 1] < 1.1) continue; const k = Math.round(p[i] / .35) * 997 + Math.round(p[i + 2] / .35), q = m.get(k); if (!q || p[i + 1] < q[1]) m.set(k, [p[i], p[i + 1], p[i + 2]]); } return [...m.values()]; })());
 // posunie inštanciu od kraja, kým nič vo výške hlavy nevisí nad podlahou; ak sa to nedá, vynechá ju
-function unhang(F, L, g, M) {
+export function unhang(F, L, g, M) {
   const H = hull(g); if (!H.length) return true; const e = M.elements, hit = (dx, dz) => { for (const [x, y, z] of H) { const X = e[0] * x + e[4] * y + e[8] * z + e[12] + dx, Z = e[2] * x + e[6] * y + e[10] * z + e[14] + dz, k = L.i(X, Z); if (k >= 0 && L.flag[k] === 1 && L.kind[k] === 0 && e[1] * x + e[5] * y + e[9] * z + e[13] - L.hAt(X, Z) > 1.7) return true; } return false; };
   if (!hit(0, 0)) return true; const x = e[12], z = e[14], gx = F.d(x + 1, z) - F.d(x - 1, z), gz = F.d(x, z + 1) - F.d(x, z - 1), l = Math.hypot(gx, gz); if (l < .1) return false;
   for (let s = .7; s < 3; s += .7) if (!hit(gx / l * s, gz / l * s)) { e[12] += gx / l * s; e[14] += gz / l * s; return true; }

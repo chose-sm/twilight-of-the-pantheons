@@ -56,7 +56,8 @@ Kováčska dielňa|Smithy|Schmiede
 Truhlica|Chest|Truhe
 Zavrieť|Close|Schließen
 Klik: vybrať do dielne|Click: place in the smithy|Klick: in die Schmiede legen
-Klik: zložiť|Click: take off|Klick: ablegen
+Klik: zložiť · Ťahaj: preniesť inam|Click: take off · Drag: move elsewhere|Klick: ablegen · Ziehen: verschieben
+Inventár je plný|Inventory is full|Inventar voll
 esencie|essence|Essenz
 Nasadiť najlepšie|Equip best|Bestes anlegen
 Zoradiť|Sort|Sortieren
@@ -65,7 +66,7 @@ Rozobrať obyčajné a magické|Salvage common and magic|Gewöhnliches und Magis
 Klik: predať · Pravý klik: nasadiť|Click: sell · Right click: equip|Klick: verkaufen · Rechtsklick: anlegen
 Klik: do dielne · Pravý klik: rozobrať|Click: place in the smithy · Right click: salvage|Klick: in die Schmiede legen · Rechtsklick: zerlegen
 Klik: uložiť do truhlice|Click: store in the chest|Klick: in die Truhe legen
-Klik: nasadiť · Pravý klik: zahodiť|Click: equip · Right click: drop|Klick: anlegen · Rechtsklick: wegwerfen
+Klik: nasadiť · Ťahaj: do zvoleného miesta · Pravý klik: zahodiť|Click: equip · Drag: to a chosen slot · Right click: drop|Klick: anlegen · Ziehen: auf einen gewählten Platz · Rechtsklick: wegwerfen
 Večný cyklus|Eternal Cycle|Ewiger Zyklus
 Poškodenie zbrane|Weapon damage|Waffenschaden
 Zvýšené poškodenie|Increased damage|Erhöhter Schaden
@@ -132,7 +133,7 @@ Rozumiem|Understood|Verstanden
 {0} padol. Vyber si dar.|{0} has fallen. Choose a gift.|{0} ist gefallen. Wähle eine Gabe.
 Iskra pohasla|The Spark went out|Der Funke ist erloschen
 Zabil ťa:|Killed by:|Getötet von:
-Podľahol si svojim ranám.|You succumbed to your wounds.|Du bist deinen Wunden erlegen.
+Rany boli silnejšie.|You succumbed to your wounds.|Du bist deinen Wunden erlegen.
 Vstať pri bráne|Rise at the gate|Am Tor auferstehen
 Ľavé tlačidlo|Left button|Linke Taste
 Klik na zem: chôdza, na nepriateľa: útok|Click the ground: walk, click an enemy: attack|Klick auf den Boden: laufen, auf Feinde: angreifen
@@ -160,6 +161,10 @@ Nastavenia|Settings|Einstellungen
 Jazyk|Language|Sprache
 Zvuky|Sounds|Geräusche
 Hudba|Music|Musik
+Tento oheň ešte nie. Teraz je na rade oheň {0}.|Not this fire yet. The fire of {0} comes next.|Dieses Feuer noch nicht. Als nächstes ist das Feuer {0} an der Reihe.
+Tento oheň ešte nie je na rade. Poradie prezradia stély.|This fire is not next. The steles reveal the order.|Dieses Feuer ist noch nicht an der Reihe. Die Stelen verraten die Reihenfolge.
+Zapáľ ohne duší ({0}/3). Teraz je na rade oheň {1}.|Light the soul fires ({0}/3). The fire of {1} comes next.|Entzünde die Seelenfeuer ({0}/3). Als nächstes ist das Feuer {1} an der Reihe.
+Hlasy postáv|Character voices|Stimmen der Figuren
 Kvalita grafiky|Graphics quality|Grafikqualität
 Pohyb klávesmi WASD|WASD movement|Bewegung mit WASD
 Späť do hry|Back to game|Zurück zum Spiel
@@ -177,7 +182,7 @@ Stredná|Medium|Mittel
 Vysoká|High|Hoch
 Autori 3D modelov|3D model credits|Urheber der 3D-Modelle
 Telá postáv, bohov a príšer, brány a kusy ľadu, skál a kostí v efektoch vznikli úpravou voľne šíriteľných modelov zo Sketchfabu (upravené, zjednodušené a poskladané pre túto hru). Ďakujeme autorom.|The bodies of the characters, gods and monsters, the gates and the ice, rock and bone pieces in the effects were made from freely licensed Sketchfab models (edited, simplified and assembled for this game). Thank you to their authors.|Die Körper der Figuren, Götter und Monster, die Tore sowie die Eis-, Fels- und Knochenstücke in den Effekten entstanden aus frei lizenzierten Sketchfab-Modellen (für dieses Spiel bearbeitet, vereinfacht und zusammengesetzt). Danke an die Urheber.
-Hudba a zvuky vznikli priamo pre túto hru.|The music and sounds were made for this game.|Musik und Geräusche entstanden eigens für dieses Spiel.
+Hudba a zvuky vznikli priamo pre túto hru, len zvuky meteoritu, okien, výstroja a mincí sú zložené z voľných nahrávok z OpenGameArt.|The music and sounds were made for this game; only the meteor, window, gear and coin sounds are put together from free recordings on OpenGameArt.|Musik und Klänge entstanden für dieses Spiel, nur die Klänge des Meteors, der Fenster, der Ausrüstung und der Münzen sind aus freien Aufnahmen von OpenGameArt zusammengesetzt.
 Nastavenia a ovládanie|Settings and controls|Einstellungen und Steuerung
 Uložiť a odísť do menu|Save and quit to menu|Speichern und zum Menü
 Koniec|The End|Ende
@@ -197,7 +202,7 @@ Hru sa nepodarilo načítať|The game could not be loaded|Das Spiel konnte nicht
 Uložené dáta sú poškodené alebo grafická karta odmietla spustenie.|The save data is damaged or the graphics card refused to start.|Der Spielstand ist beschädigt oder die Grafikkarte hat den Start verweigert.
 Späť do menu|Back to menu|Zurück zum Menü
 Ovládanie|Controls|Steuerung
-Porozprávaj sa s kňažkou, potom vykroč hore po schodoch k Bráne svetov.|Speak with the priestess, then climb the stairs to the Gate of Worlds.|Sprich mit der Priesterin und steige dann die Treppe zum Weltentor hinauf.
+Porozprávaj sa s kňažkou, potom choď po čiare na mapke. Mapu ostrova otvoríš klávesom Tab.|Talk to the priestess, then follow the line on the minimap. Press Tab for the island map.|Sprich mit der Priesterin und folge dann der Linie auf der Minikarte. Mit Tab öffnest du die Inselkarte.
 Začať|Begin|Beginnen
 Už si v meste|You are already in town|Du bist bereits in der Stadt
 Z arény sa neuteká|There is no escape from the arena|Aus der Arena gibt es kein Entkommen
@@ -328,7 +333,7 @@ Poludnie prichádza.|Noon is coming.|Der Mittag kommt.
 Konečne sa začínam baviť.|Now I am starting to enjoy this.|Endlich macht es mir Spaß.
 Počuješ ten hukot?|Do you hear that roar?|Hörst du das Tosen?
 More si berie späť, čo mu patrí!|The sea is taking back what it is owed!|Das Meer holt sich zurück, was ihm gehört!
-Vybral si si zlú cestu.|You chose the wrong path.|Du hast den falschen Weg gewählt.
+Toto bola zlá cesta.|You chose the wrong path.|Du hast den falschen Weg gewählt.
 Všetky tri ma vedú k tebe.|All three lead me to you.|Alle drei führen mich zu dir.
 Predvídateľné. Mením plán.|Predictable. Changing the plan.|Vorhersehbar. Ich ändere den Plan.
 Tento ťah som ešte nikdy nepotrebovala.|I have never needed this move before.|Diesen Zug habe ich noch nie gebraucht.
@@ -482,7 +487,7 @@ Privolá tri strieborné vlky, ktoré trhajú tvojich nepriateľov.|Summons thre
 Divý hon: obrovskí vlci zasahujú celé okolie a pri privolaní udrie mesačná búrka|Wild Hunt: giant wolves hit the whole area and a moon storm strikes when they arrive|Wilde Jagd: Riesenwölfe treffen die ganze Umgebung, bei ihrer Ankunft tobt ein Mondsturm
 Mág Heliopolu|Mage of Heliopolis|Magier von Heliopolis
 Mana|Mana|Mana
-Vládca živlov. Krehký, no jeho kúzla menia bojisko na popol.|Master of the elements. Fragile, but the spells turn the battlefield to ash.|Herr der Elemente. Zerbrechlich, doch die Zauber verwandeln das Schlachtfeld in Asche.
+Živly na povel. Krehké telo, no kúzla menia bojisko na popol.|Master of the elements. Fragile, but the spells turn the battlefield to ash.|Herr der Elemente. Zerbrechlich, doch die Zauber verwandeln das Schlachtfeld in Asche.
 Iskra|Spark|Funke
 Iskra, ktorá sama vyhľadáva cieľ. Dopĺňa manu.|A spark that seeks its own target. Restores mana.|Ein Funke, der sein Ziel selbst sucht. Stellt Mana wieder her.
 +1 iskra|+1 spark|+1 Funke
@@ -1003,7 +1008,7 @@ Zhor so mnou!|Burn with me!|Verbrenne mit mir!
 Sutech|Set|Seth
 Kráľ chaosu|King of Chaos|König des Chaos
 Zabil som vlastného brata. Prečo by som mal šetriť teba?|I killed my own brother. Why should I spare you?|Ich habe meinen eigenen Bruder getötet. Warum sollte ich dich verschonen?
-Hlupák... Saturn už je hore... Už zjedol... Olymp...|Fool... Saturn is already up there... He has eaten... Olympus...|Narr... Saturn ist längst oben... Er hat... den Olymp... gefressen...
+Čo za bláhovosť... Saturn už je hore... Už zjedol... Olymp...|Fool... Saturn is already up there... He has eaten... Olympus...|Narr... Saturn ist längst oben... Er hat... den Olymp... gefressen...
 Pán búrok|Lord of Storms|Herr der Stürme
 Bratovražda|Fratricide|Brudermord
 Srdce chaosu|Heart of Chaos|Herz des Chaos
@@ -1034,7 +1039,7 @@ Sova múdrosti|Owl of Wisdom|Eule der Weisheit
 Falanga|Phalanx|Phalanx
 Hádes|Hades|Hades
 Kráľ podsvetia|King of the Underworld|König der Unterwelt
-Vitaj doma. Všetci sem raz prídu, ty si len netrpezlivý.|Welcome home. Everyone comes here one day, you are merely impatient.|Willkommen zu Hause. Alle kommen einmal her, du bist nur ungeduldig.
+Vitaj doma. Všetci sem raz prídu, len ty sa nevieš dočkať.|Welcome home. Everyone comes here one day, you are merely impatient.|Willkommen zu Hause. Alle kommen einmal her, du bist nur ungeduldig.
 Brána... ostáva... otvorená...|The gate... stays... open...|Das Tor... bleibt... offen...
 Neviditeľná prilba|Invisible Helm|Unsichtbarer Helm
 Bohatstvo hlbín|Riches of the Deep|Reichtum der Tiefe
@@ -1043,7 +1048,7 @@ Ruky zo Styxu|Hands from the Styx|Hände aus dem Styx
 Tri hlavy Kerbera|Three Heads of Cerberus|Drei Köpfe des Kerberos
 Zeus|Zeus|Zeus
 Vládca hromu|Ruler of Thunder|Herrscher des Donners
-Smrteľník na Olympe! Titani padli za menej!|A mortal on Olympus! Titans fell for less!|Ein Sterblicher auf dem Olymp! Titanen fielen für weniger!
+Smrteľná krv na Olympe! Titani padli za menej!|A mortal on Olympus! Titans fell for less!|Ein Sterblicher auf dem Olymp! Titanen fielen für weniger!
 Otče... čo si to... so mnou... urobil...|Father... what have you... done... to me...|Vater... was hast du... mir... angetan...
 Hromovládca|Thunderer|Donnerer
 Kráľovská krv|Royal Blood|Königliches Blut
@@ -1068,7 +1073,7 @@ Polmesiac|Crescent Moon|Halbmond
 Mesiac je v splne.|The moon is full.|Der Mond ist voll.
 Ianus|Janus|Janus
 Dvojtvárny strážca brán|Two-Faced Keeper of Gates|Zweigesichtiger Hüter der Tore
-Každú bránu, ktorou si prešiel, som ti otvoril ja. Aj tú jeho. Odpusť mi to, alebo zomri.|I opened every gate you walked through. Even his. Forgive me for it, or die.|Jedes Tor, durch das du gingst, habe ich dir geöffnet. Auch seines. Vergib mir, oder stirb.
+Každú bránu na tvojej ceste som ti otvoril ja. Aj tú jeho. Odpusť mi to, alebo zomri.|I opened every gate you walked through. Even his. Forgive me for it, or die.|Jedes Tor, durch das du gingst, habe ich dir geöffnet. Auch seines. Vergib mir, oder stirb.
 Posledná brána... je otvorená. Choď... a zavri ju za sebou.|The last gate... is open. Go... and close it behind you.|Das letzte Tor... ist offen. Geh... und schließ es hinter dir.
 Kľúč brán|Key of the Gates|Schlüssel der Tore
 Nový začiatok|New Beginning|Neuer Anfang
@@ -1079,7 +1084,7 @@ Dav chce krv! Ukáž mu, akú máš farbu!|The crowd wants blood! Show them the 
 Bojová horúčka|Battle Fever|Kampfesfieber
 Saturn|Saturn|Saturn
 Požierač času|Devourer of Time|Verschlinger der Zeit
-Zjedol som vlastné deti. Zjem aj hodinu, v ktorej si sa narodil.|I ate my own children. I will eat the hour you were born in too.|Ich habe meine eigenen Kinder gefressen. Auch die Stunde deiner Geburt werde ich fressen.
+Zjedol som vlastné deti. Zjem aj hodinu tvojho narodenia.|I ate my own children. I will eat the hour you were born in too.|Ich habe meine eigenen Kinder gefressen. Auch die Stunde deiner Geburt werde ich fressen.
 Čas... ide... ďalej... bezo mňa...|Time... goes... on... without me...|Die Zeit... geht... weiter... ohne mich...
 Zlatý vek|Golden Age|Goldenes Zeitalter
 Mimo času|Outside Time|Außerhalb der Zeit
@@ -1125,7 +1130,7 @@ Háj Diany|Grove of Diana|Hain der Diana
 Mesiac sa v jazere Nemi odráža dvakrát. Druhý odraz strieľa šípy.|The moon is reflected twice in Lake Nemi. The second reflection shoots arrows.|Der Mond spiegelt sich im Nemisee zweimal. Das zweite Spiegelbild schießt Pfeile.
 Rozbi tri Pečate času a poraz Dianu.|Break the three Seals of Time and defeat Diana.|Zerbrich die drei Siegel der Zeit und besiege Diana.
 Fórum tisícich brán|Forum of a Thousand Gates|Forum der tausend Tore
-Ianus drží kľúče od každej brány, ktorou si prešiel. Vrátane tej, za ktorou bol väznený Saturn.|Janus holds the keys to every gate you have walked through. Including the one that imprisoned Saturn.|Janus hält die Schlüssel zu jedem Tor, durch das du gegangen bist. Auch zu jenem, hinter dem Saturn gefangen war.
+Ianus drží kľúče od každej brány na tvojej ceste. Vrátane tej, za ktorou bol väznený Saturn.|Janus holds the keys to every gate you have walked through. Including the one that imprisoned Saturn.|Janus hält die Schlüssel zu jedem Tor, durch das du gegangen bist. Auch zu jenem, hinter dem Saturn gefangen war.
 Rozbi tri Pečate času a postav sa Ianovi.|Break the three Seals of Time and face Janus.|Zerbrich die drei Siegel der Zeit und stelle dich Janus.
 Krvavé Koloseum|The Blood Colosseum|Das blutige Kolosseum
 Dav na tribúnach je mŕtvy už storočia. Aj tak kričí. Palec ukazuje nadol od rána.|The crowd in the stands has been dead for centuries. It still screams. The thumb has pointed down since morning.|Die Menge auf den Rängen ist seit Jahrhunderten tot. Sie schreit trotzdem. Der Daumen zeigt seit dem Morgen nach unten.
@@ -1157,7 +1162,7 @@ Niekto však Saturnovi otvoril dvere. Niekto, kto má kľúče od všetkých br�
 Sibyla, prorokyňa|Sibyl, prophetess|Sibylle, Prophetin
 Crassus, obchodník|Crassus, merchant|Crassus, Händler
 Livia, zbrojárka|Livia, armourer|Livia, Waffenschmiedin
-Prešiel si púšťou bez vody a tvoj tieň sa neskracuje. Takže je to pravda: máš v sebe Iskru. Sobek zaplavil dolné brehy. V jeho svätyni sú tri Pečate času. Rozbi ich, inak ho nezraníš.|You crossed the desert without water and your shadow does not shorten. So it is true: the Spark is in you. Sobek has flooded the lower banks. There are three Seals of Time in his sanctuary. Break them, or you cannot wound him.|Du hast die Wüste ohne Wasser durchquert, und dein Schatten wird nicht kürzer. Also ist es wahr: Du trägst den Funken in dir. Sobek hat die unteren Ufer überflutet. In seinem Heiligtum gibt es drei Siegel der Zeit. Zerbrich sie, sonst kannst du ihn nicht verwunden.
+Púšť bez vody je za tebou a tvoj tieň sa neskracuje. Takže je to pravda: máš v sebe Iskru. Sobek zaplavil dolné brehy. V jeho svätyni sú tri Pečate času. Rozbi ich, inak ho nezraníš.|You crossed the desert without water and your shadow does not shorten. So it is true: the Spark is in you. Sobek has flooded the lower banks. There are three Seals of Time in his sanctuary. Break them, or you cannot wound him.|Du hast die Wüste ohne Wasser durchquert, und dein Schatten wird nicht kürzer. Also ist es wahr: Du trägst den Funken in dir. Sobek hat die unteren Ufer überflutet. In seinem Heiligtum gibt es drei Siegel der Zeit. Zerbrich sie, sonst kannst du ihn nicht verwunden.
 Voda klesá, videla som to z terasy. Teraz sa však hýbu hroby. Anubis váži srdcia živých. Choď, kým sa nedostane k môjmu.|The water is falling, I saw it from the terrace. But now the tombs are moving. Anubis is weighing the hearts of the living. Go, before he gets to mine.|Das Wasser sinkt, ich sah es von der Terrasse. Doch nun bewegen sich die Gräber. Anubis wiegt die Herzen der Lebenden. Geh, bevor er zu meinem kommt.
 Anubis bol najláskavejší z nich. Pamätaj si ho takého. Sachmet láskavá nebola nikdy, ani pred Prachom. Neukazuj jej chrbát.|Anubis was the kindest of them. Remember him that way. Sekhmet was never kind, not even before the Dust. Don't turn your back on her.|Anubis war der gütigste von ihnen. Behalte ihn so in Erinnerung. Sachmet war niemals gütig, auch vor dem Staub nicht. Kehr ihr nicht den Rücken zu.
 Deväťdesiat dní bez noci. Deti už nevedia, čo sú hviezdy. Ra nie je zlý, len vystrašený. Boh, ktorý sa bojí, je však horší než ten, ktorý zúri.|Ninety days without night. The children no longer know what stars are. Ra is not evil, only afraid. But a god who is afraid is worse than one who rages.|Neunzig Tage ohne Nacht. Die Kinder wissen nicht mehr, was Sterne sind. Ra ist nicht böse, nur verängstigt. Doch ein Gott, der sich fürchtet, ist schlimmer als einer, der wütet.
@@ -1166,12 +1171,12 @@ Meškáš tridsať rokov. Nevadí, víno je aspoň lepšie. More zobralo prísta
 Počula som, že more dýcha. Dobre. V lese za Delfami stojí Hekaté na každej križovatke naraz. Neodpovedaj, keď ťa osloví menom.|I heard the sea is breathing. Good. In the forest beyond Delphi, Hecate stands at every crossroads at once. Don't answer when she calls you by name.|Ich hörte, das Meer atmet. Gut. Im Wald hinter Delphi steht Hekate an jedem Kreuzweg zugleich. Antworte nicht, wenn sie dich beim Namen ruft.
 Hekaté mi kedysi držala lampáš. Hore na Akropole je to horšie: Aténa vypočítala, že ľudstvo prehrá, a tak ho chce poraziť prvá.|Hecate once held a lantern for me. Up on the Acropolis it is worse: Athena has calculated that humankind will lose, so she wants to defeat it first.|Hekate hielt mir einst die Laterne. Oben auf der Akropolis ist es schlimmer: Athene hat berechnet, dass die Menschheit verlieren wird, und will sie deshalb als Erste besiegen.
 Pre Aténu budem plakať neskôr. Hádova brána je otvorená dokorán a mŕtvi si pýtajú cestu domov. Zíď dolu. Neobzeraj sa.|I will weep for Athena later. The gate of Hades stands wide open and the dead are asking the way home. Go down. Don't look back.|Um Athene weine ich später. Das Tor des Hades steht weit offen, und die Toten fragen nach dem Heimweg. Steig hinab. Sieh dich nicht um.
-Bol si v Háde a vrátil si sa. To zvládli štyria a jeden z nich sa obzrel. Zostáva Zeus. Je to syn, ktorý raz už otca porazil. Preto ho Saturn zlomil prvého.|You went to Hades and came back. Four have managed that, and one of them looked back. Zeus remains. He is the son who once defeated his father. That is why Saturn broke him first.|Du warst im Hades und bist zurückgekehrt. Das schafften vier, und einer davon sah sich um. Bleibt Zeus. Er ist der Sohn, der den Vater schon einmal besiegte. Darum hat Saturn ihn als Ersten gebrochen.
+Zostup do Hádu aj návrat sú za tebou. To zvládli štyria a jeden z nich sa obzrel. Zostáva Zeus. Je to syn, ktorý raz už otca porazil. Preto ho Saturn zlomil prvého.|You went to Hades and came back. Four have managed that, and one of them looked back. Zeus remains. He is the son who once defeated his father. That is why Saturn broke him first.|Du warst im Hades und bist zurückgekehrt. Das schafften vier, und einer davon sah sich um. Bleibt Zeus. Er ist der Sohn, der den Vater schon einmal besiegte. Darum hat Saturn ihn als Ersten gebrochen.
 Čítala som o tebe v knihe, ktorú som spálila. Vulcanus kuje pre Saturna zuby. Áno, zuby. Pompeje za to zaplatili. Zastav výheň.|I read about you in a book I burned. Vulcan is forging teeth for Saturn. Yes, teeth. Pompeii paid for it. Stop the forge.|Ich las über dich in einem Buch, das ich verbrannt habe. Vulcanus schmiedet Zähne für Saturn. Ja, Zähne. Pompeji hat dafür bezahlt. Halte die Esse an.
 Kladivo stíchlo. Diana loví v háji pri Nemi všetko, čo má tep. Ty ho máš hlasný.|The hammer has fallen silent. In the grove at Nemi, Diana hunts everything with a pulse. Yours is loud.|Der Hammer schweigt. Diana jagt im Hain bei Nemi alles, was einen Puls hat. Deiner ist laut.
 Teraz pravda, ktorej sa nikto nepotešil. Saturna väznila brána a každú bránu stráži Ianus. Otvoril ju sám. Choď na Fórum a opýtaj sa ho prečo.|Now a truth that pleased no one. A gate imprisoned Saturn, and every gate is kept by Janus. He opened it himself. Go to the Forum and ask him why.|Jetzt eine Wahrheit, über die sich niemand freute. Ein Tor hielt Saturn gefangen, und jedes Tor bewacht Janus. Er hat es selbst geöffnet. Geh zum Forum und frag ihn, warum.
 Ianus videl budúcnosť, kde Saturn umrie, len ak ho niekto pustí von. Takže ťa vlastne poslal on. Medzi tebou a trónom už stojí iba Mars. Dav ho miluje.|Janus saw a future in which Saturn dies only if someone lets him out. So it was he who sent you. Only Mars now stands between you and the throne. The crowd loves him.|Janus sah eine Zukunft, in der Saturn nur stirbt, wenn ihn jemand freilässt. Also hat eigentlich er dich geschickt. Zwischen dir und dem Thron steht nur noch Mars. Die Menge liebt ihn.
-Mars padol v stoji, ako chcel. Teraz už len on. Saturn ti ponúkne čas: roky, ľudí, ktorých si stratil. Neber si ani minútu.|Mars died on his feet, as he wished. Now only one is left. Saturn will offer you time: years, the people you have lost. Do not take even a minute.|Mars fiel im Stehen, wie er es wollte. Jetzt nur noch er. Saturn wird dir Zeit anbieten: Jahre, Menschen, die du verloren hast. Nimm nicht einmal eine Minute.
+Mars padol v stoji, ako chcel. Teraz už len on. Saturn ti ponúkne čas: roky a stratených blízkych. Neber si ani minútu.|Mars died on his feet, as he wished. Now only one is left. Saturn will offer you time: years, the people you have lost. Do not take even a minute.|Mars fiel im Stehen, wie er es wollte. Jetzt nur noch er. Saturn wird dir Zeit anbieten: Jahre, Menschen, die du verloren hast. Nimm nicht einmal eine Minute.
 Počuješ? Zvony v meste bijú rôzne hodiny. Nikto ich nezladil. Znamená to, že čas zasa patrí všetkým.|Do you hear it? The bells in the city strike different hours. No one has set them. It means that time belongs to everyone again.|Hörst du? Die Glocken der Stadt schlagen verschiedene Stunden. Niemand hat sie gestellt. Das heißt, die Zeit gehört wieder allen.
 Saturn sa rozsypal na piesok a každé zrnko bolo niečí deň.|Saturn crumbled into sand, and every grain was someone's day.|Saturn zerfiel zu Sand, und jedes Korn war jemandes Tag.
 V Heliopolise po deväťdesiatich dňoch zapadlo slnko. V Delfách sa Pýthia prvýkrát netušila, čo bude zajtra, a smiala sa. V Ríme nikto nič nezbadal, ako to v Ríme býva.|In Heliopolis the sun set after ninety days. In Delphi the Pythia, for the first time, had no idea what tomorrow would bring, and she laughed. In Rome no one noticed anything, as is usual in Rome.|In Heliopolis ging nach neunzig Tagen die Sonne unter. In Delphi ahnte die Pythia zum ersten Mal nicht, was morgen sein würde, und lachte. In Rom bemerkte niemand etwas, wie es in Rom so ist.
@@ -1181,7 +1186,7 @@ Iskra v tebe dohorela. Ostal po nej obyčajný tep. Bije presne raz za sekundu.|
 Oranžové plochy na zemi ukazujú, kam dopadne úder.|Orange areas on the ground show where a blow will land.|Orangefarbene Flächen am Boden zeigen, wo ein Schlag landet.
 Schopnosti na úrovni 5, 10 a 15 získajú vylepšenie. Na úrovni 20 sa premenia na vrcholnú formu.|Skills gain an upgrade at levels 5, 10 and 15. At level 20 they turn into their ultimate form.|Fähigkeiten werden auf Stufe 5, 10 und 15 verbessert. Auf Stufe 20 erreichen sie ihre höchste Form.
 Kováč vie predmet vylepšiť aj prekovať jeho vlastnosti.|The smith can upgrade an item and reforge its properties.|Der Schmied kann Gegenstände verbessern und ihre Eigenschaften umschmieden.
-Klávesa T otvorí portál do mesta. Po návrate pokračuješ, kde si skončil.|T opens a portal to town. When you return, you continue where you left off.|Mit T öffnest du ein Portal in die Stadt. Danach machst du dort weiter, wo du aufgehört hast.
+Klávesa T otvorí portál do mesta. Po návrate pokračuješ z toho istého miesta.|T opens a portal to town. When you return, you continue where you left off.|Mit T öffnest du ein Portal in die Stadt. Danach machst du dort weiter, wo du aufgehört hast.
 V každej zóne je ukrytá Relikvia, ktorá dáva pasívny bod.|Every zone hides a Relic that grants a passive point.|In jeder Zone ist ein Relikt versteckt, das einen passiven Punkt gibt.
 Fľaštičky sa dopĺňajú zabíjaním.|Flasks refill as you kill.|Flaschen füllen sich durch das Töten.
 Po každom bohovi si vyberieš jeden dar. Voľba je trvalá.|After each god you choose one gift. The choice is permanent.|Nach jedem Gott wählst du eine Gabe. Die Wahl ist endgültig.
@@ -1194,7 +1199,7 @@ Koniec času|End of Time|Ende der Zeit
 Prepad!|Ambush!|Hinterhalt!
 Truhlica bola prekliata!|The chest was cursed!|Die Truhe war verflucht!
 Prekliata truhlica|Cursed chest|Verfluchte Truhe
-Uhol si|Dodged|Ausgewichen
+Úhyb|Dodged|Ausgewichen
 Ukry sa vo svetlom kruhu!|Take cover in the bright circle!|Rette dich in den hellen Kreis!
 Hnev Chaosu|Wrath of Chaos|Zorn des Chaos
 Portál: {0}|Portal: {0}|Portal: {0}
@@ -1362,7 +1367,7 @@ Kopija zimy|Lance of Winter|Lanze des Winters
 Namiesto viacerých vyletí jeden obrovský šíp so šesťnásobným poškodením.|Always fires a single gigantic arrow that deals six times the damage.|Verschießt immer nur einen gewaltigen Pfeil mit sechsfachem Schaden.
 Bossom a elitám ešte o 60 % viac|Another 60% more to bosses and elites|Weitere 60 % mehr gegen Bosse und Elitegegner
 Absolútna nula|Absolute Zero|Absoluter Nullpunkt
-Za šípmi zamrzne celá krajina a z ľadu vyrazia hroty do šiestich strán.|The whole land freezes behind the arrows and spikes burst from the ice in six directions.|Hinter den Pfeilen gefriert das ganze Land und Spitzen brechen in sechs Richtungen aus dem Eis.
+Zem pod letiacim šípom zamrzne a v celej jeho dráhe z nej vyrazia ľadové hroty.|The ground freezes beneath the flying arrow and ice spikes burst from it along its whole path.|Der Boden unter dem fliegenden Pfeil gefriert, und entlang seiner ganzen Bahn brechen Eisspitzen hervor.
 Dvojitá salva|Double Volley|Doppelsalve
 Prší dvakrát hustejšie a po chvíli príde druhá salva.|The rain is much denser and a second volley soon follows.|Der Regen ist viel dichter und kurz darauf folgt eine zweite Salve.
 +35 % trvanie|+35% duration|+35 % Dauer
@@ -1630,7 +1635,7 @@ Päste Herkula|Fists of Hercules|Fäuste des Herkules
 Dvanásť úloh má za sebou. Trinásta stojí pred tebou.|Twelve labours are done. The thirteenth stands before you.|Zwölf Aufgaben sind erledigt. Die dreizehnte steht vor dir.
 päť drvivých vĺn|five crushing waves|fünf zermalmende Wellen
 Merkúrove sandále|Sandals of Mercury|Sandalen des Merkur
-Doručené skôr, než si objednal.|Delivered before you ordered.|Geliefert, bevor du bestellt hast.
+Doručené ešte pred objednávkou.|Delivered before you ordered.|Geliefert, bevor du bestellt hast.
 veniec štrnástich bleskov|a ring of fourteen lightning bolts|ein Kranz aus vierzehn Blitzen
 Izidina slza|Tear of Isis|Träne der Isis
 Z jednej bol Níl. Toto je tá druhá.|One became the Nile. This is the other.|Aus einer wurde der Nil. Das ist die andere.
@@ -1717,4 +1722,478 @@ Bonus ku všetkým schopnostiam|Bonus to all skills|Bonus auf alle Fähigkeiten
 Projektily navyše|Extra projectiles|Zusätzliche Geschosse
 {0}: vrchol stromu zaspal, treba úroveň {1}|{0}: capstone fell asleep, level {1} needed|{0}: Baumkrone ruht, Stufe {1} nötig
 {0}: živel zaspal, treba úroveň {1}|{0}: element fell asleep, level {1} needed|{0}: Element ruht, Stufe {1} nötig
+Obchodník|Merchant|Händler
+Kováč|Smith|Schmied
+Ohnisko: oddýchnuť si|Campfire: take a rest|Lagerfeuer: ausruhen
+Oddych padol dobre. Do táborov sa vrátili nepriatelia.|You have rested. The enemies have returned to their camps.|Du hast dich ausgeruht. Die Feinde sind in ihre Lager zurückgekehrt.
+Rybárska osada|Fishing hamlet|Fischerweiler
+Set-Maat|Set-Maat|Set-Maat
+Karavána pri skale|Caravan by the Rock|Karawane am Felsen
+Men-Nefer|Men-Nefer|Men-Nefer
+Posledný oheň|The Last Fire|Das letzte Feuer
+ibisa|the Ibis|des Ibis
+šakala|the Jackal|des Schakals
+kobry|the Cobra|der Kobra
+sokola|the Falcon|des Falken
+Anubisova hrobka je otvorená!|The Tomb of Anubis is open!|Das Grab des Anubis ist offen!
+Bronzové zrkadlo|Bronze Mirror|Bronzespiegel
+Brána Anubisovej hrobky je zamknutá. Kľúč nesie jeho strážca.|The gate of Anubis' tomb is locked. Its keeper carries the key.|Das Tor zum Grab des Anubis ist verschlossen. Sein Wächter trägt den Schlüssel.
+Brána Anubisovej hrobky|Gate of the Tomb of Anubis|Tor zum Grab des Anubis
+Brána Krvavej levice|Gate of the Blood Lioness|Tor der Blutlöwin
+Brána do kraja {0} sa otvorila!|The gate to {0} has opened!|Das Tor nach {0} hat sich geöffnet!
+Brána do kraja {0}|Gate to {0}|Tor nach {0}
+Brána sa otvorí, až padne {0}.|The gate will open once {0} falls.|Das Tor öffnet sich, wenn {0} fällt.
+Bránu drží kamenný preklad na dvoch pilieroch. Zbor ich!|A stone lintel on two pillars holds the gate. Tear them down!|Ein steinerner Sturz auf zwei Pfeilern hält das Tor. Reiße sie ein!
+Cesta je otvorená|The way is open|Der Weg ist offen
+Duše strážia cestu. Zapáľ tri ohne v správnom poradí.|Souls guard the way. Light the three fires in the right order.|Seelen bewachen den Weg. Entzünde die drei Feuer in der richtigen Reihenfolge.
+Hrobka ožila: toto je strážca kľúča!|The tomb stirs: this is the keeper of the key!|Das Grab erwacht: Dies ist der Hüter des Schlüssels!
+Hrobka so znakom {0}|Tomb with the sign of {0}|Grab mit dem Zeichen {0}
+Hrádza k Sobekovmu chrámu|Causeway to the Temple of Sobek|Damm zum Tempel des Sobek
+Na pobreží Červenej púšte sa prebudila Veľká brána!|The Great Gate has awoken on the shore of the Red Desert!|An der Küste der Roten Wüste ist das Große Tor erwacht!
+Kliatba povolila. Udri do piliera!|The curse has weakened. Strike the pillar!|Der Fluch lässt nach. Schlag auf den Pfeiler!
+Koleso zaškrípalo. Ešte posledné otočenie!|The wheel creaks. One last turn!|Das Rad knarrt. Noch eine letzte Drehung!
+Lúč dopadol na ďalšie zrkadlo ({0}/3)|The beam reached the next mirror ({0}/3)|Der Strahl trifft den nächsten Spiegel ({0}/3)
+Máš Kľúč Anubisovej hrobky!|You have the Key of Anubis' Tomb!|Du hast den Schlüssel zum Grab des Anubis!
+Máš kľúč. Otvor Anubisovu hrobku|You have the key. Open the Tomb of Anubis|Du hast den Schlüssel. Öffne das Grab des Anubis
+Na stéle: „Oheň {0} horí skôr ako oheň {1}.“|The stele reads: “The fire of {0} burns before the fire of {1}.”|Auf der Stele: „Das Feuer {0} brennt vor dem Feuer {1}.“
+Na stéle: „Oheň {0} nikdy nehorí ako prvý.“|The stele reads: “The fire of {0} never burns first.”|Auf der Stele: „Das Feuer {0} brennt niemals als erstes.“
+Na stéle: „Strážca kľúča nespí pod znakom {0}.“|The stele reads: “The keeper of the key does not sleep under the sign of {0}.”|Auf der Stele: „Der Hüter des Schlüssels schläft nicht unter dem Zeichen {0}.“
+Najprv poraz strážcu kľúča|Defeat the keeper of the key first|Besiege zuerst den Hüter des Schlüssels
+Najprv ubráň práve zapálený oheň|First defend the fire you just lit|Verteidige zuerst das eben entzündete Feuer
+Natoč zrkadlá tak, aby slnečný lúč dopadol na pečať ({0}/3)|Turn the mirrors so the sunbeam strikes the seal ({0}/3)|Drehe die Spiegel, bis der Sonnenstrahl das Siegel trifft ({0}/3)
+Nosný pilier|Support Pillar|Stützpfeiler
+Nájdi kľúč v jednej zo štyroch hrobiek. Stély poradia, v ktorej nie je|Find the key in one of the four tombs. The steles tell where it is not|Finde den Schlüssel in einem der vier Gräber. Die Stelen verraten, wo er nicht ist
+Nájdi strážcu kľúča. Nespí pod znakom: {0}|Find the keeper of the key. Not under the sign of: {0}|Finde den Hüter des Schlüssels. Nicht unter dem Zeichen: {0}
+Oheň duší horí ({0}/3)|A soul fire is burning ({0}/3)|Ein Seelenfeuer brennt ({0}/3)
+Oheň {0}|Fire of {0}|Feuer {0}
+Ohne duší horia. Cesta k Sutechovi je voľná!|The soul fires are burning. The way to Set is open!|Die Seelenfeuer brennen. Der Weg zu Seth ist frei!
+Otoč tri stavidlové kolesá, nech voda klesne ({0}/3)|Turn the three sluice wheels to lower the water ({0}/3)|Drehe die drei Schleusenräder, damit das Wasser sinkt ({0}/3)
+Pečať Slnečnej pyramídy|Seal of the Sun Pyramid|Siegel der Sonnenpyramide
+Pečať horí: {0} %. Ubráň sa!|The seal is burning: {0}%. Hold your ground!|Das Siegel brennt: {0} %. Halte stand!
+Pečať praská! Poslední strážcovia sa vrhajú na lúč.|The seal is cracking! The last guardians rush the beam.|Das Siegel bricht! Die letzten Wächter stürzen sich auf den Strahl.
+Pečať roztaví len sústredený slnečný lúč. Natoč zrkadlá.|Only a focused sunbeam can melt the seal. Turn the mirrors.|Nur ein gebündelter Sonnenstrahl schmilzt das Siegel. Drehe die Spiegel.
+Pečať sa rozhorela! Ubráň sa, kým neprehorí.|The seal has caught fire! Survive until it burns through.|Das Siegel hat Feuer gefangen! Halte durch, bis es durchgebrannt ist.
+Pilier chráni kliatba – poraz jeho strážcov|A curse protects the pillar – defeat its guardians|Ein Fluch schützt den Pfeiler – besiege seine Wächter
+Pilier puká! Kým žijú jeho strážcovia, chráni ho kliatba.|The pillar is cracking! A curse protects it while its guardians live.|Der Pfeiler bekommt Risse! Solange seine Wächter leben, schützt ihn ein Fluch.
+Pilier sa zrútil ({0}/2)|A pillar has collapsed ({0}/2)|Ein Pfeiler ist eingestürzt ({0}/2)
+Plameň sa chytá… ubráň ho!|The flame is catching… defend it!|Die Flamme greift um sich … verteidige sie!
+Poraz strážcu kľúča|Defeat the keeper of the key|Besiege den Hüter des Schlüssels
+Preklad spadol a rozdrvil bránu!|The lintel fell and crushed the gate!|Der Sturz ist gefallen und hat das Tor zermalmt!
+Prázdna hrobka! Zo stien lezú strážcovia|An empty tomb! Guardians crawl from the walls|Ein leeres Grab! Wächter kriechen aus den Wänden
+Rachot pilierov privolal stráž!|The din of the pillars has drawn the guard!|Das Dröhnen der Pfeiler hat die Wache gerufen!
+Silný zásah ťa prerušil|A heavy blow interrupted you|Ein schwerer Treffer hat dich unterbrochen
+Slnečný lúč prepálil pečať pyramídy!|The sunbeam has burned through the pyramid's seal!|Der Sonnenstrahl hat das Siegel der Pyramide durchgebrannt!
+Stará stéla|Old Stele|Alte Stele
+Stavidlo povolilo ({0}/3)|A sluice has given way ({0}/3)|Eine Schleuse hat nachgegeben ({0}/3)
+Stavidlové koleso|Sluice Wheel|Schleusenrad
+Strážca kľúča sa kryje za svojou strážou – najprv ju pobi!|The keeper of the key hides behind the guard – cut them down first!|Der Hüter des Schlüssels verschanzt sich hinter seiner Wache – erschlage sie zuerst!
+Strážca kľúča stratil ochranu!|The keeper of the key has lost its protection!|Der Hüter des Schlüssels hat seinen Schutz verloren!
+Strážca kľúča|Keeper of the Key|Hüter des Schlüssels
+Strážcovia ohňa ti nedovolia priblížiť plameň|The guardians of the fire will not let you bring the flame|Die Wächter des Feuers lassen dich die Flamme nicht heranbringen
+Stráže hrobky ti nedovolia otvoriť ju|The tomb guards will not let you open it|Die Grabwächter lassen dich das Grab nicht öffnen
+Stráže ti nedovolia točiť kolesom|The guards will not let you turn the wheel|Die Wachen lassen dich das Rad nicht drehen
+Veľká brána spí. Prebudí ju až pád boha Sutecha.|The Great Gate sleeps. Only the fall of the god Set will wake it.|Das Große Tor schläft. Erst der Sturz des Gottes Seth wird es wecken.
+Veľká brána|Great Gate|Das Große Tor
+Voda opadla a z Nílu sa vynorila hrádza k Sobekovmu chrámu!|The water has fallen and the causeway to Sobek's temple rises from the Nile!|Das Wasser ist gesunken, und der Damm zum Tempel des Sobek taucht aus dem Nil auf!
+Voda zaplavila hrádzu. Stavidlá otvoria tri kolesá.|Water has flooded the causeway. Three wheels open the sluices.|Wasser hat den Damm überflutet. Drei Räder öffnen die Schleusen.
+Zapáľ tri ohne duší v správnom poradí ({0}/3). Poradie prezradia stély ({1}/3)|Light the three soul fires in the right order ({0}/3). The steles reveal it ({1}/3)|Entzünde die drei Seelenfeuer in der richtigen Reihenfolge ({0}/3). Die Stelen verraten sie ({1}/3)
+Zbor dva nosné piliere: {0} % a {1} %|Tear down both support pillars: {0}% and {1}%|Reiße beide Stützpfeiler ein: {0} % und {1} %
+Zlé poradie! Ohne zhasli a duše zaútočili.|Wrong order! The fires went out and the souls attack.|Falsche Reihenfolge! Die Feuer sind erloschen und die Seelen greifen an.
+Útoč na pilier, kým nepadne|Attack the pillar until it falls|Greife den Pfeiler an, bis er fällt
+Šum vody prebudil strážcov stavidla!|The rushing water has woken the sluice guardians!|Das Rauschen des Wassers hat die Schleusenwächter geweckt!
+Tia, matka|Tia, a mother|Tia, eine Mutter
+Nech ťa Níl obíde suchou nohou.|May the Nile leave your feet dry.|Möge der Nil deine Füße trocken lassen.
+Menna, pisár|Menna, the scribe|Menna, der Schreiber
+Píšem si všetko. Inak by som do večera zabudol, čo bolo ráno.|I write everything down. Otherwise by evening I would forget the morning.|Ich schreibe alles auf. Sonst hätte ich abends den Morgen vergessen.
+Sitre, tkáčka|Sitre, the weaver|Sitre, die Weberin
+Plátno nepočká, ani keď sa bohovia bláznia.|Linen will not wait, even when the gods go mad.|Das Leinen wartet nicht, auch wenn die Götter verrücktspielen.
+Huy, voňavkár|Huy, the perfumer|Huy, der Salbenmischer
+Myrha, ľalia, santal. Dnes so zľavou pre hrdinov.|Myrrh, lily, sandalwood. Today with a discount for heroes.|Myrrhe, Lilie, Sandelholz. Heute mit Rabatt für Helden.
+Paser, strážnik|Paser, the watchman|Paser, der Wächter
+Drž sa na hrádzi. Krokodíly dnes nevyberajú.|Stay on the dyke. The crocodiles are not picky today.|Bleib auf dem Damm. Die Krokodile sind heute nicht wählerisch.
+Meri, rybár|Meri, the fisherman|Meri, der Fischer
+Ryba berie, keď je ticho. Tak šepkaj ešte tichšie.|Fish bite when you keep quiet. So be quiet more quietly.|Fische beißen, wenn man schweigt. Also schweig leiser.
+Nechet, roľník|Nekhet, the farmer|Nechet, der Bauer
+Pole čaká na vodu a voda nevie, kedy má odísť.|The field waits for water, and the water does not know when to leave.|Das Feld wartet auf Wasser, und das Wasser weiß nicht, wann es gehen soll.
+Amenemhat, pisár hrobov|Amenemhat, scribe of the tombs|Amenemhat, Schreiber der Gräber
+Mŕtvi majú lepšiu pamäť než živí. Preto ich čítam.|The dead remember better than the living. That is why I read them.|Die Toten erinnern sich besser als die Lebenden. Deshalb lese ich sie.
+Nubi, balzamovač|Nubi, the embalmer|Nubi, der Einbalsamierer
+Neboj sa zápachu. Po týždni si ho prestaneš všímať.|Never mind the smell. After a week you stop noticing it.|Stör dich nicht am Geruch. Nach einer Woche merkst du ihn nicht mehr.
+Henutsen, vdova|Henutsen, a widow|Henutsen, eine Witwe
+Môj muž staval hroby pre kráľov. Sám žiadny nedostal.|My husband built tombs for kings. He never got one of his own.|Mein Mann baute Gräber für Könige. Er selbst bekam keines.
+Kamose, vodca karavány|Kamose, caravan master|Kamose, Karawanenführer
+Ťavy cítia krv skôr než ja. Dnes sú nervózne.|The camels smell blood before I do. Today they are restless.|Die Kamele riechen Blut vor mir. Heute sind sie unruhig.
+Baket, pivovarníčka|Baket, the brewer|Baket, die Brauerin
+Dobré pivo potrebuje čas. Toho je teraz akosi málo.|Good beer needs time. There seems to be little of it lately.|Gutes Bier braucht Zeit. Davon gibt es gerade irgendwie wenig.
+Teti, vodonoška|Teti, the water carrier|Teti, die Wasserträgerin
+Napi sa, kým je voda ešte chladná.|Drink while the water is still cool.|Trink, solange das Wasser noch kühl ist.
+Nofret, dievča|Nofret, a young girl|Nofret, ein Mädchen
+Aké sú hviezdy? Vraj ich je viac než zrniek piesku.|What are stars like? They say there are more of them than grains of sand.|Wie sind Sterne? Es soll mehr davon geben als Sandkörner.
+Ipuy, kňaz slnka|Ipuy, priest of the sun|Ipuy, Priester der Sonne
+Modlím sa za západ slnka. Za to ma ešte pred rokom vyhnali z chrámu.|I pray for sunset. A year ago that would have got me thrown out of the temple.|Ich bete um den Sonnenuntergang. Vor einem Jahr hätte man mich dafür aus dem Tempel gejagt.
+Hori, správca sýpky|Hori, keeper of the granary|Hori, Verwalter des Kornspeichers
+Zrna je dosť. Len nikto nevie, na koľko dní.|There is grain enough. Only nobody knows for how many days.|Korn ist genug da. Nur weiß niemand, für wie viele Tage.
+Ramose, veterán|Ramose, a veteran|Ramose, ein Veteran
+Ďalej už nie sú cesty. Len piesok a to, čo v ňom čaká.|There are no roads past here. Only sand and what waits in it.|Weiter gibt es keine Wege. Nur Sand und das, was darin wartet.
+Yuya, strážkyňa ohňa|Yuya, keeper of the fire|Yuya, Hüterin des Feuers
+Kým horí oheň, sme ešte niekto.|While the fire burns, we are still somebody.|Solange das Feuer brennt, sind wir noch jemand.
+Ipi, stratený chlapec|Ipi, a lost boy|Ipi, ein verirrter Junge
+Už sa do tŕstia nevrátim. Sľubujem.|I will never go into the reeds again. Promise.|Ich gehe nie wieder ins Schilf. Versprochen.
+Neb, prieskumník|Neb, the scout|Neb, der Späher
+Ticho v piesku je dobré ticho. Teraz to už viem.|A silent desert is a good silence. I know that now.|Stille im Sand ist gute Stille. Das weiß ich jetzt.
+Chlapec v tŕstí|The Boy in the Reeds|Der Junge im Schilf
+Môj Ipi šiel ráno po tŕstie a nevrátil sa. Stráž hovorí, že voda ho vzala.|My Ipi went to cut reeds this morning and never came back. The watch says the water took him.|Mein Ipi ging heute früh Schilf holen und kam nicht zurück. Die Wache sagt, das Wasser hat ihn geholt.
+Ja tomu neverím. Vie plávať lepšie než chodiť. Nájdi ho, prosím.|I do not believe it. He swam before he could walk. Find him, please.|Ich glaube das nicht. Er schwimmt besser, als er läuft. Finde ihn, bitte.
+Stále nič? Hľadaj tam, kde tŕstie rastie najvyššie.|Not found him yet? Look where the reeds grow tallest.|Hast du ihn noch nicht gefunden? Such dort, wo das Schilf am höchsten steht.
+Je doma. Špinavý, hladný a celý. Vezmi si toto, patrilo jeho otcovi.|He is home. Filthy, hungry and whole. Take this, it was his father's.|Er ist daheim. Dreckig, hungrig und heil. Nimm das, es gehörte seinem Vater.
+Nájdi Ipiho a odožeň od neho skarabeov.|Find Ipi and drive the scarabs away from him.|Finde Ipi und vertreibe die Skarabäen um ihn herum.
+Sedím tu od rána. Vždy keď sa pohnem, chrobáky zašuštia.|I have been sitting here since morning. Every time I move, the beetles rustle.|Ich sitze seit dem Morgen hier. Sobald ich mich rühre, raschelt es von Käfern.
+Cestu domov už trafím. Povedz mame, že tŕstie mám!|I can find my way home now. Tell mother I got the reeds!|Den Heimweg finde ich jetzt. Sag Mama, dass ich das Schilf habe!
+Mesto, ktoré zabúda|The City That Forgets|Die Stadt, die vergisst
+Pekár dnes nevedel, ako sa volá. Včera tkáčka zabudla na vlastnú dcéru.|The baker did not know his own name today. Yesterday the weaver forgot her own daughter.|Der Bäcker wusste heute seinen Namen nicht. Gestern vergaß die Weberin ihre eigene Tochter.
+Toto nie je staroba, je to Prach. Niekto ho nosí medzi ľudí. Vypytuj sa a zisti kto.|This is not old age, it is the Dust. Someone is carrying it among the people. Ask around and find out who.|Das ist nicht das Alter, das ist der Staub. Jemand trägt ihn unter die Leute. Frag herum und finde heraus, wer.
+Ešte vieš, po čo ideš? Žartujem. Dúfam.|You have not forgotten what you went for? I am joking. I hope.|Hast du vergessen, weshalb du losgezogen bist? Ein Scherz. Hoffe ich.
+Sitre práve volala dcéru menom. Zapíšem si tento deň, aby sme ho nestratili ani my.|Sitre just called her daughter by name. I will write this day down, so we do not lose it too.|Sitre hat eben ihre Tochter beim Namen gerufen. Ich schreibe diesen Tag auf, damit wir ihn nicht auch verlieren.
+Vypočuj tkáčku Sitre.|Question Sitre the weaver.|Befrage die Weberin Sitre.
+Meno mojej dcéry? Mala som ho na jazyku.|My daughter's name? I had it on the tip of my tongue.|Der Name meiner Tochter? Er lag mir auf der Zunge.
+Pamätám len vôňu. Sladkú, ako nová masť od voňavkára.|All I remember is a scent. Sweet, like the perfumer's new ointment.|Ich erinnere mich nur an einen Duft. Süß, wie die neue Salbe vom Salbenmischer.
+Vypočuj strážnika Pasera.|Question Paser the watchman.|Befrage den Wächter Paser.
+V noci som nikoho cudzieho nevidel.|I saw no strangers in the night.|Nachts habe ich keinen Fremden gesehen.
+Iba Huy vykladal nové džbány. Tvrdil, že ich vylovil z rieky.|Only Huy, unloading new jars. He said he had fished them out of the river.|Nur Huy, der neue Krüge ablud. Er sagte, er habe sie aus dem Fluss gefischt.
+Opýtaj sa voňavkára Huya na džbány.|Ask Huy the perfumer about the jars.|Frag den Salbenmischer Huy nach den Krügen.
+Ten prášok? Našiel som ho na brehu, krásne sa leskne. Dal som ho do mastí.|That powder? I found it on the bank, it glitters so prettily. I put it in my ointments.|Das Pulver? Ich fand es am Ufer, es glitzert so schön. Ich habe es in die Salben gemischt.
+Zvyšok som schoval za mestom, aby ho neukradli. Nič zlé som nechcel.|The rest I hid outside the city so no one would steal it. I meant no harm.|Den Rest habe ich vor der Stadt versteckt, damit ihn niemand stiehlt. Ich wollte nichts Böses.
+Rozbi džbán s Prachom, ktorý Huy ukryl.|Smash the jar of Dust that Huy hid.|Zerschlage den Krug mit Staub, den Huy versteckt hat.
+Džbán s Prachom|Jar of Dust|Krug mit Staub
+Matka hadov|Mother of Serpents|Die Schlangenmutter
+Niečo mi trhá siete a žerie úlovok aj s košom. Volajú ju Mehit a je stará ako prievoz.|Something tears my nets and eats the catch, basket and all. They call her Mehit, and she is as old as the ferry.|Etwas zerreißt meine Netze und frisst den Fang samt Korb. Man nennt sie Mehit, und sie ist so alt wie die Fähre.
+Kopije sa od nej odrážajú. Skús to ty.|Spears bounce off her. You try.|Speere prallen an ihr ab. Versuch du es.
+Mehit sa stále plazí. Dnes ráno zmizol ďalší kôš.|Mehit still crawls. Another basket vanished this morning.|Mehit kriecht noch immer. Heute früh ist wieder ein Korb verschwunden.
+Aj s mláďatami? Tak preto žrala za desiatich. Na, toto som kedysi vytiahol zo siete.|Young ones too? So that is why she ate for ten. Here, I once pulled this out of my net.|Samt Jungen? Deshalb hat sie für zehn gefressen. Hier, das habe ich einmal aus dem Netz gezogen.
+Ulov obrovskú kobru Mehit.|Hunt down Mehit, the giant cobra.|Erlege Mehit, die riesige Kobra.
+Mehit, matka hadov|Mehit, Mother of Serpents|Mehit, die Schlangenmutter
+Z piesku sa hrnie jej znáška!|Her brood bursts out of the sand!|Ihre Brut bricht aus dem Sand!
+Posledná čistá studňa|The Last Clean Well|Der letzte reine Brunnen
+Táto studňa jediná ešte nepáchne riekou. Mŕtvi ju chcú zasypať.|This well alone does not stink of the river yet. The dead want to bury it.|Nur dieser Brunnen riecht noch nicht nach dem Fluss. Die Toten wollen ihn zuschütten.
+Postav sa k nej a nepusť ich. Keď zažneš lampu, prídu.|Stand by it and do not let them through. When you light the lamp, they will come.|Stell dich davor und lass sie nicht durch. Wenn du die Lampe anzündest, kommen sie.
+Studňa čaká. Zažni lampu, až budeš chcieť.|The well is waiting. Light the lamp when you are ready.|Der Brunnen wartet. Zünde die Lampe an, wenn du bereit bist.
+Voda je čistá. Dnes večer sa celá osada napije a nikto na nič nezabudne.|The water is clean. Tonight the whole hamlet will drink and no one will forget a thing.|Das Wasser ist rein. Heute Abend trinkt das ganze Dorf, und niemand vergisst etwas.
+Ubráň studňu pred tromi vlnami.|Defend the well against three waves.|Verteidige den Brunnen gegen drei Wellen.
+Studňa: zažni lampu|Well: light the lamp|Brunnen: Lampe anzünden
+Srdcový skarabeus|The Heart Scarab|Der Herzskarabäus
+Vykrádači otvorili hrob môjho muža. Vzali mu srdcového skarabea.|Robbers opened my husband's grave. They took his heart scarab.|Räuber haben das Grab meines Mannes geöffnet. Sie haben seinen Herzskarabäus genommen.
+Bez neho pred Anubisom neobstojí. Prines mi ho.|Without it he cannot stand before Anubis. Bring it to me.|Ohne ihn besteht er nicht vor Anubis. Bring ihn mir.
+Skarabeus je zelený kameň veľký ako dlaň. Nemôžeš si ho pomýliť.|The scarab is a green stone the size of your palm. You cannot mistake it.|Der Skarabäus ist ein grüner Stein, so groß wie eine Handfläche. Man kann ihn nicht verwechseln.
+Nájdi skrýšu vykrádačov hrobov.|Find the grave robbers' stash.|Finde das Versteck der Grabräuber.
+Skrýša vykrádačov|Robbers' stash|Räuberversteck
+Poraď sa s Amenemhatom a rozhodni o skarabeovi.|Consult Amenemhat and decide what happens to the scarab.|Berate dich mit Amenemhat und entscheide über den Skarabäus.
+To je on. Henutsen ho chce predať, to viem. Nemá z čoho žiť.|That is the one. Henutsen means to sell it, I know. She has nothing to live on.|Das ist er. Henutsen will ihn verkaufen, das weiß ich. Sie hat nichts zum Leben.
+Ak ho vrátim do hrobu, muž obstojí pred váhami. Ak jej ho dáš, deti budú jesť. Vyber.|If I return it to the grave, her husband will pass the scales. If you give it to her, the children will eat. Choose.|Lege ich ihn ins Grab zurück, besteht ihr Mann vor der Waage. Gibst du ihn ihr, haben die Kinder zu essen. Wähle.
+Dať skarabea vdove|Give the scarab to the widow|Den Skarabäus der Witwe geben
+Živí pred mŕtvymi. Dúfam, že Anubis to vidí rovnako.|The living before the dead. I hope Anubis sees it the same way.|Die Lebenden vor den Toten. Ich hoffe, Anubis sieht das auch so.
+Kúpim zrno na celý rok. Odpusť mi, manžel môj. Vezmi si svoj podiel.|I will buy grain for a whole year. Forgive me, my husband. Take your share.|Ich kaufe Korn für ein ganzes Jahr. Vergib mir, mein Mann. Nimm deinen Anteil.
+Vrátiť skarabea do hrobu|Return the scarab to the grave|Den Skarabäus ins Grab zurücklegen
+Uložím ho na hruď vlastnou rukou. Vdove pošlem zrno zo svojej dávky.|I will lay it on his chest with my own hand. The widow will get grain from my ration.|Ich lege ihn ihm eigenhändig auf die Brust. Der Witwe schicke ich Korn von meiner Ration.
+Snívalo sa mi o ňom. Stál pri váhach a usmieval sa. Ďakujem ti.|I dreamed of him. He stood by the scales, smiling. Thank you.|Ich habe von ihm geträumt. Er stand an der Waage und lächelte. Ich danke dir.
+Pisárova skrýša|The Scribe's Cache|Das Versteck des Schreibers
+Môj učiteľ ukryl svoju poslednú knihu a cestu k nej vytesal do stél.|My teacher hid his last book and carved the way to it into steles.|Mein Lehrer hat sein letztes Buch versteckt und den Weg dorthin in Stelen gemeißelt.
+Sám tam nedôjdem. Choď od nápisu k nápisu.|I cannot make it there myself. Go from inscription to inscription.|Allein komme ich nicht dorthin. Geh von Inschrift zu Inschrift.
+Stély sa čítajú po poradí. Jedna ukazuje na druhú.|The steles are read in order. One points to the next.|Die Stelen liest man der Reihe nach. Eine weist zur nächsten.
+Jeho rukopis... Píše, že Saturnovi ktosi otvoril bránu. Vezmi si, čo ležalo pri knihe.|His handwriting... He writes that someone opened a gate for Saturn. Take what lay beside the book.|Seine Handschrift ... Er schreibt, jemand habe Saturn ein Tor geöffnet. Nimm, was bei dem Buch lag.
+Prečítaj prvú stélu.|Read the first stele.|Lies die erste Stele.
+Stéla s nápisom|Inscribed stele|Beschriftete Stele
+„Stojím chrbtom k rieke. Hľadaj môjho brata, ktorý vidí slnko vychádzať.“|“I stand with my back to the river. Seek my brother who sees the sun rise.”|„Ich kehre dem Fluss den Rücken. Such meinen Bruder, der die Sonne aufgehen sieht.“
+Nájdi a prečítaj druhú stélu.|Find and read the second stele.|Finde und lies die zweite Stele.
+„Vidím ráno, ale nie večer. Tretí z nás stráži tam, kde šakaly spia.“|“I see morning but never evening. The third of us keeps watch where the jackals sleep.”|„Ich sehe den Morgen, doch nie den Abend. Der Dritte von uns wacht, wo die Schakale schlafen.“
+Nájdi a prečítaj tretiu stélu.|Find and read the third stele.|Finde und lies die dritte Stele.
+„Kúsok odo mňa mlčí truhla. Kto ju otvorí, zobudí tých, čo mlčali s ňou.“|“A short way from me a chest keeps silent. Whoever opens it wakes those who kept silent with it.”|„Unweit von mir schweigt eine Truhe. Wer sie öffnet, weckt jene, die mit ihr schwiegen.“
+Otvor ukrytú truhlu.|Open the hidden chest.|Öffne die versteckte Truhe.
+Ukrytá truhla|Hidden chest|Versteckte Truhe
+Obväzy pre nepokojných|Bandages for the Restless|Binden für die Ruhelosen
+Mŕtvi vstávajú zle zabalení. Kto je zle zabalený, hnevá sa.|The dead rise badly wrapped. And the badly wrapped are angry.|Die Toten stehen schlecht gewickelt auf. Und wer schlecht gewickelt ist, ist zornig.
+Prines mi šesť posvätených obväzov z múmií. Napíšem na ne nové zaklínadlá a ďalší mŕtvi budú spať v pokoji.|Bring me six blessed wrappings from the mummies. I will write new spells on them, and more of the dead will sleep in peace.|Bring mir sechs geweihte Binden von den Mumien. Ich beschrifte sie mit neuen Zaubern, dann schlafen weitere Tote in Frieden.
+Múmie sa potulujú po celom údolí. Obväzy nedávajú ochotne.|Mummies wander the whole valley. They do not part with their bandages willingly.|Mumien streifen durchs ganze Tal. Ihre Binden geben sie nicht freiwillig her.
+Sú to tie pravé. Dnes v noci bude v údolí o niečo tichšie.|These are the right ones. The valley will be a little quieter tonight.|Das sind die richtigen. Heute Nacht wird es im Tal etwas stiller sein.
+Získaj posvätené obväzy z múmií.|Take blessed bandages from the mummies.|Nimm den Mumien geweihte Binden ab.
+obväz|bandage|Binde
+Tábor pri studni|The Camp at the Well|Das Lager am Brunnen
+Šakalí bojovníci sa usadili pri jedinej studni na ceste. Karavána nemá ako prejsť.|Jackal warriors have settled at the only well on the road. The caravan cannot get through.|Schakalkrieger haben sich am einzigen Brunnen der Strecke niedergelassen. Die Karawane kommt nicht durch.
+Vyčisti ten tábor. Aj s ich náčelníkom.|Clear out that camp. Their chieftain too.|Räum das Lager aus. Samt ihrem Anführer.
+Kým tam sedia, ťavy sa nepohnú.|While they sit there, the camels will not move.|Solange sie dort sitzen, rühren sich die Kamele nicht.
+Ťavy už pijú. Vyber si z nákladu, patrí ti to.|The camels are drinking. Pick something from the cargo, you earned it.|Die Kamele trinken schon. Such dir etwas aus der Ladung aus, du hast es verdient.
+Vyhlaď tábor šakalích bojovníkov.|Wipe out the jackal warriors' camp.|Lösche das Lager der Schakalkrieger aus.
+Upuaut Zlomené kopije|Wepwawet Broken Spear|Upuaut Bruchspeer
+Voda pre pastierov|Water for the Herdsmen|Wasser für die Hirten
+Dvaja pastieri ležia ranení v púšti. Voda v mechu vydrží chladná len chvíľu.|Two herdsmen lie wounded in the desert. The water in the skin stays cool only a little while.|Zwei Hirten liegen verwundet in der Wüste. Das Wasser im Schlauch bleibt nur kurz kühl.
+Bež k obom a vráť sa. Ak zaváhaš, začneme odznova.|Run to both and come back. If you dawdle, we start over.|Lauf zu beiden und komm zurück. Wenn du zögerst, fangen wir von vorn an.
+Ideme na to? Keď sa ma opýtaš, mech naplním znova.|Ready? Just ask and I will fill the skin again.|Bereit? Frag mich, und ich fülle den Schlauch neu.
+Obaja dýchajú. Bežíš rýchlejšie než zlé správy.|Both are breathing. You run faster than bad news.|Beide atmen. Du läufst schneller als schlechte Nachrichten.
+Zanes vodu obom pastierom a vráť sa k Teti, kým neuplynie čas.|Take water to both herdsmen and return to Teti before time runs out.|Bring beiden Hirten Wasser und kehre zu Teti zurück, bevor die Zeit abläuft.
+Ranený pastier|Wounded herdsman|Verwundeter Hirte
+Červené pivo|Red Beer|Rotes Bier
+Sachmet kedysi uspali pivom farby krvi. Ja ten recept poznám, chýba mi len farba.|Sekhmet was once lulled to sleep with beer the colour of blood. I know the recipe, I only lack the colour.|Sachmet wurde einst mit blutfarbenem Bier in den Schlaf gelegt. Ich kenne das Rezept, mir fehlt nur die Farbe.
+Červená hlinka ležala v džbánoch po celom okolí. Pozbieraj štyri.|Jars of red ochre lie all around these parts. Gather four.|Krüge mit rotem Ocker liegen überall in der Gegend. Sammle vier.
+Bez hlinky je to obyčajné pivo. Na bohyňu neplatí.|Without ochre it is just beer. That will not work on a goddess.|Ohne Ocker ist es gewöhnliches Bier. Bei einer Göttin hilft das nicht.
+Krásne červené. Nechaj to prekvasiť a potom sa porozprávame o tej levici.|Beautifully red. Let it ferment, then we will talk about that lioness.|Wunderbar rot. Lass es gären, dann reden wir über die Löwin.
+Pozbieraj štyri džbány červenej hlinky.|Gather four jars of red ochre.|Sammle vier Krüge mit rotem Ocker.
+Džbán červenej hlinky|Jar of red ochre|Krug mit rotem Ocker
+Smäd levice|The Lioness's Thirst|Der Durst der Löwin
+Jej najvyššia kňažka pije krv tak ako jej pani. Kým žije, chrám neutíchne.|Her high priestess drinks blood like her mistress. While she lives, the temple will not fall silent.|Ihre Hohepriesterin trinkt Blut wie ihre Herrin. Solange sie lebt, verstummt der Tempel nicht.
+Polož džbán s pivom na jej obetný kameň. Na tú vôňu príde.|Set the jar of beer on her offering stone. The smell will draw her.|Stell den Bierkrug auf ihren Opferstein. Der Duft wird sie anlocken.
+Obetný kameň stojí mimo cesty. A z toho džbána radšej nepi.|The offering stone stands off the road. Do not drink from that jar yourself.|Der Opferstein steht abseits des Weges. Trink nicht selbst aus dem Krug.
+Po prvý raz za mesiac je v chráme ticho. Prvý hlt z ďalšej várky patrí tebe.|For the first time in a month the temple is quiet. The first sip of the next brew is yours.|Zum ersten Mal seit einem Monat ist es still im Tempel. Der erste Schluck vom nächsten Sud gehört dir.
+Polož džbán s pivom na obetný kameň.|Set the jar of beer on the offering stone.|Stell den Bierkrug auf den Opferstein.
+Obetný kameň: polož džbán|Offering stone: set down the jar|Opferstein: Krug abstellen
+Poraz opitú kňažku Mutemwiu.|Defeat the drunken priestess Mutemwia.|Besiege die betrunkene Priesterin Mutemwia.
+Mutemwia, levia kňažka|Mutemwia, lion priestess|Mutemwia, Löwenpriesterin
+Kňažka privoláva svoju svorku!|The priestess calls her pack!|Die Priesterin ruft ihr Rudel!
+Hviezda pre Nofret|A Star for Nofret|Ein Stern für Nofret
+Narodila som sa, keď už slnko stálo na oblohe. Nikdy som nevidela hviezdu.|I was born after the sun stopped in the sky. I have never seen a star.|Ich wurde geboren, als die Sonne schon stillstand. Ich habe noch nie einen Stern gesehen.
+Kňaz Ipuy vraví, že z hviezdneho skla by jednu vyrobil. Prinesieš štyri črepy?|Priest Ipuy says he could make one out of star glass. Will you bring four shards?|Der Priester Ipuy sagt, aus Sternenglas könne er einen machen. Bringst du vier Scherben?
+Sklo nosia v sebe sochy a kňazi. Ja počkám, mne sa deň nekončí.|The statues and priests carry the glass inside them. I will wait, my day never ends.|Die Statuen und Priester tragen das Glas in sich. Ich warte, mein Tag endet ja nie.
+Toľko ich je! A tá jedna bliká na mňa. Toto je môj poklad, vezmi si ho ty.|So many of them! And that one is twinkling at me. This is my treasure, you have it.|So viele! Und der eine blinkt mir zu. Das ist mein Schatz, nimm du ihn.
+Získaj črepy hviezdneho skla zo sôch ušebti a kňazov chaosu.|Take shards of star glass from ushabti statues and chaos priests.|Gewinne Sternenglasscherben von Uschebti-Statuen und Chaospriestern.
+črep skla|glass shard|Glasscherbe
+Zanes črepy kňazovi Ipuymu.|Take the shards to priest Ipuy.|Bring die Scherben zum Priester Ipuy.
+Hviezdne sklo! Videl som ho naposledy ako novic.|Star glass! I last saw it when I was a novice.|Sternenglas! Das habe ich zuletzt als Novize gesehen.
+Vybrúsim z neho zrkadielko. Keď sa doň pozrie v tieni, uvidí nočnú oblohu. Odnes jej ho.|I will grind it into a little mirror. When she looks into it in the shade, she will see the night sky. Take it to her.|Ich schleife daraus einen kleinen Spiegel. Schaut sie im Schatten hinein, sieht sie den Nachthimmel. Bring ihn ihr.
+Zlodeji tieňa|Shadow Thieves|Die Schattendiebe
+Kňazi chaosu zbierajú tiene do nádob, aby noc nemala z čoho vzniknúť.|The chaos priests are gathering shadows into jars, so that night has nothing to be made of.|Die Chaospriester sammeln Schatten in Gefäße, damit die Nacht aus nichts entstehen kann.
+Majú tábor za mestom. Rozbi ho.|They have a camp outside the town. Break it up.|Sie haben ein Lager vor der Stadt. Zerschlag es.
+Bez tieňa niet chládku a bez chládku niet noci.|No shadow, no cool. No cool, no night.|Ohne Schatten keine Kühle, und ohne Kühle keine Nacht.
+Pozri, pod stenou je tieň. Malý, ale náš. Slnko ho už nevyženie.|Look, there is shade under the wall. Small, but ours. The sun will not drive it off again.|Schau, unter der Mauer liegt Schatten. Klein, aber unser. Die Sonne vertreibt ihn nicht mehr.
+Znič tábor kňazov, ktorí lovia tiene.|Destroy the camp of the shadow-catching priests.|Vernichte das Lager der schattenfangenden Priester.
+Seth-herchepšef, lapač tieňov|Sethherkhepeshef, Catcher of Shadows|Sethherchepeschef, der Schattenfänger
+List pre veterána|A Letter for the Veteran|Ein Brief für den Veteranen
+Ramose slúžil s mojím otcom. Jeho syn odišiel so zásobami do Duatu a nevrátil sa.|Ramose served with my father. His son took supplies into the Duat and never returned.|Ramose diente mit meinem Vater. Sein Sohn brachte Vorräte in die Duat und kam nicht zurück.
+Zanes mu tento list. Sedí v poslednom tábore za Červenou púšťou.|Take him this letter. He sits in the last camp, out in the Red Desert.|Bring ihm diesen Brief. Er sitzt im letzten Lager in der Roten Wüste.
+Ramose je za púšťou. Cesta tam sa ti otvorí, keď padne Ra.|Ramose is out in the desert. The way there opens when Ra falls.|Ramose ist draußen in der Wüste. Der Weg dorthin öffnet sich, wenn Ra fällt.
+Ak pôjdeš okolo sýpky, pozdrav Horiho. Povedz mu, že to miesto si raz prídem obsadiť.|If you pass the granary, greet Hori for me. Tell him that one day I will come and take that place.|Kommst du am Kornspeicher vorbei, grüß Hori von mir. Sag ihm, eines Tages komme ich und nehme den Platz ein.
+Doruč list veteránovi Ramosemu v poslednom tábore (Červená púšť Duatu).|Deliver the letter to the veteran Ramose in the last camp (Red Desert of the Duat).|Überbringe den Brief dem Veteranen Ramose im letzten Lager (Rote Wüste der Duat).
+List od Horiho? Prečítaj mi ho, oči mi piesok zjedol.|A letter from Hori? Read it to me, the sand has eaten my eyes.|Ein Brief von Hori? Lies ihn mir vor, der Sand hat meine Augen zerfressen.
+Píše, že mi stále drží miesto pri sýpke... Dobrý chlapec. Na, za tú dlhú cestu.|He writes he is still keeping a place for me at the granary... Good lad. Here, for the long walk.|Er schreibt, er halte mir noch immer einen Platz am Speicher frei ... Guter Junge. Hier, für den weiten Weg.
+Kde leží môj syn|Where My Son Lies|Wo mein Sohn liegt
+Syn sa nevráti, to viem. Ale bez hrobu bude blúdiť.|My son will not come back, I know that. But without a grave he will wander.|Mein Sohn kommt nicht zurück, das weiß ich. Aber ohne Grab wird er umherirren.
+Nájdi jeho kosti a potom popros Yuyu, nech mu zapáli oheň.|Find his bones, then ask Yuya to light a fire for him.|Finde seine Gebeine und bitte dann Yuya, ihm ein Feuer zu entzünden.
+Hľadaj jeho štít. Mal na ňom namaľovanú modrú rybu.|Look for his shield. He had a blue fish painted on it.|Such seinen Schild. Er hatte einen blauen Fisch darauf gemalt.
+Dym som videl aj odtiaľto. Toto som mu chcel dať, keď sa vráti. Teraz je to tvoje.|I saw the smoke from here. I meant to give him this when he came home. Now it is yours.|Den Rauch habe ich bis hierher gesehen. Das wollte ich ihm geben, wenn er heimkehrt. Jetzt gehört es dir.
+Nájdi v púšti kosti Ramoseho syna.|Find the bones of Ramose's son in the desert.|Finde in der Wüste die Gebeine von Ramoses Sohn.
+Kosti vojaka|A soldier's bones|Gebeine eines Soldaten
+Popros Yuyu o pohrebný oheň.|Ask Yuya for a funeral fire.|Bitte Yuya um ein Totenfeuer.
+Jeho meno? Pachom. Vyslovím ho do plameňa, aby si ho Duat zapamätal.|His name? Pakhom. I will speak it into the flame, so that the Duat remembers it.|Sein Name? Pachom. Ich spreche ihn in die Flamme, damit die Duat ihn behält.
+Hotovo. Dym ide rovno hore. Povedz to otcovi.|It is done. The smoke rises straight. Tell his father.|Es ist getan. Der Rauch steigt gerade auf. Sag es seinem Vater.
+Hlas v piesku|The Voice in the Sand|Die Stimme im Sand
+Náš prieskumník Neb chodí na nočné hliadky sám. Teraz ho ktosi volá z dún mojím hlasom.|Our scout Neb walks the night watch alone. Now someone is calling him from the dunes in my voice.|Unser Späher Neb geht allein auf Nachtwache. Jetzt ruft ihn jemand mit meiner Stimme aus den Dünen.
+Nič som mu nekričala. Utíš to a priveď ho.|I never called him. Silence that thing and bring him back.|Ich habe ihn nie gerufen. Bring das Ding zum Schweigen und hol ihn zurück.
+Neodpovedaj hlasom, ktoré nevidíš.|Do not answer voices you cannot see.|Antworte keiner Stimme, die du nicht siehst.
+Neb spí pri ohni. Prvýkrát po týždni bez noža v ruke.|Neb is asleep by the fire. For the first time in a week without a knife in his hand.|Neb schläft am Feuer. Zum ersten Mal seit einer Woche ohne Messer in der Hand.
+Nájdi a umlč to, čo napodobňuje hlasy.|Find and silence whatever is mimicking voices.|Finde, was die Stimmen nachahmt, und bring es zum Schweigen.
+Ozvena, čo kradne hlasy|The Voice-Stealing Echo|Das Stimmen stehlende Echo
+Ozvena sa rozpadá na mnoho hlasov!|The Echo breaks apart into many voices!|Das Echo zerfällt in viele Stimmen!
+Nájdi prieskumníka Neba a ubráň ho.|Find the scout Neb and protect him.|Finde den Späher Neb und beschütze ihn.
+Nie si len hlas? Povedz niečo, čo by piesok nevymyslel.|Are you more than a voice? Say something the sand could not make up.|Bist du mehr als eine Stimme? Sag etwas, das der Sand sich nicht ausdenken könnte.
+Dobre. Počkaj, zbieram si luk a vraciam sa do tábora.|Good. Hold on, I will grab my bow and head back to camp.|Gut. Warte, ich hole meinen Bogen und gehe zurück ins Lager.
+Najprv odožeň stráž|Drive off the guards first|Vertreibe zuerst die Wachen
+Lampa horí. Prichádzajú!|The lamp is lit. Here they come!|Die Lampe brennt. Sie kommen!
+Obrana zlyhala. Zažni lampu znova.|The defence failed. Light the lamp again.|Die Verteidigung ist gescheitert. Zünde die Lampe erneut an.
+Príliš neskoro. Vypýtaj si od Teti nový mech.|Too slow. Ask Teti for a fresh waterskin.|Zu spät. Lass dir von Teti einen neuen Schlauch geben.
+Inventár aj truhlica sú plné. Uvoľni si miesto a príď znova.|Your inventory and stash are both full. Make room and come back.|Inventar und Truhe sind voll. Schaff Platz und komm wieder.
+Inventár je plný, predmet čaká v truhlici.|Your inventory is full, the item is waiting in your stash.|Dein Inventar ist voll, der Gegenstand liegt in der Truhe.
+Vráť sa za odmenou: {0}|Return for your reward: {0}|Hol dir deine Belohnung: {0}
+ostáva {0}|{0} left|noch {0}
+Prejdi Veľkou bránou na pobreží Červenej púšte Duatu.|Pass through the Great Gate on the shore of the Red Desert of the Duat.|Durchschreite das Große Tor an der Küste der Roten Wüste der Duat.
+Poraz: {0}|Defeat: {0}|Besiege: {0}
+Úloha pokračuje: {0}|Quest updated: {0}|Aufgabe geht weiter: {0}
+Splnené: {0}. Vráť sa za odmenou.|Done: {0}. Return for your reward.|Erfüllt: {0}. Hol dir die Belohnung.
+Nová úloha: {0}|New quest: {0}|Neue Aufgabe: {0}
+Čas beží: {0} s|The clock is running: {0} s|Die Zeit läuft: {0} s
+Napojených: {0}/{1}|Given water: {0}/{1}|Versorgt: {0}/{1}
+{0}: {1}/{2}|{0}: {1}/{2}|{0}: {1}/{2}
+Úloha dokončená: {0}|Quest complete: {0}|Aufgabe abgeschlossen: {0}
+Zbohom|Farewell|Leb wohl
+Prevziať odmenu|Claim reward|Belohnung nehmen
+Neskôr|Later|Später
+Prijať|Accept|Annehmen
+Odmietnuť|Decline|Ablehnen
+Ešte premyslím|Let me think|Ich überlege noch
+Vydrž|Hold on|Halt durch
+Choď|Go|Geh
+Bežím|Running|Ich laufe
+Vyraziť|Set off|Loslaufen
+Obaja sa napili. Teraz späť!|Both have had water. Now get back!|Beide haben getrunken. Jetzt zurück!
+Pozor, ešte sú tu! Zbav sa ich.|Watch out, they are still here! Get rid of them.|Vorsicht, sie sind noch da! Beseitige sie.
+Ešte čakajú! Bež!|They are still waiting! Run!|Sie warten noch! Lauf!
+Skúsenosti: {0}|Experience: {0}|Erfahrung: {0}
+Predmet pre tvoju triedu (úroveň {0}), aspoň vzácny.|An item for your class (level {0}), rare or better.|Ein Gegenstand für deine Klasse (Stufe {0}), mindestens selten.
+Šanca na legendárny predmet: {0}|Chance of a legendary item: {0}|Chance auf einen legendären Gegenstand: {0}
+Odmena|Reward|Belohnung
+predmet|item|Gegenstand
+Nasadiť|Equip|Anlegen
+Nechať v inventári|Keep in inventory|Im Inventar behalten
+Ukázať úlohy|Show quests|Aufgaben anzeigen
+Úlohy|Quests|Aufgaben
+Skryť úlohy|Hide quests|Aufgaben ausblenden
+Denník|Journal|Tagebuch
+Denník úloh|Quest journal|Aufgabentagebuch
+Hlavná úloha|Main quest|Hauptaufgabe
+Sleduje sa|Tracked|Wird verfolgt
+Sledovať|Track|Verfolgen
+Aktívne úlohy|Active quests|Aktive Aufgaben
+Ľudia so značkou ! majú pre teba prácu.|People marked with ! have work for you.|Leute mit einem ! haben Arbeit für dich.
+Zadáva: {0}|Given by: {0}|Auftraggeber: {0}
+Dokončené úlohy|Completed quests|Abgeschlossene Aufgaben
+Cesta do Grécka|The Road to Greece|Der Weg nach Griechenland
+Ohnisko tábora|Camp fire|Lagerfeuer
+Iskra v tebe horí, vidím ju. Sobek zaplavil cestu k svojmu chrámu. Tri stavidlové kolesá ju vrátia zo dna rieky.|The Spark burns in you, I can see it. Sobek has drowned the road to his temple. Three sluice wheels will raise it from the riverbed.|Der Funke brennt in dir, ich sehe ihn. Sobek hat den Weg zu seinem Tempel überflutet. Drei Schleusenräder holen ihn vom Grund des Flusses zurück.
+Hrobka Anubisa je zamknutá. Kľúč má strážca hrobiek a ten sa ukryl v jednej z nich. Počúvaj, čo hovoria stopy.|The tomb of Anubis is locked. The tomb keeper has the key, and he hides in one of the tombs. Listen to what the clues say.|Das Grab des Anubis ist verschlossen. Den Schlüssel hat der Grabwächter, und der versteckt sich in einem der Gräber. Höre, was die Spuren sagen.
+Bránu k Sachmet nezlomíš rukami. Dva veľké piliere nesú preklad nad ňou. Zhoď ich.|You will not break Sekhmet's gate with your hands. Two great pillars carry the lintel above it. Bring them down.|Sachmets Tor brichst du nicht mit bloßen Händen. Zwei große Pfeiler tragen den Sturz darüber. Reiß sie um.
+Pečať na pyramíde spáli len slnko. Natoč bronzové zrkadlá, aby si ho odovzdávali.|Only the sun can burn the seal on the pyramid. Turn the bronze mirrors so they pass it on.|Nur die Sonne verbrennt das Siegel an der Pyramide. Dreh die Bronzespiegel so, dass sie das Licht weiterreichen.
+V Duate horia tri duševné ohne, ale len v správnom poradí. Pozorne čítaj, než zapáliš prvý. Za nimi čaká Sutech.|Three soul fires burn in the Duat, but only in the right order. Read carefully before you light the first. Beyond them Set is waiting.|In der Duat brennen drei Seelenfeuer, aber nur in der richtigen Reihenfolge. Lies genau, bevor du das erste entzündest. Dahinter wartet Seth.
+Egypt je voľný. Na pobreží Červenej púšte sa prebudila Veľká brána. Grécko ťa čaká.|Egypt is free. The Great Gate on the shore of the Red Desert has woken. Greece is waiting for you.|Ägypten ist frei. An der Küste der Roten Wüste ist das Große Tor erwacht. Griechenland wartet auf dich.
+Cesta je zatvorená. Najprv: {0}|The way is closed. First: {0}|Der Weg ist versperrt. Zuerst: {0}
+Otvorená brána|Open gate|Offenes Tor
+Vedľajšia úloha|Side quest|Nebenauftrag
+Klik: chôdza a útok, na bránu: jej meno · Koliesko: priblíženie · Stredné tlačidlo alebo Ctrl + ťahanie: posun · Home: na hrdinu · Tab: zavrieť|Click: walk and attack, on a gate: its name · Wheel: zoom · Middle button or Ctrl + drag: pan · Home: hero · Tab: close|Klick: gehen und angreifen, auf ein Tor: sein Name · Mausrad: Zoom · Mitteltaste oder Strg + Ziehen: verschieben · Pos1: zum Helden · Tab: schließen
+{0} m|{0} m|{0} m
+Cieľ cesty|Destination|Wegziel
+Úloha|Quest|Auftrag
+Zatvorená brána|Closed gate|Verschlossenes Tor
+Koliesko: priblíženie · Ťahanie: posun · Dvojklik: na hrdinu · Tab: zavrieť|Wheel: zoom · Drag: pan · Double-click: hero · Tab: close|Mausrad: Zoom · Ziehen: verschieben · Doppelklick: zum Helden · Tab: schließen
+Cestovať sa dá len pri bráne|You can only travel at a gate|Reisen kannst du nur an einem Tor
+Klikni na bránu na mape. Koliesko približuje, ťahaním posúvaš.|Click a gate on the map. The wheel zooms, drag to pan.|Klicke auf ein Tor auf der Karte. Mausrad zoomt, Ziehen verschiebt.
+Si tu|You are here|Du bist hier
+Zobraziť ostrov|Show island|Insel anzeigen
+Zahalený hmlou|Shrouded in mist|Von Nebel verhüllt
+Čiara k cieľu na mapke|Line to the goal on the minimap|Linie zum Ziel auf der Minikarte
+Čiara k cieľu na mapke: zapnutá|Line to the goal on the minimap: on|Linie zum Ziel auf der Minikarte: an
+Čiara k cieľu na mapke: vypnutá|Line to the goal on the minimap: off|Linie zum Ziel auf der Minikarte: aus
+Vypnúť čiaru k cieľu (N)|Turn off the line to the goal (N)|Linie zum Ziel ausschalten (N)
+Viesť ma sem čiarou na mapke|Guide me here with the minimap line|Mit der Linie auf der Minikarte hierher führen
+Vypnuté|Off|Aus
+Zapnuté|On|Ein
+Nech ti Níl požehná!|May the Nile bless you!|Möge der Nil dich segnen!
+Tohto roku voda stúpa priveľmi.|The water is rising far too much this year.|Das Wasser steigt dieses Jahr viel zu hoch.
+Čerstvé datle, priamo z palmy!|Fresh dates, straight from the palm!|Frische Datteln, direkt von der Palme!
+Sobek sa hnevá. Cítiš to?|Sobek is angry. Can you feel it?|Sobek zürnt. Spürst du es?
+Nefret sa za teba modlí.|Nefret is praying for you.|Nefret betet für dich.
+Loď z juhu dnes neprišla.|The boat from the south did not come today.|Das Schiff aus dem Süden kam heute nicht.
+Chlieb a pivo, viac netreba.|Bread and beer, what more do you need.|Brot und Bier, mehr braucht man nicht.
+Deti sa boja chodiť k brehu.|The children are afraid to go to the shore.|Die Kinder trauen sich nicht mehr ans Ufer.
+Chrám z prístavu je nádherný pohľad.|The temple looks splendid from the harbour.|Vom Hafen aus ist der Tempel ein herrlicher Anblick.
+Opatrne na krokodíly.|Watch out for the crocodiles.|Gib acht auf die Krokodile.
+Mačka mi zasa zjedla rybu.|The cat has eaten my fish again.|Die Katze hat schon wieder meinen Fisch gefressen.
+Šťastnú cestu!|Safe travels!|Gute Reise!
+Hrobky treba dokončiť, nech sa deje čokoľvek.|The tombs must be finished, whatever happens.|Die Gräber müssen fertig werden, komme was wolle.
+V noci počuť kroky spod zeme.|At night you hear footsteps under the ground.|Nachts hört man Schritte unter der Erde.
+Toto veko tesám už tri mesiace.|I have been carving this lid for three months.|An diesem Deckel meißle ich seit drei Monaten.
+Strážca hrobiek zmizol aj s kľúčom.|The tomb keeper vanished, key and all.|Der Grabwächter ist samt Schlüssel verschwunden.
+Nesiahaj na to, farba ešte schne.|Don't touch that, the paint is still wet.|Nicht anfassen, die Farbe ist noch nass.
+Anubis váži srdcia. Aj naše.|Anubis weighs hearts. Ours too.|Anubis wiegt die Herzen. Auch unsere.
+Dobré dláto je nad zlato.|A good chisel is worth more than gold.|Ein guter Meißel ist mehr wert als Gold.
+Faraón chce mať hrob hotový včera.|The pharaoh wants his tomb finished yesterday.|Der Pharao will sein Grab schon gestern fertig haben.
+Mŕtvi majú lepšie domy ako my.|The dead have better houses than we do.|Die Toten wohnen besser als wir.
+Neotvárať, čo sme raz zapečatili.|What we have sealed stays sealed.|Was einmal versiegelt ist, bleibt zu.
+Prach mám aj v chlebe.|I even have dust in my bread.|Sogar im Brot habe ich Staub.
+Choď so svetlom.|Go with a light.|Geh nicht ohne Licht.
+Voda je dnes drahšia ako zlato.|Water is dearer than gold today.|Wasser ist heute teurer als Gold.
+Ťavy sú nepokojné.|The camels are restless.|Die Kamele sind unruhig.
+K chrámu levice nechoďte po zotmení.|Don't go to the lioness temple after dark.|Geht nach Sonnenuntergang nicht zum Tempel der Löwin.
+Piesok zavial celú cestu.|The sand has buried the whole road.|Der Sand hat den ganzen Weg verweht.
+Máme korenie z ďalekého juhu.|We have spices from the far south.|Wir haben Gewürze aus dem fernen Süden.
+Pod skalou je jediný tieň na míle.|The only shade for miles is under this rock.|Unter diesem Fels liegt der einzige Schatten weit und breit.
+Sachmet má stále hlad.|Sekhmet is still hungry.|Sachmet ist noch immer hungrig.
+Zajtra pokračujeme, ak prežijeme.|We move on tomorrow, if we live.|Morgen ziehen wir weiter, falls wir überleben.
+Pozri, aká látka! Lacno.|Look at this cloth! Cheap.|Sieh dir diesen Stoff an! Ganz billig.
+Môj brat šiel k pilierom a nevrátil sa.|My brother went to the pillars and never came back.|Mein Bruder ging zu den Säulen und kam nie zurück.
+Pi pomaly, mech je takmer prázdny.|Drink slowly, the skin is nearly empty.|Trink langsam, der Schlauch ist fast leer.
+Nech ťa púšť ušetrí.|May the desert spare you.|Möge die Wüste dich verschonen.
+Ťahaj! Kameň sa sám nepohne.|Pull! The stone won't move by itself.|Zieht! Der Stein bewegt sich nicht von allein.
+Slnko nezapadlo už celé týždne.|The sun has not set for weeks.|Seit Wochen ist die Sonne nicht untergegangen.
+Pyramída rastie, aj keď nechceme.|The pyramid grows even if we don't want it to.|Die Pyramide wächst, ob wir wollen oder nicht.
+Sýpky sú ešte plné. Zatiaľ.|The granaries are still full. For now.|Die Speicher sind noch voll. Vorerst.
+Zrkadlá kedysi viedli svetlo do brány.|The mirrors once led the light into the gate.|Einst lenkten die Spiegel das Licht ins Tor.
+Ra sa na nás pozerá a nevidí nás.|Ra looks at us and does not see us.|Ra sieht uns an und sieht uns doch nicht.
+Pozor na rampu, klzká je.|Careful on the ramp, it is slippery.|Vorsicht auf der Rampe, sie ist glatt.
+Chrbát ma bolí od rána do rána.|My back hurts from one morning to the next.|Mein Rücken schmerzt von früh bis früh.
+Kto nepracuje, nedostane pivo.|No work, no beer.|Wer nicht arbeitet, bekommt kein Bier.
+Ten obelisk sme zlomili. Nevravieť nikomu.|We broke that obelisk. Tell no one.|Den Obelisken haben wir zerbrochen. Kein Wort darüber.
+Tieň by som vymenil za mesačnú mzdu.|I would give a month's pay for some shade.|Für etwas Schatten gäbe ich einen Monatslohn.
+Nech ti svieti mierne.|May it shine gently on you.|Möge sie dir milde scheinen.
+Prikladaj, oheň nesmie zhasnúť.|Feed the fire, it must not go out.|Leg nach, das Feuer darf nicht ausgehen.
+Za kruhom ohňa nič dobré nie je.|Nothing good waits beyond the ring of fire.|Jenseits des Feuerkreises wartet nichts Gutes.
+Duše sa vracajú, keď fúka od východu.|The souls return when the wind blows from the east.|Die Seelen kehren zurück, wenn der Ostwind weht.
+Ty tam naozaj ideš?|You are really going out there?|Du willst wirklich da hinaus?
+Spím s nožom v ruke.|I sleep with a knife in my hand.|Ich schlafe mit dem Messer in der Hand.
+Kedysi nás bolo tridsať.|There used to be thirty of us.|Früher waren wir dreißig.
+Červený piesok sa lepí na všetko.|The red sand sticks to everything.|Der rote Sand klebt an allem.
+Sutech počuje aj šepot.|Set hears even a whisper.|Seth hört selbst ein Flüstern.
+Ohne treba zapáliť v správnom poradí.|The fires must be lit in the right order.|Die Feuer müssen in der richtigen Reihenfolge brennen.
+Nepozeraj sa dlho do tmy.|Don't stare into the dark for long.|Starr nicht zu lange ins Dunkel.
+Sadni si, kým môžeš.|Sit down while you can.|Setz dich, solange du kannst.
+Hlavne sa vráť.|Come back alive.|Komm lebend zurück.
+svätého skarabea|the Sacred Scarab|des heiligen Skarabäus
+svätého ibisa|the Sacred Ibis|des heiligen Ibis
+strážneho šakala|the Guardian Jackal|des wachenden Schakals
+posvätnej kobry|the Holy Cobra|der heiligen Kobra
+Stavidlové koleso (ešte {0}×)|Sluice Wheel ({0} more)|Schleusenrad (noch {0}×)
+Poraz zostávajúcich strážcov|Defeat the remaining guards|Besiege die restlichen Wächter
+Zapáľ tri ohne duší v správnom poradí ({0}/3). Poradie prezradia stély ({1}/2)|Light the three soul fires in the right order ({0}/3). The steles reveal the order ({1}/2)|Entzünde die drei Seelenfeuer in der richtigen Reihenfolge ({0}/3). Die Stelen verraten die Reihenfolge ({1}/2)
+Klik: ukázať celý text|Click: show the whole text|Klick: ganzen Text zeigen
+Vypnúť sledovanie|Stop tracking|Verfolgung beenden
+Kňažka|Priestess|Priesterin
+Človek s úlohou|Person with a quest|Person mit einer Aufgabe
+Čaká na teba|Waiting for you|Wartet auf dich
+Ukáž čepeľ. Hrdzu cítim na tri kroky.|Show me that blade. I can smell rust from three paces.|Zeig mir die Klinge. Rost rieche ich auf drei Schritt.
+Dobrá oceľ sa neponáhľa. Ani ja.|Good steel is in no hurry. Neither am I.|Guter Stahl hat keine Eile. Ich auch nicht.
+Prines esenciu a spravím z toho kus, na ktorý budeš pyšný.|Bring me essence and I'll make it a piece to be proud of.|Bring mir Essenz, dann mache ich daraus ein Stück, das sich sehen lässt.
+Oheň je dnes poslušný. Využi to.|The fire is behaving today. Make use of it.|Das Feuer gehorcht heute. Nutze es.
+Len sa pozri! Pozeranie je zadarmo.|Have a look! Looking is free.|Schau dich um! Schauen kostet nichts.
+Pre teba špeciálna cena. Pre všetkých, ale pre teba najmä.|A special price for you. For everyone, but for you most of all.|Ein Sonderpreis für dich. Für alle, aber für dich besonders.
+Zlato v mešci nehreje. U mňa áno.|Gold gives no warmth in your purse. In mine it does.|Gold wärmt nicht im Beutel. In meinem schon.
+Dnes ráno prišiel nový tovar. Skoro celý je naozaj nový.|New goods arrived this morning. Most of them really are new.|Heute früh kam neue Ware. Fast alles davon ist wirklich neu.
+Iskra v tebe svieti jasnejšie než včera.|The Spark in you shines brighter than yesterday.|Der Funke in dir leuchtet heller als gestern.
+Pýtaj sa. Bohovia mlčia, ja nie.|Ask. The gods are silent, I am not.|Frag nur. Die Götter schweigen, ich nicht.
+Aj najdlhšia noc má svoj úsvit.|Even the longest night has its dawn.|Auch die längste Nacht hat ihre Dämmerung.
+Vedela som, že prídeš.|I knew you would come.|Ich wusste, dass du kommst.
+Pozor na schody pri brehu, sú klzké.|Mind the steps by the bank, they are slippery.|Vorsicht auf den Stufen am Ufer, sie sind rutschig.
+Dieťa neustrážiš. Môžeš ho len čakať.|You cannot guard a child. You can only wait for one.|Ein Kind kann man nicht bewachen. Man kann nur warten.
+Ako sa píše tvoje meno? Radšej mi ho povedz dvakrát.|How do you spell your name? Better tell me twice.|Wie schreibt man deinen Namen? Sag ihn lieber zweimal.
+Čo nie je zapísané, to sa nestalo.|What is not written down never happened.|Was nicht geschrieben steht, ist nie geschehen.
+Tento vzor ma naučila stará mama.|My grandmother taught me this pattern.|Dieses Muster hat mir meine Großmutter beigebracht.
+Červená niť je dnes vzácna.|Red thread is hard to come by these days.|Roter Faden ist heutzutage selten.
+Privoňaj. Nie, z druhej strany.|Smell this. No, from the other side.|Riech mal. Nein, von der anderen Seite.
+Vôňa prezradí o človeku viac než reči.|A scent says more about a person than words do.|Ein Duft verrät mehr über einen Menschen als Worte.
+Zatiaľ je pokoj. Nepáči sa mi to.|Quiet so far. I don't like it.|Bisher ist alles ruhig. Das gefällt mir nicht.
+Bránu zatvárame so súmrakom.|We close the gate at dusk.|Das Tor schließen wir in der Dämmerung.
+Sieť treba plátať skôr, než sa roztrhne.|A net should be mended before it tears.|Ein Netz flickt man, bevor es reißt.
+Dnes som chytil topánku. Aspoň bola veľká.|I caught a sandal today. At least it was a big one.|Heute habe ich eine Sandale gefangen. Wenigstens war sie groß.
+Zem je dobrá. Len chrbát už nie.|The soil is good. My back is not.|Der Boden ist gut. Nur mein Rücken nicht mehr.
+Keď žaby stíchnu, choď od vody preč.|When the frogs go quiet, get away from the water.|Wenn die Frösche verstummen, geh weg vom Wasser.
+Každé meno na stene niekomu chýba.|Every name on the wall is missed by someone.|Jeder Name an der Wand fehlt jemandem.
+Našľapuj potichu. Niektorí spia veľmi dlho.|Tread softly. Some of them have slept a long time.|Tritt leise auf. Manche schlafen schon sehr lange.
+Plátno, živica, trpezlivosť. Viac netreba.|Linen, resin, patience. That is all it takes.|Leinen, Harz, Geduld. Mehr braucht es nicht.
+Nikto sa mi ešte nesťažoval.|Nobody has ever complained to me.|Bei mir hat sich noch keiner beschwert.
+Večer mu zapálim lampu. Vždy.|I light a lamp for him every evening. Always.|Abends zünde ich ihm eine Lampe an. Immer.
+Kameň vydrží dlhšie než sľuby.|Stone lasts longer than promises.|Stein hält länger als Versprechen.
+Naplň si mech, kým môžeš.|Fill your waterskin while you can.|Füll deinen Schlauch, solange du kannst.
+Púšť nemá cesty. Má len spomienky na ne.|The desert has no roads. Only memories of them.|Die Wüste hat keine Wege. Nur Erinnerungen daran.
+Ochutnaj. Ak ťa nezloží, je slabé.|Have a taste. If you're still standing, it's too weak.|Koste mal. Wenn es dich nicht umhaut, ist es zu schwach.
+Kto pije so mnou, ten sa vráti.|Whoever drinks with me comes back.|Wer mit mir trinkt, kommt zurück.
+Dve nádoby ráno, dve večer. A tak stále.|Two jars in the morning, two at night. And so it goes.|Zwei Krüge morgens, zwei abends. Und immer so weiter.
+Voda si pamätá, kto si ju váži.|Water remembers who treasures it.|Wasser merkt sich, wer es schätzt.
+Videla som chrobáka väčšieho než pes!|I saw a beetle bigger than a dog!|Ich habe einen Käfer gesehen, größer als ein Hund!
+Keď budem veľká, vyleziem na pyramídu.|When I grow up, I'll climb the pyramid.|Wenn ich groß bin, klettere ich auf die Pyramide.
+Tieň je dar. Dnes to už viem.|Shade is a gift. I know that now.|Schatten ist ein Geschenk. Heute weiß ich das.
+Aj slnko by si malo niekedy oddýchnuť.|Even the sun should rest sometimes.|Auch die Sonne sollte manchmal ruhen.
+Rátam zrno. Vyšlo mi zakaždým iné číslo.|I'm counting grain. I get a different number every time.|Ich zähle Korn. Jedes Mal kommt eine andere Zahl heraus.
+Myši jedia lepšie než ja.|The mice eat better than I do.|Die Mäuse essen besser als ich.
+Drž sa svetla a meč maj voľne v pošve.|Stay in the light and keep your sword loose in its sheath.|Bleib im Licht und lass das Schwert locker in der Scheide.
+Boj neprežije ten silnejší. Prežije ho ten pozornejší.|It is not the stronger one who survives a fight. It is the more watchful.|Im Kampf überlebt nicht der Stärkere, sondern der Wachsamere.
+Prilož poleno, ak ideš okolo.|Add a log if you're passing by.|Leg ein Scheit nach, wenn du vorbeikommst.
+Plameň sa nakláňa. Niečo ide.|The flame is leaning. Something is coming.|Die Flamme neigt sich. Etwas kommt.
+Mama hovorí, že mám domáce väzenie. Asi navždy.|Mum says I'm grounded. Probably forever.|Mama sagt, ich habe Hausarrest. Wohl für immer.
+Vieš plávať? Ja veľmi dobre!|Can you swim? I'm really good at it!|Kannst du schwimmen? Ich sehr gut!
+Stopy sa stáčajú na východ. Nechoď za nimi.|The tracks turn east. Don't follow them.|Die Spuren biegen nach Osten ab. Folge ihnen nicht.
+Oči mi už privykli na tmu.|My eyes have grown used to the dark.|Meine Augen haben sich an die Dunkelheit gewöhnt.
+Praveký krokodíl|Primeval Crocodile|Sarcosuchus
 `.trim().split('\n')) { const p = l.split('|'); SLOVA[p[0]] = [p[1], p[2]]; }

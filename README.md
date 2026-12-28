@@ -2,9 +2,11 @@
 
 🌐 **ENG** · [SK](README.sk.md) · [DE](README.de.md)
 
-<p align="center"><img src="obrazky/0-obalka.jpg" alt="Twilight of the Pantheons" width="630"></p>
+<p align="center"><img src="obrazky/0-obalka.jpg" alt="Twilight of the Pantheons" width="860"></p>
 
-**▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+
+Previous version 3.0: [play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons) · [source and download](https://github.com/chose-sm/twilight-of-the-pantheons/releases/tag/v3.0)
 
 An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
@@ -12,20 +14,24 @@ An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zon
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="obrazky/6-Saturn.jpg" alt="Saturn, the final boss"><br><sub>Saturn, the final boss</sub></td>
-<td width="50%" align="center"><img src="obrazky/8-inventar.jpg" alt="Item comparison with an Immortal sword"><br><sub>Item comparison with an Immortal sword</sub></td>
+<td width="50%" align="center"><img src="obrazky/1-mapa-sveta.jpg" alt="New painted world map"><br><sub>New painted world map</sub></td>
+<td width="50%" align="center"><img src="obrazky/2-meteority.jpg" alt="Meteors and lightning in the Valley of the Kings"><br><sub>Meteors and lightning in the Valley of the Kings</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/9-strom-schopnosti.jpg" alt="Skill tree"><br><sub>Skill tree</sub></td>
-<td width="50%" align="center"><img src="obrazky/10-suhvezdia.jpg" alt="Constellations"><br><sub>Constellations</sub></td>
+<td width="50%" align="center"><img src="obrazky/3-lovkyna.jpg" alt="The Huntress on the Banks of the Nile"><br><sub>The Huntress on the Banks of the Nile</sub></td>
+<td width="50%" align="center"><img src="obrazky/4-Sobek.jpg" alt="Fight with Sobek"><br><sub>Fight with Sobek</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/3-Padla-Akropola.jpg" alt="The Fallen Acropolis"><br><sub>The Fallen Acropolis</sub></td>
-<td width="50%" align="center"><img src="obrazky/5-Les-krizovatiek.jpg" alt="Rain of fire arrows in the Forest of Crossroads"><br><sub>Rain of fire arrows in the Forest of Crossroads</sub></td>
+<td width="50%" align="center"><img src="obrazky/5-Oaza-Heliopolis.jpg" alt="Heliopolis Oasis"><br><sub>Heliopolis Oasis</sub></td>
+<td width="50%" align="center"><img src="obrazky/6-knaz-Anubisa.jpg" alt="The Priest of Anubis"><br><sub>The Priest of Anubis</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="obrazky/11-ladovy-sip.jpg" alt="Ice blades rise under the flying ice arrow"><br><sub>Ice blades rise under the flying ice arrow</sub></td>
-<td width="50%" align="center"><img src="obrazky/12-vybuch.jpg" alt="An explosion throws enemies away"><br><sub>An explosion throws enemies away</sub></td>
+<td width="50%" align="center"><img src="obrazky/7-inventar.jpg" alt="Inventory and an Immortal item"><br><sub>Inventory and an Immortal item</sub></td>
+<td width="50%" align="center"><img src="obrazky/8-strom-schopnosti.jpg" alt="Skill tree"><br><sub>Skill tree</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Constellations"><br><sub>Constellations</sub></td>
+<td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisks at the Pyramid of the Sun"><br><sub>Obelisks at the Pyramid of the Sun</sub></td>
 </tr>
 </table>
 
@@ -33,6 +39,19 @@ Game by Samuel, 24 December 2026
 edited by Samuel 25.12.2026
 
 **How to start:** double-click `Hraj.bat` or `index.html` (Chrome, Edge or Firefox). No internet needed. The game starts in English. You can switch to Slovak or German in the main menu or in the settings.
+
+## What is new in 4.0 beta
+
+Egypt is now one large open island. **Greece and Rome still play as in version 3.0** and will become islands in version 4.1. This is a beta, so you may run into bugs.
+
+- one connected island with 5 regions and 6 settlements, no loading between regions
+- 16 side quests, a journal (J) and an optional line to the goal on the minimap (N)
+- every region has its own obstacle: sluice wheels, a key hidden in tombs, pillars, mirrors with a beam of light, fires of souls
+- townspeople speak in the language of the game
+- items can be dragged with the mouse, new trees, ponds and animals, softer attack warnings
+- a new painted world map, and loading with a percentage
+
+**Saves from 3.0:** version 4.0 keeps its own saves. In 3.0 open Load game, save your hero to a file with 💾, then use Load from file in 4.0.
 
 ## Controls
 
@@ -46,14 +65,15 @@ edited by Samuel 25.12.2026
 | 1 / 2 | life / mana flask |
 | X | pick up nearby loot |
 | T | town portal |
-| I, C, K, P, M | inventory, character, skills, constellations, map |
+| I, C, K, P, M, J | inventory, character, skills, constellations, map, journal |
+| N | line to the goal on the minimap on / off |
 | Tab / Alt | large map (zoom with the wheel) / names of all loot |
 | F5 / F9 | quick save / load game |
 | Esc | pause, save, load and settings |
 
 ## How to play
 
-1. Break three **Seals of Time** in every zone. Each one is protected by a named guardian.
+1. In Egypt, clear the obstacle of each region (the journal, J, tells you how). In Greece and Rome, break three **Seals of Time** in every zone. Each one is protected by a named guardian.
 2. This opens the god's sanctuary. After you win, choose one of three gifts and take the portal onwards.
 3. In town, upgrade your gear at the smith, go shopping and spend your skill and constellation points.
 4. Gates in a zone light up when you walk past. You can travel between them, and you wake up at one after death.
@@ -151,6 +171,9 @@ The bodies of the characters, gods and monsters, the gates and the ice, rock and
 - [Stylized Crystals](https://sketchfab.com/3d-models/dda6045d4c384b60a0b3659a86398126), Citron Legacy, CC BY 4.0
 - [The Journey Crystals](https://sketchfab.com/3d-models/877452f3d48e4764a1fdca613c0ae90d), austin, CC BY 4.0
 - [LowPoly Skull](https://sketchfab.com/3d-models/fc20b5188e1947aaa081a2750bce9e81), rubaun, CC BY 4.0
+- [Namaqualand Boulder 03, 05, Namaqualand Stones 01](https://polyhaven.com/models/rocks), Poly Haven, CC0
+
+The palm, the fig tree, the cactus and the prehistoric crocodile come from the 3D library in Windows (Microsoft 3D Viewer).
 
 The finished models are in `modely/real`. They are packed into the game with `node tools/real/zbal.mjs` and then `node build.mjs`. `src/vzhlad.js` decides which character uses which body.
 
@@ -161,3 +184,20 @@ The finished models are in `modely/real`. They are packed into the game with `no
 ## Music
 
 The tracks were composed and computed for this game, without any third-party recordings. The scores are in `tools/hudba/piesne/` (one file per song), the instruments in `tools/hudba/kniznica.py`. To render a song: `python -X utf8 tools/hudba/sprav.py <song>` (needs Python with numpy and ffmpeg), to pack them into the game: `--zbal` and then `node build.mjs`. Which song plays where is set in `src/hudba_zoznam.js`, the player is `src/hudba.js`. There are 37 tracks: 6 for the menu and towns, 12 for the zones and 18 for the gods, plus a victory theme. Older versions of Safari (before about 18.4) may play the game without music.
+
+## Sounds
+
+The meteor, window and equipment sounds are mixed from free recordings. The spoken sentences of the townspeople are synthetic voices, their wordless sounds are recordings of real people. The game creates the other sounds itself:
+
+- [Chunky Explosion](https://opengameart.org/content/chunky-explosion), Joth, CC0
+- [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx), rubberduck, CC0
+- [75 CC0 breaking / falling / hit SFX](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx), rubberduck, CC0
+- [Fireball](https://opengameart.org/content/fireball-1), Julien Matthey, CC0
+- [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects), Kenney, CC0
+- [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx), rubberduck, CC0
+- [Voice Pack / Merchant](https://opengameart.org/content/voice-pack%E2%94%82merchant), Alba MacKenna, CC BY 4.0
+- [Voice clip packs for visual novels and RPGs](https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs), cicifyre, CC0
+- [Chatterbox Slovak (synthetic voice model, based on Resemble AI Chatterbox)](https://huggingface.co/pekiskol/chatterbox-tts-slovak), pekiskol, MIT
+- [Thorsten-Voice (synthetic voice, German)](https://github.com/thorstenMueller/Thorsten-Voice), Thorsten Müller, CC0
+- [Kerstin (synthetic voice, German)](https://github.com/rhasspy/dataset-voice-kerstin), rhasspy, CC0
+- [Norman, John, Kristin (synthetic voices, English)](https://librivox.org), LibriVox, Public domain

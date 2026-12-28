@@ -88,7 +88,7 @@ export const TREE = {
     F('Päť zím', 'Vystrelíš naraz päť ľadových šípov, ktoré pri zásahu vybuchnú.', 'ice-blue-2', { n: 4, hx: 1.7, '=spread': .13 }, N(2), ['Šípy sa stáčajú za nepriateľmi', { home: 1.6 }]),
     F('Trieštivý ľad', 'Každý zásah vybuchne a rozletia sa z neho črepy.', 'ice-sky-2', { hx: 2.4, frag: 4 }, ['+3 črepy', { frag: 3 }], ['Oblasť +35 %', { '*hx': 1.35 }]),
     F('Kopija zimy', 'Vyletí vždy len jeden obrovský šíp so šesťnásobným poškodením.', 'beam-blue-2', { '=n': 1, '*dm': 6, '*pr': 2.4, psc: 2.4 }, D(60), ['Bossom a elitám ešte o 60 % viac', { bd: 60 }]),
-  ], ['fire', 'light', 'pois'], ['dm', 'cd', 'vn'], ['Absolútna nula', 'Za šípmi zamrzne celá krajina a z ľadu vyrazia hroty do šiestich strán.', 'explosion-sky-3', { multP: .5, xs: [{ do: 'frost', type: 'cold', m: 1, r: 12 }, { do: 'rift', type: 'cold', m: .7, n: 6 }] }]),
+  ], ['fire', 'light', 'pois'], ['dm', 'cd', 'vn'], ['Absolútna nula', 'Zem pod letiacim šípom zamrzne a v celej jeho dráhe z nej vyrazia ľadové hroty.', 'explosion-sky-3', { multP: .5, xs: [{ do: 'lane', type: 'cold', m: 1.7, len: 24, fz: 2.4, all: 1 }] }]),
   r4: S([
     F('Dvojitá salva', 'Prší oveľa hustejšie a po chvíli príde druhá salva.', 'fire-arrows-jade-2', { '*tick': .6, dbl: 1 }, D(30), T(35)),
     F('Oplotok', 'Okolo zóny vyrastie ohrada. Nikto neujde a nepriatelia vnútri dostávajú o 40 % vyššie poškodenie.', 'vines-plain-2', { fence: 1, vul: 40 }, ['Vnútri o ďalších 40 % vyššie poškodenie', { vul: 40 }], A(30)),

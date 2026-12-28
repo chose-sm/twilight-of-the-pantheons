@@ -24,9 +24,10 @@ const ST = {
   bow: { p: [0, -.05, 0], b: [.08, -.22, 0], aR: [.05, 0, -.24], eR: -.75, aL: [-.42, 0, .3], eL: -.55, wL: [.75, 0, -.5], fR: [-.17, 0, -.16], fL: [.14, 0, .17] },
   claws: { p: [0, -.13, 0], b: [.36, 0, 0], aR: [-.35, 0, -.5], eR: -1.15, wR: .3, aL: [-.35, 0, .5], eL: -1.15, wL: .3, fR: [-.23, 0, -.12], fL: [.23, 0, .12] },
   bolt: { b: [0, -.3, 0], aR: [-.2, 0, -.55], eR: -1.7, wR: .5, aL: [-.1, 0, .3], eL: -.6, fR: [-.2, 0, -.12], fL: [.17, 0, .14] },
+  civ: { p: [0, -.005, 0], b: [0, 0, 0], aR: [.04, 0, -.13], eR: -.14, wR: .2, aL: [.04, 0, .13], eL: -.14, fR: [-.11, 0, 0], fL: [.11, 0, .03] },
   dead: { p: [0, -.08, 0], b: [.22, .06, .05], h: [.1, 0, .12], aR: [-.55, 0, -.16], eR: -.6, aL: [-.8, 0, .12], eL: -.45, fR: [-.16, 0, -.08], fL: [.15, 0, .12] },
 };
-const styleOf = (s) => s.wpn === 'hammer' || s.wpn === 'club' ? 'heavy' : s.wpn === 'spear' || s.wpn === 'trident' ? (s.off ? 'pike1' : 'pike') : s.wpn && ST[s.wpn] ? s.wpn : s.wpn ? 'sword' : ['mummy', 'skull', 'rock'].includes(s.head) ? 'dead' : 'claws';
+const styleOf = (s) => s.civ && !s.wpn ? 'civ' : s.wpn === 'hammer' || s.wpn === 'club' ? 'heavy' : s.wpn === 'spear' || s.wpn === 'trident' ? (s.off ? 'pike1' : 'pike') : s.wpn && ST[s.wpn] ? s.wpn : s.wpn ? 'sword' : ['mummy', 'skull', 'rock'].includes(s.head) ? 'dead' : 'claws';
 
 // ---- klipy: úder vždy v čase .5 ; d = smer švihu, tr = stopa zbrane, tl = sklon oblúka ----
 const C = {
@@ -67,7 +68,7 @@ const C = {
 };
 C.C2 = mir(C.C1); C.A1b = { ...C.A1, tl: -.25, k: C.A1.k.map(([u, e, k]) => [u, e, { ...k, aR: k.aR && [k.aR[0] - .75, k.aR[1], k.aR[2]] }]) };
 const TWO = (n) => C[n + '2'] = { ...C[n], k: C[n].k.map(([u, e, k]) => [u, e, { ...k, th: 1 }]) }; TWO('A1'); TWO('A2'); TWO('A3'); TWO('SLAM'); TWO('SP');
-const SETS = { sword: ['A1', 'A2', 'A3', 'T1'], axe: ['A1', 'A2', 'SP', 'A3'], heavy: ['H1', 'A2', 'A3'], pike1: ['T1', 'A2', 'T1', 'A1'], pike: ['T2', 'A12', 'T2', 'A32'], staff: ['A12', 'A22', 'T2'], scythe: ['A12', 'A22', 'SP2'], claws: ['C1', 'C2', 'C3'], bolt: ['A3', 'A1', 'A2'], bow: ['C1', 'C2'], dead: ['C1', 'C2', 'C3'] };
+const SETS = { sword: ['A1', 'A2', 'A3', 'T1'], axe: ['A1', 'A2', 'SP', 'A3'], heavy: ['H1', 'A2', 'A3'], pike1: ['T1', 'A2', 'T1', 'A1'], pike: ['T2', 'A12', 'T2', 'A32'], staff: ['A12', 'A22', 'T2'], scythe: ['A12', 'A22', 'SP2'], claws: ['C1', 'C2', 'C3'], bolt: ['A3', 'A1', 'A2'], bow: ['C1', 'C2'], dead: ['C1', 'C2', 'C3'], civ: ['A2', 'C1'] };
 const SKC = { w0: 0, w1: 'CL', w3: 'QUAKE', w5: 'ROAR', w6: 'SKY', r4: 'BU', r5: 'TOSS', r6: 'CALL', m1: 'F3', m3: 'NOVA', m4: 'F1', m5: 'CALL', m6: 'SKY', n1: 'F1', n2: 'RISE', n4: 'FIST', n5: 'CALL', n6: 'RISE' };
 // ---- skompilované klipy ----
 const memo = new Map();

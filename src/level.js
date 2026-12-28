@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 26.12.2026
 // ===== Generátor plošinových máp =====
 import { rng, clamp, hyp } from './util.js';
 import { furnish } from './vnutro.js';
@@ -19,7 +19,15 @@ export class Level {
   cx(i) { return (i % this.w + .5) * CELL; } cz(i) { return (Math.floor(i / this.w) + .5) * CELL; }
   hAtI(i, x, z) { return this.ht[i] + this.gx[i] * (x - this.cx(i)) + this.gz[i] * (z - this.cz(i)); }
   hAt(x, z, def = 0) { const i = this.i(x, z); return i < 0 || !this.flag[i] ? def : this.hAtI(i, x, z); }
-  ok(x, z, y) { const i = this.i(x, z); return i >= 0 && this.flag[i] === 1 && Math.abs(this.hAtI(i, x, z) - y) < .85; }
+  // pevné stavby, ktoré nesedia na mriežku (brány a portály): natočené obdĺžniky { x, z, c, s, hw, hd }; bc: 1 = v políčku je kus stavby, 2 = políčkom sa nedá prejsť
+  setBoxes(B) {
+    this.box = B; if (!B.length) { this.bc = null; return; } const bc = this.bc = new Uint8Array(this.w * this.h);
+    for (const b of B) { const R = Math.ceil((b.hw + 3) / CELL), a = Math.floor(b.x / CELL), d = Math.floor(b.z / CELL); for (let j = d - R; j <= d + R; j++) for (let i = a - R; i <= a + R; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i, dx = this.cx(k) - b.x, dz = this.cz(k) - b.z, u = Math.abs(dx * b.c - dz * b.s), v = Math.abs(dx * b.s + dz * b.c); if (u < b.hw + .55 && v < b.hd + .55) bc[k] = 2; else if (!bc[k] && u < b.hw + 1.5 && v < b.hd + 1.5) bc[k] = 1; } }
+  }
+  inBox(x, z, m = 0) { for (const b of this.box) { const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + m && Math.abs(dx * b.s + dz * b.c) < b.hd + m) return true; } return false; }
+  // voľné políčka, na ktoré sa z tohto miesta dá rovno vykročiť (keď bytosť stojí tesne pri bráne)
+  exits(x, z) { const a = Math.floor(x / CELL), b = Math.floor(z / CELL), o = []; for (let j = b - 2; j <= b + 2; j++) for (let i = a - 2; i <= a + 2; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i; if (this.flag[k] === 1 && this.bc[k] !== 2 && this.line(x, z, this.cx(k), this.cz(k), .2)) o.push(k); } return o.sort((p, q) => hyp(this.cx(p) - x, this.cz(p) - z) - hyp(this.cx(q) - x, this.cz(q) - z)); }
+  ok(x, z, y) { const i = this.i(x, z); return i >= 0 && this.flag[i] === 1 && !(this.bc && this.bc[i] && this.inBox(x, z)) && Math.abs(this.hAtI(i, x, z) - y) < .85; }
   free(x, z, r, y) { return this.ok(x, z, y) && this.ok(x + r, z, y) && this.ok(x - r, z, y) && this.ok(x, z + r, y) && this.ok(x, z - r, y); }
   // posun s kĺzaním po stenách; vráti true, ak sa pohol
   move(e, dx, dz, r = .45) {
@@ -45,24 +53,26 @@ export class Level {
   }
   solid(i, x, z) { return this.flag[i] === 2 && Math.abs(this.cx(i) - x) < .8 && Math.abs(this.cz(i) - z) < .8; } // strela narazí do dekorácie, nie do okraja jej políčka
   shot(x0, z0, x1, z1) { // priama strela (cez prázdno sa strieľať dá)
-    const L = hyp(x1 - x0, z1 - z0), n = Math.ceil(L / .3), y = this.hAt(x0, z0) + 1.2;
-    for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n, i = this.i(x, z); if (i >= 0 && (this.solid(i, x, z) || (this.flag[i] === 1 && this.ht[i] > y + .6))) return false; }
+    const L = hyp(x1 - x0, z1 - z0), n = Math.ceil(L / .15), y = this.hAt(x0, z0) + 1.2;
+    for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n, i = this.i(x, z); if (i >= 0 && (this.solid(i, x, z) || (this.flag[i] === 1 && this.ht[i] > y + .6) || (this.open && this.flag[i] === 2 && this.hAtI(i, x, z) > y + .6))) return false; }
     return true;
   }
   link(a, b) { // susedné bunky priechodné
-    if (this.flag[a] !== 1 || this.flag[b] !== 1) return false;
+    if (this.flag[a] !== 1 || this.flag[b] !== 1 || this.bc && (this.bc[a] === 2 || this.bc[b] === 2)) return false;
     const mx = (this.cx(a) + this.cx(b)) / 2, mz = (this.cz(a) + this.cz(b)) / 2;
+    if (this.bc && (this.bc[a] || this.bc[b]) && (this.inBox(mx, mz, .5) || this.inBox((this.cx(a) + mx) / 2, (this.cz(a) + mz) / 2, .5) || this.inBox((this.cx(b) + mx) / 2, (this.cz(b) + mz) / 2, .5))) return false; // popri rohu brány
     return Math.abs(this.hAtI(a, mx, mz) - this.hAtI(b, mx, mz)) < .6;
   }
-  flood(x, z, max, out = this.flow) { // pole vzdialeností
-    const w = this.w, q = this.flowQ; out.fill(-1); let s = this.i(x, z); if (s < 0) return; let a = 0, b = 0; q[b++] = s; out[s] = 0;
-    while (a < b) { const c = q[a++], d = out[c]; if (d >= max) continue; for (const o of [1, -1, w, -w]) { const n = c + o; if (n >= 0 && n < out.length && out[n] < 0 && this.link(c, n)) { out[n] = d + 1; q[b++] = n; } } }
+  flood(x, z, max, out = this.flow, stop = -1) { // pole vzdialeností
+    const w = this.w, q = this.flowQ; out.fill(-1); let s = this.i(x, z); if (s < 0) return; let a = 0, b = 0; q[b++] = s; out[s] = 0; if (this.bc && this.bc[s] === 2) for (const k of this.exits(x, z)) if (k !== s) { out[k] = 1; q[b++] = k; }
+    while (a < b) { const c = q[a++], d = out[c]; if (c === stop) break; if (d >= max) continue; for (const o of [1, -1, w, -w]) { const n = c + o; if (n >= 0 && n < out.length && out[n] < 0 && this.link(c, n)) { out[n] = d + 1; q[b++] = n; } } }
   }
   path(x0, z0, x1, z1) { // BFS z cieľa + vyhladenie
     let g = this.i(x1, z1); const s = this.i(x0, z0); if (s < 0) return null;
-    if (g < 0 || this.flag[g] !== 1) { g = this.near(x1, z1); if (g < 0) return null; x1 = this.cx(g); z1 = this.cz(g); }
+    if (this.bc && this.bc[s] === 2 && !this.line(x0, z0, x1, z1)) { const k = this.exits(x0, z0)[0]; if (k == null || k === s) return null; const q = this.path(this.cx(k), this.cz(k), x1, z1); return q && [{ x: this.cx(k), z: this.cz(k) }, ...q]; }
+    if (g < 0 || this.flag[g] !== 1 || this.bc && this.bc[g] === 2 && this.inBox(x1, z1)) { g = this.near(x1, z1, 6, this.open ? this.reach : null); if (g < 0) g = this.near(x1, z1, 6); if (g < 0) return null; x1 = this.cx(g); z1 = this.cz(g); }
     if (this.line(x0, z0, x1, z1)) return [{ x: x1, z: z1 }];
-    const D = this._pd || (this._pd = new Int16Array(this.flow.length)); this.flood(x1, z1, 9999, D); if (D[s] < 0) return null;
+    const D = this._pd || (this._pd = new Int16Array(this.flow.length)); this.flood(x1, z1, 9999, D, s); if (D[s] < 0) return null;
     const pts = []; let c = s; const w = this.w;
     while (D[c] > 0) { let best = -1; for (const o of [1, -1, w, -w]) { const n = c + o; if (D[n] === D[c] - 1 && this.link(c, n)) { best = n; if (pts.length && n - c === pts.dir) break; } } if (best < 0) break; pts.dir = best - c; c = best; pts.push({ x: this.cx(c), z: this.cz(c) }); }
     pts.push({ x: x1, z: z1 });
@@ -71,9 +81,9 @@ export class Level {
     return out;
   }
   snap(e) { // presunie bytosť na najbližšie políčko, kam sa hráč dostane
-    if (!this.reach || this.reach[this.i(e.x, e.z)] === 1) return false; const a = Math.floor(e.x / CELL), b = Math.floor(e.z / CELL); let bd = 1e9, bk = -1; for (let j = b - 9; j <= b + 9; j++) for (let i = a - 9; i <= a + 9; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i; if (this.reach[k] && this.flag[k] === 1) { const d = hyp(this.cx(k) - e.x, this.cz(k) - e.z); if (d < bd) { bd = d; bk = k; } } } if (bk < 0) return false; e.x = this.cx(bk); e.z = this.cz(bk); e.y = this.hAt(e.x, e.z); return true;
+    const reach = this.reach; if (!reach || reach[this.i(e.x, e.z)] === 1) return false; const a = Math.floor(e.x / CELL), b = Math.floor(e.z / CELL); let bd = 1e9, bk = -1; for (let j = b - 9; j <= b + 9; j++) for (let i = a - 9; i <= a + 9; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i; if (reach[k] && this.flag[k] === 1) { const d = hyp(this.cx(k) - e.x, this.cz(k) - e.z); if (d < bd) { bd = d; bk = k; } } } if (bk < 0) return false; e.x = this.cx(bk); e.z = this.cz(bk); e.y = this.hAt(e.x, e.z); return true;
   }
-  near(x, z, R = 6) { const a = Math.floor(x / CELL), b = Math.floor(z / CELL); let best = -1, bd = 1e9; for (let j = b - R; j <= b + R; j++) for (let i = a - R; i <= a + R; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i; if (this.flag[k] === 1) { const d = hyp(this.cx(k) - x, this.cz(k) - z); if (d < bd) { bd = d; best = k; } } } return best; }
+  near(x, z, R = 6, ok = null) { const a = Math.floor(x / CELL), b = Math.floor(z / CELL); let best = -1, bd = 1e9; for (let j = b - R; j <= b + R; j++) for (let i = a - R; i <= a + R; i++) { if (i < 0 || j < 0 || i >= this.w || j >= this.h) continue; const k = j * this.w + i; if (this.flag[k] === 1 && !(this.bc && this.bc[k] === 2) && (!ok || ok[k])) { const d = hyp(this.cx(k) - x, this.cz(k) - z); if (d < bd) { bd = d; best = k; } } } return best; }
   rndIn(room, R, edge = 1) { for (let t = 0; t < 60; t++) { const x = (room.cx + R.range(-room.hw + edge, room.hw - edge) + .5) * CELL, z = (room.cz + R.range(-room.hh + edge, room.hh - edge) + .5) * CELL; const i = this.i(x, z); if (i >= 0 && this.room[i] === room.id && this.free(x, z, .8, this.hAt(x, z))) return { x, z }; } return { x: room.x, z: room.z }; }
   set(i, j, h, kind, room) { const k = j * this.w + i; this.flag[k] = 1; this.ht[k] = h; this.kind[k] = kind; this.room[k] = room; this.gx[k] = this.gz[k] = 0; return k; }
 }

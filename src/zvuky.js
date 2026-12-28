@@ -1,4 +1,5 @@
 // created by Samuel 26.12.2026
+// edited by Samuel 26.12.2026
 // ===== Zvuky skladané po vzorkách: kameň, sklo, kov, drevo, voda, hlas. make(názov, vzorkovanie, variant) -> [ľavý, pravý] =====
 const TAU = Math.PI * 2;
 
@@ -45,11 +46,11 @@ function mk(sr, dur, seed) {
   // nasýtenie: pridá vyššie harmonické, takže hlboký úder počuť aj na malých reproduktoroch
   function drive(k) { const g = 1 / Math.tanh(k); for (const c of [L, R]) for (let i = 0; i < n; i++) c[i] = Math.tanh(c[i] * k) * g; }
   // dozvuk siene: štyri tlmené spätné väzby
+  // každá spätná väzba je samostatný krok, aby dlhý zvuk pri skladaní na pozadí nezdržal snímku
   function hall(mix, len = .7, damp = .45, from = 0) {
-    [L, R].forEach((c, ch) => {
-      const dry = c.slice(), wet = new Float32Array(n);
-      for (const ms of ch ? [31.7, 43.3, 58.1, 71.9] : [29.3, 41.1, 55.7, 67.3]) { const D = ms * sr / 1000 | 0, buf = new Float32Array(D), fb = Math.pow(.001, ms / 1000 / (len * 2)); let p = 0, lp = 0; for (let i = from * sr | 0; i < n; i++) { const y = buf[p]; lp += (y - lp) * (1 - damp); buf[p] = dry[i] + lp * fb; p = (p + 1) % D; wet[i] += y; } }
-      for (let i = 0; i < n; i++) c[i] += wet[i] * mix * .28;
+    [0, 1].forEach((ch) => { let dry, wet; q.push(() => { dry = (ch ? R : L).slice(); wet = new Float32Array(n); });
+      for (const ms of ch ? [31.7, 43.3, 58.1, 71.9] : [29.3, 41.1, 55.7, 67.3]) q.push(() => { const D = ms * sr / 1000 | 0, buf = new Float32Array(D), fb = Math.pow(.001, ms / 1000 / (len * 2)); let p = 0, lp = 0; for (let i = from * sr | 0; i < n; i++) { const y = buf[p]; lp += (y - lp) * (1 - damp); buf[p] = dry[i] + lp * fb; p = (p + 1) % D; wet[i] += y; } });
+      q.push(() => { const c = ch ? R : L; for (let i = 0; i < n; i++) c[i] += wet[i] * mix * .28; });
     });
   }
   function done(peak = 1) {
@@ -57,7 +58,7 @@ function mk(sr, dur, seed) {
     const k = 1 - TAU * 22 / sr; let mx = 0; for (const c of [L, R]) { let px = 0, py = 0; for (let i = 0; i < n; i++) { const x = c[i], y = x - px + k * py; px = x; py = y; c[i] = y; const a = Math.abs(y); if (a > mx) mx = a; } }
     const g = peak / (mx || 1), fo = Math.min(n, sr * .06 | 0); for (const c of [L, R]) { for (let i = 0; i < n; i++) c[i] *= g; for (let i = 0; i < fo; i++) c[n - 1 - i] *= i / fo; } return [L, R];
   }
-  return { L, R, q, rnd, R_, tone: T_, noise: N_, ring, grains, drive: later(drive), hall: later(hall), done };
+  return { L, R, q, rnd, R_, tone: T_, noise: N_, ring, grains, drive: later(drive), hall, done };
 }
 
 const STONE = [1, 1.48, 2.21, 3.27, 4.9], CLAY = [1, 1.73, 2.6, 3.9], METAL = [1, 2.27, 3.6, 5.4, 8.1], BELL = [.5, 1, 1.19, 1.5, 2, 2.74, 3.76], COIN = [1, 1.47, 2.09, 2.86], GLASS = [1, 1.63, 2.35], WOOD = [1, 2.4, 4.6];
@@ -113,10 +114,10 @@ function seal(K, n) {
 const S = {
   // ---- boj ----
   hit: [.32, (K) => { K.tone(0, K.R_(150, 185), .8, .045, { f2: 62, glide: .07 }); K.noise(0, .1, 2.2, { ty: 'lp', f: K.R_(1500, 2100), f2: 300, tau: .022, a: .001 }); K.noise(0, .06, 4.2, { f: K.R_(1600, 2500), q: .9, tau: .012, a: .0005 }); K.noise(.004, .14, 3, { f: K.R_(480, 700), q: 2, tau: .032 }); K.ring(.002, K.R_(230, 290), WOOD, .4, .032); K.tone(0, K.R_(300, 350), .55, .035, { f2: 165, glide: .06 }); K.noise(0, .11, 3, { f: 290, f2: 190, q: 1.2, tau: .03, a: .001 }); }, 4],
-  crit: [.6, (K) => { K.tone(0, 190, 1, .07, { f2: 48, glide: .12 }); K.noise(0, .18, 2.6, { ty: 'lp', f: 3000, f2: 250, tau: .04, a: .001 }); for (let i = 0; i < 4; i++) K.noise(i * K.R_(.006, .016), .025, 1.6, { f: K.R_(1800, 3800), q: 3.5, tau: .005, a: .0004, pan: K.R_(-.3, .3) }); K.noise(0, .1, 3.4, { f: 1100, f2: 600, q: 1.1, tau: .025, a: .001 }); K.ring(.012, K.R_(640, 720), METAL, .42, .16); K.tone(0, 58, .7, .12, { f2: 38 }); }, 3],
   swing: [.28, (K) => { K.noise(0, .26, 2.2, { f: K.R_(380, 520), f2: K.R_(1500, 2100), q: 1.7, a: .11, tau: .05 }); K.noise(.02, .22, .8, { ty: 'lp', f: 500, a: .1, tau: .045 }); }, 3],
   cphys: [.4, (K) => { K.noise(0, .36, 2.4, { f: 260, f2: 1200, q: 1.5, a: .15, tau: .07, stereo: 1 }); K.tone(.06, 110, .35, .08, { f2: 70, a: .05 }); }, 2],
-  bow: [.45, (K) => { const f = K.R_(128, 150); K.ring(0, f, [1, 2.01, 3.03, 4.1, 5.2, 6.4], .5, .09, { fall: .5 }); K.noise(0, .02, 1.6, { f: 2600, q: 1.2, tau: .004, a: .0004 }); K.noise(.01, .2, 1, { f: 2600, f2: 900, q: 2.4, a: .03, tau: .05 }); K.tone(0, 90, .5, .035, { f2: 60 }); }, 3],
+  bow: [.42, (K) => { const f = K.R_(108, 168), w = K.R_(.7, 1.2), c = K.R_(1500, 2600); K.ring(0, f, [1, 2.01, 3.03, 4.1], .42 * w, K.R_(.055, .1), { fall: .6 }); K.noise(0, .018, .7, { f: c, q: 1.1, tau: .004, a: .0008 }); K.noise(K.R_(.008, .022), K.R_(.14, .24), K.R_(.6, 1), { f: c, f2: c * .38, q: 1.7, a: K.R_(.025, .045), tau: .05 }); K.tone(0, K.R_(76, 98), .45, .035, { f2: 55 }); }, 8],
+  meteor: [1.1, (K) => { const f = K.R_(62, 84); K.tone(0, f, .9, .2, { f2: 34, glide: .22, a: .004 }); K.noise(0, .6, 1.7, { ty: 'lp', f: K.R_(480, 760), f2: 70, q: .7, tau: .14, a: .004, stereo: 1 }); K.noise(.01, .4, .7, { f: 260, f2: 130, q: 1, tau: .1, a: .006, stereo: 1 }); K.grains(.08, .7, 16, { f0: 160, f1: 1100, amp: .05, tau: .02 }); }, 3],
   cfire: [.8, (K) => { K.noise(0, .75, 2.6, { ty: 'lp', f: 350, f2: 1700, q: 1, a: .14, tau: .18, stereo: 1, mod: (t) => .7 + .3 * Math.sin(t * 61) * Math.sin(t * 17) }); K.noise(0, .5, .7, { f: 500, f2: 2600, q: 1.2, a: .12, tau: .1 }); K.grains(.05, .6, 26, { f0: 1600, f1: 5200, amp: .16, tau: .008, len: .015, pow: 1 }); K.tone(0, 72, .55, .2, { f2: 46, a: .05 }); }, 3],
   ccold: [.8, (K) => { K.noise(0, .55, 1.1, { f: 3200, f2: 1800, q: .8, a: .06, tau: .14, stereo: 1 }); for (let i = 0; i < 16; i++) K.ring(Math.pow(K.rnd(), 1.5) * .3, K.R_(900, 2700), GLASS, K.R_(.05, .14), K.R_(.04, .16), { pan: K.R_(-.7, .7) }); K.grains(0, .35, 24, { f0: 1800, f1: 5000, amp: .16, tau: .007, len: .012 }); K.tone(0, 120, .4, .09, { f2: 62, a: .01 }); }, 3],
   clight: [.55, (K) => { let v = 0, nx = 0; const crk = (t) => { if (t > nx) { nx = t + K.R_(.004, .022); v = K.rnd() < .7 ? K.R_(.3, 1) : .05; } return v; }; K.noise(0, .42, 2.6, { f: 2300, q: .7, a: .002, tau: .13, mod: crk, stereo: 1 }); K.noise(0, .38, 1.6, { f: 700, f2: 320, q: 3, tau: .1, mod: (t) => .5 + .5 * Math.sign(Math.sin(TAU * 96 * t)) }); K.noise(0, .03, 1.3, { f: 2800, tau: .006, a: .0004 }); K.tone(0, 130, .5, .06, { f2: 50 }); }, 3],
@@ -151,6 +152,25 @@ const S = {
   seal3: [6, (K) => { seal(K, 3); K.drive(1.7); K.hall(.25, 1.6, .55, .1); }, 1],
   // kamenná brána k bohovi klesá 4 s a dosadne; zvlášť od pečate, aby sa pri pauze zastavila spolu s obrazom
   gate: [6.1, (K) => { grind(K, .05, 3.9); slam(K, 4, 1); K.tone(4, 36.7, .45, .6, { a: .01 }); K.drive(1.7); K.hall(.25, 1.6, .55, .1); }, 1],
+  // ---- úlohy ostrova ----
+  // stavidlové koleso: drevená západka cvaká, hriadeľ škrípe, reťaz zahrká
+  koleso: [1.3, (K) => { for (let i = 0; i < 6; i++) { const t = .06 + i * .15 + K.R_(-.015, .015); K.ring(t, K.R_(150, 190), WOOD, .55, .04); K.noise(t, .02, 1.4, { f: 1900, q: 1.5, tau: .004, a: .0004 }); } let nx = 0, v = 0; const creak = (t) => { if (t > nx) { nx = t + .014 + K.R_(0, .012); v = 1; } v *= .985; return v; }; K.noise(0, 1.05, 5, { f: 380, f2: 560, q: 6, a: .08, tau: .7, mod: creak }); K.ring(.95, 96, STONE, .5, .12); K.tone(.95, 90, .5, .08, { f2: 50 }); }, 3],
+  // voda odteká: hukot, bublanie a kvapky
+  voda: [3.6, (K) => { K.noise(0, 3.4, 1.5, { f: 900, f2: 260, q: .8, a: .5, tau: 1.3, stereo: 1, mod: (t) => .75 + .25 * Math.sin(t * 13) * Math.sin(t * 4.1) }); K.noise(0, 3.2, 1.1, { ty: 'lp', f: 500, f2: 140, a: .4, tau: 1.4, stereo: 1 }); for (let i = 0; i < 60; i++) { const t = .15 + Math.pow(K.rnd(), 1.1) * 2.8, f = K.R_(220, 900); K.tone(t, f, K.R_(.04, .16), K.R_(.012, .035), { f2: f * K.R_(1.4, 2.2), glide: .05, a: .004, pan: K.R_(-.7, .7) }); } K.hall(.2, .9, .4); }, 1],
+  // pád kamenného kvádra s bronzom a drevom
+  pad: [2.6, (K) => { slam(K, .02, 1.15); K.ring(.04, 310, METAL, .3, .5); for (let i = 0; i < 9; i++) { const t = .12 + Math.pow(K.rnd(), 1.3) * .8; K.ring(t, K.R_(120, 380), i % 3 ? STONE : WOOD, K.R_(.2, .5), .09, { pan: K.R_(-.7, .7) }); K.noise(t, .06, 1.6, { f: K.R_(500, 1500), q: 1.4, tau: .02 }); } K.grains(.2, 1.8, 60, { f0: 250, f1: 3000, amp: .18, tau: .022 }); K.drive(1.6); K.hall(.25, 1.2, .5, .08); }, 1],
+  // kľúč: kovové cinknutie a krátky jas
+  kluc: [1.7, (K) => { for (const [t, f] of [[0, 1180], [.09, 1570], [.19, 2090]]) { K.ring(t, f, COIN, .3, .14); K.noise(t, .012, .8, { ty: 'hp', f: 5000, tau: .002, a: .0003 }); } [523.3, 784, 1046.5].forEach((f, i) => K.ring(.28 + i * .07, f, [1, 2.01, 2.76], .2, .4, { pan: (i - 1) * .5 })); K.hall(.4, 1, .3); }, 1],
+  // úder do nosného piliera praskne kameň
+  stlp: [1.4, (K) => { for (const t of [0, .07]) { K.noise(t, .04, 1.8, { ty: 'hp', f: 1600, tau: .008 }); K.noise(t, .1, 2, { f: K.R_(800, 1300), q: 3.5, tau: .025 }); } K.tone(.01, 92, .9, .18, { f2: 40, glide: .25 }); K.ring(.01, 110, STONE, .5, .22); K.grains(.1, 1, 34, { f0: 300, f1: 3200, amp: .17, tau: .02 }); K.noise(.05, 1, .9, { ty: 'lp', f: 320, f2: 120, tau: .25, stereo: 1 }); }, 3],
+  // zrkadlo: bronzový čap sa otočí a zacvakne
+  zrkadlo: [.9, (K) => { K.noise(0, .42, 2.2, { f: 700, f2: 1300, q: 3, a: .08, tau: .2, mod: (t) => .5 + .5 * Math.sin(t * 190) }); for (const t of [.42, .47]) { K.ring(t, t < .45 ? 620 : 930, METAL, .4, .12, { fall: .3 }); K.noise(t, .015, 1.2, { f: 3200, q: 1.3, tau: .003, a: .0004 }); } K.tone(.43, 130, .5, .05, { f2: 70 }); }, 3],
+  // lúč dopadol: sklenený akord
+  luc: [2.2, (K) => { for (const [f, a] of [[392, .28], [587.3, .22], [784, .18], [1174.7, .1]]) K.tone(0, f, a, .55, { a: .18, vib: .004, vf: 5, pan: K.R_(-.5, .5) }); for (let i = 0; i < 12; i++) K.ring(Math.pow(K.rnd(), 1.4) * .7, K.R_(1500, 3600), GLASS, K.R_(.03, .08), K.R_(.08, .25), { pan: K.R_(-.8, .8) }); K.noise(0, 1.3, .35, { f: 1800, f2: 4800, q: 1.2, a: .4, tau: .3, stereo: 1 }); K.hall(.4, 1.2, .3); }, 1],
+  // oheň duší vzplanie
+  ohen: [2, (K) => { K.noise(0, 1.6, 2.4, { ty: 'lp', f: 250, f2: 1500, q: 1, a: .22, tau: .5, stereo: 1, mod: (t) => .7 + .3 * Math.sin(t * 57) * Math.sin(t * 15) }); K.grains(.1, 1.5, 40, { f0: 1400, f1: 5000, amp: .14, tau: .008, len: .015, pow: 1 }); K.tone(0, 65, .6, .35, { f2: 49, a: .06 }); for (const [f, a] of [[220, .12], [330, .08]]) K.tone(.2, f * .9, a, .5, { f2: f, glide: .9, a: .3, vib: .02, vf: 5.5, pan: K.R_(-.6, .6) }); K.hall(.3, .9); }, 2],
+  // Veľká brána: prstenec sa roztočí, tri údery zvonov a otvorenie priechodu
+  velkabrana: [6.4, (K) => { grind(K, .05, 2.4); for (const [t, f] of [[.6, 98], [1.4, 130.8], [2.2, 196]]) { K.ring(t, f, BELL, .45, 1.1, { fall: .2, damp: .25 }); K.tone(t, f * .5, .5, .3, { f2: f * .4 }); } slam(K, 2.9, 1); K.noise(2.9, 2.6, 1.8, { f: 260, f2: 2100, q: 2.2, a: .5, tau: .9, stereo: 1, mod: (t) => .65 + .35 * Math.sin(TAU * (4 + t * 3) * t) }); for (const [f, a] of [[196, .18], [294, .13], [392, .1], [587.3, .06]]) K.tone(3, f, a, 1.3, { a: .5, d: 3.2, vib: .012, vf: 5, pan: K.R_(-.6, .6) }); K.drive(1.6); K.hall(.35, 1.7, .4, .09); }, 1],
 };
 
 export const VARIANTS = (n) => (S[n] ? S[n][2] : 0);

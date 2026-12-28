@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 26.12.2026
 // ===== Ozdobné rámy rozhrania: vymodelujú sa v 3D a raz sa odfotia do PNG =====
 import * as T from 'three'; import { PB, LM, entMat, box, cyl, cone, ball, tor, dk } from './mesh.js'; import { makeRig, animate } from './models.js';
 const BZ = 0x8a6234, BZD = 0x4c3720, GO = 0xd9a84c, ST = 0x9a9285, TAU = Math.PI * 2;
@@ -43,7 +43,8 @@ export function mapRingArt(r, px) {
   for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; b.add(ball(1), GO, [Math.sin(a) * 1.045, Math.cos(a) * 1.045, .08], [.12, .1, .07], [0, 0, -a]); b.add(ball(1), i ? 0x2f7f8c : 0xb03018, [Math.sin(a) * 1.045, Math.cos(a) * 1.045, .13], [.06, .052, .06], [0, 0, -a], .3, -1); }
   s.add(new T.Mesh(b.geo(), entMat(0xffd8a0, .12))); return shot(r, s, ortho(2.19, 2.19), px, px);
 }
-export function portraitArt(r, spec, px) { const s = scene(r), g = makeRig(spec, entMat(0xffd8a0, .35)); s.add(g.root); g.root.rotation.y = -.35; g.root.updateMatrixWorld(true); const p = new T.Vector3(); (g.parts.head || g.root).getWorldPosition(p); if (g.real) p.y += .12; const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(p.x, p.y + .12, p.z + 2.05); c.lookAt(p.x, p.y + .03, p.z); c.updateMatrixWorld(true); return shot(r, s, c, px * 2, px * 2); }
+export function portraitArt(r, spec, px) { const s = scene(r), g = makeRig(spec, entMat(0xffd8a0, .35)); s.add(g.root); g.root.rotation.y = -.35; g.root.updateMatrixWorld(true); const p = new T.Vector3(); (g.parts.head || g.root).getWorldPosition(p); if (g.real) p.y += .12; const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(p.x, p.y + .12, p.z + 2.05); c.lookAt(p.x, p.y + .03, p.z); c.updateMatrixWorld(true); const pic = shot(r, s, c, px * 2, px * 2);
+  s.traverse(o => { if (o.skeleton) o.skeleton.dispose(); }); if (g.free) g.free(); return pic; /* kosti postavy majú vlastnú textúru, inak pribúda s každým portrétom */ }
 // ---- fľaštičky s elixírom: sklo, tekutina, bronzový golier, korok ----
 export function flaskArt(r, hp) {
   const s = scene(r), P = [[.0, -.92], [.3, -.92], [.52, -.84], [.7, -.64], [.76, -.38], [.7, -.1], [.52, .14], [.32, .3], [.235, .44], [.22, .66]], lathe = (l, k) => new T.LatheGeometry(new T.SplineCurve(l.map(([x, y]) => new T.Vector2(Math.max(0, x * k), y * (k < 1 ? .975 : 1)))).getPoints(48), 56), c1 = new T.Color(hp ? 0xe80a08 : 0x0830f0), c2 = new T.Color(hp ? 0x380003 : 0x040a3a), top = .02;

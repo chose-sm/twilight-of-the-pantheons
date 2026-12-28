@@ -32,7 +32,7 @@ export const SIGN = {
 // čo boh povie pri prechode do ďalšej fázy
 export const TAUNT = {
   sobek: ['Rieka stúpa!', 'Celý Níl ťa pohltí!'], anubis: ['Tvoje srdce je ťažké.', 'Otvorte hroby. Všetky.'], sekhmet: ['Cítim krv. Je tvoja?', 'Žiadne pivo ma už nezastaví!'], ra: ['Poludnie prichádza.', 'Zhor so mnou!'], set: ['Konečne sa začínam baviť.', 'Rozbijem aj oblohu!'],
-  poseidon: ['Počuješ ten hukot?', 'More si berie späť, čo mu patrí!'], hecate: ['Vybral si si zlú cestu.', 'Všetky tri ma vedú k tebe.'], athena: ['Predvídateľné. Mením plán.', 'Tento ťah som ešte nikdy nepotrebovala.'], hades: ['Mŕtvi vstávajú na môj rozkaz.', 'Odtiaľto sa dvakrát neodchádza.'], zeus: ['Dosť bolo hier!', 'Uvidíš, prečo sa ma báli Titani!'],
+  poseidon: ['Počuješ ten hukot?', 'More si berie späť, čo mu patrí!'], hecate: ['Toto bola zlá cesta.', 'Všetky tri ma vedú k tebe.'], athena: ['Predvídateľné. Mením plán.', 'Tento ťah som ešte nikdy nepotrebovala.'], hades: ['Mŕtvi vstávajú na môj rozkaz.', 'Odtiaľto sa dvakrát neodchádza.'], zeus: ['Dosť bolo hier!', 'Uvidíš, prečo sa ma báli Titani!'],
   vulcan: ['Oheň je len vlažný. Prikladám.', 'Roztavím aj samotnú zem!'], diana: ['Teraz lovím naozaj.', 'Mesiac je v splne.'], janus: ['Druhá tvár sa prebúdza.', 'Všetky brány naraz!'], mars: ['Dobre! Ešte!', 'Légie, ku mne!'], saturn: ['Zjedol som tvoje včera.', 'Zjem tvoje dnes.', 'Zajtra už nebude!'],
 };
 export const SIGF = {

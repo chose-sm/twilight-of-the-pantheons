@@ -1,8 +1,8 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 26.12.2026
 // ===== Ukladanie a načítanie hry =====
-import { CLASSES, ACTS, ZONES, NODES, TITLE } from './data.js'; import { Tr, LANG } from './jazyk.js';
-const KS = 'sumrak_ulozene', MAXS = 24, IC = { war: '⚔️', ran: '🏹', mag: '🔥', nec: '💀' };
+import { CLASSES, ACTS, ZONES, NODES, TITLE } from './data.js'; import { packSeen } from './sim.js'; import { Tr, LANG } from './jazyk.js';
+const KS = 'sumrak4_ulozene', MAXS = 24, IC = { war: '⚔️', ran: '🏹', mag: '🔥', nec: '💀' };
 const $ = (s, r = document) => r.querySelector(s), el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pack = (a) => { let s = ''; for (let i = 0; i < a.length; i += 8) { let b = 0; for (let k = 0; k < 8; k++) if (a[i + k]) b |= 1 << k; s += String.fromCharCode(b); } return btoa(s); }, unpack = (s, a) => { const q = atob(s); if (q.length !== Math.ceil(a.length / 8)) return; for (let i = 0; i < a.length; i++) if (q.charCodeAt(i >> 3) >> (i & 7) & 1) a[i] = 1; };
@@ -13,11 +13,18 @@ export const where = (h) => h.loc && h.loc.z != null && ZONES[h.loc.z] ? Tr(ZONE
 
 // kde hrdina práve je (v súboji s bohom sa ukladá posledná brána)
 export function locOf(g) {
-  const w = g.w, p = g.p; if (!w || w.town) return { town: w ? w.act : 0, ret: g.ret || null }; const o = { z: w.z, wp: g.lastWp || 0, seen: pack(g.L.seen) }; if (g.boss || p.dead) return o;
+  const w = g.w, p = g.p, e = g.zc && g.zc.e, h = g.hero; if (e) { if (!h.isl) h.isl = {}; h.isl.seen = packSeen(e.L); }
+  if (!w || w.town) return { town: w ? w.act : 0, ret: g.ret || null }; const o = w.open ? { z: w.z, isl: 1, wp: g.lastWp || 0, wz: g.lastReg == null ? w.z : g.lastReg, ...(g.ret && g.ret.isl ? { ret: g.ret } : {}) } : { z: w.z, wp: g.lastWp || 0, seen: pack(g.L.seen) }; if (g.boss || p.dead) return o;
   return Object.assign(o, { x: +p.x.toFixed(2), z2: +p.z.toFixed(2), hp: Math.round(p.hp), mp: Math.round(p.mp), fl: p.fl, fm: p.fm });
 }
 export function restore(g) {
-  const h = g.hero, l = h.loc; if (!l || l.z == null || !ZONES[l.z]) { g.ret = l && l.ret && ZONES[l.ret.z] ? l.ret : null; g.enterTown(l && ACTS[l.town] ? l.town : h.act || 0); return; }
+  const h = g.hero, l = h.loc, back = l && l.isl && l.ret; if (!l || l.z == null || !ZONES[l.z]) { g.ret = l && l.ret && ZONES[l.ret.z] ? l.ret : null; g.enterTown(l && ACTS[l.town] ? l.town : h.act || 0); return; }
+  if (l.z < 5) { // ostrov: stará hra z verzie 3.0 začne pri bráne svojho kraja
+    const at = l.isl && l.x != null; g.enterIsland(at ? { x: l.x, z2: l.z2, z: l.z } : { z: l.isl && l.wz != null ? l.wz : l.z, wp: l.wp || 0 }); if (l.isl) { g.lastWp = l.wp || 0; g.lastReg = l.wz == null ? l.z : l.wz; }
+    if (back && back.isl && ZONES[back.z] && back.z < 5 && Number.isFinite(back.x) && Number.isFinite(back.z2)) { g.ret = { isl: 1, z: back.z, x: back.x, z2: back.z2 }; g.homePortal(); }
+    if (at) { g.p.hp = Math.max(1, Math.min(g.st.mhp, l.hp || 1)); g.p.mp = Math.min(g.st.mmp, l.mp || 0); g.p.fl = l.fl == null ? 3 : l.fl; g.p.fm = l.fm == null ? 3 : l.fm; for (let i = g.mobs.length - 1; i >= 0; i--) { const m = g.mobs[i]; if (!m.boss && !m.named && Math.hypot(m.x - g.p.x, m.z - g.p.z) < 13) g.mobs.splice(i, 1); } g.p.inv = 2; }
+    return;
+  }
   g.enterZone(l.z, l.wp || 0); if (l.seen) try { unpack(l.seen, g.L.seen); } catch (e) { /* poškodená mapa sa jednoducho objaví znova */ }
   if (l.x != null && g.L.flag[g.L.i(l.x, l.z2)]) { g.place(l.x, l.z2); g.p.hp = Math.max(1, Math.min(g.st.mhp, l.hp || 1)); g.p.mp = Math.min(g.st.mmp, l.mp || 0); g.p.fl = l.fl == null ? 3 : l.fl; g.p.fm = l.fm == null ? 3 : l.fm; const near = (m) => !m.boss && !m.named && Math.hypot(m.x - l.x, m.z - l.z2) < 13; for (let i = g.mobs.length - 1; i >= 0; i--) if (near(g.mobs[i])) g.mobs.splice(i, 1); g.p.inv = 2; }
 }
@@ -29,16 +36,16 @@ export const Slots = {
 };
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 export function snapshot(app, name, id) {
-  const g = app.g, h = JSON.parse(JSON.stringify(g.hero)); h.loc = locOf(g); let img = ''; try { const c = document.createElement('canvas'); c.width = 176; c.height = 99; app.view.cp.render(0); const s = app.view.r.domElement, k = Math.min(s.width / 16, s.height / 9), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(s, (s.width - k * 16) / 2, (s.height - k * 9) / 2, k * 16, k * 9, 0, 0, 176, 99); img = c.toDataURL('image/jpeg', .72); } catch (e) { /* bez náhľadu */ }
+  const g = app.g, loc = locOf(g), h = JSON.parse(JSON.stringify(g.hero)); h.loc = loc; let img = ''; try { const c = document.createElement('canvas'); c.width = 176; c.height = 99; app.view.cp.render(0); const s = app.view.r.domElement, k = Math.min(s.width / 16, s.height / 9), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(s, (s.width - k * 16) / 2, (s.height - k * 9) / 2, k * 16, k * 9, 0, 0, 176, 99); img = c.toDataURL('image/jpeg', .72); } catch (e) { /* bez náhľadu */ }
   return { id: id || newId(), n: name, t: Date.now(), img, h };
 }
-export function toFile(s) { const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'sumrak-panteonov', v: 1, ...s })], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `Sumrak_${s.h.name}_uroven${s.h.lvl}.json`.replace(/[^\p{L}\p{N}_.-]/gu, '_'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+export function toFile(s) { const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'sumrak-panteonov-4', v: 4, ...s })], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `Sumrak_${s.h.name}_uroven${s.h.lvl}.json`.replace(/[^\p{L}\p{N}_.-]/gu, '_'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
 const plain = (o) => !!o && typeof o === 'object' && !Array.isArray(o), num = (v) => typeof v === 'number' && isFinite(v) && v >= 0, tri = (a) => Array.isArray(a) && a.length === 3 && a.every(num);
 // polia pridané neskôr v starších súboroch chýbajú (doplní ich hra), no ak tam sú, musia sedieť
 const int = (v, m = 1e9) => Number.isInteger(v) && v >= 0 && v <= m;
-const extra = (h) => h.ranks.length === 7 && h.ranks.every(v => int(v, 30)) && h.nodes.every(k => int(k) && NODES[k] && NODES[k].t !== 4) && h.nodes.includes(0) && new Set(h.nodes).size === h.nodes.length && ['sp', 'pp'].every(k => h[k] == null || int(h[k])) && (h.tr == null || plain(h.tr) && Object.entries(h.tr).every(([k, t]) => /^[0-6]$/.test(k) && plain(t) && int(t.x || 0, 1) && tri(t.u) && tri(t.b) && tri(t.p) && t.u.every(v => int(v, 3)) && t.b.every(v => int(v, 1)) && t.p.every(v => int(v, 5)) && [t.f, t.e].every(v => Number.isInteger(v) && v >= -1 && v < 3))) && (h.inf == null || plain(h.inf) && Object.entries(h.inf).every(([k, v]) => NODES[k] && NODES[k].t === 4 && int(v, 25))) && ['ng', 'ngm', 'again', 'gold', 'ess'].every(k => h[k] == null || num(h[k])) && (h.act == null || int(h.act, 2));
+const extra = (h) => (h.wps == null || plain(h.wps) && Object.values(h.wps).every(v => Array.isArray(v) && v.length < 50 && v.every(i => int(i, 9)))) && (h.isl == null || plain(h.isl) && (h.isl.seen == null || typeof h.isl.seen === 'string' && h.isl.seen.length < 4000) && ['done', 'task'].every(k => h.isl[k] == null || plain(h.isl[k]))) && h.ranks.length === 7 && h.ranks.every(v => int(v, 30)) && h.nodes.every(k => int(k) && NODES[k] && NODES[k].t !== 4) && h.nodes.includes(0) && new Set(h.nodes).size === h.nodes.length && ['sp', 'pp'].every(k => h[k] == null || int(h[k])) && (h.tr == null || plain(h.tr) && Object.entries(h.tr).every(([k, t]) => /^[0-6]$/.test(k) && plain(t) && int(t.x || 0, 1) && tri(t.u) && tri(t.b) && tri(t.p) && t.u.every(v => int(v, 3)) && t.b.every(v => int(v, 1)) && t.p.every(v => int(v, 5)) && [t.f, t.e].every(v => Number.isInteger(v) && v >= -1 && v < 3))) && (h.inf == null || plain(h.inf) && Object.entries(h.inf).every(([k, v]) => NODES[k] && NODES[k].t === 4 && int(v, 25))) && ['ng', 'ngm', 'again', 'gold', 'ess'].every(k => h[k] == null || num(h[k])) && (h.act == null || int(h.act, 2)) && (h.q == null || plain(h.q) && plain(h.q.act) && Array.isArray(h.q.done) && h.q.done.every(v => typeof v === 'string') && typeof h.q.track === 'string' && int(h.q.ng, 9) && Object.values(h.q.act).every(a => plain(a) && int(a.step, 20) && (a.n == null || int(a.n)) && (a.tw == null || a.tw === 1) && (a.c == null || typeof a.c === 'string') && (a.got == null || Array.isArray(a.got) && a.got.every(v => int(v, 9)))));
 export function fromText(t) {
-  const o = JSON.parse(t, (k, v) => typeof v === 'string' && k !== 'img' ? v.replace(/[<>]/g, '') : v), h = o && o.h; if (!o || o.app !== 'sumrak-panteonov' || !h || !CLASSES[h.cls] || !(h.lvl >= 1) || !['inv', 'stash', 'ranks', 'nodes', 'boons', 'done'].every(k => Array.isArray(h[k])) || !['eq', 'wps', 'seals', 'relics', 'seen'].every(k => h[k] && typeof h[k] === 'object') || !extra(h)) throw new Error('zlý súbor');
+  const o = JSON.parse(t, (k, v) => typeof v === 'string' && k !== 'img' ? v.replace(/[<>]/g, '') : v), h = o && o.h; if (!o || (o.app !== 'sumrak-panteonov-4' && o.app !== 'sumrak-panteonov') || !h || !CLASSES[h.cls] || !(h.lvl >= 1) || !['inv', 'stash', 'ranks', 'nodes', 'boons', 'done'].every(k => Array.isArray(h[k])) || !['eq', 'wps', 'seals', 'relics', 'seen'].every(k => h[k] && typeof h[k] === 'object') || !extra(h)) throw new Error('zlý súbor');
   return { id: newId(), n: String(o.n || h.name).slice(0, 40), t: +o.t || Date.now(), img: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]*$/.test(o.img) ? o.img : '', h };
 }
 const row = (s, tag) => el(`<div class="svr"><div class="th" ${s.img ? `style="background-image:url(${s.img})"` : ''}>${s.img ? '' : IC[s.h.cls]}</div><div class="tx"><b>${esc(Tr(s.n))}</b>${tag ? `<i>${tag}</i>` : ''}<small>${esc(s.h.name)}, ${Tr(CLASSES[s.h.cls].name)}, ${Tr('úroveň')} ${s.h.lvl}${s.h.ng > 0 ? ` · <b class="ngt">NG+${s.h.ng | 0}</b>` : ''} · ${where(s.h)}</small><small>${s.t ? when(s.t) + ' · ' : ''}${Tr('odohrané')} ${played(s.h)} · ${Tr('bohovia')} ${s.h.done.length}/15</small></div><div class="bs"></div></div>`);
