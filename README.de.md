@@ -6,8 +6,6 @@
 
 **▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-Vorherige Version 3.0: [auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons) · [Quelldateien und Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases/tag/v3.0)
-
 Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 28 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 151 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
 
 **Herunterladen:** Lade die Zip-Datei aus den Releases, entpacke sie und öffne die html-Datei. Keine Installation und kein Internet nötig.

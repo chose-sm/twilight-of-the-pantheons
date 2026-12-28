@@ -6,8 +6,6 @@
 
 **▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-Predchádzajúca verzia 3.0: [hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons) · [zdrojové súbory a stiahnutie](https://github.com/chose-sm/twilight-of-the-pantheons/releases/tag/v3.0)
-
 Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
 
 **Stiahnutie:** stiahni zip z Releases, rozbaľ ho a otvor html súbor. Netreba inštaláciu ani internet.
