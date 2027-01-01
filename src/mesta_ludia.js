@@ -1,9 +1,9 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
+// edited by Samuel 31.12.2026
 // ===== Obyvatelia osád: chodia po uliciach, postávajú, pracujú, pozdravia hrdinu a ustúpia mu. Len kresba, hru nemenia. =====
 import { CELL } from './level.js';
 import { Tr } from './jazyk.js';
-import { PEOPLE } from './ulohy_data.js';
+import { PEOPLE } from './ulohy_data.js'; import { jeZena } from './reci.js';
 import { ACTS } from './data.js';
 import { rng, hyp, clamp, angDiff, TAU } from './util.js';
 
@@ -15,6 +15,16 @@ const RECI = [
   ['Voda je dnes drahšia ako zlato.', 'Ťavy sú nepokojné.', 'K chrámu levice nechoďte po zotmení.', 'Piesok zavial celú cestu.', 'Máme korenie z ďalekého juhu.', 'Pod skalou je jediný tieň na míle.', 'Sachmet má stále hlad.', 'Zajtra pokračujeme, ak prežijeme.', 'Pozri, aká látka! Lacno.', 'Môj brat šiel k pilierom a nevrátil sa.', 'Pi pomaly, mech je takmer prázdny.', 'Nech ťa púšť ušetrí.'],
   ['Ťahaj! Kameň sa sám nepohne.', 'Slnko nezapadlo už celé týždne.', 'Pyramída rastie, aj keď nechceme.', 'Sýpky sú ešte plné. Zatiaľ.', 'Zrkadlá kedysi viedli svetlo do brány.', 'Ra sa na nás pozerá a nevidí nás.', 'Pozor na rampu, klzká je.', 'Chrbát ma bolí od rána do rána.', 'Kto nepracuje, nedostane pivo.', 'Ten obelisk sme zlomili. Nevravieť nikomu.', 'Tieň by som vymenil za mesačnú mzdu.', 'Nech ti svieti mierne.'],
   ['Prikladaj, oheň nesmie zhasnúť.', 'Za kruhom ohňa nič dobré nie je.', 'Duše sa vracajú, keď fúka od východu.', 'Ty tam naozaj ideš?', 'Spím s nožom v ruke.', 'Kedysi nás bolo tridsať.', 'Červený piesok sa lepí na všetko.', 'Sutech počuje aj šepot.', 'Ohne treba zapáliť v správnom poradí.', 'Nepozeraj sa dlho do tmy.', 'Sadni si, kým môžeš.', 'Hlavne sa vráť.'],
+  ['More sa v noci nadýchlo až po schody.', 'Čerstvé olivy! Zeusom prisahám, že čerstvé!', 'Pýthia sa dnes usmiala. Bojím sa.', 'Majáky nehoria už týždeň.', 'Môj čln je na streche suseda.', 'Poseidón chodí po uliciach. Kľaňaj sa hlboko.', 'Reťaz v prístave drží aj proti bohu.', 'Ryba? Dnes len tie, čo utekali po súši.'],
+  ['Neodpovedaj, keď ťa les zavolá menom.', 'Na križovatke nechaj chlieb. A nepozeraj sa.', 'Psy v noci štekajú na nikoho.', 'Uhlie je teplé, noc studená. Sadni si.', 'Vždy je tretia cesta. Tou nechoď.', 'Videl som tri mesiace. Bol som triezvy.'],
+  ['Sochy sa v noci pohli. Zasa o krok.', 'Kedysi sme tu hrali divadlo, nie vojnu.', 'Aténa vie všetko. Aj čo máš na večeru.', 'Mramor chladí nohy aj hlavu.', 'Kto zaplatí za tie rozbité stĺpy?', 'Sova na streche ráta do štyroch.', 'Olivový olej lieči všetko okrem hoplitov.'],
+  ['Tu sa nehovorí zbohom. Vezmú to doslova.', 'Voda siaha mŕtvym po členky. A nám?', 'Mincu si nechaj. Raz sa zíde.', 'Počul som babku. Je mŕtva dvadsať rokov.', 'Kerberos má tri hlavy a všetky majú hlad.', 'Neobzeraj sa. To nie je povera.'],
+  ['Hrmí bez oblakov. Už tretí deň.', 'Drž sa ďalej od stĺpov z bronzu.', 'Zeus kedysi hádzal blesky presnejšie.', 'Vzduch je riedky, ceny husté.', 'Hore je trón. A pri ňom starý smutný boh.', 'Orly odleteli na juh. V lete.'],
+  ['Popol v polievke, popol v posteli.', 'Cisár mlčí. Asi hľadá, komu dať vinu.', 'Všetky cesty vedú do Ríma. Aj tie zlé.', 'Ryby z Tiberu? Radšej nie.', 'Z Pompejí prišlo dvesto ľudí. A jedna sliepka.', 'Kováč v hore búši aj v noci.', 'Sibyla spálila ďalšiu knihu.', 'Ave! Pozor na nohy, mramor kĺže.'],
+  ['Šepkaj. Háj počúva.', 'V jazere sú dva mesiace. Neverím ani jednému.', 'Laň som videl raz. Potom som mesiac nehovoril.', 'Strieborný šíp v dverách. To je varovanie.', 'Lovci sem chodia. Domov nie.'],
+  ['Vošiel som dverami a vyšiel včera.', 'Nájom stúpol. Dom medzitým spadol.', 'Ianus sa usmieva. Otázka je, ktorou tvárou.', 'Chlieb! Čerstvý, zajtrajší!', 'Kto stratil kľúč? Našiel som ich tridsať.', 'Senát zasadá. Teda sedí. Teda spí.', 'Nechoď tou bránou, je pokazená.'],
+  ['Tribúny sú plné, ale nikto nedýcha.', 'Stavil som na teba. Nesklam ma.', 'Palec dole od rána. Bolí ma len pohľad naň.', 'Levy sú dnes smutné. Nemajú chuť.', 'Baranidlo je hotové. Chýba len odvaha.', 'Mars má rád víťazov. Porazených ešte viac.'],
+  ['Bolo to včera, alebo to ešte len bude?', 'Moje deti sú staršie ako ja.', 'Zvony bijú trinástu.', 'Neponúkaj mu ani minútu.', 'Listy padajú nahor. Zvykneš si.', 'Ešte sme tu. To je najlepšia správa dňa.'],
 ];
 // Obyvatelia majú skutočné telá z real.js (muž a žena), no vlastný odev z geometrie (doplnky.js) a civilný postoj.
 // Telá hrdinov sa nepoužívajú holé: nik nenosí zbraň okrem stráže a nik nevyzerá ako hrdina z výberu.
@@ -38,12 +48,22 @@ const Z5 = ZENA(0, { hlava: 'satka', hc: PLATNO, saty: 0x6a4a78, pas: PLATNO }, 
 const KNAZ = MUZ(3, { hlava: 'holy', hc: 0x6a4a34, saty: 0xf4f0e4, golier: 0xe0b040, pas: 0xd8a830, dlzka: -.58 }, { s: 1.11 });
 // každý kraj má inú zmes
 const SKUPINA = [[M1, Z1, M4, Z3, M2, Z2, M3, Z4, M5, KNAZ, Z5, M6], [M5, Z1, M1, M6, Z2, M3], [M4, Z4, M6, Z5, M2, M3], [M1, M2, M3, Z3, M4, KNAZ, Z2], [M6, Z5, M2, Z4, M5]];
+// Gréci: ľanové chitóny s farebným lemom, brady a stuhy vo vlasoch
+const PLETG = [0xc8ac90, 0xb09478, 0xdcc4a8], BIELA = 0xe8e4d8;
+const muzG = (p, odev, o) => { const m = MUZ(0, odev, o); m.im.tm = PLETG[p]; return m; }, zenaG = (p, odev, o) => { const m = ZENA(0, odev, o); m.im.tm = [0xffffff, 0xf0e4d8, 0xe0d0c0][p]; return m; };
+const G1 = muzG(0, { hlava: 'vlasy', hc: HNEDE, brada: HNEDE, saty: BIELA, lem: 0x2f5f9a, pas: 0x2f5f9a, dlzka: -.3 }, { s: 1.08 }), G2 = muzG(1, { hlava: 'vlasy', hc: SEDE, brada: SEDE, saty: 0xd8d0bc, lem: 0x8a3a2a, dlzka: -.58 }, { s: 1.1 }), G3 = muzG(2, { hlava: 'vlasy', hc: 0x5a3a1c, sukna: 0x5a7a9a, pas: 0xc8a050 }, { w: 1.04 }), G4 = muzG(0, { hlava: 'satka', hc: 0xb89a60, pasik: 0x6a4a28, sukna: 0xa88a5a, pas: 0x5a3a20, brada: CIERNE }, { w: 1.14 }), G5 = muzG(1, { hlava: 'vlasy', hc: CIERNE, saty: 0x9a4a3a, lem: 0xe0c080, pas: 0xd8b050, dlzka: -.34 });
+const H1 = zenaG(0, { hlava: 'vlasy', hc: HNEDE, saty: BIELA, lem: 0x3a6aa8, golier: 0xd8b050, pas: 0xd8b050 }), H2 = zenaG(1, { hlava: 'vlasy', hc: 0x6a4020, saty: 0x6a94b8, pas: BIELA }, { w: 1.04 }), H3 = zenaG(0, { hlava: 'satka', hc: BIELA, pasik: 0xa84a3a, saty: 0xc87a5a, lem: BIELA }), H4 = zenaG(2, { hlava: 'vlasy', hc: CIERNE, saty: 0x7a9a6a, lem: 0xe0d8a0, pas: 0x5a6a3a }, { s: 1.06 });
+// Rimania: tuniky s pruhom, tógy, stoly
+const R1 = muzG(0, { hlava: 'vlasy', hc: CIERNE, saty: 0xf0ece0, lem: 0x9a1f30, golier: 0x9a1f30, dlzka: -.58 }, { s: 1.1, w: 1.06 }), R2 = muzG(1, { hlava: 'vlasy', hc: HNEDE, saty: 0xa03a28, pas: 0x4a2c18, dlzka: -.3 }), R3 = muzG(2, { hlava: 'holy', hc: 0x5a4030, saty: 0xc8b48c, pas: 0x6a4a2a, dlzka: -.32 }, { w: 1.18 }), R4 = muzG(0, { hlava: 'vlasy', hc: SEDE, saty: 0xf0ece0, lem: 0xc8a040, dlzka: -.6 }), R5 = muzG(1, { hlava: 'vlasy', hc: 0x3a2414, sukna: 0x6a5a48, pas: 0x3a2414, brada: 0x3a2414 }, { w: 1.12 });
+const S1 = zenaG(0, { hlava: 'vlasy', hc: 0x4a2814, saty: 0x9a2f4a, lem: 0xe0c070, golier: 0xe0c070, pas: 0xe0c070 }), S2 = zenaG(1, { hlava: 'satka', hc: 0xe8dcc8, pasik: 0x9a2f4a, saty: 0xe8dcc8, lem: 0x9a2f4a }), S3 = zenaG(2, { hlava: 'vlasy', hc: CIERNE, saty: 0xc8903a, pas: 0x7a3a20 }, { w: 1.06 }), S4 = zenaG(0, { hlava: 'vlasy', hc: 0x7a4a24, saty: 0x5a6a8a, lem: 0xd8d8d0 }, { s: 1.05 });
+SKUPINA.push([G1, H1, G3, H2, G2, H3, G5, H4, G4], [G4, H4, G5, H3, G3], [G2, H1, G1, H2, G5, H3, G3], [G2, H4, G4, H3], [G1, H2, G4, H1, G2, H4], [R1, S1, R2, S2, R3, S3, R4, S4, R5], [R5, S4, R3, S2], [R4, S3, R1, S1, R2, S4, R3, S2], [R2, S3, R5, S1, R3, S4, R1], [R4, S2, R3, S4, R2]);
 // stáli obyvatelia (predavači, rozprávači, zadávatelia úloh)
-const ZENY = ['tia', 'sitre', 'henu', 'baket', 'teti', 'nofret', 'yuya'], DETI = { ipi: .82, nofret: .9 };
+const DETI = { ipi: .82, nofret: .9, filon: .82, livius: .92 }, KROJ = [[[Z1, Z2, Z3, Z4, Z5], [M1, M4, M2, M6, M3, M5]], [[H1, H2, H3, H4], [G1, G2, G3, G5, G4]], [[S1, S2, S3, S4], [R1, R2, R3, R4, R5]]];
 Object.keys(PEOPLE).forEach((id, i) => {
-  const m = PEOPLE[id].model; if (!m || m.b !== 'hum') return; const zena = ZENY.includes(id), straz = m.wpn === 'spear', knaz = id === 'ipuy';
-  const vzor = knaz ? KNAZ : zena ? [Z1, Z2, Z3, Z4, Z5][i % 5] : [M1, M4, M2, M6, M3, M5][i % 6];
+  const m = PEOPLE[id].model; if (!m || m.b !== 'hum') return; const kraj = PEOPLE[id].z / 5 | 0, zena = jeZena(id), straz = m.wpn === 'spear', knaz = id === 'ipuy';
+  const vzor = knaz ? KNAZ : KROJ[kraj][zena ? 0 : 1][i % KROJ[kraj][zena ? 0 : 1].length];
   const odev = { ...vzor.im.odev }; if (!knaz) { if (odev.saty != null) odev.saty = m.cloth; else odev.sukna = m.cloth; }
+  if (kraj && !zena) { if (m.head === 'bald') { odev.hlava = 'holy'; delete odev.brada; } else if (m.head === 'beard') { odev.hlava = 'vlasy'; odev.hc = odev.brada = m.hair ?? HNEDE; } } if (kraj && zena && m.head === 'hood') { odev.hlava = 'satka'; odev.hc = m.cloth; }
   if (straz) Object.assign(odev, { hlava: 'satka', hc: 0xd8c890, pasik: 0x8a2a1a, pas: 0x3a2a1a });
   m.im = { ...vzor.im, tc: m.cloth, odev, ...(DETI[id] ? { s: DETI[id] } : {}), ...(m.bulk > 1.1 ? { w: 1.14 } : {}) };
   if (!straz) { delete m.wpn; m.civ = 1; }
@@ -56,10 +76,13 @@ for (const [, rola, m] of ACTS[0].npcs) {
   if (rola === 'story') { m.im = { ...Z1.im, s: 1.13 }; m.civ = 1; }
 }
 
+// stáli ľudia hlavných miest Grécka a Ríma: veštkyňa, prorokyňa, obchodníci a kováči
+for (const [a, rola, vzor, o, zmena] of [[1, 'story', H1, { s: 1.13 }, { hlava: 'satka', hc: 0xe8e0d0, pasik: 0xc0a040, saty: 0xe8e0d0, golier: 0xd8b050 }], [1, 'shop', G4, { w: 1.16 }, { sukna: 0x7a4a2a }], [1, 'smith', G2, { w: 1.24, s: 1.13 }, { saty: null, sukna: 0x3a5a7a, dlzka: -.45 }], [2, 'story', S1, { s: 1.13 }, { hlava: 'satka', hc: 0x6a1f3a, pasik: 0xd8b050, saty: 0x6a1f3a }], [2, 'shop', R1, { w: 1.24 }, { hlava: 'holy', hc: 0x6a5040 }], [2, 'smith', S3, { w: 1.12, s: 1.1 }, { hc: 0x5a2a1a, saty: 0x7a2a20, pas: 0x3a2414 }]]) { const n = ACTS[a].npcs.find(q => q[1] === rola), m = n && n[2]; if (!m) continue; m.im = { ...vzor.im, ...o, odev: { ...vzor.im.odev, ...zmena } }; delete m.wpn; m.civ = 1; }
+
 // po jednej postave z každého druhu tela: render.js ich pripraví už pri načítaní, inak by sa shader prekladal až pri stretnutí
 export function vzoryLudi() {
   const M = new Map(), add = (m) => { if (m && m.im) M.set(m.im.n + (m.robe ? 'r' : ''), m); };
-  for (const l of SKUPINA) l.forEach(add); for (const k in PEOPLE) add(PEOPLE[k].model); for (const [, , m] of ACTS[0].npcs) add(m);
+  for (const l of SKUPINA) l.forEach(add); for (const k in PEOPLE) add(PEOPLE[k].model); for (const a of ACTS) for (const [, , m] of a.npcs) add(m);
   return [...M.values()];
 }
 

@@ -1,38 +1,30 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
-// ===== Egypt ako jeden otvorený ostrov: logika mapy (bez grafiky, beží aj v Node) =====
+// edited by Samuel 31.12.2026
+// ===== Krajina ako jeden otvorený ostrov: logika mapy (bez grafiky, beží aj v Node) =====
 import { rng, clamp, lerp, hyp } from './util.js';
-import { Level, CELL } from './level.js';
+import { Level, CELL, branaBox } from './level.js';
 import { ZONES } from './data.js';
 import { planSite } from './mesta.js';
+import { KRAJE, TER } from './ostrov_kraje.js';
 
 export const IW = 400, IH = 330;
-// L.ter: čo políčko je (kreslenie, mapa)
-export const TER = { sea: 0, sand: 1, green: 2, stone: 3, river: 4, rock: 5, road: 6, paving: 7, bridge: 8, ford: 9, dune: 10, wall: 11 };
-const GROUND = [TER.green, TER.stone, TER.stone, TER.sand, TER.sand];
-const SEEDS = [[100, 232], [86, 104], [192, 76], [224, 218], [306, 128]];
-// základná výška a zvlnenie krajov
-const HB = [1.6, 4.4, 4.8, 3.2, 3.6], HA = [1.2, 3.4, 3.0, 2.0, 3.0];
-const SITES = [
-  [['z0_city', 'city', 'Oáza Heliopolis', 48], ['z0_village', 'village', 'Rybárska osada', 18]],
-  [['z1_town', 'town', 'Set-Maat', 28]], [['z2_village', 'village', 'Karavána pri skale', 18]],
-  [['z3_town', 'town', 'Men-Nefer', 28]], [['z4_village', 'village', 'Posledný oheň', 18]],
-];
-const TASKS = [['wheel', 3], ['tomb', 4], ['pillar', 2], ['mirror', 4], ['fire', 3]];
+export { TER };
+// záznam kraja podľa čísla zóny (0–14)
+export const regOf = (L, z) => L.regs[z - (L.zb || 0)];
 const sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
-// overené semená ako posledná záchrana: hra sa musí spustiť vždy
-const SPARE = [17, 48288, 96559, 44830, 93101, 41372];
-export function genIsland(seed) {
-  seed = Number.isFinite(+seed) ? Math.floor(Math.abs(+seed)) : 0;
+// overené semená (spare) ako posledná záchrana: hra sa musí spustiť vždy
+export function genIsland(seed, act = 0) {
+  seed = Number.isFinite(+seed) ? Math.floor(Math.abs(+seed)) : 0; const C = KRAJE[act] || KRAJE[0];
   // pevný počet pokusov (nie čas): to isté semeno musí na každom počítači dať ten istý ostrov
-  const one = (s) => { try { return tryIsland(s); } catch (e) { console.error(e); return null; } };
-  for (let t = 0; t < 12; t++) { const L = one(seed + t * 7907); if (L) return L; }
-  for (const s of SPARE) { const L = one(s); if (L) return L; }
-  return tryIsland(SPARE[0]);
+  const one = (s) => { try { return tryIsland(s, C); } catch (e) { console.error(e); return null; } };
+  for (let t = 0; t < (act ? 24 : 12); t++) { const L = one(seed + t * 7907); if (L) return L; }
+  for (const s of C.spare) { const L = one(s); if (L) return L; }
+  return tryIsland(C.spare[0], C);
 }
-function tryIsland(seed) {
-  const R = rng(seed), W = IW, H = IH, N = W * H, L = new Level(W, H); L.seed = seed; L.open = true; L.th = ZONES[0].th;
+function tryIsland(seed, C) {
+  const { ground: GROUND, seeds: SEEDS, hb: HB, ha: HA, sites: SITES, tasks: TASKS, zb: ZB, act: ACT } = C;
+  const R = rng(seed), W = IW, H = IH, N = W * H, L = new Level(W, H); L.seed = seed; L.open = true; L.act = ACT; L.zb = ZB; L.th = ZONES[ZB].th;
   L.reg = new Uint8Array(N).fill(255); const ter = L.ter = new Uint8Array(N), F = L.flag, reg = L.reg;
   const h2 = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed | 0, 2246822519) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
   const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); const a = h2(i, j), b = h2(i + 1, j), c = h2(i, j + 1), d = h2(i + 1, j + 1); return a + (b - a) * f + (c - a) * g + (a - b - c + d) * f * g; };
@@ -42,21 +34,22 @@ function tryIsland(seed) {
   // ---------- ostrov a kraje ----------
   { const land = [], WX = [], WY = [], wt = [.9, 1, 1, 1, 1];
     for (let j = 7; j < H - 7; j++) for (let i = 7; i < W - 7; i++) {
+      if (C.zem) { if (Math.min(i, j, W - 1 - i, H - 1 - j) < 8 + fbm(i / 15 + 70, j / 15, 3) * 8 || !C.zem(i, j, fbm)) continue; } else {
       const d = hyp((i - 200) / 180, (j - 165) / 144) + (fbm(i / 44, j / 44, 4) - .5) * 1.0 + (fbm(i / 13, j / 13, 2) - .5) * .2;
       let near = 1e9; for (const [x, y] of S) near = Math.min(near, hyp(i - x, j - y));
-      if (d > .99 && near > 34 + fbm(i / 17 + 5, j / 17, 3) * 30 || Math.min(i, j, W - 1 - i, H - 1 - j) < 5 + fbm(i / 15 + 70, j / 15, 3) * 16) continue;
+      if (d > .99 && near > 34 + fbm(i / 17 + 5, j / 17, 3) * 30 || Math.min(i, j, W - 1 - i, H - 1 - j) < 5 + fbm(i / 15 + 70, j / 15, 3) * 16) continue; }
       land.push(K(i, j)); WX.push(i + (fbm(i / 38 + 40, j / 38, 3) - .5) * 64); WY.push(j + (fbm(i / 38, j / 38 + 40, 3) - .5) * 64);
     }
     // kraje sa vyvážia: primalý dostane väčšiu váhu a rozdelí sa znova
-    for (let it = 0; it < 7; it++) {
+    for (let it = 0; it < (ACT ? 14 : 7); it++) {
       const n = [0, 0, 0, 0, 0]; for (let q = 0; q < land.length; q++) { let b = 0, bd = 1e9; for (let r = 0; r < 5; r++) { const D = hyp(WX[q] - S[r][0], WY[q] - S[r][1]) * wt[r]; if (D < bd) { bd = D; b = r; } } reg[land[q]] = b; n[b]++; }
-      let ok = true; for (let r = 0; r < 5; r++) if (n[r] < 14000) { wt[r] *= n[r] < 11000 ? .9 : .95; ok = false; } if (ok) break;
+      let ok = true; for (let r = 0; r < 5; r++) if (n[r] < C.min) { wt[r] *= n[r] < C.min - 3000 ? .9 : .95; ok = false; } if (ok) break;
     }
     for (const k of land) { F[k] = 1; ter[k] = GROUND[reg[k]]; }
   }
   // len jeden súvislý ostrov
   const comp = (ok, from) => { const seen = new Uint8Array(N), q = new Int32Array(N); let a = 0, b = 0; for (const s of from) if (!seen[s]) { seen[s] = 1; q[b++] = s; } while (a < b) { const c = q[a++]; for (const o of NB) { const n = c + o; if (n >= 0 && n < N && !seen[n] && ok(c, n)) { seen[n] = 1; q[b++] = n; } } } return seen; };
-  { const main = comp((c, n) => F[n] === 1, [K(...S[0])]); for (let k = 0; k < N; k++) if (F[k] && !main[k]) { F[k] = 0; reg[k] = 255; ter[k] = 0; } }
+  let pevnina; { const main = pevnina = comp((c, n) => F[n] === 1, [K(...S[0])]); if (!ACT) for (let k = 0; k < N; k++) if (F[k] && !main[k]) { F[k] = 0; reg[k] = 255; ter[k] = 0; } }
   // vzdialenostné polia (kroky po mriežke)
   const dist = (src, max = 255) => { const D = new Uint8Array(N).fill(max), q = new Int32Array(N); let a = 0, b = 0; for (let k = 0; k < N; k++) if (src(k)) { D[k] = 0; q[b++] = k; } while (a < b) { const c = q[a++], d = D[c] + 1; if (d >= max) continue; for (const o of NB) { const n = c + o; if (n >= 0 && n < N && D[n] > d) { D[n] = d; q[b++] = n; } } } return D; };
   const bd = dist((k) => reg[k] !== 255 && NB.some(o => reg[k + o] !== 255 && reg[k + o] !== reg[k]), 120);
@@ -68,20 +61,21 @@ function tryIsland(seed) {
   // z každého kraja len jeho súvislá časť (odrezané výbežky sú hory)
   { const main = comp((c, n) => reg[n] === reg[c] && !mount[n], S.map(p => K(...p))); for (let k = 0; k < N; k++) if (reg[k] !== 255 && !mount[k] && !main[k]) { block(k); mount[k] = 1; } }
   const cells = [[], [], [], [], []]; for (let k = 0; k < N; k++) if (reg[k] !== 255 && !mount[k]) cells[reg[k]].push(k);
-  if (cells.some(c => c.length < 8500)) return null;
+  if (cells.some(c => c.length < C.minc)) return null;
   // skaly a duny vnútri krajov
   for (let k = 0; k < N; k++) if (F[k] === 1) {
     const i = k % W, j = k / W | 0, r = reg[k]; if (sd[k] < 3) { ter[k] = TER.sand; continue; }
     let rock = false;
-    if (r === 0) { rock = fbm(i / 13 + 7, j / 13, 3) > .76; if (fbm(i / 30, j / 30 + 3, 3) < .45) ter[k] = TER.sand; }
+    if (C.skaly) { const q = C.skaly(r, i, j, fbm); rock = q[0]; ter[k] = q[1]; }
+    else if (r === 0) { rock = fbm(i / 13 + 7, j / 13, 3) > .76; if (fbm(i / 30, j / 30 + 3, 3) < .45) ter[k] = TER.sand; }
     else if (r === 1) { const v = fbm(i / 27 + 3, j / 27 + 11, 3); rock = Math.abs(v - .5) < .022 && fbm(i / 16 + 9, j / 16, 2) > .4 || fbm(i / 9, j / 9 + 5, 2) > .8; if (v < .44) ter[k] = TER.sand; }
     else if (r === 2) { rock = fbm(i / 15 + 21, j / 15, 3) > .69; if (fbm(i / 24, j / 24 + 8, 3) > .56) ter[k] = TER.sand; }
     else if (r === 3) { rock = fbm(i / 12, j / 12 + 31, 3) > .77; if (fbm(i / 26 + 5, j / 26, 3) < .42) ter[k] = TER.green; }
     else { const u = (i + j * .55) / 34, v = (j - i * .55) / 8, q = fbm(u, v, 2); rock = q > .73; if (q > .6) ter[k] = TER.dune; }
-    if (rock) block(k, r === 4 ? TER.dune : TER.rock);
+    if (rock) block(k, r === 4 && !ACT ? TER.dune : TER.rock);
   }
   // jazierka v púšti so zeleňou okolo
-  for (const z of [2, 3, 4]) for (let n = 0; n < 3; n++) { const c = cells[z][R() * cells[z].length | 0], i = c % W, j = c / W | 0; if (bd[c] < 16 || sd[c] < 14) continue; const r = 2.5 + R() * 3; for (let y = j - 10; y <= j + 10; y++) for (let x = i - 10; x <= i + 10; x++) { if (!inb(x, y)) continue; const k = K(x, y); if (reg[k] !== z || mount[k]) continue; const d = hyp(x - i, (y - j) * 1.25) + (fbm(x / 4, y / 4, 2) - .5) * 4; if (d < r) { F[k] = 0; ter[k] = TER.river; } else if (d < r + 5) { if (F[k] === 2) F[k] = 1; ter[k] = d < r + 1.2 ? TER.sand : TER.green; } } }
+  for (const z of C.oazy) for (let n = 0; n < 3; n++) { const c = cells[z][R() * cells[z].length | 0], i = c % W, j = c / W | 0; if (bd[c] < 16 || sd[c] < 14) continue; const r = 2.5 + R() * 3; for (let y = j - 10; y <= j + 10; y++) for (let x = i - 10; x <= i + 10; x++) { if (!inb(x, y)) continue; const k = K(x, y); if (reg[k] !== z || mount[k]) continue; const d = hyp(x - i, (y - j) * 1.25) + (fbm(x / 4, y / 4, 2) - .5) * 4; if (d < r) { F[k] = 0; ter[k] = TER.river; } else if (d < r + 5) { if (F[k] === 2) F[k] = 1; ter[k] = d < r + 1.2 ? TER.sand : TER.green; } } }
   // ---------- pomôcky na umiestňovanie ----------
   const placed = []; // [i, j, polomer]
   const free = (i, j, rad) => { for (let n = 0; n < placed.length; n++) { const q = placed[n], dx = i - q[0], dy = j - q[1], r = q[2] + rad; if (dx * dx + dy * dy < r * r) return false; } return true; };
@@ -98,7 +92,7 @@ function tryIsland(seed) {
   const pass = [], inPass = new Uint8Array(N);
   for (let z = 0; z < 4; z++) {
     const [ax, ay] = S[z], [bx, by] = S[z + 1], mx = (ax + bx) / 2, my = (ay + by) / 2; let best = null, v = 1e9;
-    for (let k = 0; k < N; k++) if (reg[k] === z && NB.some(o => reg[k + o] === z + 1)) { const i = k % W, j = k / W | 0; if (sd[k] < 14) continue; const D = hyp(i - mx, j - my); if (D < v) { v = D; best = [i, j]; } }
+    for (let k = 0; k < N; k++) if (reg[k] === z && NB.some(o => reg[k + o] === z + 1)) { const i = k % W, j = k / W | 0; if (sd[k] < C.hrd || !pevnina[k]) continue; const D = hyp(i - mx, j - my); if (D < v) { v = D; best = [i, j]; } }
     if (!best) return null;
     const hor = Math.abs(bx - ax) > Math.abs(by - ay), s = Math.sign(hor ? bx - ax : by - ay) || 1, at = (t, o) => hor ? [best[0] + t * s, best[1] + o] : [best[0] + o, best[1] + t * s];
     pass.push({ z, hor, s, at, c: best });
@@ -115,7 +109,9 @@ function tryIsland(seed) {
   }
   // ---------- mesto pri pobreží ----------
   let city = S[0].slice();
-  { let bs = -1e9; for (let t = 0; t < 6000; t++) { const i = S[0][0] + R.int(-90, 60), j = S[0][1] + R.int(-40, 90); if (!landDisc(i, j, 27, 0) || !free(i, j, 26)) continue; const s = (j - i) * .6 - sd[K(i, j)] * 1.4 + R() * 5; if (s > bs) { bs = s; city = [i, j]; } } if (bs === -1e9) return null; }
+  if (ACT) { let bs = -1e9; const q = pass[0].a, c0 = cells[0]; for (let t = 0; t < 6000; t++) { const c = c0[R() * c0.length | 0], i = c % W, j = c / W | 0; if (!landDisc(i, j, 27, 0) || !free(i, j, 26)) continue; const s = Math.min(hyp(i - q[0], j - q[1]), 90) * .5 - sd[c] * 1.2 + R() * 5; if (s > bs) { bs = s; city = [i, j]; } } if (bs === -1e9) return null; }
+  if (ACT) placed.push([city[0], city[1], 32]); // chrám aj všetko ostatné musí stáť bokom od mesta
+  else { let bs = -1e9; for (let t = 0; t < 6000; t++) { const i = S[0][0] + R.int(-90, 60), j = S[0][1] + R.int(-40, 90); if (!landDisc(i, j, 27, 0) || !free(i, j, 26)) continue; const s = (j - i) * .6 - sd[K(i, j)] * 1.4 + R() * 5; if (s > bs) { bs = s; city = [i, j]; } } if (bs === -1e9) return null; }
   const entry = [city, pass[0].b, pass[1].b, pass[2].b, pass[3].b];
   // ---------- chrámy bohov ----------
   const temple = [];
@@ -137,7 +133,7 @@ function tryIsland(seed) {
   // ---------- chrám: aréna, obvodový múr, chodba so závorou a bránou ----------
   const arenas = [];
   for (let z = 0; z < 5; z++) {
-    const [ci, cj] = temple[z], e = entry[z], hor = Math.abs(e[0] - ci) > Math.abs(e[1] - cj), s = Math.sign(hor ? e[0] - ci : e[1] - cj) || 1, moat = z === 0;
+    const [ci, cj] = temple[z], e = entry[z], hor = Math.abs(e[0] - ci) > Math.abs(e[1] - cj), s = Math.sign(hor ? e[0] - ci : e[1] - cj) || 1, moat = z === 0 && !ACT;
     const at = (t, o) => hor ? [ci + t * s, cj + o] : [ci + o, cj + t * s];
     disc(ci, cj, moat ? 18 : 15, (k, i, j, d) => {
       if (reg[k] === 255) reg[k] = z; mount[k] = 0; const t = (hor ? i - ci : j - cj) * s, o = hor ? j - cj : i - ci, cor = t > 0 && Math.abs(o) <= 1;
@@ -157,17 +153,17 @@ function tryIsland(seed) {
   }
   // veľká brána na východnom pobreží posledného kraja
   let great;
-  { let bs = -1e9; for (let k = 0; k < N; k += 3) if (reg[k] === 4 && F[k] === 1) { const i = k % W, j = k / W | 0; if (!landDisc(i, j, 7, 4) || !free(i, j, 8)) continue; const s = i * 1.5 - sd[k] * 2 + R(); if (s > bs) { bs = s; great = [i, j]; } } if (!great) return null; }
-  clearing(great[0], great[1], 7, TER.paving); placed.push([great[0], great[1], 11]); flat.push([great[0], great[1], 8, 10]);
-  poi('z4_greatgate', 'greatgate', 4, great, { r: 5, ry: -Math.PI / 2 });
+  if (ACT < 2) { let bs = -1e9; for (let k = 0; k < N; k += 3) if (reg[k] === 4 && F[k] === 1) { const i = k % W, j = k / W | 0; if (!landDisc(i, j, 7, 4) || !free(i, j, 8)) continue; const s = (ACT ? hyp(i - entry[4][0], j - entry[4][1]) * 1.2 : i * 1.5) - sd[k] * 2 + R(); if (s > bs) { bs = s; great = [i, j]; } } if (!great) return null; }
+  if (great) { clearing(great[0], great[1], 7, TER.paving); placed.push([great[0], great[1], 11]); flat.push([great[0], great[1], 8, 10]);
+  poi('z4_greatgate', 'greatgate', 4, great, { r: 5, ry: -Math.PI / 2 }); }
   // ---------- osady ----------
   const sitePos = [];
   for (let z = 0; z < 5; z++) for (let n = 0; n < SITES[z].length; n++) {
-    const [id, kind, name, r] = SITES[z][n], rc = r / CELL, e = entry[z], t = temple[z]; let p = z === 0 && !n ? city : null;
+    const [id, kind, name, r, druh] = SITES[z][n], rc = r / CELL, e = entry[z], t = temple[z]; let p = z === 0 && !n ? city : null;
     if (!p) { p = pick(z, rc + 6, rc + 2, z === 0 ? (i, j) => Math.min(hyp(i - city[0], j - city[1]), 75) - sd[K(i, j)] * .8 : (i, j) => -Math.abs(hyp(i - e[0], j - e[1]) - hyp(e[0] - t[0], e[1] - t[1]) * .5) * .5 - Math.abs(hyp(i - t[0], j - t[1]) - hyp(e[0] - t[0], e[1] - t[1]) * .55) * .5); if (!p) return null; placed.push([p[0], p[1], rc + 5]); clearing(p[0], p[1], rc + 1); }
     disc(p[0], p[1], rc - 1, (k) => { if (F[k] === 1) ter[k] = TER.paving; }); flat.push([p[0], p[1], rc + 1, 12]);
     const x = M(p[0]), zz = M(p[1]), Q = (a, l) => ({ x: x + Math.sin(a) * l, z: zz + Math.cos(a) * l }), q = r * .45;
-    const site = { id, kind, z, x, z2: zz, r, name, spots: { portal: Q(Math.PI, q), shop: Q(-Math.PI / 2, q), smith: Q(Math.PI / 2, q), story: Q(0, q), stash: Q(Math.PI * .8, q * .8), people: [] } };
+    const site = { id, kind, z, x, z2: zz, r, name, ...(druh ? { druh } : {}), spots: { portal: Q(Math.PI, q), shop: Q(-Math.PI / 2, q), smith: Q(Math.PI / 2, q), story: Q(0, q), stash: Q(Math.PI * .8, q * .8), people: [] } };
     for (let k = 0; k < (kind === 'city' ? 12 : kind === 'town' ? 6 : 3); k++) site.spots.people.push(Q(k * 2.4 + .7, r * (.2 + .5 * ((k * .37) % 1))));
     L.sites.push(site); sitePos.push({ p, site });
     placed.push([p[0], p[1], rc + 3]);
@@ -187,26 +183,31 @@ function tryIsland(seed) {
     [w0, w1, w2].forEach((q, n) => { clearing(q[0], q[1], 3); placed.push([q[0], q[1], 6]); poi('z' + z + '_wp_' + n, 'wp', z, q, { n, r: 3 }); });
     T.push([w0, 2], [w1, 2], [w2, 2], [A.front, 2]);
     // úloha kraja
-    const [kind, cnt] = TASKS[z], got = [];
+    const { kind, n: cnt, ako, krok, cl, breh } = TASKS[z], got = [];
     for (let n = 0; n < cnt; n++) {
       let p;
       if (kind === 'pillar') { for (let d = 8; d < 14 && !p; d++) { const q = A.at(20, n ? -d : d); if (inb(...q) && reg[K(...q)] === z && !mount[K(...q)]) p = q; } if (!p) return null; }
       else if (kind === 'mirror') { // reťaz zrkadiel: od otvorenej krajiny k bráne pyramídy
         const prev = got[n - 1] || A.at(17, 6), want = n ? 30 : 24; p = pick(z, 4, 4, (i, j) => -Math.abs(hyp(i - prev[0], j - prev[1]) - want) + Math.min(10, got.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99) * .3) - hyp(i - A.c[0], j - A.c[1]) * .08); if (!p) return null; }
-      else { const want = kind === 'tomb' ? 60 : 48; p = pick(z, 8, 5, (i, j) => Math.min(got.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99), want) + Math.min(hyp(i - e[0], j - e[1]), 40) * .3 + (kind === 'wheel' ? -Math.min(river.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99), 30) * .9 : 0)); if (!p) return null; }
-      got.push(p); placed.push([p[0], p[1], 7]); clearing(p[0], p[1], kind === 'tomb' ? 6 : 4); flat.push([p[0], p[1], kind === 'tomb' ? 6 : 4, 8]);
+      else if (ako === 'rad') { const prev = got[n - 1] || A.front; p = pick(z, 7, 5, (i, j) => -Math.abs(hyp(i - prev[0], j - prev[1]) - (n ? krok : krok + 4)) * 1.5 + Math.min(krok, got.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99)) + hyp(i - A.c[0], j - A.c[1]) * .15); if (!p) return null; }
+      else if (ako === 'okolo') { p = pick(z, 8, 5, (i, j) => Math.min(got.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99), krok) - Math.abs(hyp(i - A.front[0], j - A.front[1]) - krok) * .8); if (!p) return null; }
+      else if (ako === 'stred') { for (const c of [cl + 2, cl]) { p = pick(z, c, c, (i, j) => -Math.abs(hyp(i - A.front[0], j - A.front[1]) - krok) * 2); if (p) break; } if (!p) return null; }
+      else if (ako === 'cesta') { p = pick(z, 7, 5, (i, j) => -Math.abs(hyp(i - A.front[0], j - A.front[1]) - krok) * 2 - Math.abs(hyp(i - e[0], j - e[1]) - 20) * .2); if (!p) return null; }
+      else { const want = kind === 'tomb' ? 60 : krok; p = pick(z, 8, 5, (i, j) => Math.min(got.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99), want) + Math.min(hyp(i - e[0], j - e[1]), 40) * .3 + (breh ? -Math.min(sd[K(i, j)], 40) * .9 : 0) + (kind === 'wheel' ? -Math.min(river.reduce((a, q) => Math.min(a, hyp(i - q[0], j - q[1])), 99), 30) * .9 : 0)); if (!p) return null; }
+      got.push(p); placed.push([p[0], p[1], 7]); clearing(p[0], p[1], cl); flat.push([p[0], p[1], cl, 8]); if (ako === 'stred') placed.push([p[0], p[1], cl + 1]);
       poi('z' + z + '_' + kind + '_' + (n + 1), kind, z, p, { n: n + 1, r: kind === 'pillar' ? 2.6 : 2.4, ry: Math.atan2(A.c[0] - p[0], A.c[1] - p[1]) }); T.push([p, 1]);
     }
     // voľná dráha lúča medzi zrkadlami
     if (kind === 'mirror') { const ch = [...got, A.at(15, 0)]; for (let n = 1; n < ch.length; n++) { const a = ch[n - 1], b = ch[n], d = hyp(b[0] - a[0], b[1] - a[1]); for (let t = 0; t <= d; t++) clearing(Math.round(lerp(a[0], b[0], t / d)), Math.round(lerp(a[1], b[1], t / d)), 1.2); } }
-    if (z === 4) for (let n = 0; n < 3; n++) { const p = spot(z, 6, 4, (i, j) => -Math.abs(hyp(i - got[n][0], j - got[n][1]) - 22)); if (!p) return null; clearing(p[0], p[1], 3); poi('z4_stele_' + (n + 1), 'stele', z, p, { n: n + 1 }); T.push([p, 0]); }
+    if (z === 4 && !ACT) for (let n = 0; n < 3; n++) { const p = spot(z, 6, 4, (i, j) => -Math.abs(hyp(i - got[n][0], j - got[n][1]) - 22)); if (!p) return null; clearing(p[0], p[1], 3); poi('z4_stele_' + (n + 1), 'stele', z, p, { n: n + 1 }); T.push([p, 0]); }
     const extra = (kind, id, rad, clr, rr, o, score) => { const p = spot(z, rad, clr, score); if (!p) return false; clearing(p[0], p[1], rr); flat.push([p[0], p[1], rr, 6]); poi(id, kind, z, p, o); T.push([p, 0]); return true; };
     const hidden = (i, j) => Math.min(hyp(i - e[0], j - e[1]), 70) - Math.min(sd[K(i, j)], bd[K(i, j)], 20);
     const P = 'z' + z + '_';
     if (!extra('relic', P + 'relic', 9, 4, 4, { r: 2.8 }, hidden) || !extra('gold', P + 'gold', 9, 4, 4, {}, hidden) || !extra('cursed', P + 'cursed', 11, 6, 6, { r: 2.8 }) || !extra('shrine', P + 'shrine', 9, 4, 4, { r: 2.6 })) return null;
-    for (let n = 0; n < 4; n++) if (!extra('questspot', P + 'questspot_' + (n + 1), 10, 6, 4, { n: n + 1, r: 4 })) return null;
-    for (let n = 0; n < 3; n++) if (!extra('named', P + 'named_' + (n + 1), 11, 5, 4, { n: n + 1, r: 8 }, (i, j) => Math.min(hyp(i - e[0], j - e[1]), 60) * .2)) return null;
+    for (let n = 0; n < 4; n++) if (!extra('questspot', P + 'questspot_' + (n + 1), ACT ? 8 : 10, ACT ? 5 : 6, 4, { n: n + 1, r: 4 })) return null;
+    for (let n = 0; n < 3; n++) if (!extra('named', P + 'named_' + (n + 1), ACT ? 7 : 11, ACT ? 4 : 5, 4, { n: n + 1, r: 8 }, (i, j) => Math.min(hyp(i - e[0], j - e[1]), 60) * .2)) return null;
     const chests = R.int(7, 9); for (let n = 0; n < chests; n++) extra('chest', P + 'chest_' + (n + 1), 7, 2, 2, { n: n + 1 }, n % 2 ? (i, j) => -Math.min(sd[K(i, j)], bd[K(i, j)], F[K(i, j)] ? 20 : 0) : undefined);
+    if (ACT) for (let n = L.poi.filter(q => q.kind === 'chest' && q.z === z).length; n < 6; n++) if (!extra('chest', P + 'chest_x' + n, 4, 2, 2, { n: 20 + n })) return null;
     // tábory majú vlastné rozostupy: medzi sebou aspoň 24 m, ďaleko od osád a brán svetov, pri pokladoch smú byť
     { const C = cells[z], mine = [], W3 = L.poi.filter(q => q.z === z && ['wp', 'questspot', 'regiongate', 'greatgate'].includes(q.kind)); for (let t = 0; t < 6000 && mine.length < 22; t++) { const c = C[R() * C.length | 0], i = c % W, j = c / W | 0; if (F[c] !== 1 || reg[c] !== z || inArena[c] || bd[c] < 4 || sd[c] < 3 || mine.some(q => hyp(i - q[0], j - q[1]) < 12) || sp.some(q => hyp(i - q.p[0], j - q.p[1]) < q.site.r / CELL + 13) || W3.some(q => hyp(M(i) - q.x, M(j) - q.z2) < 22) || hyp(i - A.c[0], j - A.c[1]) < 22 || hyp(i - e[0], j - e[1]) < 14) continue; mine.push([i, j]); clearing(i, j, 3); poi(P + 'camp_' + mine.length, 'camp', z, [i, j], { n: mine.length, r: 10 }); if (mine.length % 3 === 1) T.push([[i, j], 0]); } }
     for (const q of sp) T.push([q.p, 2]);
@@ -237,9 +238,9 @@ function tryIsland(seed) {
   };
   for (let z = 0; z < 5; z++) {
     const first = z === 0 ? [city[0], city[1]] : pass[z - 1].b; net[K(...first)] = z + 1;
-    const T = targets[z].slice(); if (z < 4) T.unshift([pass[z].a, 2]); if (z === 4) T.push([great, 2]);
+    const T = targets[z].slice(); if (z < 4) T.unshift([pass[z].a, 2]); if (z === 4 && great) T.push([great, 2]);
     T.sort((a, b) => b[1] - a[1] || hyp(a[0][0] - first[0], a[0][1] - first[1]) - hyp(b[0][0] - first[0], b[0][1] - first[1]));
-    for (const [p, m] of T) { const main = m === 2 || m === 1 && z !== 1; if (route(z, p, main)) continue; hard = true; const ok = route(z, p, main); hard = false; if (!ok && m) return null; }
+    for (const [p, m] of T) { const main = m === 2 || m === 1 && (z !== 1 || ACT); if (route(z, p, main)) continue; hard = true; const ok = route(z, p, main); hard = false; if (!ok && m) return null; }
   }
   // dva brody cez rieku
   { const wet = river.filter(([i, j]) => ter[K(i, j)] === TER.river && !inArena[K(i, j)]); L.fords = []; for (const f of [.24, .76]) { const p = wet[wet.length * f | 0]; if (!p) continue; disc(p[0], p[1], 5.5, (k) => { if (ter[k] === TER.river && !inArena[k] && reg[k] === 0) { F[k] = 1; ter[k] = TER.ford; } }); L.fords.push({ x: M(p[0]), z: M(p[1]) }); } }
@@ -282,9 +283,7 @@ function tryIsland(seed) {
   for (let k = W; k < N - W; k++) if (walk(k)) { const g = (o) => { const a = walk(k + o), b = walk(k - o); return clamp(a && b ? (ht[k + o] - ht[k - o]) / (2 * CELL) : a ? (ht[k + o] - ht[k]) / CELL : b ? (ht[k] - ht[k - o]) / CELL : 0, -.3, .3); }; L.gx[k] = g(1); L.gz[k] = g(W); }
   for (const A of arenas) A.bar.y = ht[A.bar.cells[1]];
   // ---------- rastlinstvo a ruiny ako prekážky ----------
-  const PR = [[['palm', 'palm', 'reed', 'figa'], ['column', 'urnbig', 'palm']], [['brokencol', 'sarcoph'], ['column', 'jackalst', 'urnbig']], [['brazierbig', 'brokencol', 'kaktus', 'kaktus'], ['column', 'lionst', 'banner']], [['palm', 'obelisksm', 'palm', 'figa'], ['column', 'pharst', 'urnbig']], [['deadtree', 'crystal', 'kaktus'], ['brokencol', 'setst', 'deadtree']]];
-  // osamelé kusy: na lúkach a v púšti hustejšie, nech krajina nie je prázdna
-  const SAM = [.012, .007, .013, .011, .012];
+  const PR = C.pr, SAM = C.sam;
   const keep = dist((k) => net[k] > 0 || locked[k] === 1, 6);
   for (const q of L.poi) disc(Math.floor(q.x / CELL), Math.floor(q.z2 / CELL), q.kind === 'camp' ? 4 : 5, (k) => keep[k] = 0);
   for (const { p, site } of sitePos) disc(p[0], p[1], site.r / CELL + 2, (k) => keep[k] = 0);
@@ -295,26 +294,40 @@ function tryIsland(seed) {
     const ty = R.pick(PR[z][ruin ? 1 : 0]); F[k] = 2; L.props.push({ type: ty, x: L.cx(k), z: L.cz(k), y: ht[k], r: R() * 6.28, s: R.range(.9, 1.2), k });
   }
   // jazierka: potrebujú rovné voľné miesto 7 × 7 políčok, obsadia stredných 9
-  { const at = [0, 0, 0, 0, 0], MAX = [6, 0, 5, 4, 2], put = []; for (let t = 0; t < 9000; t++) {
+  { const at = [0, 0, 0, 0, 0], MAX = C.jaz, put = []; for (let t = 0; t < 9000; t++) {
     const i = 5 + (h2(t, 4711) * (W - 10) | 0), j = 5 + (h2(t, 9173) * (H - 10) | 0), k = K(i, j), z = reg[k]; if (z > 4 || at[z] >= MAX[z] || keep[k] < 4 || inArena[k] || put.some(q => hyp(q[0] - i, q[1] - j) < 34)) continue;
     let ok = true; for (let b = -3; b <= 3 && ok; b++) for (let a = -3; a <= 3; a++) { const o = K(i + a, j + b); if (F[o] !== 1 || ter[o] === TER.road || ter[o] === TER.bridge || ter[o] === TER.ford || Math.abs(ht[o] - ht[k]) > .55) { ok = false; break; } } if (!ok) continue;
     for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) F[K(i + a, j + b)] = 2; at[z]++; put.push([i, j]); L.props.push({ type: 'jazero', x: L.cx(k), z: L.cz(k), y: ht[k], r: h2(i, j) * 6.28, s: 1, k }); } L.jazera = put.length; }
   // ---------- miestnosti (kraje a arény), ktoré čaká zvyšok hry ----------
   const bb = [0, 1, 2, 3, 4].map(() => [W, H, 0, 0]);
   for (let k = 0; k < N; k++) if (F[k] === 1 && reg[k] !== 255) { const b = bb[reg[k]], i = k % W, j = k / W | 0; L.room[k] = reg[k]; if (i < b[0]) b[0] = i; if (j < b[1]) b[1] = j; if (i > b[2]) b[2] = i; if (j > b[3]) b[3] = j; }
-  for (let z = 0; z < 5; z++) { const b = bb[z], cx = b[0] + b[2] >> 1, cz = b[1] + b[3] >> 1; L.rooms.push({ id: z, role: 'region', cx, cz, hw: b[2] - b[0] >> 1, hh: b[3] - b[1] >> 1, h: ht[K(...S[z])], shape: 'rect', x: M(S[z][0]), z: M(S[z][1]), links: [], depth: z, reg: z }); }
+  for (let z = 0; z < 5; z++) { const b = bb[z], cx = b[0] + b[2] >> 1, cz = b[1] + b[3] >> 1; L.rooms.push({ id: z, role: 'region', cx, cz, hw: b[2] - b[0] >> 1, hh: b[3] - b[1] >> 1, h: ht[K(...S[z])], shape: 'rect', x: M(S[z][0]), z: M(S[z][1]), links: [], depth: z, reg: z + ZB }); }
   L.barriers = []; const gates = [], bosses = [];
   for (const A of arenas) {
-    const id = 5 + A.z, [ci, cj] = A.c, room = { id, role: 'boss', cx: ci, cz: cj, hw: 11, hh: 11, h: ht[K(ci, cj)], shape: 'circ', x: M(ci), z: M(cj), links: [], depth: 9, reg: A.z };
+    const id = 5 + A.z, [ci, cj] = A.c, room = { id, role: 'boss', cx: ci, cz: cj, hw: 11, hh: 11, h: ht[K(ci, cj)], shape: 'circ', x: M(ci), z: M(cj), links: [], depth: 9, reg: A.z + ZB };
     L.rooms.push(room); bosses.push(room); disc(ci, cj, 11.3, (k) => { if (F[k]) L.room[k] = id; });
     const [a, b] = [A.at(12, 0), A.at(19, 0)]; gates.push({ a: A.z, b: id, hor: A.hor, c: A.hor ? a[1] : a[0], s: Math.min(A.hor ? a[0] : a[1], A.hor ? b[0] : b[1]), e: Math.max(A.hor ? a[0] : a[1], A.hor ? b[0] : b[1]), hw: 1, x: (M(a[0]) + M(b[0])) / 2, z: (M(a[1]) + M(b[1])) / 2 });
     L.barriers.push(A.bar);
   }
-  L.regs = [0, 1, 2, 3, 4].map(z => { const w = L.poi.find(q => q.id === 'z' + z + '_wp_0'); return { z, x: M(S[z][0]), z2: M(S[z][1]), th: ZONES[z].th, name: ZONES[z].name, boss: bosses[z], gate: gates[z], start: { x: w.x, z: w.z2 }, dep: z - 1 }; });
+  L.regs = [0, 1, 2, 3, 4].map(z => { const w = L.poi.find(q => q.id === 'z' + z + '_wp_0'); return { z: z + ZB, x: M(S[z][0]), z2: M(S[z][1]), th: ZONES[z + ZB].th, name: ZONES[z + ZB].name, boss: bosses[z], gate: gates[z], start: { x: w.x, z: w.z2 }, dep: z + ZB - 1 }; });
+  if (ZB) cislaKrajov(L, ZB);
   L.corr = gates; L.spine = []; const s = L.regs[0].start; L.start = { ...L.rooms[0], x: s.x, z: s.z }; L.boss = bosses[0]; L.gate = gates[0]; L.barrier = L.barriers[0];
   L.ver = 0;
   L.refresh = () => { L.flood(L.regs[0].start.x, L.regs[0].start.z, 32000); L.reach = Uint8Array.from(L.flow, v => v >= 0 ? 1 : 0); L.ver++; };
-  L.cellBlock = (id, on) => { const b = L.blocks[id]; if (!b) return; for (const c of b.cells) { F[c] = on ? b.cf : 1; if (b.ter !== undefined) ter[c] = on ? b.ter : TER.paving; L.room[c] = on ? -1 : L.reg[c]; } b.on = !!on; L.refresh(); };
+  L.cellBlock = (id, on) => { const b = L.blocks[id]; if (!b) return; for (const c of b.cells) { F[c] = on ? b.cf : 1; if (b.ter !== undefined) ter[c] = on ? b.ter : TER.paving; L.room[c] = on ? -1 : L.reg[c] - ZB; } b.on = !!on; L.refresh(); };
+  // brána svetov je pevná stavba: keby zatarasila úzky priechod, ostrov sa nedá prejsť a postaví sa iný
+  {
+    const o = []; for (const id in L.blocks) for (const c of L.blocks[id].cells) { o.push([c, F[c]]); F[c] = 1; }
+    L.setBoxes(L.poi.filter(q => q.kind === 'wp').map(q => branaBox(q.x, q.z2, ACT, true))); const s = L.regs[0].start; L.flood(s.x, s.z + 2.5, 32000);
+    const vidno = (x, z) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = L.i(x + i * CELL, z + j * CELL); if (k >= 0 && L.flow[k] >= 0) return true; } return false; };
+    const ok = L.poi.every(q => q.kind === 'camp' || vidno(q.x, q.z2)) && L.regs.every(r => vidno(r.boss.x, r.boss.z)); L.setBoxes([]); for (const [c, v] of o) F[c] = v; if (!ok) return null;
+  }
   L.refresh(); L.reachAll = L.reach;
   return L;
+}
+// Grécko a Rím: kraje, brány a miesta dostanú čísla podľa celej hry (5–14)
+function cislaKrajov(L, zb) {
+  const id = (s) => s.replace(/^z(\d)_/, (_, n) => 'z' + (+n + zb) + '_'), reg = L.reg; for (let k = 0; k < reg.length; k++) if (reg[k] !== 255) reg[k] += zb;
+  for (const l of [L.poi, L.sites]) for (const q of l) { q.id = id(q.id); q.z += zb; }
+  L.blocks = Object.fromEntries(Object.entries(L.blocks).map(([k, b]) => [id(k), b]));
 }

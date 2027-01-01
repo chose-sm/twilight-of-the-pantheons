@@ -1,14 +1,14 @@
 // created by Samuel 24.12.2026
 // edited by Samuel 25.12.2026
 // ===== Mechaniky stromov schopností: odrazy, návraty, živly, ohrady, dvojníci… =====
-import { R, TAU, clamp, hyp, d2, angTo, angDiff } from './util.js'; import { effect } from './efekty.js'; import { CLASSES } from './data.js'; import { mods, applyMods } from './strom.js';
+import { R, TAU, clamp, hyp, d2, angTo, angDiff } from './util.js'; import { effect } from './efekty.js'; import { CLASSES } from './data.js'; import { mods, applyMods } from './strom.js'; import { stitSpat } from './triedy.js'; import { korist } from './lovkyna.js';
 export const PF = ['ric', 'ricd', 'bmr', 'bmd', 'wav', 'orb', 'frag', 'hx', 'hch', 'emit', 'ebx', 'skip', 'pfx'];
 // schopnosť aj so všetkým, čo jej dali úrovne a strom
 export function skillOf(g, i) {
   const h = g.hero, base = CLASSES[h.cls].skills[i], r = g.rank(i), s = { ...base, rank: r, multP: 0 }, l = []; for (const [q, , m] of base.up) if (r >= q) l.push(m); l.push(...mods(base.id, (h.tr || {})[i], r)); s.pls = s.pulse ? [s.pulse] : []; s.volx = []; s.tfl = []; s.cfl = [];
   const L = l.map(m => { let o = m; for (const k in m) { const T = { pulse: 'pls', pulse2: 'pls', volp2: 'volx', volp3: 'volx', tfx: 'tfl', tfx2: 'tfl', cfx: 'cfl', cfx2: 'cfl' }[k]; if (T) { s[T].push(m[k]); if (o === m) o = { ...m }; delete o[k]; } } return o; }); applyMods(s, L); const M = s._mul;
-  if (s.el) { s.elx = s.type = s.el; } if (s.bag2) { s.bag = { ...s.bag }; for (const k in s.bag2) s.bag[k] = (s.bag[k] || 0) + s.bag2[k]; } if (s.k === 'proj') s.n += Math.round(g.st.b.proj);
-  for (const k in s._set) s[k] = s._set[k]; for (const k in M) if (k !== 'dm' && s[k]) s[k] *= M[k];
+  if (s.el) { s.elx = s.type = s.el; } if (s.bag2) { s.bag = { ...s.bag }; for (const k in s.bag2) s.bag[k] = (s.bag[k] || 0) + s.bag2[k]; } if (s.k === 'proj' && !s.jed) s.n += Math.round(g.st.b.proj);
+  for (const k in s._set) s[k] = s._set[k]; for (const k in M) if (k !== 'dm' && s[k]) s[k] *= M[k]; if (s.k === 'sokol' || s.k === 'puto') s.range = (s.range || 16) * 1;
   s.dm = s.mult * (1 + .11 * (Math.max(1, r) - 1)) * (1 + s.multP) * (M.dm || 1) * (s.elx ? 1.1 : 1); if (s.r) s.r *= g.st.aoe; if (s.explode) s.explode *= g.st.aoe; s.cd *= g.st.cdr; if (s.orb) { s.hx = 0; s.explode = 0; s.home = 0; } return s;
 }
 const nova = (g, x, z, r, m, type, o = {}) => { g.ev('nova', { x, z, r, type }); for (const e of g.near(x, z, r)) g.hitMob(e, m, type, { proc: 1, quiet: 1, ...o }); };
@@ -40,13 +40,14 @@ export function projHit(g, q, m) { // vráti 2, ak strela zmenila smer a letí �
   if (q.ric > 0) { const t = nearest(g, q.x, q.z, 10, q.hit); if (t) { q.ric--; q.dm *= 1 + (q.ricd || 0); const a = angTo(q, t); q.vx = Math.sin(a) * q.sp; q.vz = Math.cos(a) * q.sp; q.t = Math.min(q.t, q.life * .4); g.ev('spark', { x: q.x, z: q.z, y: q.y, type: q.type }); return 2; } } return 0;
 }
 export function projEnd(g, q) {
+  if (q.model === 'stit' && q.back && !q.team) stitSpat(g); if (q.model === 'stit' && q.back && q.sk && q.sk.shl && !(g._shT > g.time)) { g._shT = g.time + .2; g.p.hp = Math.min(g.st.mhp, g.p.hp + g.st.mhp * q.sk.shl); g.ev('heal'); }
   if (q.frag && q.explode) shard(g, q.x, q.z, q.frag, q.dm * .3, q.type, q.model === 'skull' ? 'bone' : 'bolt'); if (q.ebx) { nova(g, q.x, q.z, q.ebx, q.dm * 1.6, q.type, { stun: .5 }); g.snd('boom'); } if (q.pfx) effect(g, { ...q.pfx, type: q.type }, q.x, q.z, { m: q.dm });
   if (q.skip > 0) { const t = nearest(g, q.x + q.vx * .2, q.z + q.vz * .2, 7, q.hit), a = t && R.chance(.7) ? angTo(q, t) : Math.atan2(q.vx, q.vz) + R.range(-.4, .4); g.addProj({ x: q.x, z: q.z, a, sp: 15, r: q.r, life: .34, dm: q.dm * .8, type: q.type, team: 0, model: q.model, explode: q.explode, pool: q.pool, skip: q.skip - 1, sc: q.sc, fx: 1, proc: 1 }); }
 }
 // ---- plochy: ohrada, prenasledovanie, strieľajúce pasce ----
 export function areaTick(g, a, dt) {
   if (a.tsh && a.trap && a.arm > a.delay && (a.tt = (a.tt || 0) - dt) <= 0) { a.tt = a.tsh; const t = nearest(g, a.x, a.z, 11); if (t) g.addProj({ x: a.x, z: a.z, a: Math.atan2(t.x - a.x, t.z - a.z), sp: 17, r: .45, life: 1, home: 2, dm: a.dm * .45, type: a.type, team: 0, model: 'skull', proc: 1 }); }
-  if (a.t < a.delay || a.trap) return; if (a.seek) { const t = nearest(g, a.x, a.z, 12); if (t) { const D = d2(t, a), v = Math.min(a.seek * dt, D); if (D > .4) { const b = angTo(a, t); a.x += Math.sin(b) * v; a.z += Math.cos(b) * v; } } }
+  if (a.t < a.delay || a.trap) return; if (a.seek) { const t = korist(g, a.x, a.z, 12) || (a.lenK ? null : nearest(g, a.x, a.z, 12)); if (t) { const D = d2(t, a), v = Math.min(a.seek * dt, D); if (D > .4) { const b = angTo(a, t); a.x += Math.sin(b) * v; a.z += Math.cos(b) * v; } } }
   if (a.fence) { a.fs = a.fs || new Set(); for (const m of g.mobs) { if (m.hp <= 0 || m.hide || m.def === 'urn') continue; const D = d2(m, a); if (D < a.r) { m.st.vul = .3; m.vulv = a.vul || 0; a.fs.add(m); } else if (a.fs.has(m)) { if (m.boss || D > a.r + 4) { a.fs.delete(m); continue; } const b = angTo(m, a), k = D - a.r + .15; g.L.move(m, Math.sin(b) * k, Math.cos(b) * k); m.dash = m.jump = null; } } }
 }
 export function fence(g, s, x, z, r, T, fol) { g.ev('fence', { x, z, r, T, type: s.type, fol }); g.addArea({ shape: 'circle', x, z, r, delay: .1, dur: T, tick: 9, dm: s.dm * .12, type: s.type, team: 0, fence: 1, vul: s.vul, pr: 1, fol }); }

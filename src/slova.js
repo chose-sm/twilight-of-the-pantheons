@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 25.12.2026
+// edited by Samuel 31.12.2026
 // ===== Slovník: slovensky|anglicky|nemecky =====
 export const SLOVA = {};
 for (const l of `
@@ -711,7 +711,7 @@ hromu|of Thunder|des Donners
 hadov|of Serpents|der Schlangen
 drvenia|of Crushing|des Zermalmens
 tieňov|of Shadows|der Schatten
-Hnev|Rage|Zorn
+Hnev|Fury|Zorn
 Srdce|Heart|Herz
 Tieň|Shadow|Schatten
 Oko|Eye|Auge
@@ -1147,7 +1147,6 @@ Nefret, kňažka|Nefret, priestess|Nefret, Priesterin
 Baki, obchodník|Baki, merchant|Baki, Händler
 Ptahotep, kováč|Ptahhotep, smith|Ptahhotep, Schmied
 Dejstvo II — Grécko|Act II — Greece|Akt II — Griechenland
-Tábor v Delfách|Camp at Delphi|Lager in Delphi
 Sutechova smrť otvorila bránu cez more.|Set's death opened a gate across the sea.|Seths Tod öffnete ein Tor über das Meer.
 Olymp mlčí. Zeus je Saturnov syn a hanbí sa to priznať: jeho otec sa vrátil a ani jeden z Olympanov to nepovedal nahlas.|Olympus is silent. Zeus is Saturn's son and ashamed to admit it: his father is back, and not one of the Olympians has said so aloud.|Der Olymp schweigt. Zeus ist Saturns Sohn und schämt sich, es zuzugeben: Sein Vater ist zurück, und keiner der Olympier hat es laut gesagt.
 Pýthia v Delfách ťa vraj čaká. Už tridsať rokov.|They say the Pythia is waiting for you in Delphi. She has been for thirty years.|Die Pythia in Delphi soll auf dich warten. Seit dreißig Jahren schon.
@@ -2196,4 +2195,1350 @@ Vieš plávať? Ja veľmi dobre!|Can you swim? I'm really good at it!|Kannst du 
 Stopy sa stáčajú na východ. Nechoď za nimi.|The tracks turn east. Don't follow them.|Die Spuren biegen nach Osten ab. Folge ihnen nicht.
 Oči mi už privykli na tmu.|My eyes have grown used to the dark.|Meine Augen haben sich an die Dunkelheit gewöhnt.
 Praveký krokodíl|Primeval Crocodile|Sarcosuchus
+Korinna, tkáčka|Corinna the Weaver|Korinna, Weberin
+Vlna sa zamotá, keď klameš. Tak hovor pravdu.|Wool tangles when you lie. So tell the truth.|Wolle verheddert sich, wenn man lügt. Also sag die Wahrheit.
+Lysandros, pisár veštieb|Lysander, Scribe of Oracles|Lysandros, Orakelschreiber
+Zapisujem, čo Pýthia povie. Rozumieť tomu nemusím.|I write down what the Pythia says. Nobody said I must understand it.|Ich schreibe auf, was die Pythia sagt. Verstehen muss ich es nicht.
+Melitta, včelárka|Melitta the Beekeeper|Melitta, Imkerin
+Včely idú spať. V poludnie. To nie je dobré znamenie.|The bees are going to sleep. At noon. That is not a good sign.|Die Bienen gehen schlafen. Am Mittag. Das ist kein gutes Zeichen.
+Nikias, strážnik svätyne|Nikias, Temple Guard|Nikias, Tempelwächter
+V Delfách sa zbrane neodkladajú. Už nie.|In Delphi we no longer lay down our weapons.|In Delphi legt niemand mehr die Waffen ab.
+Glaukos, rybár|Glaucus the Fisherman|Glaukos, Fischer
+More dýcha. Keď sa nadýchne, utekaj.|The sea breathes. When it breathes in, run.|Das Meer atmet. Wenn es einatmet, lauf.
+Thaleia, sieťarka|Thalia the Net-maker|Thaleia, Netzknüpferin
+Uzol, slučka, uzol. Pri tom sa nedá báť.|Knot, loop, knot. You can't be afraid while doing it.|Knoten, Schlinge, Knoten. Dabei kann man sich nicht fürchten.
+Myron, uhliar|Myron the Charcoal Burner|Myron, Köhler
+Dym drží les ďalej od nás. Zatiaľ.|Smoke keeps the forest away from us. For now.|Der Rauch hält den Wald von uns fern. Noch.
+Ione, bylinkárka|Ione the Herbalist|Ione, Kräuterfrau
+Na strach pomáha šalvia. Na Hekaté nie.|Sage helps against fear. Not against Hecate.|Salbei hilft gegen Angst. Gegen Hekate nicht.
+Xenia, hrnčiarka|Xenia the Potter|Xenia, Töpferin
+Každá váza raz praskne. Preto maľujem rýchlo.|Every vase cracks one day. That is why I paint fast.|Jede Vase zerbricht einmal. Darum male ich schnell.
+Feidon, sochár|Pheidon the Sculptor|Pheidon, Bildhauer
+Dal som im oči. Nemal som im dávať oči.|I gave them eyes. I should not have given them eyes.|Ich gab ihnen Augen. Ich hätte ihnen keine Augen geben sollen.
+Diokles, učiteľ|Diocles the Teacher|Diokles, Lehrer
+Pýtaj sa. Odpovede sú teraz lacné a nesprávne.|Ask questions. Answers are cheap these days, and wrong.|Stell Fragen. Antworten sind zurzeit billig und falsch.
+Nestor, starý prievozník|Nestor the Old Ferryman|Nestor, alter Fährmann
+Vozil som živých. Charón mŕtvych. Teraz vesluje len strach.|I ferried the living, Charon the dead. Now only fear is rowing.|Ich fuhr die Lebenden, Charon die Toten. Jetzt rudert nur die Angst.
+Filina, vdova|Philina the Widow|Philina, Witwe
+Každú noc počujem jeho kroky. Vždy zastanú pred dverami.|Every night I hear his steps. They always stop at the door.|Jede Nacht höre ich seine Schritte. Immer halten sie vor der Tür.
+Kassia, hostinská|Cassia the Innkeeper|Kassia, Wirtin
+Na strechu mi udrel blesk. Trikrát. Dnes.|Lightning struck my roof. Three times. Today.|Der Blitz schlug in mein Dach. Dreimal. Heute.
+Leandros, kňaz hromu|Leander, Priest of Thunder|Leandros, Donnerpriester
+Modlím sa a on neodpovedá. Kedysi aspoň zahrmelo.|I pray and he does not answer. Once there was at least thunder.|Ich bete, und er antwortet nicht. Früher hat es wenigstens gedonnert.
+Filon, zvedavý chlapec|Philo, a Curious Boy|Philon, neugieriger Junge
+Videl som tritóna! Mal šupiny aj na nose!|I saw a triton! It had scales even on its nose!|Ich hab einen Triton gesehen! Sogar auf der Nase hatte er Schuppen!
+Timon, pastier|Timon the Shepherd|Timon, Hirte
+Kozy sa vrátili samy. Mne to trvalo dlhšie.|The goats came back by themselves. I took longer.|Die Ziegen kamen allein zurück. Bei mir hat es länger gedauert.
+Cornelia, matróna|Cornelia the Matron|Cornelia, Matrone
+Rím prežil kráľov. Prežije aj bohov.|Rome outlived its kings. It will outlive its gods.|Rom hat die Könige überlebt. Es überlebt auch die Götter.
+Varro, archivár|Varro the Archivist|Varro, Archivar
+Listina zo zajtrajška. Atrament je ešte mokrý.|A document from tomorrow. The ink is still wet.|Eine Urkunde von morgen. Die Tinte ist noch feucht.
+Gaius, prievozník|Gaius the Boatman|Gaius, Bootsmann
+Tiber dnes tečie správnym smerom. To sa ráta.|The Tiber flows the right way today. That counts for something.|Der Tiber fließt heute in die richtige Richtung. Das zählt schon.
+Brutia, stotníkova dcéra|Bruttia, the Centurion's Daughter|Bruttia, Tochter des Zenturios
+Otec ma učil držať štít. Matka jazyk. Ide mi len to prvé.|Father taught me to hold a shield, mother to hold my tongue. I only manage the first.|Vater lehrte mich, den Schild zu halten, Mutter die Zunge. Nur Ersteres gelingt mir.
+Plautus, pekár z Pompejí|Plautus, Baker of Pompeii|Plautus, Bäcker aus Pompeji
+Chlieb som nechal v peci. Asi je už hotový.|I left the bread in the oven. It is probably done by now.|Ich ließ das Brot im Ofen. Es ist wohl schon fertig.
+Aemilia, liečiteľka|Aemilia the Healer|Aemilia, Heilerin
+Popol sa z pľúc vykašle. Zo snov nie.|You can cough ash out of your lungs. Not out of your dreams.|Asche hustet man aus der Lunge. Aus den Träumen nicht.
+Silvanus, lesník|Silvanus the Woodsman|Silvanus, Waldhüter
+V háji sa nehovorí nahlas. Šípy majú uši.|No loud talk in the grove. Arrows have ears.|Im Hain spricht man nicht laut. Pfeile haben Ohren.
+Egeria, strážkyňa jazera|Egeria, Keeper of the Lake|Egeria, Hüterin des Sees
+Pozri do vody. Ak ti zamáva, nemávaj späť.|Look into the water. If it waves at you, don't wave back.|Schau ins Wasser. Wenn es dir winkt, winke nicht zurück.
+Titus, zámočník|Titus the Locksmith|Titus, Schlosser
+Tisíc brán a každá chce iný kľúč. Mám prácu do smrti.|A thousand gates and each wants its own key. I have work until I die.|Tausend Tore, und jedes will einen eigenen Schlüssel. Arbeit bis zum Tod.
+Lucia, predavačka chleba|Lucia the Bread Seller|Lucia, Brotverkäuferin
+Chlieb máme. Hry máme. Len pokoj nie je na predaj.|We have bread. We have games. Only peace is not for sale.|Brot haben wir. Spiele haben wir. Nur Ruhe ist nicht zu kaufen.
+Seneka, starý rečník|Seneca the Old Orator|Seneca, alter Redner
+Mám pripravenú reč na každý koniec sveta. Tento je štvrtý.|I have a speech ready for every end of the world. This is the fourth.|Ich habe für jeden Weltuntergang eine Rede. Dies ist der vierte.
+Spurius, tréner gladiátorov|Spurius, Trainer of Gladiators|Spurius, Gladiatorentrainer
+Dýchaj nosom. Umieraj až po predstavení.|Breathe through your nose. Die after the show.|Atme durch die Nase. Sterben kannst du nach der Vorstellung.
+Flavia, gladiátorka|Flavia the Gladiator|Flavia, Gladiatorin
+Dav si pýta krv. Ja mu dávam piesok do očí.|The crowd wants blood. I give it sand in the eyes.|Die Menge will Blut. Ich gebe ihr Sand in die Augen.
+Marcella, švadlena|Marcella the Seamstress|Marcella, Näherin
+Zašijem plášť aj ranu. Plášť bolí menej.|I sew cloaks and wounds. Cloaks hurt less.|Ich nähe Mäntel und Wunden. Mäntel tun weniger weh.
+Horatius, hodinár|Horatius the Clockmaker|Horatius, Uhrmacher
+Koľko je hodín? Všetky.|What time is it? All of them.|Wie spät ist es? Alle Stunden zugleich.
+Aurelia, posledná vestálka|Aurelia, the Last Vestal|Aurelia, die letzte Vestalin
+Oheň Vesty je tu. Preniesla som ho v dlaniach.|Vesta's fire is here. I carried it in my own hands.|Vestas Feuer ist hier. Ich trug es in den Händen.
+Livius, stratený učeň|Livius, the Lost Apprentice|Livius, verirrter Lehrling
+Bol som preč hodinu. Majster vraví, že rok.|I was gone for an hour. Master says it was a year.|Ich war eine Stunde weg. Der Meister sagt, ein Jahr.
+Chlapec a tritón|The Boy and the Triton|Der Junge und der Triton
+Môj Filon chcel vidieť tritóna. Zobral si raňajky a odišiel k moru.|My Philo wanted to see a triton. He took his breakfast and went to the sea.|Mein Philon wollte einen Triton sehen. Er nahm sein Frühstück und ging zum Meer.
+Bojím sa, že tritón videl skôr jeho. Priveď mi ho.|I fear the triton saw him first. Bring him back to me.|Ich fürchte, der Triton sah ihn zuerst. Bring ihn mir zurück.
+Nájdi Filona a odožeň od neho tritónov.|Find Philo and drive the tritons away from him.|Finde Philon und vertreibe die Tritonen.
+Dal som mu polovicu chleba a on zavolal bratov!|I gave him half my bread and he called his brothers!|Ich gab ihm die Hälfte vom Brot, und er rief seine Brüder!
+Mame povedz, že som bol statočný. Domov trafím.|Tell mum I was brave. I know the way home.|Sag Mama, dass ich tapfer war. Ich finde heim.
+Hľadaj pri vode. Vždy je pri vode.|Look near the water. He is always near the water.|Such am Wasser. Er ist immer am Wasser.
+Už pol hodiny rozpráva o šupinách. Ďakujem ti. Nech ťa tento dar chráni.|He has been talking about scales for half an hour. Thank you. May this gift protect you.|Seit einer halben Stunde redet er von Schuppen. Danke. Möge dich dieses Geschenk schützen.
+Veštba, ktorá chýba|The Missing Prophecy|Die fehlende Weissagung
+Pýthia dnes povedala vetu a ja som ju zapísal. Teraz je tabuľka prázdna.|The Pythia spoke a sentence today and I wrote it down. Now the tablet is blank.|Die Pythia sprach heute einen Satz, und ich schrieb ihn auf. Jetzt ist die Tafel leer.
+Niekto ju v noci vymenil. Vypočuj ľudí, čo tu boli.|Someone swapped it at night. Question the people who were here.|Jemand hat sie nachts vertauscht. Befrage die Leute, die hier waren.
+Vypočuj strážnika Nikia.|Question Nikias the guard.|Befrage den Wächter Nikias.
+Nikto neprešiel. Teda, okrem Melitty s úľom.|Nobody passed. Well, except Melitta with a beehive.|Niemand kam vorbei. Na ja, außer Melitta mit einem Bienenstock.
+Úľ bol ťažký. A nebzučal.|The hive was heavy. And it did not buzz.|Der Stock war schwer. Und er summte nicht.
+Opýtaj sa včelárky Melitty na úľ.|Ask Melitta the beekeeper about the hive.|Frag die Imkerin Melitta nach dem Bienenstock.
+Dobre, vzala som ju. Stálo na nej, že moje včely už neprebudí ani jar.|Fine, I took it. It said not even spring would wake my bees.|Gut, ich nahm sie. Darauf stand, nicht einmal der Frühling wecke meine Bienen.
+Zakopala som ju za mestom. Nechcela som, aby to bola pravda.|I buried it outside the town. I did not want it to be true.|Ich vergrub sie vor der Stadt. Ich wollte nicht, dass es wahr ist.
+Zakopaný úľ|Buried Beehive|Vergrabener Bienenstock
+Vykop úľ s tabuľkou.|Dig up the hive with the tablet.|Grab den Bienenstock mit der Tafel aus.
+Tabuľka je z olova. Slová na nej sa vraj hýbu.|The tablet is made of lead. They say the words on it move.|Die Tafel ist aus Blei. Die Worte darauf sollen sich bewegen.
+„Jar príde, keď syn prizná otca.“ Tak to nie je o včelách. To je o Diovi.|"Spring will come when the son admits his father." So it is not about bees. It is about Zeus.|„Der Frühling kommt, wenn der Sohn den Vater bekennt.“ Also geht es nicht um Bienen, sondern um Zeus.
+Staré klepeto|Old Pincer|Alte Schere
+Na plytčine býva krab veľký ako čln. Aj sa tak tvári, kým naň nevylezieš.|There is a crab in the shallows, big as a boat. It even looks like one until you climb aboard.|Im Flachwasser lebt ein Krebs, groß wie ein Boot. So sieht er auch aus, bis man einsteigt.
+Prišiel som o dva člny a jedného švagra. Švagor sa vrátil.|I lost two boats and one brother-in-law. The brother-in-law came back.|Ich verlor zwei Boote und einen Schwager. Der Schwager kam zurück.
+Karkinos, starý krab|Karkinos the Old Crab|Karkinos, der alte Krebs
+Ulov obrovského kraba Karkina.|Hunt down Karkinos the giant crab.|Erlege den Riesenkrebs Karkinos.
+Spod panciera sa sypú malé kraby!|Little crabs pour out from under the shell!|Unter dem Panzer krabbeln kleine Krebse hervor!
+Ak uvidíš čln s očami, nie je to čln.|If you see a boat with eyes, it is not a boat.|Wenn du ein Boot mit Augen siehst, ist es kein Boot.
+Z panciera bude strecha. Z klepeta večera pre celú zátoku.|The shell will make a roof. The claw will be dinner for the whole cove.|Aus dem Panzer wird ein Dach. Aus der Schere ein Essen für die ganze Bucht.
+Siete plné hviezd|Nets Full of Stars|Netze voller Sterne
+Odliv odniesol moje štyri siete na súš. Kedysi sa toto nestávalo.|The tide carried my four nets inland. That never used to happen.|Die Ebbe trug meine vier Netze an Land. Früher geschah so etwas nicht.
+Pozbieraj ich. Bez nich je zátoka hladná.|Gather them up. Without them the cove goes hungry.|Sammle sie ein. Ohne sie hungert die Bucht.
+Debna so sieťou|Crate with a Net|Kiste mit einem Netz
+Pozbieraj štyri debny so sieťami.|Collect the four crates with nets.|Sammle die vier Kisten mit den Netzen ein.
+Štyri. Ak nájdeš piatu, tá nie je moja a nechaj ju tak.|Four. If you find a fifth, it is not mine, so leave it alone.|Vier. Findest du eine fünfte, ist sie nicht meine. Lass sie liegen.
+V jednej ostala hviezdica. Vraj nosí šťastie. Vezmi si ho.|There is a starfish left in one. They say it brings luck. Take it.|In einem hängt noch ein Seestern. Er soll Glück bringen. Nimm es.
+Oheň, ktorý nesmie zhasnúť|The Fire That Must Not Die|Das Feuer, das nicht ausgehen darf
+Môj milier horí štrnásty deň. Keď zhasne, les príde až k dverám.|My charcoal kiln has burned for fourteen days. When it dies, the forest comes to our door.|Mein Meiler brennt den vierzehnten Tag. Geht er aus, kommt der Wald bis an die Tür.
+Prilož a postav sa k nemu. Tí z lesa svetlo neznášajú a prídu ho uhasiť.|Feed it and stand by it. The forest folk hate light and will come to put it out.|Leg nach und bleib dabei. Die aus dem Wald hassen Licht und werden es löschen wollen.
+Milier: prilož drevo|Kiln: add wood|Meiler: Holz nachlegen
+Ubráň milier pred tromi vlnami.|Defend the kiln against three waves.|Verteidige den Meiler gegen drei Wellen.
+Milier vzplanul. Prichádzajú!|The kiln flares up. They are coming!|Der Meiler lodert auf. Sie kommen!
+Milier dohasína. Prilož znova.|The kiln is dying. Add wood again.|Der Meiler verglimmt. Leg wieder nach.
+Milier stojí kúsok v lese. Dym uvidíš.|The kiln is a little way into the forest. You will see the smoke.|Der Meiler steht ein Stück im Wald. Du siehst den Rauch.
+Horí ako za mlada. Dnes v noci budeme spať všetci naraz.|It burns like in the old days. Tonight we can all sleep at once.|Er brennt wie in alten Tagen. Heute Nacht schlafen wir alle zugleich.
+Tri lampáše|Three Lanterns|Drei Laternen
+Moja babka chodila za Hekaté po troch kameňoch. Na každom je kúsok cesty.|My grandmother used to visit Hecate by way of three stones. Each holds a piece of the path.|Meine Großmutter ging über drei Steine zu Hekate. Auf jedem steht ein Stück des Weges.
+Na konci nechala svoju knihu bylín. Prines mi ju.|At the end she left her book of herbs. Bring it to me.|Am Ende ließ sie ihr Kräuterbuch zurück. Bring es mir.
+Prečítaj prvý kameň.|Read the first stone.|Lies den ersten Stein.
+„Nejdi tam, kde svieti. Druhá sestra stojí v tme.“|"Do not go where it shines. The second sister stands in the dark."|„Geh nicht dorthin, wo es leuchtet. Die zweite Schwester steht im Dunkel.“
+Kameň s nápisom|Inscribed Stone|Stein mit Inschrift
+Nájdi a prečítaj druhý kameň.|Find and read the second stone.|Finde und lies den zweiten Stein.
+„Kto sa trikrát otočí, zabudne, odkiaľ prišiel. Choď rovno k tretej.“|"Whoever turns three times forgets where they came from. Walk straight to the third."|„Wer sich dreimal dreht, vergisst, woher er kam. Geh geradewegs zur dritten.“
+Schránka pod koreňmi|Casket under the Roots|Kästchen unter den Wurzeln
+Otvor schránku pri treťom kameni.|Open the casket by the third stone.|Öffne das Kästchen beim dritten Stein.
+Kamene mlčia, kým neprídeš celkom blízko.|The stones stay silent until you come very close.|Die Steine schweigen, bis du ganz nah bist.
+Jej písmo! A tu, liek na zabúdanie... dve kvapky tomu, kto má Iskru. To si ty.|Her handwriting! And here, a cure for forgetting... two drops for the one with the Spark. That is you.|Ihre Schrift! Und hier, ein Mittel gegen das Vergessen... zwei Tropfen für den mit dem Funken. Das bist du.
+Víno satyrov|Wine of the Satyrs|Wein der Satyrn
+Satyrovia nám vypili pivnicu. Všetko, aj ocot.|The satyrs drank our cellar dry. Everything, even the vinegar.|Die Satyrn haben unseren Keller leer getrunken. Alles, sogar den Essig.
+Nosia moje mechy na chrbte. Vezmi im ich späť, šesť ich bolo.|They carry my wineskins on their backs. Take them back, there were six.|Sie tragen meine Schläuche auf dem Rücken. Hol sie zurück, sechs waren es.
+mech na víno|wineskin|Weinschlauch
+Vezmi satyrom ukradnuté mechy.|Take the stolen wineskins from the satyrs.|Nimm den Satyrn die gestohlenen Schläuche ab.
+Spoznáš ich podľa spevu. Falošného.|You will know them by their singing. Off-key.|Du erkennst sie am Gesang. Am falschen.
+Prázdne, ale moje. Na budúci rok ťa pozývam na pohár.|Empty, but mine. Next year you are invited for a cup.|Leer, aber meine. Nächstes Jahr lade ich dich auf einen Becher ein.
+Oči z bronzu|Eyes of Bronze|Augen aus Bronze
+Zlaté stráže som odlial ja. Oči som im dal, aby videli krásu mesta.|I cast the golden guards. I gave them eyes so they could see the beauty of the city.|Ich habe die goldenen Wachen gegossen. Augen gab ich ihnen, damit sie die Schönheit der Stadt sehen.
+Teraz vidia len ciele. Prines mi štyri páry očí, nech to skončí.|Now they see only targets. Bring me four pairs of eyes and let it end.|Jetzt sehen sie nur noch Ziele. Bring mir vier Augenpaare, damit es endet.
+bronzové oči|bronze eyes|Bronzeaugen
+Získaj bronzové oči zo zlatých stráží a hoplitov.|Take bronze eyes from golden guards and hoplites.|Hol Bronzeaugen von goldenen Wachen und Hopliten.
+Ukáž oči učiteľovi Dioklovi.|Show the eyes to Diocles the teacher.|Zeig die Augen dem Lehrer Diokles.
+Pozri, vnútri je vyrytá veta: „Vojna je len počítanie.“|Look, a sentence is engraved inside: "War is only counting."|Sieh, innen ist ein Satz eingraviert: „Krieg ist nur Rechnen.“
+To nie je Feidonovo písmo. To je Aténino. Povedz mu, že nie je na vine.|That is not Pheidon's hand. It is Athena's. Tell him he is not to blame.|Das ist nicht Pheidons Schrift, sondern Athenes. Sag ihm, dass ihn keine Schuld trifft.
+Nepozeraj im do očí, kým ich nemáš v ruke.|Don't look them in the eyes until you hold them in your hand.|Schau ihnen nicht in die Augen, bevor du sie in der Hand hast.
+Tak predsa. Ruky sa mi prvýkrát netrasú. Vezmi si toto, odliaty kus bez očí.|So that is it. For once my hands do not shake. Take this, a casting without eyes.|Also doch. Zum ersten Mal zittern meine Hände nicht. Nimm dies, ein Guss ohne Augen.
+Rozbitá váza|The Broken Vase|Die zerbrochene Vase
+Vojaci mi vzali vázu, na ktorej je namaľovaná pravda o Aténe.|Soldiers took a vase of mine with the truth about Athena painted on it.|Soldaten nahmen mir eine Vase, auf der die Wahrheit über Athene gemalt ist.
+Rozbili ju, ale črepy nezahodili. Boja sa ich. Prines mi ich.|They broke it but did not throw the shards away. They fear them. Bring them to me.|Sie zerbrachen sie, warfen die Scherben aber nicht weg. Sie fürchten sie. Bring sie mir.
+Črepy vázy|Vase Shards|Vasenscherben
+Nájdi črepy Xeninej vázy.|Find the shards of Xenia's vase.|Finde die Scherben von Xenias Vase.
+Poraď sa s Dioklom, čo s črepmi.|Consult Diocles about the shards.|Berate dich mit Diokles über die Scherben.
+Je na nej Aténa, ako plače nad mestom. Takú ju tu nikto nepozná.|It shows Athena weeping over the city. Nobody here knows her like that.|Darauf weint Athene über der Stadt. So kennt sie hier niemand.
+Môžeme vázu zlepiť a ukázať ľuďom, alebo črepy ukryť, kým sa skončí vojna. Rozhodni ty.|We can mend the vase and show it to the people, or hide the shards until the war is over. You decide.|Wir können die Vase kitten und den Leuten zeigen oder die Scherben verstecken, bis der Krieg vorbei ist. Entscheide du.
+Ukázať vázu ľuďom|Show the vase to the people|Die Vase den Leuten zeigen
+Odvážne. Postavím ju na trhovisko. Nech ju vidí každý.|Bold. I will put it in the market square for everyone to see.|Mutig. Ich stelle sie auf den Markt, damit jeder sie sieht.
+Ľudia stáli a mlčali. Potom mi za ňu dali viac, než stojí celá dielňa. Polovica je tvoja.|People stood in silence. Then they paid me more than my whole workshop is worth. Half is yours.|Die Leute standen und schwiegen. Dann gaben sie mir mehr, als die ganze Werkstatt wert ist. Die Hälfte gehört dir.
+Ukryť črepy|Hide the shards|Die Scherben verstecken
+Múdre. Pravda vydrží. Hlina tiež.|Wise. Truth endures. So does clay.|Klug. Die Wahrheit hält sich. Ton auch.
+Zakopala som ju pod pec. Raz ju niekto nájde a pochopí. Ďakujem ti.|I buried it under the kiln. One day someone will find it and understand. Thank you.|Ich vergrub sie unter dem Ofen. Eines Tages findet sie jemand und versteht. Danke.
+Črepy sú červené a čierne. Neporež sa.|The shards are red and black. Don't cut yourself.|Die Scherben sind rot und schwarz. Schneide dich nicht.
+Hodina taktiky|A Lesson in Tactics|Eine Lektion in Taktik
+Pod Akropolou táborí celý oddiel. Každý deň o krok bližšie k mestu.|A whole company camps below the Acropolis. Every day one step closer to the town.|Unter der Akropolis lagert eine ganze Kompanie. Jeden Tag einen Schritt näher an der Stadt.
+Moji žiaci to vypočítali: zajtra sú pri škole. Rozožeň ich dnes.|My pupils did the sum: tomorrow they reach the school. Scatter them today.|Meine Schüler haben es ausgerechnet: Morgen sind sie bei der Schule. Zerstreue sie heute.
+Taxiarcha Evandros|Taxiarch Evander|Taxiarch Euandros
+Znič tábor vojakov pod Akropolou.|Destroy the soldiers' camp below the Acropolis.|Zerstöre das Lager der Soldaten unter der Akropolis.
+Veliteľ má najvyšší chochol. Tam začni. Alebo skonči.|The commander has the tallest crest. Start there. Or finish there.|Der Anführer hat den höchsten Helmbusch. Fang dort an. Oder hör dort auf.
+Žiaci dostali voľno. Prvýkrát sa im do neho nechcelo.|The pupils got the day off. For once they did not want it.|Die Schüler bekamen frei. Zum ersten Mal wollten sie nicht.
+Minca pod jazyk|A Coin under the Tongue|Eine Münze unter der Zunge
+Na brehu ležia štyria, ktorých nikto nepochoval. Bez mince ich cez rieku nevezmú.|Four lie on the bank whom nobody buried. Without a coin they cannot cross the river.|Am Ufer liegen vier, die niemand begrub. Ohne Münze nimmt sie keiner über den Fluss.
+Daj každému jeden obol. Ja ich poznal po mene.|Give each of them one obol. I knew them by name.|Gib jedem einen Obolus. Ich kannte ihre Namen.
+Nepochovaný: vlož mincu|Unburied: place a coin|Unbegrabener: Münze einlegen
+Vlož mincu štyrom nepochovaným.|Give a coin to four of the unburied.|Gib vier Unbegrabenen eine Münze.
+Mincu pod jazyk. Nie na oči, to je nový zvyk.|The coin goes under the tongue. Not on the eyes, that is a new fashion.|Die Münze kommt unter die Zunge. Nicht auf die Augen, das ist neue Mode.
+V noci prešli štyri tiene po vode a zakývali. Aj tebe.|At night four shadows walked across the water and waved. To you as well.|In der Nacht gingen vier Schatten übers Wasser und winkten. Auch dir.
+Kroky pred dverami|Steps at the Door|Schritte vor der Tür
+Môj muž zomrel na jeseň. Teraz chodí okolo domu a nikdy nezaklope.|My husband died in autumn. Now he walks around the house and never knocks.|Mein Mann starb im Herbst. Jetzt geht er ums Haus und klopft nie.
+Ak je to on, odprevaď ho. Ak nie je, tým skôr.|If it is him, see him off. If it is not, all the more.|Wenn er es ist, geleite ihn fort. Wenn nicht, erst recht.
+Tieň s cudzou tvárou|Shade with a Borrowed Face|Schatten mit fremdem Gesicht
+Nájdi tieň, ktorý chodí okolo Filininho domu.|Find the shade that walks around Philina's house.|Finde den Schatten, der um Philinas Haus geht.
+Tieň sa rozdelil na všetkých, ktorých oklamal!|The shade splits into everyone it has deceived!|Der Schatten zerfällt in alle, die er getäuscht hat!
+Spýtaj sa Nestora, či Filinin muž prešiel cez rieku.|Ask Nestor whether Philina's husband crossed the river.|Frag Nestor, ob Philinas Mann den Fluss überquert hat.
+Filinin muž? Toho som odviezol sám, ešte v októbri.|Philina's husband? I took him across myself, back in October.|Philinas Mann? Den fuhr ich selbst hinüber, schon im Oktober.
+Celú cestu hovoril o jej fazuľovej polievke. Povedz jej to.|He talked about her bean soup the whole way. Tell her that.|Den ganzen Weg sprach er von ihrer Bohnensuppe. Sag ihr das.
+Počuješ? Teraz stojí pri okne.|Do you hear it? Now it stands by the window.|Hörst du? Jetzt steht es am Fenster.
+O polievke... To bol on. Tak je teda v poriadku. Vezmi si jeho dielo, bol to dobrý kováč.|About the soup... That was him. Then he is all right. Take his work, he was a good smith.|Von der Suppe... Das war er. Dann geht es ihm gut. Nimm seine Arbeit, er war ein guter Schmied.
+Zásah z jasného neba|A Bolt from the Blue|Blitz aus heiterem Himmel
+Dvaja pútnici ležia na ceste, zasiahol ich blesk. Ešte dýchajú.|Two pilgrims lie on the road, struck by lightning. They are still breathing.|Zwei Pilger liegen auf dem Weg, vom Blitz getroffen. Sie atmen noch.
+Mám odvar, čo rozbehne srdce, ale rýchlo vychladne. Bež!|I have a brew that starts the heart, but it cools fast. Run!|Ich habe einen Sud, der das Herz antreibt, aber er wird schnell kalt. Lauf!
+Zasiahnutý pútnik|Struck Pilgrim|Getroffener Pilger
+Zanes odvar obom pútnikom a vráť sa ku Kassii, kým neuplynie čas.|Bring the brew to both pilgrims and return to Cassia before time runs out.|Bring beiden Pilgern den Sud und kehre rechtzeitig zu Kassia zurück.
+Zachránených: {0}/{1}|Saved: {0}/{1}|Gerettet: {0}/{1}
+Obaja dýchajú. Teraz späť!|Both are breathing. Now back!|Beide atmen. Jetzt zurück!
+Odvar vychladol. Vypýtaj si od Kassie nový.|The brew went cold. Ask Cassia for a new one.|Der Sud ist kalt. Bitte Kassia um einen neuen.
+Odvar je na ohni. Povedz a nalejem.|The brew is on the fire. Say the word and I will pour.|Der Sud steht auf dem Feuer. Sag Bescheid, und ich gieße ein.
+Sedia pri peci a hádajú sa, ktorého trafilo viac. Budú žiť.|They sit by the stove arguing who was hit harder. They will live.|Sie sitzen am Ofen und streiten, wen es schlimmer traf. Sie werden leben.
+Kozy bez pastiera|Goats without a Shepherd|Ziegen ohne Hirten
+Kozy pribehli samy a Timon nikde. Pásol hore, kde teraz lietajú harpyje.|The goats ran home alone and Timon is nowhere. He grazed them up where the harpies now fly.|Die Ziegen kamen allein, und Timon fehlt. Er weidete oben, wo jetzt die Harpyien fliegen.
+Nájdi ho. Kozy ma nepočúvajú a jedia obrusy.|Find him. The goats won't listen to me and they are eating my tablecloths.|Finde ihn. Die Ziegen hören nicht auf mich und fressen die Tischtücher.
+Nájdi pastiera Timona a odožeň harpyje.|Find Timon the shepherd and drive off the harpies.|Finde den Hirten Timon und vertreibe die Harpyien.
+Harpyje chceli kozu. Ponúkol som im seba, a to ich urazilo.|The harpies wanted a goat. I offered myself instead and they took offence.|Die Harpyien wollten eine Ziege. Ich bot mich selbst an, das hat sie beleidigt.
+Sú kozy doma? Tak idem aj ja.|Are the goats home? Then so am I.|Sind die Ziegen daheim? Dann gehe ich auch.
+Chodil po hrebeni. Hľadaj píšťalku, nie hlas.|He walked the ridge. Listen for a pipe, not a voice.|Er ging am Grat entlang. Horch auf die Flöte, nicht auf die Stimme.
+Timon je späť a obrusy sú zachránené. Teda jeden. Vezmi si odmenu.|Timon is back and the tablecloths are saved. Well, one is. Take your reward.|Timon ist zurück, und die Tischtücher sind gerettet. Also eines. Nimm deinen Lohn.
+Čo Zeus nepovedal|What Zeus Never Said|Was Zeus verschwieg
+Zeus zakázal o svojom otcovi hovoriť. Vytesal to však do dvoch kameňov a tie mal rozbiť.|Zeus forbade all talk of his father. But he carved it into two stones and meant to break them.|Zeus verbot, von seinem Vater zu sprechen. Doch er meißelte es in zwei Steine und wollte sie zerschlagen.
+Nerozbil ich. Nájdi ich. Kňaz má vedieť, komu slúži.|He never did. Find them. A priest should know whom he serves.|Er tat es nicht. Finde sie. Ein Priester soll wissen, wem er dient.
+Nájdi prvý Diov kameň.|Find the first stone of Zeus.|Finde den ersten Stein des Zeus.
+„Zjedol mojich bratov a sestry. Ja som sa najedol jeho strachu.“|"He ate my brothers and sisters. I fed on his fear."|„Er fraß meine Geschwister. Ich nährte mich von seiner Angst.“
+Diov kameň|Stone of Zeus|Stein des Zeus
+Nájdi druhý Diov kameň.|Find the second stone of Zeus.|Finde den zweiten Stein des Zeus.
+„Zavrel som ho za bránu a kľúč som dal cudziemu. Synovia také nerobia. Králi áno.“|"I locked him behind a gate and gave the key to a stranger. Sons do not do that. Kings do."|„Ich schloss ihn hinter ein Tor und gab den Schlüssel einem Fremden. Söhne tun das nicht. Könige schon.“
+Zlatý mlčanlivec|The Golden Silencer|Der goldene Schweiger
+Poraz zlatú stráž, ktorá mala kamene umlčať.|Defeat the golden guard sent to silence the stones.|Besiege die goldene Wache, die die Steine zum Schweigen bringen soll.
+Kamene stoja mimo cesty. Kráľ sa hanbil dôkladne.|The stones stand off the road. The king was thorough in his shame.|Die Steine stehen abseits. Der König schämte sich gründlich.
+Kľúč dal cudziemu... Ianovi. V Ríme. Tam pôjdeš, však? Vezmi si toto na cestu.|He gave the key to a stranger... to Janus. In Rome. That is where you are going, isn't it? Take this for the road.|Den Schlüssel gab er einem Fremden... Janus. In Rom. Dorthin gehst du, nicht wahr? Nimm das für den Weg.
+Chlieb z Pompejí|Bread of Pompeii|Brot aus Pompeji
+Nechal som doma v peci osemdesiat chlebov. A kvas po prastarej mame.|I left eighty loaves in the oven at home. And my great-grandmother's sourdough.|Ich ließ daheim achtzig Brote im Ofen. Und den Sauerteig meiner Urgroßmutter.
+Chleby nechaj tak. Kvas je v troch džbánoch. Bez neho nie som pekár.|Never mind the loaves. The sourdough is in three jars. Without it I am no baker.|Die Brote sind egal. Der Sauerteig ist in drei Krügen. Ohne ihn bin ich kein Bäcker.
+Džbán s kvasom|Jar of Sourdough|Krug mit Sauerteig
+Zachráň tri džbány s kvasom.|Rescue three jars of sourdough.|Rette drei Krüge mit Sauerteig.
+Džbány bublajú. Podľa toho ich spoznáš.|The jars bubble. That is how you will know them.|Die Krüge blubbern. Daran erkennst du sie.
+Žije! Počuješ, ako bublá? Prvý bochník bude tvoj. Zatiaľ si vezmi toto.|It lives! Hear it bubble? The first loaf is yours. Until then, take this.|Er lebt! Hörst du ihn blubbern? Der erste Laib ist deiner. Nimm bis dahin dies.
+Listina zo zajtrajška|A Document from Tomorrow|Urkunde von morgen
+V archíve pribúdajú listiny s dátumom, ktorý ešte nebol. Podpísal ich niekto z nás.|Documents dated in the future keep appearing in the archive. One of us signed them.|Im Archiv tauchen Urkunden mit einem Datum auf, das noch nicht war. Einer von uns hat sie unterschrieben.
+Opýtaj sa Cornelie a Gaia. Obaja v noci chodia k rieke.|Ask Cornelia and Gaius. Both go to the river at night.|Frag Cornelia und Gaius. Beide gehen nachts zum Fluss.
+Vypočuj matrónu Corneliu.|Question Cornelia the matron.|Befrage die Matrone Cornelia.
+Chodím k rieke, lebo tam počujem syna. Padne až o rok. Už teraz ho oplakávam.|I go to the river because I hear my son there. He will fall a year from now. I mourn him already.|Ich gehe zum Fluss, weil ich dort meinen Sohn höre. Er fällt erst in einem Jahr. Ich betrauere ihn schon jetzt.
+Listiny nenosím ja. Gaius prevážal debnu, ktorá tikala.|I do not carry documents. Gaius ferried a crate that was ticking.|Ich trage keine Urkunden. Gaius fuhr eine Kiste, die tickte.
+Opýtaj sa prievozníka Gaia na tikajúcu debnu.|Ask Gaius the boatman about the ticking crate.|Frag den Bootsmann Gaius nach der tickenden Kiste.
+Muž s dvoma tvárami mi zaplatil mincou, ktorú ešte nerazili.|A man with two faces paid me with a coin not yet minted.|Ein Mann mit zwei Gesichtern bezahlte mich mit einer Münze, die noch nicht geprägt ist.
+Debnu som vyložil na druhom brehu. Vraj ju niekto vyzdvihne včera.|I unloaded the crate on the far bank. He said someone would pick it up yesterday.|Die Kiste lud ich am anderen Ufer ab. Jemand hole sie gestern ab, sagte er.
+Tikajúca debna|Ticking Crate|Tickende Kiste
+Otvor tikajúcu debnu.|Open the ticking crate.|Öffne die tickende Kiste.
+Pýtaj sa opatrne. Možno sa ťa na to už pýtali.|Ask carefully. Perhaps they have already been asked.|Frag vorsichtig. Vielleicht wurden sie schon gefragt.
+Janusova pečať. Tak Ianus vedel, že prídeš, a poslal odmenu vopred. Je tvoja.|The seal of Janus. So he knew you would come and sent the reward in advance. It is yours.|Das Siegel des Janus. Er wusste, dass du kommst, und schickte den Lohn voraus. Er gehört dir.
+Otcov štít|Father's Shield|Vaters Schild
+Otec viedol stotinu, keď prišiel popol. Vojaci vstali. On ostal ležať.|Father led his century when the ash came. The soldiers got up again. He stayed down.|Vater führte die Zenturie, als die Asche kam. Die Soldaten standen wieder auf. Er blieb liegen.
+Jeho muži teraz slúžia Vulcanovi a nosia jeho štít ako korisť. Prines mi ho.|His men now serve Vulcan and carry his shield as a trophy. Bring it back to me.|Seine Männer dienen jetzt Vulcanus und tragen seinen Schild als Beute. Bring ihn mir.
+Optio Cassius, popolavý|Optio Cassius the Ashen|Optio Cassius, der Aschene
+Poraz popolavého dôstojníka Cassia.|Defeat Cassius the ashen officer.|Besiege den aschenen Offizier Cassius.
+Z jeho brnenia sa sypú uhlíky!|Embers pour out of his armour!|Aus seiner Rüstung rieselt Glut!
+Na štíte je vlčica. Jedno ucho jej chýba, to som urobila ja.|The shield bears a she-wolf. One ear is missing, that was me.|Auf dem Schild ist eine Wölfin. Ein Ohr fehlt, das war ich.
+Je ťažší, než si pamätám. Alebo som bola menšia. Toto bolo jeho, nos to.|It is heavier than I remember. Or I was smaller. This was his, wear it.|Er ist schwerer, als ich dachte. Oder ich war kleiner. Das war seins, trag es.
+Dych pre utečencov|Breath for the Refugees|Atem für die Flüchtlinge
+Tábor nemá čistú vodu. Prameň je kúsok odtiaľto a strážia ho popolaví vojaci.|The camp has no clean water. The spring is nearby, but ashen soldiers haunt it.|Das Lager hat kein sauberes Wasser. Die Quelle ist nah, doch aschene Soldaten gehen dort um.
+Rozsvieť pri ňom lampu, aby ľudia našli cestu, a drž sa, kým prídu.|Light the lamp there so people find the way, and hold on until they come.|Zünde dort die Lampe an, damit die Leute den Weg finden, und halte durch, bis sie kommen.
+Prameň: zažni lampu|Spring: light the lamp|Quelle: Lampe anzünden
+Ubráň prameň pred tromi vlnami.|Defend the spring against three waves.|Verteidige die Quelle gegen drei Wellen.
+Lampa pri prameni je naplnená. Chýba len iskra.|The lamp by the spring is full. It only lacks a spark.|Die Lampe an der Quelle ist gefüllt. Es fehlt nur ein Funke.
+Prišli všetci, čo mohli chodiť. A troch priniesli. Ďakujeme.|Everyone who could walk came. And they carried three. Thank you.|Alle, die gehen konnten, kamen. Drei wurden getragen. Danke.
+Biela vlčica|The White She-Wolf|Die weiße Wölfin
+V háji loví vlčica biela ako mesiac. Neje. Len loví.|A she-wolf white as the moon hunts in the grove. She does not eat. She only hunts.|Im Hain jagt eine Wölfin, weiß wie der Mond. Sie frisst nicht. Sie jagt nur.
+Kedysi mi jedla z ruky. Teraz ma nepozná. Ukonči jej trápenie.|She once ate from my hand. Now she does not know me. End her suffering.|Früher fraß sie mir aus der Hand. Jetzt kennt sie mich nicht. Beende ihr Leid.
+Selena, biela vlčica|Selena the White Wolf|Selena, die weiße Wölfin
+Nájdi bielu vlčicu Selenu.|Find Selena the white she-wolf.|Finde die weiße Wölfin Selena.
+Svorka počula jej zavytie!|The pack heard her howl!|Das Rudel hat ihr Heulen gehört!
+Neutekaj pred ňou. Beh má rada.|Do not run from her. She likes it when you run.|Lauf nicht vor ihr weg. Laufen gefällt ihr.
+V noci zavyla zďaleka a znelo to pokojne. Vezmi si jej obojok, už ho netreba.|At night she howled from far away and it sounded peaceful. Take her collar, it is no longer needed.|Nachts heulte sie aus der Ferne, und es klang friedlich. Nimm ihr Halsband, es wird nicht mehr gebraucht.
+Druhý mesiac|The Second Moon|Der zweite Mond
+V jazere sú dva mesiace. Jeden ukradla strixa a rozbila ho na perá.|There are two moons in the lake. A strix stole one and broke it into feathers.|Im See stehen zwei Monde. Einen stahl eine Strix und zerbrach ihn zu Federn.
+Strigy ho nosia v krídlach. Prines mi päť strieborných pier.|The striges carry it in their wings. Bring me five silver feathers.|Die Strigen tragen ihn in den Flügeln. Bring mir fünf silberne Federn.
+strieborné pero|silver feather|silberne Feder
+Získaj strieborné perá zo stríg a vestálok.|Take silver feathers from striges and vestals.|Hol silberne Federn von Strigen und Vestalinnen.
+Mesačný kameň: polož perá|Moonstone: lay down the feathers|Mondstein: Federn ablegen
+Polož perá na mesačný kameň.|Lay the feathers on the moonstone.|Leg die Federn auf den Mondstein.
+Pero, čo svieti aj v tieni. Iné neber.|A feather that shines even in shade. Take no other.|Eine Feder, die auch im Schatten leuchtet. Nimm keine andere.
+Jeden mesiac hore, jeden dole. Tak to má byť. Voda ti posiela toto.|One moon above, one below. As it should be. The water sends you this.|Ein Mond oben, einer unten. So soll es sein. Das Wasser schickt dir dies.
+Tábor pytliakov|Camp of the Poachers|Lager der Wilderer
+Legionári sem prišli loviť laň. Dianinu laň! Tí blázni.|Legionaries came here to hunt the hind. Diana's hind! The fools.|Legionäre kamen her, um die Hirschkuh zu jagen. Dianas Hirschkuh! Diese Narren.
+Vyžeň ich, kým to urobí ona. Od nej sa nikto nevráti.|Drive them out before she does. Nobody comes back from her.|Vertreib sie, bevor sie es tut. Von ihr kehrt niemand zurück.
+Quintus, lovec trofejí|Quintus the Trophy Hunter|Quintus, der Trophäenjäger
+Znič tábor pytliakov.|Destroy the poachers' camp.|Zerstöre das Lager der Wilderer.
+Cítiť od nich olej a hlúposť.|They smell of oil and stupidity.|Sie riechen nach Öl und Dummheit.
+Ticho. Počuješ to ticho? To je háj, keď dýcha.|Quiet. Hear that quiet? That is the grove breathing.|Stille. Hörst du die Stille? So atmet der Hain.
+Kľúč od ničoho|A Key to Nothing|Ein Schlüssel für nichts
+Môj majster vyrobil kľúč, ktorý nepasuje nikam. Pred smrťou nechal na múroch dva odkazy.|My master made a key that fits nothing. Before he died he left two messages on the walls.|Mein Meister schuf einen Schlüssel, der nirgends passt. Vor seinem Tod hinterließ er zwei Botschaften.
+Prečítaj ich. Chcem vedieť, čo tým kľúčom zamkol.|Read them. I want to know what he locked with that key.|Lies sie. Ich will wissen, was er damit verschloss.
+Nájdi prvý odkaz majstra.|Find the master's first message.|Finde die erste Botschaft des Meisters.
+„Dvere, ktoré nemajú stenu, sa neotvárajú. Tie sa zatvárajú.“|"A door without a wall is not for opening. It is for closing."|„Eine Tür ohne Wand ist nicht zum Öffnen da. Sie ist zum Schließen da.“
+Majstrov odkaz|The Master's Message|Botschaft des Meisters
+Nájdi druhý odkaz majstra.|Find the master's second message.|Finde die zweite Botschaft des Meisters.
+„Titus, ak toto čítaš, kľúč je v truhlici a truhlica v tebe. Žartujem. Je pri bráne vedľa.“|"Titus, if you are reading this, the key is in the chest and the chest is within you. Just joking. It is by the next gate."|„Titus, wenn du das liest: Der Schlüssel ist in der Truhe und die Truhe in dir. War ein Scherz. Sie steht beim nächsten Tor.“
+Majstrova truhlica|The Master's Chest|Truhe des Meisters
+Otvor majstrovu truhlicu.|Open the master's chest.|Öffne die Truhe des Meisters.
+Bol to čudák. Dobrý zámočník, ale čudák.|He was an odd one. A good locksmith, but odd.|Er war ein Kauz. Ein guter Schlosser, aber ein Kauz.
+Prázdna truhlica a lístok: „Dobre, že si prišiel.“ Starý blázon... Vezmi si, čo bolo pod dnom.|An empty chest and a note: "Good of you to come." The old fool... Take what was under the bottom.|Eine leere Truhe und ein Zettel: „Schön, dass du da bist.“ Der alte Narr... Nimm, was unter dem Boden lag.
+Posledná reč|The Last Speech|Die letzte Rede
+Mám dnes hovoriť na Fóre. Kto však príde, keď sa každý bojí vlastného zajtrajška?|I am to speak at the Forum today. But who will come when all fear their own tomorrow?|Ich soll heute auf dem Forum reden. Doch wer kommt, wenn jeder sein eigenes Morgen fürchtet?
+Zavolaj Luciu a Tita. Ak prídu oni, prídu všetci.|Call Lucia and Titus. If they come, everyone will.|Ruf Lucia und Titus. Kommen sie, kommen alle.
+Pozvi Luciu na Senekovu reč.|Invite Lucia to Seneca's speech.|Lade Lucia zu Senecas Rede ein.
+Seneka? Naposledy hovoril štyri hodiny. Chlieb mi stvrdol.|Seneca? Last time he spoke for four hours. My bread went stale.|Seneca? Letztes Mal redete er vier Stunden. Mein Brot wurde hart.
+Dobre, prídem. Ale vezmem si vankúš.|Fine, I will come. But I am bringing a cushion.|Gut, ich komme. Aber mit Kissen.
+Presvedč zámočníka Tita.|Persuade Titus the locksmith.|Überzeuge den Schlosser Titus.
+Prídem, ak mi povieš, o čom bude hovoriť.|I will come if you tell me what he will speak about.|Ich komme, wenn du mir sagst, worüber er spricht.
+Pravdu o Ianovi, alebo upokojujúcu lož? Čo mu odkážeš?|The truth about Janus, or a soothing lie? What will you tell him?|Die Wahrheit über Janus oder eine beruhigende Lüge? Was richtest du ihm aus?
+Nech povie pravdu|Let him tell the truth|Er soll die Wahrheit sagen
+Tak prídem. Pravdu som na Fóre ešte nepočul.|Then I will come. I have never heard the truth at the Forum.|Dann komme ich. Die Wahrheit hörte ich auf dem Forum noch nie.
+Hovoril som desať minút. Nikto netlieskal, ale nikto neodišiel. To bola moja najlepšia reč.|I spoke for ten minutes. Nobody clapped, but nobody left. It was my best speech.|Ich sprach zehn Minuten. Niemand klatschte, aber niemand ging. Es war meine beste Rede.
+Nech ľudí upokojí|Let him calm the people|Er soll die Leute beruhigen
+Rozumiem. Aj dvere niekedy len maľujeme na stenu.|I see. Sometimes we just paint a door on the wall.|Verstehe. Manchmal malen wir eine Tür nur an die Wand.
+Tlieskali postojačky a hádzali mince. Mám z toho zlý pocit a plný mešec. Rozdeľme sa.|They gave a standing ovation and threw coins. I have a bad feeling and a full purse. Let us share.|Sie klatschten im Stehen und warfen Münzen. Ich habe ein schlechtes Gefühl und einen vollen Beutel. Teilen wir.
+Reč mám hotovú. Chýba len publikum.|The speech is ready. Only the audience is missing.|Die Rede ist fertig. Nur das Publikum fehlt.
+Chlieb pre Suburu|Bread for Subura|Brot für die Subura
+Vozy s múkou uviazli pri štyroch bránach. Každá ich pustila inam.|The flour carts got stuck at four gates. Each gate sent them somewhere else.|Die Mehlwagen blieben an vier Toren stecken. Jedes schickte sie woandershin.
+Pozbieraj vrecia, kým ich nenájdu lemury. Tie žerú aj spomienku na chlieb.|Gather the sacks before the lemures find them. They devour even the memory of bread.|Sammle die Säcke, bevor die Lemuren sie finden. Die fressen selbst die Erinnerung an Brot.
+Debna s múkou|Crate of Flour|Kiste mit Mehl
+Pozbieraj štyri debny s múkou.|Collect four crates of flour.|Sammle vier Kisten mit Mehl ein.
+Bez múky pečiem len sľuby.|Without flour I bake only promises.|Ohne Mehl backe ich nur Versprechen.
+Subura dnes voňia. Prvý bochník dostali deti, druhý ty. A k nemu toto.|Subura smells good today. The first loaf went to the children, the second is yours. And this with it.|Die Subura duftet heute. Der erste Laib ging an die Kinder, der zweite an dich. Und dies dazu.
+Skúška v piesku|Trial in the Sand|Prüfung im Sand
+Chceš do Kolosea? Najprv ukáž, čo vieš, na cvičnom piesku.|You want into the Colosseum? First show me what you can do on the training sand.|Du willst ins Kolosseum? Zeig erst auf dem Übungssand, was du kannst.
+Zapáľ oheň a pustia na teba tri kolá. Bez prestávky.|Light the fire and they will send three rounds at you. No breaks.|Zünde das Feuer an, und man schickt dir drei Runden. Ohne Pause.
+Cvičisko: zapáľ oheň|Training ground: light the fire|Übungsplatz: Feuer anzünden
+Vydrž tri kolá na cvičisku.|Survive three rounds on the training ground.|Überstehe drei Runden auf dem Übungsplatz.
+Oheň horí. Prvé kolo!|The fire burns. Round one!|Das Feuer brennt. Runde eins!
+Skúška sa nepodarila. Zapáľ oheň znova.|The trial failed. Light the fire again.|Die Prüfung ist gescheitert. Zünde das Feuer wieder an.
+Piesok čaká. On má čas.|The sand is waiting. It has time.|Der Sand wartet. Er hat Zeit.
+Nohy pomalé, srdce dobré. Mars ťa bude mať rád. To nie je pochvala.|Slow feet, good heart. Mars will like you. That is not praise.|Langsame Füße, gutes Herz. Mars wird dich mögen. Das ist kein Lob.
+Slobodný meč|The Sword of Freedom|Das Schwert der Freiheit
+Vybojovala som si drevený meč slobody. Majiteľ mi ho ukradol a šampión ho nosí za pásom.|I won the wooden sword of freedom. My owner stole it and the champion wears it on his belt.|Ich habe mir das Holzschwert der Freiheit erkämpft. Mein Besitzer stahl es, und der Champion trägt es am Gürtel.
+Vezmi mu ho. Mňa by spoznal.|Take it from him. He would recognise me.|Nimm es ihm ab. Mich würde er erkennen.
+Maximus, miláčik davu|Maximus, Darling of the Crowd|Maximus, Liebling der Menge
+Poraz šampióna Maxima.|Defeat Maximus the champion.|Besiege den Champion Maximus.
+Dav zoskočil z tribún na jeho pomoc!|The crowd jumps down from the stands to help him!|Die Menge springt von den Rängen, um ihm zu helfen!
+Ukáž drevený meč trénerovi Spuriovi.|Show the wooden sword to Spurius the trainer.|Zeig dem Trainer Spurius das Holzschwert.
+Flaviin meč. Hm. Tak ho mám pred očami a nemôžem tvrdiť, že neexistuje.|Flavia's sword. Hm. So it is right in front of me and I cannot claim it does not exist.|Flavias Schwert. Hm. Da liegt es vor mir, und ich kann nicht behaupten, es gäbe es nicht.
+Povedz jej, že je voľná. A že zajtra o šiestej sa cvičí. Ak bude chcieť.|Tell her she is free. And that training starts at six tomorrow. If she wants.|Sag ihr, sie ist frei. Und dass morgen um sechs trainiert wird. Wenn sie will.
+Je z dreva a nič nestojí. Preto ho tak veľmi chcem.|It is made of wood and worth nothing. That is why I want it so much.|Es ist aus Holz und nichts wert. Darum will ich es so sehr.
+Voľná. Zvláštne slovo. O šiestej, hovoríš? Dobre. Ale prídem, lebo chcem. Toto je pre teba.|Free. A strange word. At six, you say? Good. But I will come because I want to. This is for you.|Frei. Ein seltsames Wort. Um sechs, sagst du? Gut. Aber ich komme, weil ich will. Das ist für dich.
+Plášť pre víťaza|A Cloak for the Victor|Ein Mantel für den Sieger
+Šijem plášť tomu, kto porazí Marsa. Purpur mi došiel.|I am sewing a cloak for whoever defeats Mars. I have run out of purple.|Ich nähe einen Mantel für den, der Mars besiegt. Der Purpur ging mir aus.
+Stotníci majú na helmách purpurové pásky. Stačí mi päť.|The centurions wear purple ribbons on their helmets. Five will do.|Die Zenturionen tragen purpurne Bänder am Helm. Fünf genügen mir.
+purpurová páska|purple ribbon|purpurnes Band
+Získaj purpurové pásky od stotníkov a legionárov.|Take purple ribbons from centurions and legionaries.|Hol purpurne Bänder von Zenturionen und Legionären.
+Pásky, prosím. Nie celé helmy.|Ribbons, please. Not whole helmets.|Bänder, bitte. Nicht ganze Helme.
+Hotovo. Vyskúšaj... sadne ti. Vedela som, komu ho šijem.|Done. Try it on... it fits. I knew who I was sewing it for.|Fertig. Probier mal... er passt. Ich wusste, für wen ich nähe.
+Hodina, ktorá trvala rok|An Hour That Lasted a Year|Eine Stunde, die ein Jahr dauerte
+Poslal som učňa Livia po olej do lampy. To bolo vlani.|I sent my apprentice Livius for lamp oil. That was last year.|Ich schickte meinen Lehrling Livius nach Lampenöl. Das war voriges Jahr.
+Dnes som ho počul za rohom. Stále tam ide. Vytiahni ho z tej chvíle.|Today I heard him round the corner. He is still on his way. Pull him out of that moment.|Heute hörte ich ihn um die Ecke. Er ist noch unterwegs. Zieh ihn aus dem Augenblick.
+Nájdi učňa Livia, ktorý uviazol v čase.|Find Livius, the apprentice stuck in time.|Finde den Lehrling Livius, der in der Zeit feststeckt.
+Olej nesiem! Majster sa hnevá? Veď som odišiel pred chvíľou.|I have the oil! Is Master angry? I left only a moment ago.|Ich bring das Öl! Ist der Meister böse? Ich bin doch eben erst los.
+Rok? To si zo mňa strieľaš. Radšej už pobežím.|A year? You are pulling my leg. I had better run.|Ein Jahr? Du nimmst mich auf den Arm. Ich lauf lieber los.
+Hľadaj tam, kde listy visia vo vzduchu.|Look where the leaves hang in the air.|Such dort, wo die Blätter in der Luft hängen.
+Lampa svieti a Livius sa smeje. Vieš, koľko je hodín? Presne tak akurát.|The lamp is lit and Livius is laughing. Do you know what time it is? Just right.|Die Lampe brennt, und Livius lacht. Weißt du, wie spät es ist? Genau richtig.
+Oheň mi slabne. Zapáliť ho možno len z ohňa, ktorý horí dnes, včera aj zajtra.|My fire is weakening. It can only be rekindled from a flame that burns today, yesterday and tomorrow.|Mein Feuer wird schwach. Neu entzünden kann man es nur an einer Flamme, die heute, gestern und morgen brennt.
+Sú tri. Prines mi z každého uhlík.|There are three. Bring me an ember from each.|Es gibt drei. Bring mir von jeder ein Stück Glut.
+Oltár: vezmi uhlík|Altar: take an ember|Altar: Glut nehmen
+Vezmi uhlík z troch oltárov.|Take an ember from three altars.|Nimm Glut von drei Altären.
+Opýtaj sa Horatia, kedy oheň zapáliť.|Ask Horatius when to light the fire.|Frag Horatius, wann das Feuer entzündet werden soll.
+Teraz. Vždy je správne teraz. To je jediné, čo Saturn nikdy nepochopil.|Now. The right time is always now. That is the one thing Saturn never understood.|Jetzt. Richtig ist immer jetzt. Das ist das Einzige, was Saturn nie begriff.
+Povedz Aurelii, nech nečaká na znamenie. Znamenie si ty.|Tell Aurelia not to wait for a sign. You are the sign.|Sag Aurelia, sie soll nicht auf ein Zeichen warten. Das Zeichen bist du.
+Uhlíky nepália. Len pripomínajú.|The embers do not burn. They only remind.|Die Glut brennt nicht. Sie erinnert nur.
+Horí. A tentoraz ho nemusím niesť sama. Choď za Saturnom, svetlo ti bude svietiť na chrbát.|It burns. And this time I do not have to carry it alone. Go to Saturn, the light will be at your back.|Es brennt. Und diesmal muss ich es nicht allein tragen. Geh zu Saturn, das Licht leuchtet dir im Rücken.
+More sa v noci nadýchlo až po schody.|Last night the sea breathed in right up to the steps.|Heute Nacht atmete das Meer bis an die Stufen.
+Čerstvé olivy! Zeusom prisahám, že čerstvé!|Fresh olives! Fresh, I swear by Zeus!|Frische Oliven! Frisch, ich schwöre bei Zeus!
+Pýthia sa dnes usmiala. Bojím sa.|The Pythia smiled today. I am afraid.|Die Pythia hat heute gelächelt. Ich habe Angst.
+Majáky nehoria už týždeň.|The beacons have been dark for a week.|Die Leuchtfeuer sind seit einer Woche aus.
+Môj čln je na streche suseda.|My boat is on the neighbour's roof.|Mein Boot liegt auf dem Dach des Nachbarn.
+Poseidón chodí po uliciach. Kľaňaj sa hlboko.|Poseidon walks the streets. Bow low.|Poseidon geht durch die Straßen. Verneig dich tief.
+Reťaz v prístave drží aj proti bohu.|The harbour chain holds even against a god.|Die Hafenkette hält selbst gegen einen Gott.
+Ryba? Dnes len tie, čo utekali po súši.|Fish? Only the ones that ran ashore today.|Fisch? Heute nur die, die an Land geflohen sind.
+Neodpovedaj, keď ťa les zavolá menom.|Do not answer when the forest calls your name.|Antworte nicht, wenn der Wald deinen Namen ruft.
+Na križovatke nechaj chlieb. A nepozeraj sa.|Leave bread at the crossroads. And don't look.|Lass Brot an der Kreuzung. Und sieh nicht hin.
+Psy v noci štekajú na nikoho.|At night the dogs bark at nobody.|Nachts bellen die Hunde niemanden an.
+Uhlie je teplé, noc studená. Sadni si.|The coals are warm, the night is cold. Sit down.|Die Kohle ist warm, die Nacht kalt. Setz dich.
+Vždy je tretia cesta. Tou nechoď.|There is always a third path. Don't take it.|Es gibt immer einen dritten Weg. Nimm ihn nicht.
+Videl som tri mesiace. Bol som triezvy.|I saw three moons. I was sober.|Ich sah drei Monde. Ich war nüchtern.
+Sochy sa v noci pohli. Zasa o krok.|The statues moved in the night. One step again.|Die Statuen haben sich nachts bewegt. Wieder ein Schritt.
+Kedysi sme tu hrali divadlo, nie vojnu.|We used to stage plays here, not wars.|Früher spielten wir hier Theater, nicht Krieg.
+Aténa vie všetko. Aj čo máš na večeru.|Athena knows everything. Even what's for dinner.|Athene weiß alles. Auch, was es zu essen gibt.
+Mramor chladí nohy aj hlavu.|Marble cools the feet and the head.|Marmor kühlt Füße und Kopf.
+Kto zaplatí za tie rozbité stĺpy?|Who will pay for all these broken columns?|Wer bezahlt die zerbrochenen Säulen?
+Sova na streche ráta do štyroch.|The owl on the roof is counting to four.|Die Eule auf dem Dach zählt bis vier.
+Olivový olej lieči všetko okrem hoplitov.|Olive oil cures everything except hoplites.|Olivenöl heilt alles außer Hopliten.
+Tu sa nehovorí zbohom. Vezmú to doslova.|We don't say farewell here. They take it literally.|Hier sagt man nicht Lebewohl. Man nimmt es wörtlich.
+Voda siaha mŕtvym po členky. A nám?|The water reaches the ankles of the dead. And ours?|Das Wasser reicht den Toten bis zum Knöchel. Und uns?
+Mincu si nechaj. Raz sa zíde.|Keep that coin. You will need it one day.|Behalt die Münze. Du brauchst sie eines Tages.
+Počul som babku. Je mŕtva dvadsať rokov.|I heard my grandmother. She has been dead twenty years.|Ich hörte Großmutter. Sie ist seit zwanzig Jahren tot.
+Kerberos má tri hlavy a všetky majú hlad.|Cerberus has three heads and all of them are hungry.|Kerberos hat drei Köpfe, und alle haben Hunger.
+Neobzeraj sa. To nie je povera.|Do not look back. That is no superstition.|Sieh nicht zurück. Das ist kein Aberglaube.
+Hrmí bez oblakov. Už tretí deň.|Thunder without clouds. The third day now.|Donner ohne Wolken. Schon den dritten Tag.
+Drž sa ďalej od stĺpov z bronzu.|Stay away from the bronze poles.|Bleib weg von den Bronzestäben.
+Zeus kedysi hádzal blesky presnejšie.|Zeus used to aim his lightning better.|Zeus hat früher besser gezielt.
+Vzduch je riedky, ceny husté.|The air is thin, the prices are thick.|Die Luft ist dünn, die Preise sind dick.
+Hore je trón. A pri ňom starý smutný boh.|There is a throne up there. And a sad old god beside it.|Oben steht ein Thron. Daneben ein trauriger alter Gott.
+Orly odleteli na juh. V lete.|The eagles have flown south. In summer.|Die Adler sind nach Süden geflogen. Im Sommer.
+Popol v polievke, popol v posteli.|Ash in the soup, ash in the bed.|Asche in der Suppe, Asche im Bett.
+Cisár mlčí. Asi hľadá, komu dať vinu.|The emperor is silent. Probably looking for someone to blame.|Der Kaiser schweigt. Er sucht wohl einen Schuldigen.
+Všetky cesty vedú do Ríma. Aj tie zlé.|All roads lead to Rome. The bad ones too.|Alle Wege führen nach Rom. Auch die schlechten.
+Ryby z Tiberu? Radšej nie.|Fish from the Tiber? Better not.|Fisch aus dem Tiber? Lieber nicht.
+Z Pompejí prišlo dvesto ľudí. A jedna sliepka.|Two hundred people came from Pompeii. And one hen.|Aus Pompeji kamen zweihundert Leute. Und ein Huhn.
+Kováč v hore búši aj v noci.|The smith in the mountain hammers even at night.|Der Schmied im Berg hämmert auch nachts.
+Sibyla spálila ďalšiu knihu.|The Sibyl has burned another book.|Die Sibylle hat noch ein Buch verbrannt.
+Ave! Pozor na nohy, mramor kĺže.|Ave! Mind your step, the marble is slippery.|Ave! Pass auf, der Marmor ist glatt.
+Šepkaj. Háj počúva.|Whisper. The grove is listening.|Flüstere. Der Hain hört zu.
+V jazere sú dva mesiace. Neverím ani jednému.|There are two moons in the lake. I trust neither.|Im See sind zwei Monde. Ich traue keinem.
+Laň som videl raz. Potom som mesiac nehovoril.|I saw the hind once. Then I didn't speak for a month.|Ich sah die Hirschkuh einmal. Danach sprach ich einen Monat nicht.
+Strieborný šíp v dverách. To je varovanie.|A silver arrow in the door. That is a warning.|Ein silberner Pfeil in der Tür. Das ist eine Warnung.
+Lovci sem chodia. Domov nie.|Hunters come here. They don't go home.|Jäger kommen her. Heim gehen sie nicht.
+Vošiel som dverami a vyšiel včera.|I walked through a door and came out yesterday.|Ich ging durch eine Tür und kam gestern heraus.
+Nájom stúpol. Dom medzitým spadol.|The rent went up. The house came down.|Die Miete ist gestiegen. Das Haus ist eingestürzt.
+Ianus sa usmieva. Otázka je, ktorou tvárou.|Janus is smiling. The question is with which face.|Janus lächelt. Die Frage ist, mit welchem Gesicht.
+Chlieb! Čerstvý, zajtrajší!|Bread! Fresh, from tomorrow!|Brot! Frisch, von morgen!
+Kto stratil kľúč? Našiel som ich tridsať.|Who lost a key? I found thirty.|Wer hat einen Schlüssel verloren? Ich fand dreißig.
+Senát zasadá. Teda sedí. Teda spí.|The Senate is in session. That is, sitting. That is, asleep.|Der Senat tagt. Das heißt, er sitzt. Das heißt, er schläft.
+Nechoď tou bránou, je pokazená.|Don't use that gate, it's broken.|Nimm nicht dieses Tor, es ist kaputt.
+Tribúny sú plné, ale nikto nedýcha.|The stands are full, but nobody breathes.|Die Ränge sind voll, aber niemand atmet.
+Stavil som na teba. Nesklam ma.|I bet on you. Don't let me down.|Ich habe auf dich gesetzt. Enttäusch mich nicht.
+Palec dole od rána. Bolí ma len pohľad naň.|Thumbs down since morning. It hurts just to look.|Daumen runter seit dem Morgen. Schon das Hinsehen tut weh.
+Levy sú dnes smutné. Nemajú chuť.|The lions are sad today. No appetite.|Die Löwen sind heute traurig. Kein Appetit.
+Baranidlo je hotové. Chýba len odvaha.|The ram is ready. Only courage is missing.|Der Rammbock ist fertig. Nur der Mut fehlt.
+Mars má rád víťazov. Porazených ešte viac.|Mars likes winners. The defeated even more.|Mars mag Sieger. Besiegte noch mehr.
+Bolo to včera, alebo to ešte len bude?|Was that yesterday, or is it yet to come?|War das gestern, oder kommt es erst?
+Moje deti sú staršie ako ja.|My children are older than I am.|Meine Kinder sind älter als ich.
+Zvony bijú trinástu.|The bells are striking thirteen.|Die Glocken schlagen dreizehn.
+Neponúkaj mu ani minútu.|Do not offer him even a minute.|Biete ihm keine einzige Minute an.
+Listy padajú nahor. Zvykneš si.|The leaves fall upwards. You get used to it.|Die Blätter fallen nach oben. Man gewöhnt sich.
+Ešte sme tu. To je najlepšia správa dňa.|We are still here. That is the best news of the day.|Wir sind noch da. Das ist die beste Nachricht des Tages.
+Tu si už všetko dokončil. Ďalšie dejstvo ťa čaká za Veľkou bránou.|You have finished everything here. The next act awaits beyond the Great Gate.|Hier hast du alles erledigt. Der nächste Akt wartet hinter dem Großen Tor.
+Veľká brána do Ríma spí. Prebudí ju až pád Dia.|The Great Gate to Rome is asleep. Only the fall of Zeus will wake it.|Das Große Tor nach Rom schläft. Erst der Fall des Zeus weckt es.
+Na pobreží pod Olympom sa prebudila Veľká brána do Ríma!|The Great Gate to Rome has awakened on the shore below Olympus!|An der Küste unter dem Olymp ist das Große Tor nach Rom erwacht!
+sovy|the owl|der Eule
+olivy|the olive|des Ölbaums
+štítu|the shield|des Schildes
+hada|the serpent|der Schlange
+Soška {0}|Statuette of {0}|Figur {0}
+Tri majáky horia a reťaz prístavu klesla!|Three beacons burn and the harbour chain has dropped!|Drei Leuchtfeuer brennen, und die Hafenkette ist gesunken!
+Kotol zovrel a Hekatina brána sa rozplynula!|The cauldron boiled and Hecate's gate dissolved!|Der Kessel kochte, und Hekates Tor löste sich auf!
+Sova prikývla. Brána Aténinho chrámu je otvorená!|The owl nodded. The gate of Athena's temple is open!|Die Eule nickte. Das Tor zu Athenes Tempel ist offen!
+Charón si vzal oboly a otvoril prievoz k Hádovi!|Charon took the obols and opened the crossing to Hades!|Charon nahm die Obolen und gab die Überfahrt zu Hades frei!
+Bleskozvody sú nabité a hrom rozrazil bránu!|The lightning rods are charged and thunder burst the gate!|Die Blitzableiter sind geladen, und der Donner sprengte das Tor!
+Tlak klesol a dvere vyhne sa otvorili!|The pressure fell and the forge doors opened!|Der Druck sank, und die Tore der Schmiede öffneten sich!
+Laň vošla do hája a tŕne sa rozostúpili!|The hind entered the grove and the thorns parted!|Die Hirschkuh betrat den Hain, und die Dornen wichen!
+Všetky tváre hľadia do budúcnosti. Brána sa otvorila!|All faces look to the future. The gate has opened!|Alle Gesichter blicken in die Zukunft. Das Tor ist offen!
+Baranidlo rozbilo bránu Kolosea!|The ram has smashed the gate of the Colosseum!|Der Rammbock hat das Tor des Kolosseums zerschmettert!
+Čas sa zastavil a brána k Saturnovi povolila!|Time stopped and the gate to Saturn gave way!|Die Zeit stand still, und das Tor zu Saturn gab nach!
+Prístav zatvára reťaz. Povolí, keď budú horieť tri majáky.|A chain closes the harbour. It will drop once three beacons burn.|Eine Kette sperrt den Hafen. Sie sinkt, wenn drei Leuchtfeuer brennen.
+Bránu drží kúzlo. Kotol pred ňou čaká na tri nočné byliny.|A spell holds the gate. The cauldron before it awaits three night herbs.|Ein Zauber hält das Tor. Der Kessel davor wartet auf drei Nachtkräuter.
+Bránu otvorí len ten, kto si zapamätá, čo mu sova ukáže.|Only one who remembers what the owl shows can open the gate.|Nur wer sich merkt, was die Eule zeigt, öffnet das Tor.
+Charón žiada tri oboly. Nesú ich velitelia mŕtvych.|Charon demands three obols. The captains of the dead carry them.|Charon verlangt drei Obolen. Die Anführer der Toten tragen sie.
+Bránu poháňa hrom. Naláka ho len ten, kto stojí pri bleskozvode.|Thunder drives this gate. Stand by a lightning rod to lure it.|Der Donner treibt das Tor an. Nur wer am Blitzableiter steht, lockt ihn an.
+Dvere drží para. Zatvor tri ventily, kým tlak nestúpne.|Steam holds the doors. Close three valves before the pressure rises.|Dampf hält die Tore. Schließ drei Ventile, bevor der Druck steigt.
+Háj sa otvorí len Dianinej lani. Priveď ju sem.|The grove opens only for Diana's hind. Bring her here.|Der Hain öffnet sich nur für Dianas Hirschkuh. Bring sie her.
+Brána čaká, kým všetky sochy ukážu tú istú tvár.|The gate waits until all the statues show the same face.|Das Tor wartet, bis alle Statuen dasselbe Gesicht zeigen.
+Bránu rozbije len baranidlo. Doprevaď ho sem.|Only the battering ram can break this gate. Escort it here.|Nur der Rammbock bricht dieses Tor. Geleite ihn her.
+Brána stojí mimo času. Vyhraj svoj čas pri troch presýpacích hodinách.|The gate stands outside time. Win your time at three hourglasses.|Das Tor steht außerhalb der Zeit. Gewinne deine Zeit an drei Sanduhren.
+Reťaz Poseidónovho prístavu|Chain of Poseidon's Harbour|Kette von Poseidons Hafen
+Brána troch ciest|Gate of the Three Roads|Tor der drei Wege
+Brána Aténinho chrámu|Gate of Athena's Temple|Tor zu Athenes Tempel
+Prievoz cez Styx|Crossing of the Styx|Überfahrt über den Styx
+Brána hromu|Gate of Thunder|Tor des Donners
+Dvere Vulkánovej vyhne|Doors of Vulcan's Forge|Tore zu Vulcanus' Schmiede
+Tŕne posvätného hája|Thorns of the Sacred Grove|Dornen des heiligen Hains
+Brána dvoch tvárí|Gate of Two Faces|Tor der zwei Gesichter
+Brána Kolosea|Gate of the Colosseum|Tor des Kolosseums
+Brána času|Gate of Time|Tor der Zeit
+Tichý kormidelník|The Silent Helmsman|Der stille Steuermann
+Kapitán utopených|Captain of the Drowned|Kapitän der Ertrunkenen
+Hlásnik mŕtvych|Herald of the Dead|Herold der Toten
+Maják sa chytá. Ostaň v kruhu, kým sa nerozhorí!|The beacon is catching fire. Stay in the circle until it blazes!|Das Leuchtfeuer fängt Feuer. Bleib im Kreis, bis es lodert!
+Maják horí ({0}/3)|Beacon lit ({0}/3)|Leuchtfeuer brennt ({0}/3)
+Najprv zanes bylinu, ktorú už nesieš|First deliver the herb you are carrying|Bring erst das Kraut weg, das du trägst
+Bylina vonia ďaleko. Zanes ju do kotla!|The herb smells from afar. Take it to the cauldron!|Das Kraut duftet weithin. Bring es zum Kessel!
+Kotol je prázdny. Prines nočnú bylinu.|The cauldron is empty. Bring a night herb.|Der Kessel ist leer. Bring ein Nachtkraut.
+Bylina sa rozpustila ({0}/3)|The herb dissolved ({0}/3)|Das Kraut hat sich aufgelöst ({0}/3)
+Sova mlčí, kým sú tu nepriatelia|The owl stays silent while enemies are near|Die Eule schweigt, solange Feinde da sind
+Pozorne sleduj, ktoré sošky sa rozžiaria|Watch closely which statuettes light up|Achte genau darauf, welche Figuren aufleuchten
+Najprv sa opýtaj zlatej sovy|Ask the golden owl first|Frag zuerst die goldene Eule
+Zlá soška! Opýtaj sa sovy znova.|Wrong statuette! Ask the owl again.|Falsche Figur! Frag die Eule noch einmal.
+Správne! Kolo {0}/3|Correct! Round {0}/3|Richtig! Runde {0}/3
+Teraz ty. Dotkni sa sošiek v rovnakom poradí.|Your turn. Touch the statuettes in the same order.|Jetzt du. Berühre die Figuren in derselben Reihenfolge.
+Tento velitel už svoj obol vydal|This captain has already given up the obol|Dieser Anführer hat seinen Obolus schon hergegeben
+Tu kotví velitel mŕtvych. Poraz ho a vezmi mu obol.|A captain of the dead is moored here. Defeat him and take his obol.|Hier ankert ein Anführer der Toten. Besiege ihn und nimm seinen Obolus.
+Máš obol pre Charóna ({0}/3)|You have an obol for Charon ({0}/3)|Du hast einen Obolus für Charon ({0}/3)
+Bleskozvod je nabitý|The lightning rod is charged|Der Blitzableiter ist geladen
+Bleskozvod je nabitý ({0}/3)|Lightning rod charged ({0}/3)|Blitzableiter geladen ({0}/3)
+Stoj pri bleskozvode, kým sa blesk nezjaví, potom uskoč!|Stand by the rod until the lightning appears, then dodge!|Steh am Blitzableiter, bis der Blitz erscheint, dann weich aus!
+Zásah! Ešte jeden blesk.|A hit! One more bolt.|Treffer! Noch ein Blitz.
+Blesk minul bleskozvod. Stoj bližšie pri ňom.|The bolt missed the rod. Stand closer to it.|Der Blitz verfehlte den Ableiter. Steh näher dran.
+Ventil je zatvorený ({0}/3). Ponáhľaj sa!|Valve closed ({0}/3). Hurry!|Ventil geschlossen ({0}/3). Beeil dich!
+Para vyrazila ventily! Skús to znova, tlak už stúpa pomalšie.|Steam blew the valves open! Try again, the pressure now rises more slowly.|Der Dampf hat die Ventile aufgesprengt! Versuch es wieder, der Druck steigt jetzt langsamer.
+Laň sa ťa nebojí. Kde zastane, tam na ňu číhajú.|The hind does not fear you. Wherever she stops, someone lies in wait.|Die Hirschkuh fürchtet dich nicht. Wo sie anhält, lauert man ihr auf.
+Laň beží k háju. Choď za ňou!|The hind runs to the grove. Follow her!|Die Hirschkuh läuft zum Hain. Folge ihr!
+Laň beží ďalej ({0}/4). Nestrať ju!|The hind runs on ({0}/4). Don't lose her!|Die Hirschkuh läuft weiter ({0}/4). Verlier sie nicht!
+Lovci! Ochráň laň.|Hunters! Protect the hind.|Jäger! Beschütze die Hirschkuh.
+Otočili sa dve sochy naraz a stráž sa prebudila|Two statues turned at once and the guard awoke|Zwei Statuen drehten sich zugleich, und die Wache erwachte
+Do budúcnosti hľadia sochy: {0}/4|Statues facing the future: {0}/4|Statuen mit Blick in die Zukunft: {0}/4
+Drž sa pri baranidle a čisti mu cestu|Stay by the ram and clear its path|Bleib beim Rammbock und räum ihm den Weg frei
+Baranidlo sa pohlo. Drž sa pri ňom!|The ram is moving. Stay close to it!|Der Rammbock rollt. Bleib bei ihm!
+Útok na baranidlo! ({0}/4)|The ram is under attack! ({0}/4)|Angriff auf den Rammbock! ({0}/4)
+Baranidlo je pri bráne!|The ram is at the gate!|Der Rammbock ist am Tor!
+Piesok sa sype! Poraz {0} nepriateľov, kým dobehne.|The sand is running! Defeat {0} enemies before it runs out.|Der Sand rinnt! Besiege {0} Feinde, bevor er durch ist.
+Tento čas patrí tebe ({0}/3)|This time belongs to you ({0}/3)|Diese Zeit gehört dir ({0}/3)
+Piesok dobehol. Otoč hodiny znova, dostaneš viac času.|The sand ran out. Turn the hourglass again, you will get more time.|Der Sand ist durch. Dreh die Uhr noch einmal, du bekommst mehr Zeit.
+Maják|Beacon|Leuchtfeuer
+Nočná bylina|Night Herb|Nachtkraut
+Hekatin kotol|Hecate's Cauldron|Hekates Kessel
+Zlatá sova|Golden Owl|Goldene Eule
+Člnok mŕtvych|Boat of the Dead|Boot der Toten
+Bleskozvod|Lightning Rod|Blitzableiter
+Parný ventil|Steam Valve|Dampfventil
+Dianina laň|Diana's Hind|Dianas Hirschkuh
+Socha s dvoma tvárami|Two-faced Statue|Statue mit zwei Gesichtern
+Baranidlo|Battering Ram|Rammbock
+Drž sa v kruhu pri majáku: {0} %|Stay in the circle by the beacon: {0} %|Bleib im Kreis am Leuchtfeuer: {0} %
+Zapáľ tri majáky na pobreží ({0}/3)|Light three beacons on the coast ({0}/3)|Entzünde drei Leuchtfeuer an der Küste ({0}/3)
+Zanes bylinu do kotla pred bránou ({0}/3)|Take the herb to the cauldron by the gate ({0}/3)|Bring das Kraut zum Kessel vor dem Tor ({0}/3)
+Nazbieraj nočné byliny pre kotol ({0}/3)|Gather night herbs for the cauldron ({0}/3)|Sammle Nachtkräuter für den Kessel ({0}/3)
+Zopakuj, čo ukázala sova: {0}/{1}|Repeat what the owl showed: {0}/{1}|Wiederhole, was die Eule zeigte: {0}/{1}
+Zapamätaj si, čo ukáže zlatá sova (kolo {0}/3)|Remember what the golden owl shows (round {0}/3)|Merk dir, was die goldene Eule zeigt (Runde {0}/3)
+Zaplať Charónovi pri prievoze|Pay Charon at the crossing|Bezahle Charon an der Überfahrt
+Poraz veliteľov mŕtvych a získaj oboly ({0}/3)|Defeat the captains of the dead and take their obols ({0}/3)|Besiege die Anführer der Toten und hol die Obolen ({0}/3)
+Nalákaj blesky k trom bleskozvodom ({0}/3)|Lure lightning to three rods ({0}/3)|Locke Blitze zu drei Blitzableitern ({0}/3)
+Zatvor ventily, kým stúpa tlak ({0}/3) · {1} s|Close the valves while the pressure rises ({0}/3) · {1} s|Schließ die Ventile, solange der Druck steigt ({0}/3) · {1} s
+Zatvor rýchlo po sebe tri parné ventily|Close three steam valves in quick succession|Schließ schnell nacheinander drei Dampfventile
+Doprevaď laň k háju|Escort the hind to the grove|Geleite die Hirschkuh zum Hain
+Sleduj a chráň Dianinu laň ({0}/4)|Follow and protect Diana's hind ({0}/4)|Folge Dianas Hirschkuh und beschütze sie ({0}/4)
+Otoč všetky sochy tvárou do budúcnosti ({0}/4). Dotyk otočí aj susednú.|Turn all statues to face the future ({0}/4). Touching one also turns its neighbour.|Dreh alle Statuen zur Zukunft ({0}/4). Eine Berührung dreht auch die nächste.
+Doprevaď baranidlo k bráne: {0} %|Escort the ram to the gate: {0} %|Geleite den Rammbock zum Tor: {0} %
+Spusti baranidlo a doprevaď ho k bráne Kolosea|Start the ram and escort it to the gate of the Colosseum|Setz den Rammbock in Gang und geleite ihn zum Tor des Kolosseums
+Poraz nepriateľov: {0}/{1} · {2} s|Defeat enemies: {0}/{1} · {2} s|Besiege Feinde: {0}/{1} · {2} s
+Vyhraj svoj čas pri presýpacích hodinách ({0}/3)|Win your time at the hourglasses ({0}/3)|Gewinne deine Zeit an den Sanduhren ({0}/3)
+Prejdi portálom na Tróne času.|Step through the portal at the Throne of Time.|Geh durch das Portal am Thron der Zeit.
+Čas znova plynie. Krajiny sú ti otvorené.|Time flows again. The lands are open to you.|Die Zeit fließt wieder. Die Länder stehen dir offen.
+Cesta do Ríma|The Road to Rome|Der Weg nach Rom
+Prejdi Veľkou bránou na pobreží pod Olympom.|Pass through the Great Gate on the shore below Olympus.|Geh durch das Große Tor an der Küste unter dem Olymp.
+Tvoja cesta teraz vedie inam. Cez mapu sveta prejdi do krajiny: {0}|Your path now leads elsewhere. Use the world map to travel to: {0}|Dein Weg führt jetzt woandershin. Reise über die Weltkarte nach: {0}
+Egypt|Egypt|Ägypten
+Grécko|Greece|Griechenland
+Rím|Rome|Rom
+Delfy|Delphi|Delphi
+Zátoka sietí|Cove of Nets|Bucht der Netze
+Osada uhliarov|Charcoal Burners' Hamlet|Köhlersiedlung
+Dolné Atény|Lower Athens|Unterstadt von Athen
+Posledný prievozník|The Last Ferryman|Der letzte Fährmann
+Dion pod Olympom|Dion below Olympus|Dion am Olymp
+Tábor utečencov|Refugee Camp|Flüchtlingslager
+Osada Nemi|Hamlet of Nemi|Siedlung Nemi
+Subura|Subura|Subura
+Gladiátorské mesto|Gladiators' Town|Stadt der Gladiatoren
+Posledná hodina|The Last Hour|Die letzte Stunde
+Rozvíjam mapu…|Unrolling the map…|Karte wird entrollt…
+Zapáľ tri majáky a prístav ťa pustí k Poseidónovi.|Light three beacons and the harbour will let you through to Poseidon.|Entzünde drei Leuchtfeuer, und der Hafen lässt dich zu Poseidon.
+Hekatin kotol chce tri nočné byliny. Nes ich po jednej, duchovia idú po ich vôni.|Hecate's cauldron wants three night herbs. Carry them one by one, spirits follow the scent.|Hekates Kessel will drei Nachtkräuter. Trag sie einzeln, Geister folgen dem Duft.
+Zlatá sova ukáže poradie sošiek. Pozeraj sa pozorne a zopakuj ho.|The golden owl shows the order of the statuettes. Watch closely and repeat it.|Die goldene Eule zeigt die Reihenfolge der Figuren. Schau genau hin und wiederhole sie.
+Charón vezme len oboly, ktoré nesú traja velitelia mŕtvych.|Charon accepts only the obols carried by the three captains of the dead.|Charon nimmt nur die Obolen, die drei Anführer der Toten tragen.
+Postav sa k bleskozvodu, počkaj na blesk a uskoč. Hrom ti otvorí bránu.|Stand by a lightning rod, wait for the bolt and dodge. Thunder will open the gate.|Stell dich an einen Blitzableiter, warte auf den Blitz und weich aus. Der Donner öffnet dir das Tor.
+Tri ventily držia paru vyhne. Zatvor ich rýchlo za sebou.|Three valves hold the steam of the forge. Close them quickly, one after another.|Drei Ventile halten den Dampf der Schmiede. Schließ sie schnell nacheinander.
+Dianina laň pozná cestu do hája. Chráň ju pred lovcami.|Diana's hind knows the way to the grove. Protect her from the hunters.|Dianas Hirschkuh kennt den Weg zum Hain. Beschütze sie vor den Jägern.
+Janusove sochy majú dve tváre. Otoč ich všetky k zajtrajšku.|The statues of Janus have two faces. Turn them all towards tomorrow.|Die Statuen des Janus haben zwei Gesichter. Dreh sie alle dem Morgen zu.
+Baranidlo rozbije bránu Kolosea, ak sa pri ňom udržíš.|The ram will break the Colosseum gate if you stay by its side.|Der Rammbock bricht das Tor des Kolosseums, wenn du an seiner Seite bleibst.
+Trojo presýpacích hodín ťa bude skúšať. Buď rýchlejší než piesok.|Three hourglasses will test you. Be faster than the sand.|Drei Sanduhren werden dich prüfen. Sei schneller als der Sand.
+Filon sedí doma. Tentoraz som zamkla aj okno.|Filon is at home. This time I locked the window too.|Filon sitzt zu Hause. Diesmal habe ich auch das Fenster verriegelt.
+Osud je vraj tiež len priadza. Tú by som rada videla.|They say fate is only yarn too. I would like to see that yarn.|Auch das Schicksal soll nur Garn sein. Dieses Garn würde ich gern sehen.
+Pýthia hovorí v hádankách. Ja aspoň píšem čitateľne.|The Pythia speaks in riddles. At least my writing is legible.|Die Pythia spricht in Rätseln. Wenigstens schreibe ich leserlich.
+Tú o tebe som si prepísal dvakrát.|The one about you I copied out twice.|Den Spruch über dich habe ich zweimal abgeschrieben.
+Stoj pokojne. Cítia, keď sa bojíš.|Stand still. They can tell when you are afraid.|Steh still. Sie merken, wenn du Angst hast.
+Tymianový med. Lepší nemajú ani na Olympe.|Thyme honey. They have none better on Olympus.|Thymianhonig. Besseren gibt es nicht einmal auf dem Olymp.
+Do svätyne sa vchádza s čistými rukami. Alebo aspoň umytými.|You enter the shrine with clean hands. Or at least washed ones.|Das Heiligtum betritt man mit reinen Händen. Oder wenigstens mit gewaschenen.
+Stráž si chrbát. Ja strážim dvere.|Watch your back. I watch the door.|Pass auf deinen Rücken auf. Ich passe auf die Tür auf.
+Čajky zmĺkli. To nemám rád.|The gulls have gone quiet. I don't like it.|Die Möwen sind verstummt. Das mag ich nicht.
+Dobrý čln pozná cestu domov aj sám.|A good boat finds its own way home.|Ein gutes Boot findet allein nach Hause.
+More vždy niečo vráti. Len nie to, čo chceš.|The sea always gives something back. Just not what you want.|Das Meer gibt immer etwas zurück. Nur nicht das, was du willst.
+Podrž mi tento koniec. Dobre, už môžeš ísť.|Hold this end for me. Good, you can go now.|Halt mir mal dieses Ende. Gut, jetzt kannst du gehen.
+Ruky mám čierne, svedomie menej.|My hands are black, my conscience less so.|Meine Hände sind schwarz, mein Gewissen weniger.
+V noci stromy praskajú. Aj tie, čo už dávno ležia.|At night the trees creak. Even the ones that fell long ago.|Nachts knarren die Bäume. Auch die, die längst am Boden liegen.
+Toto nejedz. Ani tamto. Najlepšie nejedz nič.|Don't eat this. Or that. Best eat nothing at all.|Iss das nicht. Das auch nicht. Am besten iss gar nichts.
+Najsilnejšie byliny rastú tam, kam sa nechodí.|The strongest herbs grow where nobody goes.|Die stärksten Kräuter wachsen dort, wo niemand hingeht.
+Hlina si pamätá každý prst.|Clay remembers every finger.|Ton merkt sich jeden Finger.
+Na tejto váze si ty. Nos ešte doladím.|This vase has you on it. I still have to fix the nose.|Auf dieser Vase bist du. An der Nase arbeite ich noch.
+V každom kameni niekto stojí. Ja mu len otvorím.|Someone is standing in every stone. I just let them out.|In jedem Stein steht jemand. Ich mache ihm nur auf.
+Nehýb sa! Škoda. To bola dobrá póza.|Don't move! Pity. That was a good pose.|Nicht bewegen! Schade. Das war eine gute Pose.
+Moji žiaci sa ma prestali pýtať. To ma desí najviac.|My pupils have stopped asking me questions. That scares me most.|Meine Schüler fragen mich nichts mehr. Das macht mir am meisten Angst.
+Viem, že nič neviem. A platia mi za to.|I know that I know nothing. And I get paid for it.|Ich weiß, dass ich nichts weiß. Und werde dafür bezahlt.
+Na druhý breh sa každý ponáhľa len raz.|Everyone hurries to the far shore only once.|Ans andere Ufer hat es jeder nur einmal eilig.
+Veslo je staršie než ja. A drží lepšie.|The oar is older than I am. And in better shape.|Das Ruder ist älter als ich. Und besser in Schuss.
+Na stôl dávam stále dva taniere.|I still lay two plates on the table.|Ich decke immer noch für zwei.
+Hmla prichádza od rieky. Vždy od rieky.|The mist comes from the river. Always from the river.|Der Nebel kommt vom Fluss. Immer vom Fluss.
+Sadni si, kde chceš. Len nie pod tú dieru.|Sit where you like. Just not under that hole.|Setz dich, wohin du willst. Nur nicht unter das Loch.
+Víno, olivy, syr. A strecha, keď ju opravím.|Wine, olives, cheese. And a roof, once I mend it.|Wein, Oliven, Käse. Und ein Dach, sobald ich es geflickt habe.
+Kedysi som hrom počítal. Teraz počítam ticho.|I used to count thunder. Now I count silence.|Früher zählte ich den Donner. Jetzt zähle ich die Stille.
+Na vrchol vedie veľa schodov. Dolu len jeden krok.|Many steps lead to the summit. Only one leads down.|Zum Gipfel führen viele Stufen. Hinunter nur ein Schritt.
+Mama zamkla okno. Dvere nie!|Mum locked the window. Not the door!|Mama hat das Fenster verriegelt. Die Tür nicht!
+Keď vyrastiem, budem mať vlastného tritóna.|When I grow up I will have my own triton.|Wenn ich groß bin, habe ich meinen eigenen Triton.
+Kozy ma majú rady. Dúfam.|My goats love me. I hope.|Meine Ziegen mögen mich. Hoffe ich.
+Harpyje spievajú falošne. Ale nahlas.|Harpies sing off key. But loudly.|Harpyien singen falsch. Aber laut.
+Stoj rovno. Hľadia na nás predkovia.|Stand up straight. Our ancestors are watching.|Steh gerade. Unsere Ahnen sehen zu.
+V tomto dome sa nepanikári pred obedom.|In this house nobody panics before lunch.|In diesem Haus gerät vor dem Mittagessen niemand in Panik.
+Poriadok je polovica pravdy. Druhú práve hľadám.|Order is half the truth. I am looking for the other half.|Ordnung ist die halbe Wahrheit. Die andere Hälfte suche ich gerade.
+Nedotýkaj sa zvitkov. Dýchaj tamtým smerom.|Don't touch the scrolls. Breathe that way.|Fass die Schriftrollen nicht an. Atme in die andere Richtung.
+Cez rieku za jednu mincu. Späť za dve.|Across the river for one coin. Back again for two.|Über den Fluss für eine Münze. Zurück für zwei.
+Rieka je starší pán. Neponáhľaj ju.|The river is an old gentleman. Don't rush him.|Der Fluss ist ein alter Herr. Hetz ihn nicht.
+Štít vyššie! Tak. Teraz ťa hneď nezabijú.|Shield higher! There. Now they won't kill you right away.|Schild höher! So. Jetzt töten sie dich nicht gleich.
+Otec by ti povedal, že máš slabý postoj.|My father would say your stance is weak.|Mein Vater würde sagen, dein Stand ist schwach.
+Múka, voda, soľ. A žiadny popol, prosím.|Flour, water, salt. And no ash, please.|Mehl, Wasser, Salz. Und bitte keine Asche.
+Kto je hladný, nech zdvihne ruku. Aj ty? Dobre.|Hands up if you are hungry. You too? Good.|Wer Hunger hat, hebt die Hand. Du auch? Gut.
+Ukáž jazyk. Prežiješ.|Show me your tongue. You will live.|Zeig die Zunge. Du wirst es überleben.
+Najlepší liek je odísť včas.|The best medicine is leaving in time.|Die beste Medizin ist, rechtzeitig zu gehen.
+Našľapuj na mach, nie na konáre.|Step on the moss, not on the twigs.|Tritt aufs Moos, nicht auf die Zweige.
+Les ťa videl skôr než ty jeho.|The forest saw you before you saw it.|Der Wald hat dich gesehen, bevor du ihn gesehen hast.
+Hladina je dnes nepokojná. Niekto sa díva zdola.|The water is restless today. Someone is looking up from below.|Das Wasser ist heute unruhig. Jemand schaut von unten herauf.
+Mince do vody nehádž. Vracia ich.|Don't throw coins into the water. It throws them back.|Wirf keine Münzen ins Wasser. Es wirft sie zurück.
+Zámok sa neláme. Zámok sa presviedča.|You don't break a lock. You persuade it.|Ein Schloss bricht man nicht. Man überredet es.
+Tieto dvere včera viedli do kuchyne.|Yesterday this door led to the kitchen.|Diese Tür führte gestern noch in die Küche.
+Čerstvý chlieb! No, dnešný. Teda, asi dnešný.|Fresh bread! Well, today's. Probably today's.|Frisches Brot! Na ja, von heute. Wahrscheinlich von heute.
+Kto sa naje, ten sa menej bojí.|A full belly is less afraid.|Wer satt ist, fürchtet sich weniger.
+Hovoriť krátko je umenie. Preto mi to trvá dlho.|Speaking briefly is an art. That is why it takes me so long.|Sich kurz zu fassen ist eine Kunst. Darum brauche ich so lange.
+Senát by to odložil na budúci týždeň.|The Senate would put it off until next week.|Der Senat würde es auf nächste Woche verschieben.
+Nohy, nohy, nohy! Meč je len ozdoba.|Feet, feet, feet! The sword is only decoration.|Füße, Füße, Füße! Das Schwert ist nur Zierde.
+Videl som horších. Aj tí sa volali hrdinovia.|I have seen worse. They were called heroes too.|Ich habe Schlechtere gesehen. Auch die nannte man Helden.
+V aréne neplač. Piesok to aj tak vypije.|Don't cry in the arena. The sand drinks it anyway.|Wein nicht in der Arena. Der Sand trinkt es sowieso.
+Potlesk trvá krátko. Jazvy dlhšie.|Applause is short. Scars last longer.|Applaus ist kurz. Narben halten länger.
+Stoj, máš roztrhnutý rukáv. A nielen rukáv.|Wait, your sleeve is torn. And not only the sleeve.|Warte, dein Ärmel ist zerrissen. Und nicht nur der Ärmel.
+Purpur je na víťazov. Na ostatných mám šedú.|Purple is for winners. For the rest I have grey.|Purpur ist für Sieger. Für die anderen habe ich Grau.
+Idú presne. Len nie všetky rovnakým smerom.|They keep perfect time. Just not all in the same direction.|Sie gehen genau. Nur nicht alle in dieselbe Richtung.
+Prišiel si skoro. Alebo už odchádzaš?|You are early. Or are you leaving already?|Du kommst früh. Oder gehst du schon?
+Nefúkaj. Prosím ťa, nefúkaj.|Don't blow. Please, don't blow.|Nicht pusten. Bitte, nicht pusten.
+Boli sme šesť. Oheň je stále jeden.|There were six of us. The fire is still one.|Wir waren sechs. Das Feuer ist immer noch eins.
+Nesiem olej do lampy. Alebo som ho už priniesol?|I am bringing oil for the lamp. Or did I bring it already?|Ich bringe Öl für die Lampe. Oder habe ich es schon gebracht?
+Zajtra som ťa videl! Mal si nový plášť.|I saw you tomorrow! You had a new cloak.|Ich habe dich morgen gesehen! Du hattest einen neuen Umhang.
+Chaire! Ukáž čepeľ. Hrdzu cítim na tri kroky.|Khaire! Show me that blade. I can smell rust from three paces.|Chaire! Zeig mir die Klinge. Rost rieche ich auf drei Schritt.
+Chaire! Len sa pozri! Pozeranie je zadarmo.|Khaire! Have a look! Looking is free.|Chaire! Schau dich um! Schauen kostet nichts.
+Chaire! Iskra v tebe svieti jasnejšie než včera.|Khaire! The Spark in you shines brighter than yesterday.|Chaire! Der Funke in dir leuchtet heller als gestern.
+Salve! Ukáž čepeľ. Hrdzu cítim na tri kroky.|Salve! Show me that blade. I can smell rust from three paces.|Salve! Zeig mir die Klinge. Rost rieche ich auf drei Schritt.
+Salve! Len sa pozri! Pozeranie je zadarmo.|Salve! Have a look! Looking is free.|Salve! Schau dich um! Schauen kostet nichts.
+Salve! Iskra v tebe svieti jasnejšie než včera.|Salve! The Spark in you shines brighter than yesterday.|Salve! Der Funke in dir leuchtet heller als gestern.
+Kováčka|Smith|Schmiedin
+Najprv odober ďalší uzol tejto vetvy.|Remove the next node of this branch first.|Entferne zuerst den nächsten Knoten dieses Zweigs.
+Miesto na lište:|Slot on the bar:|Platz in der Leiste:
+Základný úder ostáva na ľavom tlačidle.|The basic strike stays on the left button.|Der Grundangriff bleibt auf der linken Taste.
+Schopnosť je na tomto mieste.|The skill is in this slot.|Die Fähigkeit liegt auf diesem Platz.
+Klik: dať sem túto schopnosť namiesto: {0}|Click: put this skill here instead of: {0}|Klick: diese Fähigkeit hierher legen statt: {0}
+Koniec vetvy: najsilnejšia pasívka|End of the branch: the strongest passive|Ende des Zweigs: die stärkste passive Eigenschaft
+Pasívka vetvy|Branch passive|Passive Eigenschaft des Zweigs
+Vetvy pasívok|Passive branches|Passive Zweige
+Koniec vetvy|End of the branch|Ende des Zweigs
+Schopnosti sa zmenili. Všetky body máš späť.|The skills have changed. All your points are back.|Die Fähigkeiten haben sich geändert. Du hast alle Punkte zurück.
+poškodenie nepriateľom pod 35 % života|damage to enemies below 35% life|Schaden an Gegnern unter 35 % Leben
+poškodenie nepriateľom, ktorí majú aspoň 90 % života|damage to enemies with at least 90% life|Schaden an Gegnern mit mindestens 90 % Leben
+poškodenie omráčeným, zmrazeným a spomaleným|damage to stunned, frozen and slowed enemies|Schaden an betäubten, gefrorenen und verlangsamten Gegnern
+poškodenie zblízka|damage at close range|Schaden im Nahkampf
+poškodenie na diaľku|damage at long range|Schaden aus der Ferne
+poškodenie, keď sú pri tebe aspoň štyria nepriatelia|damage while at least four enemies are near you|Schaden, wenn mindestens vier Gegner bei dir sind
+poškodenie, keď máš menej ako 40 % života|damage while you are below 40% life|Schaden, wenn du unter 40 % Leben hast
+poškodenie elitným nepriateľom|damage to elite enemies|Schaden an Elitegegnern
+poškodenie horením, jedom a krvácaním|burning, poison and bleeding damage|Schaden durch Brand, Gift und Blutung
+znížené poškodenie, keď máš menej ako 40 % života|reduced damage taken while below 40% life|weniger erlittener Schaden unter 40 % Leben
+znížené poškodenie od bossov|reduced damage taken from bosses|weniger erlittener Schaden von Bossen
+mana za zabitie|mana per kill|Mana pro Tötung
+druhý dych: prežiješ smrteľný úder (raz za 60 s)|second wind: you survive a deadly blow (once every 60 s)|zweiter Atem: du überlebst einen tödlichen Schlag (einmal alle 60 s)
+Rýchly úder. Dopĺňa zúrivosť a každý zásah pridá bod hnevu.|A quick strike. Restores rage, and every hit adds a point of fury.|Ein schneller Hieb. Füllt Wut auf, und jeder Treffer gibt einen Punkt Zorn.
+Drvivé dupnutie|Crushing Stomp|Zermalmendes Stampfen
+Dupneš a pred teba sa vyvalí tlaková vlna, ktorá odhodí celý zástup. Minie hnev: za každý bod je silnejšia a siaha ďalej.|You stomp, and a pressure wave rolls out in front of you and hurls back the whole crowd. Spends fury: every point makes it stronger and reach further.|Du stampfst auf, und eine Druckwelle rollt vor dir los und schleudert die ganze Schar zurück. Verbraucht Zorn: Jeder Punkt macht sie stärker und weiter.
+Zasiahnutých omráči na 0,8 s|Stuns those hit for 0.8 s|Betäubt Getroffene für 0,8 s
+Dosah +25 %|Range +25%|Reichweite +25 %
+Rozpoltenie sveta: každé druhé dupnutie roztrhne zem do šiestich strán|Sundering of the World: every second stomp tears the ground in six directions|Spaltung der Welt: Jedes zweite Stampfen reißt den Boden in sechs Richtungen auf
+Skok do davu|Leap into the Crowd|Sprung in die Menge
+Vysoko vyskočíš, preletíš ponad nepriateľov a dopadom vyrazíš do zeme kráter. Minie hnev: za každý bod je dopad silnejší a širší.|You leap high, fly over your enemies and smash a crater into the ground as you land. Spends fury: every point makes the landing stronger and wider.|Du springst hoch, fliegst über die Gegner hinweg und schlägst beim Aufprall einen Krater in den Boden. Verbraucht Zorn: Jeder Punkt macht den Aufprall stärker und breiter.
+Po dopade sa rozbehne druhá tlaková vlna|A second pressure wave follows the landing|Nach dem Aufprall folgt eine zweite Druckwelle
+Kráter ostane 4 s horieť|The crater keeps burning for 4 s|Der Krater brennt 4 s weiter
+Skok Minotaura: po dopade obrovské dupnutie s tlakovou vlnou|Leap of the Minotaur: a colossal stomp with a pressure wave on landing|Sprung des Minotaurus: nach dem Aufprall ein gewaltiges Stampfen mit Druckwelle
+Posilní poškodenie a obranu, odhodí nepriateľov a naplní hnev až po okraj.|Strengthens damage and defence, hurls enemies away and fills your fury to the brim.|Stärkt Schaden und Verteidigung, schleudert Gegner weg und füllt deinen Zorn bis zum Rand.
+Premeníš sa na Titana: obrovský, zúrivý, údery vysielajú rázové vlny a hnev nevyprchá.|You turn into a Titan: huge and furious, your strikes send out shock waves and your fury does not fade.|Du wirst zum Titanen: riesig und rasend, deine Hiebe senden Stoßwellen aus und dein Zorn verfliegt nicht.
+Hod štítom|Shield Throw|Schildwurf
+Hodíš štít, ktorý skáče z nepriateľa na nepriateľa a vráti sa ti do ruky. Minie hnev: za každý bod sa odrazí ešte raz.|You throw your shield. It bounces from enemy to enemy and returns to your hand. Spends fury: every point adds one more bounce.|Du wirfst deinen Schild. Er springt von Gegner zu Gegner und kehrt in deine Hand zurück. Verbraucht Zorn: Jeder Punkt gibt einen weiteren Abpraller.
+Zasiahnutých omráči na 1 s|Stuns those hit for 1 s|Betäubt Getroffene für 1 s
+Každý odraz je o 12 % silnejší|Every bounce is 12% stronger|Jeder Abpraller ist 12 % stärker
+Aegida: prvé štyri zásahy vyvolajú tlakovú vlnu|Aegis: the first four hits release a pressure wave|Aegis: Die ersten vier Treffer lösen eine Druckwelle aus
+Odveta|Retribution|Vergeltung
+Zdvihneš štít a zachytíš tri štvrtiny každej rany. Po pustení sa zachytená sila vráti výbuchom. Každá zachytená rana pridá bod hnevu, výbuch hnev minie.|You raise your shield and catch three quarters of every blow. When you let go, the caught force returns as a blast. Every caught blow adds a point of fury, and the blast spends it.|Du hebst den Schild und fängst drei Viertel jedes Treffers ab. Beim Loslassen kehrt die gefangene Kraft als Druckstoß zurück. Jeder abgefangene Treffer gibt einen Punkt Zorn, der Druckstoß verbraucht ihn.
+Štít zachytí 90 % rany|The shield catches 90% of a blow|Der Schild fängt 90 % eines Treffers ab
+Každá zachytená rana vylieči 3 % života|Every caught blow heals 3% life|Jeder abgefangene Treffer heilt 3 % Leben
+Hnev Achilla: po výbuchu 5 s +50 % poškodenie a o 20 % nižšie prijaté poškodenie|Wrath of Achilles: after the blast +50% damage and 20% less damage taken for 5 s|Zorn des Achilles: nach dem Druckstoß 5 s lang +50 % Schaden und 20 % weniger erlittener Schaden
+Zvieranie falangy|Press of the Phalanx|Druck der Phalanx
+Rana z milosti|Mercy Stroke|Gnadenstoß
+Sám proti légii|Alone Against the Legion|Allein gegen die Legion
+Kto padne posledný|Last to Fall|Wer zuletzt fällt
+Nílske záplavy|Flood of the Nile|Nilflut
+Rozklad|Decay|Verwesung
+Dvanásť brán noci|Twelve Gates of Night|Zwölf Tore der Nacht
+Druhý dych|Second Wind|Zweiter Atem
+Bronzová koža|Bronze Skin|Bronzehaut
+Skamenený zástup|Petrified Host|Versteinerte Schar
+Pavéza proti bohom|Bulwark Against the Gods|Schutzwehr gegen die Götter
+Posledná hradba|The Last Rampart|Der letzte Wall
+Beh do Maratónu|Run to Marathon|Lauf nach Marathon
+Posol spoza obzoru|Messenger from Beyond|Bote von jenseits des Horizonts
+Prvý úder|First Strike|Erstschlag
+Zlodej minút|Thief of Minutes|Minutendieb
+Prameň mágie|Wellspring of Magic|Quell der Magie
+Popol Alexandrie|Ashes of Alexandria|Asche Alexandrias
+Zvitok búrky|Scroll of the Storm|Schriftrolle des Sturms
+Siedma pečať|The Seventh Seal|Das siebte Siegel
+Mince pre Cháróna|Coins for Charon|Münzen für Charon
+Lovec hrdinov|Hunter of Heroes|Heldenjäger
+Kocky sú hodené|The Die Is Cast|Die Würfel sind gefallen
+Deviaty život|The Ninth Life|Das neunte Leben
++6 % poškodenie|+6% damage|+6 % Schaden
++8 % poškodenie|+8% damage|+8 % Schaden
++10 % poškodenie|+10% damage|+10 % Schaden
++3 % kritická šanca tejto schopnosti|+3% critical chance of this skill|+3 % kritische Chance dieser Fähigkeit
++4 % kritická šanca tejto schopnosti|+4% critical chance of this skill|+4 % kritische Chance dieser Fähigkeit
+Zúrivý rytmus|Furious Rhythm|Rasender Rhythmus
+Každý druhý úder pridá o bod hnevu viac.|Every second strike adds one more point of fury.|Jeder zweite Hieb gibt einen Punkt Zorn mehr.
+Oblasť +5 %|Area +5%|Bereich +5 %
+Oblasť +6 %|Area +6%|Bereich +6 %
+Oblasť +8 %|Area +8%|Bereich +8 %
+Oblasť +10 %|Area +10%|Bereich +10 %
+Oblasť +20 %|Area +20%|Bereich +20 %
+Dobiť ležiaceho|Finish the Fallen|Den Gefallenen erledigen
+Omráčení nepriatelia dostanú od úderu o 60 % vyššie poškodenie.|Stunned enemies take 60% more damage from the strike.|Betäubte Gegner erleiden durch den Hieb 60 % mehr Schaden.
+Za prvou vlnou sa vyvalia ešte dve slabšie.|Two weaker waves follow the first one.|Auf die erste Welle folgen zwei schwächere.
+Ešte jedna vlna|One more wave|Eine weitere Welle
+Kruh skazy|Circle of Ruin|Kreis des Verderbens
+Tlaková vlna sa valí na všetky strany.|The pressure wave rolls out in all directions.|Die Druckwelle rollt in alle Richtungen.
+Zasiahnutých omráči o 0,7 s dlhšie|Stuns those hit for 0.7 s longer|Betäubt Getroffene 0,7 s länger
+Každé dupnutie roztrhne zem do ôsmich strán a každé druhé privolá meteority.|Every stomp tears the ground in eight directions and every second one calls down meteorites.|Jedes Stampfen reißt den Boden in acht Richtungen auf und jedes zweite ruft Meteoriten herbei.
+Rozbitá dlažba|Shattered Pavement|Zerschmettertes Pflaster
+Zem v dráhe vlny sa 3 s trasie a zraňuje všetkých, čo na nej stoja.|The ground in the path of the wave shakes for 3 s and hurts everyone standing on it.|Der Boden in der Bahn der Welle bebt 3 s lang und verletzt alle, die darauf stehen.
+Silnejšie odhodenie|Stronger knockback|Stärkeres Zurückstoßen
++2 % poškodenie za každý minutý bod hnevu|+2% damage for every point of fury spent|+2 % Schaden für jeden verbrauchten Punkt Zorn
+Váha hnevu|Weight of Fury|Gewicht des Zorns
+Každý minutý bod hnevu pridá dupnutiu ešte 8 % poškodenia.|Every point of fury spent adds another 8% damage to the stomp.|Jeder verbrauchte Punkt Zorn gibt dem Stampfen weitere 8 % Schaden.
+Séria skokov|Chain of Leaps|Sprungserie
+Pád hviezdy|Falling Star|Fallender Stern
+Z miesta dopadu sa rozbehne šesť ohnivých trhlín.|Six burning cracks run out from the landing spot.|Vom Aufprallort laufen sechs brennende Risse aus.
+Po dopade sa zosypú horiace skaly|Burning rocks rain down after the landing|Nach dem Aufprall prasseln brennende Felsen herab
+Jama levova|The Lions' Den|Löwengrube
+Dopad vtiahne nepriateľov z okolia a rozdrví ich.|The landing drags nearby enemies in and crushes them.|Der Aufprall zieht Gegner aus der Umgebung heran und zermalmt sie.
+Po skoku dostávaš 4 s o 40 % nižšie poškodenie|After the leap you take 40% less damage for 4 s|Nach dem Sprung erleidest du 4 s lang 40 % weniger Schaden
+Po dopade sa zem roztrhne a okolie zasypú meteority.|After the landing the ground tears open and meteorites bury the surroundings.|Nach dem Aufprall reißt der Boden auf und Meteoriten hageln auf die Umgebung.
+Omráčenie dlhšie o 0,2 s|Stun lasts 0.2 s longer|Betäubung 0,2 s länger
+Omráčenie dlhšie o 0,3 s|Stun lasts 0.3 s longer|Betäubung 0,3 s länger
+Srdce krátera|Heart of the Crater|Herz des Kraters
+V strede dopadu dostanú nepriatelia dvojnásobné poškodenie.|Enemies at the centre of the landing take double damage.|Gegner in der Mitte des Aufpralls erleiden doppelten Schaden.
+Prebíjanie −4 %|Cooldown −4%|Abklingzeit −4 %
+Prebíjanie −5 %|Cooldown −5%|Abklingzeit −5 %
+Nenásytný|Insatiable|Unersättlich
+Po dopade ti ostanú dva body hnevu.|You keep two points of fury after landing.|Nach dem Aufprall bleiben dir zwei Punkte Zorn.
+Dych sopky|Breath of the Volcano|Atem des Vulkans
+Zemetrasenie pridá dva body hnevu.|The earthquake adds two points of fury.|Das Erdbeben gibt zwei Punkte Zorn.
+Popraskané brnenia|Cracked Armour|Geborstene Rüstungen
+Zasiahnutí dostávajú 4 s o 20 % vyššie poškodenie.|Those hit take 20% more damage for 4 s.|Getroffene erleiden 4 s lang 20 % mehr Schaden.
++6 % trvanie|+6% duration|+6 % Dauer
++8 % trvanie|+8% duration|+8 % Dauer
++10 % trvanie|+10% duration|+10 % Dauer
+Oko víru|Eye of the Whirl|Auge des Wirbels
+Prvé štyri sekundy víru dostávaš o 25 % nižšie poškodenie.|You take 25% less damage during the first four seconds of the whirl.|In den ersten vier Sekunden des Wirbels erleidest du 25 % weniger Schaden.
+Rozkrútená oceľ|Spinning Steel|Wirbelnder Stahl
+Čepele sekajú o 20 % rýchlejšie.|The blades cut 20% faster.|Die Klingen schneiden 20 % schneller.
+Vôňa krvi|Scent of Blood|Geruch von Blut
+Pokrik pridá aj 8 % kritickú šancu a kradnutie života.|The shout also adds 8% critical chance and life steal.|Der Schrei gibt auch 8 % kritische Chance und Lebensraub.
+Ohlušujúci rev|Deafening Roar|Ohrenbetäubendes Gebrüll
+Pokrik omráči okolie na 1,5 s.|The shout stuns everyone around for 1.5 s.|Der Schrei betäubt die Umgebung für 1,5 s.
+Tieň kolosa|Shadow of the Colossus|Schatten des Kolosses
+Titan má o 25 % väčšiu oblasť účinku všetkých schopností.|The Titan has 25% larger area of effect on all skills.|Der Titan hat bei allen Fähigkeiten 25 % größeren Wirkungsbereich.
+Krok cez hory|Stride over Mountains|Schritt über die Berge
+Titan je o 20 % rýchlejší a útočí o 15 % rýchlejšie.|The Titan moves 20% faster and attacks 15% faster.|Der Titan ist 20 % schneller und greift 15 % schneller an.
+Dva štíty|Two Shields|Zwei Schilde
+Hodíš naraz dva štíty.|You throw two shields at once.|Du wirfst zwei Schilde auf einmal.
+Ešte jeden štít|One more shield|Ein weiterer Schild
+Nabrúsená hrana|Honed Edge|Geschliffene Kante
+Zasiahnutí hlboko krvácajú.|Those hit bleed heavily.|Getroffene bluten stark.
++3 odrazy|+3 bounces|+3 Abpraller
++1 odraz|+1 bounce|+1 Abpraller
+Štít Perzea|Shield of Perseus|Schild des Perseus
+Štít sa nevráti: 6 s okolo teba krúži a drví všetko, čoho sa dotkne.|The shield does not return: it circles you for 6 s and crushes everything it touches.|Der Schild kehrt nicht zurück: Er umkreist dich 6 s lang und zermalmt alles, was er berührt.
+Diova Aegida|Aegis of Zeus|Aegis des Zeus
+Kam štít letí, tam udrie vlna bleskov. Odrazí sa ešte štyrikrát.|A wave of lightning strikes where the shield flies. It bounces four more times.|Wohin der Schild fliegt, schlägt eine Welle von Blitzen ein. Er prallt noch viermal ab.
+Nekonečný odraz|Endless Bounce|Endloser Abpraller
+Každý odraz je o ďalších 10 % silnejší.|Every bounce is another 10% stronger.|Jeder Abpraller ist weitere 10 % stärker.
+Verný štít|Faithful Shield|Treuer Schild
+Keď sa ti štít vráti do ruky, vylieči 4 % života.|When the shield returns to your hand, it heals 4% life.|Wenn der Schild in deine Hand zurückkehrt, heilt er 4 % Leben.
+Zrkadlo hnevu|Mirror of Wrath|Spiegel des Zorns
+Každá zachytená rana udrie späť útočníka.|Every caught blow strikes back at the attacker.|Jeder abgefangene Treffer schlägt auf den Angreifer zurück.
+Štít zachytí ranu celú|The shield catches the whole blow|Der Schild fängt den ganzen Treffer ab
+Dlhá stráž|Long Watch|Lange Wache
+Štít udržíš dvakrát dlhšie a každá rana ťa vylieči.|You hold the shield twice as long and every blow heals you.|Du hältst den Schild doppelt so lange und jeder Treffer heilt dich.
+So štítom hore nespomalíš|You are not slowed with the shield raised|Mit erhobenem Schild wirst du nicht langsamer
+Prasknutie hrádze|Bursting Dam|Dammbruch
+Po výbuchu sa rozbehne druhá, väčšia tlaková vlna.|A second, larger pressure wave follows the blast.|Auf den Druckstoß folgt eine zweite, größere Druckwelle.
+Zem sa roztrhne do ôsmich strán|The ground tears open in eight directions|Der Boden reißt in acht Richtungen auf
+Tristo Sparťanov|Three Hundred Spartans|Dreihundert Spartaner
+Výbuch zastaví čas a povolá štyroch prízračných legionárov.|The blast stops time and summons four ghostly legionaries.|Der Druckstoß hält die Zeit an und ruft vier geisterhafte Legionäre.
+Zachytená rana vylieči o 1 % života viac|A caught blow heals 1% more life|Ein abgefangener Treffer heilt 1 % Leben mehr
+Protiúder|Counterblow|Gegenschlag
+Po použití máš 4 s o 40 % vyššie poškodenie.|After use you deal 40% more damage for 4 s.|Nach dem Einsatz verursachst du 4 s lang 40 % mehr Schaden.
+Uväznená sila|Captive Force|Gefangene Kraft
+Zachytená sila posilní výbuch o polovicu viac.|The caught force strengthens the blast by half as much again.|Die gefangene Kraft verstärkt den Druckstoß um die Hälfte mehr.
+Cesta arény|Path of the Arena|Pfad der Arena
+Pasívky, ktoré platia pre všetky schopnosti gladiátora. Údery nabíjajú hnev, dupnutie, skok a štít ho míňajú.|Passives that apply to all of the gladiator's skills. Strikes build fury; the stomp, the leap and the shield spend it.|Passive Eigenschaften für alle Fähigkeiten des Gladiators. Hiebe laden Zorn auf; Stampfen, Sprung und Schild verbrauchen ihn.
+Hnev vyprchá o 3 s neskôr|Fury fades 3 s later|Zorn verfliegt 3 s später
+Hnev pojme o bod viac|Fury holds one more point|Zorn fasst einen Punkt mehr
+Úder má 20 % šancu pridať o bod hnevu viac|A strike has a 20% chance to add one more point of fury|Ein Hieb gibt mit 20 % Chance einen Punkt Zorn mehr
+Každý minutý bod hnevu pridá ďalšie 2 % poškodenia|Every point of fury spent adds another 2% damage|Jeder verbrauchte Punkt Zorn gibt weitere 2 % Schaden
+Večný hnev|Eternal Fury|Ewiger Zorn
+Hnev pojme o ďalší bod viac a s 30 % šancou sa pri použití neminie.|Fury holds another point and has a 30% chance not to be spent when used.|Zorn fasst noch einen Punkt mehr und wird mit 30 % Chance beim Einsatz nicht verbraucht.
+Krv arény|Blood of the Arena|Blut der Arena
+Každý minutý bod hnevu ťa vylieči o 1,5 % života.|Every point of fury spent heals you for 1.5% life.|Jeder verbrauchte Punkt Zorn heilt dich um 1,5 % Leben.
+Štít|Shield|Schild
+Živá hradba|Living Rampart|Lebender Wall
+Za každý nazbieraný bod hnevu dostávaš o 3 % nižšie poškodenie.|You take 3% less damage for every point of fury gathered.|Für jeden gesammelten Punkt Zorn erleidest du 3 % weniger Schaden.
+Kolos|Colossus|Koloss
+Dedičstvo Titanov|Legacy of the Titans|Erbe der Titanen
+Tvoje omráčenia trvajú o 50 % dlhšie a omráčení dostávajú vyššie poškodenie.|Your stuns last 50% longer and stunned enemies take more damage.|Deine Betäubungen halten 50 % länger an und Betäubte erleiden mehr Schaden.
+Údery a prijaté rany ho nabíjajú. Dupnutie, skok, hod štítom, odveta a poprava ho minú a sú o to silnejšie.|Your strikes and the blows you take build it up. Stomp, leap, shield throw, retribution and execution spend it and hit that much harder.|Deine Hiebe und erlittene Treffer laden ihn auf. Stampfen, Sprung, Schildwurf, Vergeltung und Hinrichtung verbrauchen ihn und treffen umso härter.
+Najprv odober spojenie s touto schopnosťou.|Remove the bond with this skill first.|Entferne zuerst die Verbindung mit dieser Fähigkeit.
+Spojenia|Bonds|Verbindungen
+Spojenie|Bond|Verbindung
+Štýl:|Style:|Stil:
+Spojenia tejto schopnosti|Bonds of this skill|Verbindungen dieser Fähigkeit
+platia, keď poznáš obe|active once you know both|gelten, wenn du beide kennst
+Spí: jednu zo schopností nemáš naučenú.|Dormant: you have not learned one of the skills.|Ruht: Eine der Fähigkeiten hast du nicht gelernt.
+Najprv sa nauč obe schopnosti.|Learn both skills first.|Lerne zuerst beide Fähigkeiten.
+Spojenie sa prebudí, keď poznáš obe jeho schopnosti. Farba ukazuje, ku ktorému štýlu patrí.|A bond awakens when you know both of its skills. Its colour shows which style it belongs to.|Eine Verbindung erwacht, wenn du beide Fähigkeiten kennst. Die Farbe zeigt, zu welchem Stil sie gehört.
+Rýchle údery, veľa hnevu, silné zakončenie.|Fast strikes, plenty of fury, a mighty finish.|Schnelle Hiebe, viel Zorn, ein mächtiger Abschluss.
+Vydržíš, držíš nepriateľov na mieste a vraciaš rany.|You endure, hold enemies in place and strike back.|Du hältst aus, hältst Gegner fest und schlägst zurück.
+Ťažké rany do celého davu.|Heavy blows into the whole crowd.|Schwere Schläge in die ganze Menge.
+Dopad na úlovok|Landing on the Catch|Sprung auf den Fang
+Skok do davu zraní spútaných nepriateľov dvojnásobne.|Leap into the Crowd deals double damage to netted enemies.|Sprung in die Menge fügt gefesselten Gegnern doppelten Schaden zu.
+Vrátená stráž|Returning Guard|Rückkehrende Wacht
+Štít, ktorý sa ti vráti do ruky, zachytí tri štvrtiny najbližšej rany a pridá bod hnevu. Platí 4 s.|A shield that returns to your hand absorbs three quarters of the next blow and grants a point of fury. Lasts 4 s.|Ein Schild, der in deine Hand zurückkehrt, fängt drei Viertel des nächsten Treffers ab und gibt einen Punkt Zorn. Hält 4 s.
+Výkrik víťaza|Victor's Shout|Ruf des Siegers
+Zabitie popravou skráti prebíjanie Vojnového pokriku o 4 s.|Killing with Execution shortens the cooldown of War Cry by 4 s.|Ein Kill mit Hinrichtung verkürzt die Abklingzeit von Kriegsschrei um 4 s.
+Tanec v ohni|Dance in the Fire|Tanz im Feuer
+Vír čepelí zraňuje v Kruhu arény o 40 % viac.|Blade Whirl deals 40% more damage inside the Arena Ring.|Klingenwirbel richtet im Arenaring 40 % mehr Schaden an.
+Dozvuk|Aftershock|Nachbeben
+Prvé dupnutie do 5 s po Zemetrasení vyvolá ešte jednu vlnu na všetky strany.|The first stomp within 5 s of Earthquake sends out one more wave in every direction.|Das erste Stampfen innerhalb von 5 s nach Erdbeben löst eine weitere Welle in alle Richtungen aus.
+Ozvena arény|Echo of the Arena|Echo der Arena
+Odveta použitá v Kruhu arény sa odrazí od plameňov a zasiahne všetkých vnútri ešte raz.|Retribution used inside the Arena Ring rebounds off the flames and hits everyone inside once more.|Vergeltung im Arenaring prallt von den Flammen ab und trifft alle darin noch einmal.
+Sieť|Net|Netz
+Hodíš ťažkú sieť, ktorá spúta celú skupinu a pritiahne ju k tebe. Za ulovených pribudne hnev. Skok, dupnutie a iné rany potom trafia všetkých naraz.|You throw a heavy net that binds a whole group and drags it towards you. Every catch builds fury. Leap, stomp and other blows then hit them all at once.|Du wirfst ein schweres Netz, das eine ganze Gruppe fesselt und zu dir zieht. Jeder Fang bringt Zorn. Sprung, Stampfen und andere Schläge treffen danach alle auf einmal.
+Spútanie dlhšie o 0,6 s|Binding lasts 0.6 s longer|Fesselung hält 0,6 s länger
+Sieť je o 25 % väčšia|The net is 25% larger|Das Netz ist 25 % größer
+Spútaní dostávajú 4 s o 20 % vyššie poškodenie|Netted enemies take 20% more damage for 4 s|Gefesselte erleiden 4 s lang 20 % mehr Schaden
+Sieť Skylly: na mieste dopadu sa otvorí vír, ktorý vťahuje celé okolie|Net of Scylla: a vortex opens where it lands and drags in everything around|Netz der Skylla: Am Aufschlagort öffnet sich ein Strudel, der die ganze Umgebung einsaugt
+Poprava|Execution|Hinrichtung
+Jeden ťažký úder na jedného nepriateľa. Čím menej života mu ostáva, tým viac ho zraní, až do dva a pol násobku. Minie všetok hnev.|One heavy blow against a single enemy. The less life it has left, the more it hurts, up to two and a half times. Spends all your fury.|Ein schwerer Hieb gegen einen einzelnen Gegner. Je weniger Leben er noch hat, desto härter trifft er, bis zum Zweieinhalbfachen. Verbraucht den ganzen Zorn.
+Zabitie vráti dva body hnevu|A kill returns two points of fury|Ein Kill gibt zwei Punkte Zorn zurück
+Posledný výkrik: popravený vybuchne a zraní okolie|Last Scream: the executed enemy explodes and wounds everyone around|Letzter Schrei: Der Hingerichtete explodiert und verletzt die Umgebung
+Kruh arény|Arena Ring|Arenaring
+Okolo teba vyšľahne ohnivý kruh. Kto je vnútri, neutečie, a plamene pália každého, kto sa k nim priblíži. Kým v kruhu stojíš, sám pribúda hnev.|A ring of fire flares up around you. No one inside can escape, and the flames burn anyone who comes near. While you stand in the ring, fury builds on its own.|Um dich lodert ein Feuerring auf. Wer drinnen ist, entkommt nicht, und die Flammen verbrennen jeden, der ihnen nahe kommt. Solange du im Ring stehst, wächst der Zorn von selbst.
++2 s trvanie|+2 s duration|+2 s Dauer
+Prebíjanie −4 s|Cooldown −4 s|Abklingzeit −4 s
+Nepriatelia vnútri dostávajú o 20 % vyššie poškodenie|Enemies inside take 20% more damage|Gegner im Inneren erleiden 20 % mehr Schaden
+Výzva bohom: zem sa roztrhne do ôsmich strán|Challenge to the Gods: the ground tears open in eight directions|Herausforderung an die Götter: Der Boden reißt in acht Richtungen auf
+Tri siete|Three Nets|Drei Netze
+Hodíš tri siete vedľa seba, každá však zraňuje o niečo menej.|You throw three nets side by side, though each deals a little less damage.|Du wirfst drei Netze nebeneinander, jedes richtet aber etwas weniger Schaden an.
+Ostnatá sieť|Barbed Net|Stachelnetz
+Povrazy sú samý háčik: spútaní krvácajú a sieť ich stále zraňuje.|The ropes are full of hooks: netted enemies bleed and the net keeps wounding them.|Die Seile sind voller Haken: Gefesselte bluten und das Netz verletzt sie weiter.
+Spútaní dostávajú o 30 % vyššie poškodenie|Netted enemies take 30% more damage|Gefesselte erleiden 30 % mehr Schaden
+Rybárov ťah|Fisherman's Pull|Fischerzug
+Sieť dotiahneš až k nohám a spútaných rozdrví náraz.|You drag the net right to your feet and the impact crushes everyone in it.|Du ziehst das Netz bis vor deine Füße und der Aufprall zermalmt die Gefesselten.
+Héfaistova sieť|Net of Hephaestus|Netz des Hephaistos
+Sieť z čarovného kovu drží o 1,5 s dlhšie a po celej ploche do nej bijú blesky.|A net of enchanted metal holds 1.5 s longer and lightning strikes all over it.|Ein Netz aus verzaubertem Metall hält 1,5 s länger und überall schlagen Blitze ein.
+Bohatý úlovok|Rich Catch|Reicher Fang
+Sieť pridá dva body hnevu navyše.|The net grants two extra points of fury.|Das Netz gibt zwei zusätzliche Punkte Zorn.
+Olovené závažia|Lead Weights|Bleigewichte
+Spútaní dostávajú 4 s o 25 % vyššie poškodenie.|Netted enemies take 25% more damage for 4 s.|Gefesselte erleiden 4 s lang 25 % mehr Schaden.
+Rozťatie|Cleaving|Spaltung
+Úder rozpoltí zem a trhliny zrania všetkých za cieľom.|The blow splits the ground and the cracks wound everyone behind the target.|Der Hieb spaltet den Boden und die Risse verletzen alle hinter dem Ziel.
+Z trhliny vyletia horiace skaly|Burning rocks fly out of the crack|Aus dem Riss fliegen brennende Felsen
+Séria kata|Headsman's Streak|Serie des Henkers
+Keď poprava zabije, môžeš ju hneď použiť znova.|When Execution kills, you can use it again right away.|Wenn die Hinrichtung tötet, kannst du sie sofort wieder einsetzen.
+Zabitie vráti ďalšie tri body hnevu|A kill returns three more points of fury|Ein Kill gibt drei weitere Punkte Zorn zurück
+Postrach davu|Terror of the Crowd|Schrecken der Menge
+Keď poprava zabije, celé okolie na 2 s zmeravie od hrôzy.|When Execution kills, everyone around freezes in terror for 2 s.|Wenn die Hinrichtung tötet, erstarrt die ganze Umgebung 2 s vor Schrecken.
+Zabitie vylieči 10 % života|A kill heals 10% of your life|Ein Kill heilt 10 % Leben
+Hádov rozsudok|Judgement of Hades|Urteil des Hades
+Nepriatelia pod 35 % života dostanú trojnásobné poškodenie a z miesta popravy vyletia duše.|Enemies below 35% life take triple damage and souls fly out from the place of execution.|Gegner unter 35 % Leben erleiden dreifachen Schaden und vom Ort der Hinrichtung steigen Seelen auf.
+Palec dolu|Thumbs Down|Daumen nach unten
+Nepriatelia pod 20 % života dostanú trojnásobné poškodenie.|Enemies below 20% life take triple damage.|Gegner unter 20 % Leben erleiden dreifachen Schaden.
+Pocta víťazovi|Honour to the Victor|Ehre dem Sieger
+Zabitie popravou vylieči 8 % života.|A kill with Execution heals 8% of your life.|Ein Kill mit Hinrichtung heilt 8 % Leben.
+Rozpálený piesok|Scorching Sand|Glühender Sand
+V celom kruhu horí zem.|The ground burns throughout the ring.|Im ganzen Ring brennt der Boden.
+Domáca aréna|Home Arena|Heimarena
+Kým stojíš v kruhu, dostávaš o 25 % nižšie poškodenie a liečiš sa.|While you stand in the ring, you take 25% less damage and heal.|Solange du im Ring stehst, erleidest du 25 % weniger Schaden und heilst dich.
+V kruhu útočíš o 25 % rýchlejšie|You attack 25% faster inside the ring|Im Ring greifst du 25 % schneller an
+Slučka|Noose|Schlinge
+Kruh sa sťahuje a tlačí nepriateľov k tebe.|The ring tightens and pushes enemies towards you.|Der Ring zieht sich zusammen und drängt die Gegner zu dir.
+Nepriatelia vnútri dostávajú o 30 % vyššie poškodenie|Enemies inside take 30% more damage|Gegner im Inneren erleiden 30 % mehr Schaden
+Koloseum|Colosseum|Kolosseum
+Do kruhu vstúpia traja prízrační legionári a po obvode udierajú blesky.|Three ghostly legionaries enter the ring and lightning strikes along its edge.|Drei geisterhafte Legionäre betreten den Ring und am Rand schlagen Blitze ein.
+Rev tribún|Roar of the Stands|Gebrüll der Ränge
+V kruhu pribúda hnev o 40 % rýchlejšie.|Fury builds 40% faster inside the ring.|Im Ring wächst der Zorn 40 % schneller.
+Žiadny únik|No Escape|Kein Entkommen
+Plamene na okraji zraňujú dvakrát viac.|The flames at the edge deal twice the damage.|Die Flammen am Rand richten doppelten Schaden an.
++5 % kritická šanca tejto schopnosti|+5% critical chance for this skill|+5 % kritische Chance dieser Fähigkeit
++3 % poškodenie za každý minutý bod hnevu|+3% damage for every point of fury spent|+3 % Schaden für jeden verbrauchten Punkt Zorn
+Strely nechávajú na nepriateľovi stopy a robia z neho korisť. Sokol a Smrtiaca strela stopy minú: za každú zrania o 15 % viac.|Arrows leave marks on an enemy and make it your prey. The Falcon and the Deadly Shot spend the marks: each one adds 15% more damage.|Pfeile hinterlassen Spuren am Gegner und machen ihn zur Beute. Falke und Todesschuss verbrauchen die Spuren: jede bringt 15 % mehr Schaden.
+Pasívky, ktoré platia pre všetky schopnosti lovkyne. Strely nechávajú na koristi stopy, sokol a Smrtiaca strela ich míňajú.|Passives that apply to all huntress skills. Arrows leave marks on the prey, the Falcon and the Deadly Shot spend them.|Passive Boni für alle Fähigkeiten der Jägerin. Pfeile hinterlassen Spuren an der Beute, Falke und Todesschuss verbrauchen sie.
+Stopy vydržia o 3 s dlhšie|Marks last 3 s longer|Spuren halten 3 s länger
+Korisť unesie o jednu stopu viac|The prey can carry one more mark|Die Beute trägt eine Spur mehr
+Strela má 20 % šancu nechať o stopu viac|An arrow has a 20% chance to leave one more mark|Ein Pfeil hinterlässt mit 20 % Chance eine Spur mehr
+Každá minutá stopa pridá ďalšie 3 % poškodenia|Each spent mark adds another 3% damage|Jede verbrauchte Spur bringt weitere 3 % Schaden
+Neomylná|Unerring|Unfehlbar
+Korisť unesie o ďalšiu stopu viac a s 30 % šancou sa stopy neminú.|The prey can carry one more mark and there is a 30% chance that marks are not spent.|Die Beute trägt eine weitere Spur und mit 30 % Chance werden die Spuren nicht verbraucht.
+Tvoje rany z diaľky sú oveľa silnejšie a presnejšie.|Your ranged hits are much stronger and more accurate.|Deine Treffer aus der Ferne sind viel stärker und genauer.
+Lovecká trpezlivosť|Hunter's Patience|Geduld der Jägerin
+Každá minutá stopa ťa vylieči o 1,5 % života a spojenci sú silnejší.|Each spent mark heals you for 1.5% of your life and your allies are stronger.|Jede verbrauchte Spur heilt dich um 1,5 % deines Lebens und deine Verbündeten sind stärker.
+Korisť|Prey|Beute
+Vyberieš si cieľ, označíš ho a jednou ranou zložíš.|Pick a target, mark it and bring it down with a single shot.|Wähle ein Ziel, markiere es und strecke es mit einem Schuss nieder.
+Pripravíš miesto, nepriatelia doň vojdú a už neodídu.|Prepare the ground, enemies walk in and never leave.|Du bereitest den Ort vor, Gegner laufen hinein und kommen nicht mehr heraus.
+Prvý úder sokola zasiahne aj všetkých zviazaných nepriateľov.|The falcon's first strike also hits all bound enemies.|Der erste Schlag des Falken trifft auch alle gefesselten Gegner.
+Zavreté dvere|Closed Door|Verschlossene Tür
+Dážď šípov zraňuje nepriateľov v čeľustiach o 40 % viac.|Rain of Arrows deals 40% more damage to enemies caught in the jaws.|Pfeilregen fügt Gegnern in den Fangeisen 40 % mehr Schaden zu.
+Rana z tieňa|Shot from the Shadows|Schuss aus dem Schatten
+Smrtiaca strela vystrelená z Číhania prerazí všetkých a má o 4 s kratšie prebíjanie.|A Deadly Shot fired from Ambush pierces everyone and has a 4 s shorter cooldown.|Ein Todesschuss aus dem Hinterhalt durchschlägt alle und hat 4 s weniger Abklingzeit.
+Nočný lov|Night Hunt|Nächtliche Jagd
+Vlci v Mesačnom revíri zraňujú o 50 % viac.|Wolves in the Moonlit Grounds deal 50% more damage.|Wölfe im Mondrevier richten 50 % mehr Schaden an.
+Falošná stopa|False Trail|Falsche Fährte
+Tieňový skok nechá na mieste odchodu jedny čeľuste.|Shadow Leap leaves one set of jaws where you took off.|Der Schattensprung hinterlässt am Absprungort ein Fangeisen.
+Dva páry očí|Two Pairs of Eyes|Zwei Augenpaare
+Každý dvanásty zásah koristi Strelou zavolá sokola na jeden úder.|Every twelfth Arrow that hits the prey calls the falcon for one strike.|Jeder zwölfte Pfeil, der die Beute trifft, ruft den Falken für einen Schlag.
+Súzvuk|Harmony|Einklang
+Keď nepriateľa zasiahnu po sebe dva rôzne živly, spoja sa: oheň a ľad vybuchnú parou, blesk preskočí zo zmrznutého na ďalších, blesk a oheň omráčia. Každé spojenie pridá bod súzvuku. Meteor, Slnečný lúč a Kryštálový štít ho minú a sú silnejšie.|When two different elements hit an enemy in a row, they merge: fire and ice burst into steam, lightning jumps from the frozen to others, lightning and fire stun. Each merge adds a point of harmony. Meteor, Sunbeam and Crystal Shield spend it and grow stronger.|Treffen zwei verschiedene Elemente nacheinander einen Gegner, verbinden sie sich: Feuer und Eis explodieren als Dampf, Blitze springen von Gefrorenen auf andere über, Blitz und Feuer betäuben. Jede Verbindung gibt einen Punkt Einklang. Meteor, Sonnenstrahl und Kristallschild verbrauchen ihn und werden stärker.
+Cesta živlov|Path of the Elements|Pfad der Elemente
+Pasívky, ktoré platia pre všetky kúzla mága. Spájanie rôznych živlov nabíja súzvuk, veľké kúzla ho míňajú.|Passives that apply to all mage spells. Combining different elements charges harmony, great spells spend it.|Passive Boni für alle Zauber des Magiers. Verschiedene Elemente zu verbinden lädt Einklang auf, große Zauber verbrauchen ihn.
+Súzvuk vyprchá o 3 s neskôr|Harmony fades 3 s later|Einklang verfliegt 3 s später
+Súzvuk pojme o bod viac|Harmony holds one more point|Einklang fasst einen Punkt mehr
+Spojenie živlov má 20 % šancu pridať o bod viac|Merging elements has a 20% chance to add one more point|Verbundene Elemente geben mit 20 % Chance einen Punkt mehr
+Každý minutý bod súzvuku pridá ďalšie 2 % poškodenia|Each spent point of harmony adds another 2% damage|Jeder verbrauchte Punkt Einklang bringt weitere 2 % Schaden
+Dokonalý súzvuk|Perfect Harmony|Vollkommener Einklang
+Súzvuk pojme o ďalší bod viac a s 30 % šancou sa pri použití neminie.|Harmony holds one more point and there is a 30% chance that it is not spent when used.|Einklang fasst einen weiteren Punkt und wird mit 30 % Chance beim Einsatz nicht verbraucht.
+Zrážka živlov|Clash of Elements|Zusammenprall der Elemente
+Spojenia živlov zraňujú o 50 % viac.|Merged elements deal 50% more damage.|Verbundene Elemente richten 50 % mehr Schaden an.
+Prameň|Wellspring|Quelle
+Bezodný prameň|Bottomless Wellspring|Unergründliche Quelle
+Každý minutý bod súzvuku ťa vylieči o 1,5 % života a kúzla sa rýchlejšie prebíjajú.|Each spent point of harmony heals you for 1.5% of your life and your spells recharge faster.|Jeder verbrauchte Punkt Einklang heilt dich um 1,5 % deines Lebens und deine Zauber laden schneller auf.
+Závoj|Veil|Schleier
+Živelný plášť|Elemental Cloak|Mantel der Elemente
+Za každý bod súzvuku dostávaš o 3 % nižšie poškodenie.|You take 3% less damage for each point of harmony.|Für jeden Punkt Einklang erleidest du 3 % weniger Schaden.
+Spáliš všetko a zem horí ďalej.|Burn everything down and leave the ground on fire.|Du verbrennst alles und der Boden brennt weiter.
+Zastavíš nepriateľov a potom ich rozbiješ.|Stop your enemies, then shatter them.|Du hältst Gegner auf und zerschmetterst sie dann.
+Si rýchly a zasiahneš celé okolie.|You are fast and strike everything around you.|Du bist schnell und triffst die ganze Umgebung.
+Tepelný šok|Thermal Shock|Hitzeschock
+Ohnivá guľa zraňuje zmrznutých a podchladených nepriateľov o 50 % viac.|Fireball deals 50% more damage to frozen and chilled enemies.|Der Feuerball fügt gefrorenen und unterkühlten Gegnern 50 % mehr Schaden zu.
+Iskra cez plameň|Spark Through the Flame|Funke durch die Flamme
+Iskra, ktorá preletí Ohnivou stenou, sa vznieti a zraňuje o 60 % viac.|A Spark that flies through the Wall of Fire ignites and deals 60% more damage.|Ein Funke, der durch die Feuerwand fliegt, entzündet sich und richtet 60 % mehr Schaden an.
+Odraz v kryštáli|Reflection in the Crystal|Spiegelung im Kristall
+Teleport počas Kryštálového štítu nechá na mieste odchodu výbuch ľadových črepov.|Teleporting during Crystal Shield leaves a burst of ice shards where you stood.|Teleportieren während des Kristallschilds hinterlässt am alten Ort eine Explosion aus Eissplittern.
+Zastavená hviezda|Halted Star|Angehaltener Stern
+Meteor zraňuje nepriateľov v Presýpacích hodinách o 60 % viac.|Meteor deals 60% more damage to enemies in the Hourglass.|Der Meteor fügt Gegnern in der Sanduhr 60 % mehr Schaden zu.
+Slnko v búrke|Sun in the Storm|Sonne im Sturm
+Slnečný lúč zraňuje počas Búrky Amona o 40 % viac.|Sunbeam deals 40% more damage during the Storm of Amun.|Der Sonnenstrahl richtet während des Sturms des Amun 40 % mehr Schaden an.
+Ľadový vodič|Ice Conductor|Eisleiter
+Reťazový blesk nestráca silu na zmrznutých: za každého preskočí o jedného nepriateľa ďalej.|Chain Lightning loses no power on frozen enemies: for each of them it jumps to one more enemy.|Der Kettenblitz verliert an Gefrorenen keine Kraft: für jeden springt er auf einen Gegner mehr über.
+Duše|Souls|Seelen
+Duše padlých nepriateľov prídu k tebe. Obeta, Žatva a Prechod tieňom ich pridávajú tiež. Roj duší a Strážca Duatu ich minú: čím viac duší, tým sú silnejší.|The souls of fallen enemies come to you. Sacrifice, Reaping and Shadow Passage add more. Soul Swarm and the Guardian of Duat spend them: the more souls, the stronger they are.|Die Seelen gefallener Gegner kommen zu dir. Opferung, Ernte und Schattengang bringen weitere. Seelenschwarm und Wächter der Duat verbrauchen sie: je mehr Seelen, desto stärker.
+Pasívky, ktoré platia pre všetky schopnosti kňaza. Mŕtvi ti nechávajú duše, Roj duší a Strážca Duatu ich míňajú.|Passives that apply to all priest skills. The dead leave you souls, Soul Swarm and the Guardian of Duat spend them.|Passive Boni für alle Fähigkeiten des Priesters. Die Toten überlassen dir Seelen, Seelenschwarm und Wächter der Duat verbrauchen sie.
+Duše vydržia o 3 s dlhšie|Souls last 3 s longer|Seelen halten 3 s länger
+Uneseš o dušu viac|You can carry one more soul|Du trägst eine Seele mehr
+Padlý má 20 % šancu nechať o dušu viac|The fallen have a 20% chance to leave one more soul|Gefallene hinterlassen mit 20 % Chance eine Seele mehr
+Každá minutá duša pridá ďalšie 2 % poškodenia|Each spent soul adds another 2% damage|Jede verbrauchte Seele bringt weitere 2 % Schaden
+Prievozník|Ferryman|Fährmann
+Uneseš o ďalšiu dušu viac a s 30 % šancou sa duše neminú.|You can carry one more soul and there is a 30% chance that souls are not spent.|Du trägst eine weitere Seele und mit 30 % Chance werden Seelen nicht verbraucht.
+Armáda|Army|Heer
+Tvoji mŕtvi sú oveľa silnejší a za každú dušu dostávaš o 2 % nižšie poškodenie.|Your dead are much stronger and you take 2% less damage for each soul.|Deine Toten sind viel stärker und du erleidest für jede Seele 2 % weniger Schaden.
+Tvoje jedy a krvácania sú oveľa silnejšie a omráčenia trvajú o 50 % dlhšie.|Your poisons and bleeds are much stronger and stuns last 50% longer.|Deine Gifte und Blutungen sind viel stärker und Betäubungen dauern 50 % länger.
+Večnosť|Eternity|Ewigkeit
+Druhé srdce|Second Heart|Zweites Herz
+Každá minutá duša ťa vylieči o 1,2 % života.|Each spent soul heals you for 1.2% of your life.|Jede verbrauchte Seele heilt dich um 1,2 % deines Lebens.
+Zbieraš duše a posielaš ich na nepriateľov.|Gather souls and send them at your enemies.|Du sammelst Seelen und hetzt sie auf deine Gegner.
+Bojujú za teba mŕtvi. Môžeš ich aj obetovať.|The dead fight for you. You can also sacrifice them.|Die Toten kämpfen für dich. Du kannst sie auch opfern.
+Uzavrieš cestu, prekľaješ dav a roztrhneš ho.|Block the way, curse the crowd and tear it apart.|Du versperrst den Weg, verfluchst die Menge und zerreißt sie.
+Nový nábor|Fresh Recruits|Neue Rekruten
+Po Obete vstanú z popola dvaja kostlivci, ktorí bojujú 12 s.|After Sacrifice, two skeletons rise from the ashes and fight for 12 s.|Nach der Opferung erheben sich zwei Skelette aus der Asche und kämpfen 12 s lang.
+Kosť ku kosti|Bone to Bone|Knochen zu Knochen
+Kostený oštep, ktorý preletí Kostenou stenou, zraňuje o 60 % viac.|A Bone Spear that flies through the Bone Wall deals 60% more damage.|Ein Knochenspeer, der durch die Knochenwand fliegt, richtet 60 % mehr Schaden an.
+Žatva prekliatych|Reaping of the Cursed|Ernte der Verfluchten
+Žatva zraňuje prekliatych o 50 % viac a každý z nich dá dušu.|Reaping deals 50% more damage to the cursed and each of them yields a soul.|Die Ernte fügt Verfluchten 50 % mehr Schaden zu und jeder von ihnen gibt eine Seele.
+Strážca udiera v Bráne Duatu o 50 % silnejšie.|The Guardian strikes 50% harder within the Gate of Duat.|Der Wächter schlägt im Tor der Duat 50 % härter zu.
+Nepokojné telá|Restless Bodies|Ruhelose Körper
+Nepriateľ zabitý Rojom duší hneď vybuchne.|An enemy killed by Soul Swarm explodes at once.|Ein vom Seelenschwarm getöteter Gegner explodiert sofort.
+Po Prechode tieňom sa ďalšie tri Morové strely rozdelia na tri lebky.|After Shadow Passage, your next three Plague Bolts split into three skulls.|Nach dem Schattengang teilen sich deine nächsten drei Seuchengeschosse in je drei Schädel.
+Na cieľ prší záplava šípov. Keď je nablízku korisť, dážď ide za ňou.|A hail of arrows rains on the target. If your prey is near, the rain follows it.|Ein Pfeilhagel prasselt auf das Ziel. Ist deine Beute in der Nähe, folgt ihr der Regen.
+Hydrine čeľuste|Hydra's Jaws|Kiefer der Hydra
+Tri železné čeľuste. Kto do nich stúpi, toho chytia, nechajú na ňom tri stopy a vypustia jedovatý mrak.|Three iron jaws. Whoever steps in is caught, gets three marks and releases a poisonous cloud.|Drei Fangeisen. Wer hineintritt, wird festgehalten, bekommt drei Spuren und setzt eine Giftwolke frei.
+Privolá tri strieborné vlky. Najprv idú po koristi a zraňujú ju o štvrtinu viac.|Calls three silver wolves. They go for the prey first and deal a quarter more damage to it.|Ruft drei Silberwölfe. Sie jagen zuerst die Beute und fügen ihr ein Viertel mehr Schaden zu.
+Sokol|Falcon|Falke
+Na korisť sa z výšky vrhne sokol a potom udrie ešte dvoch nepriateľov nablízku. Stopy na zasiahnutých sa minú a rana je o to silnejšia.|A falcon dives at the prey from on high, then strikes two more enemies nearby. Marks on those hit are spent and make the wound deeper.|Ein Falke stürzt sich aus der Höhe auf die Beute und schlägt dann noch zwei Gegner in der Nähe. Die Spuren der Getroffenen werden verbraucht und verstärken den Treffer.
++1 úder|+1 strike|+1 Schlag
+Údery omráčia na 0,8 s|Strikes stun for 0.8 s|Schläge betäuben 0,8 s lang
+Oko Hora: z miesta útoku vyletí dvanásť pierok ostrých ako šípy|Eye of Horus: twelve feathers sharp as arrows fly out from the point of attack|Auge des Horus: vom Angriffsort fliegen zwölf Federn, scharf wie Pfeile
+Spoločný povraz|Shared Rope|Gemeinsames Seil
+Šíp s povrazom zviaže až päť nepriateľov. Pätinu rany, ktorú dostane jeden, dostanú aj všetci ostatní.|An arrow with a rope binds up to five enemies. A fifth of every wound one of them takes is felt by all the others.|Ein Pfeil mit Seil fesselt bis zu fünf Gegner. Ein Fünftel jeder Wunde, die einer erleidet, spüren auch alle anderen.
++2 zviazaní|+2 bound|+2 Gefesselte
+Zviazaní cítia tretinu každej rany|The bound feel a third of every wound|Gefesselte spüren ein Drittel jeder Wunde
+Uzol osudu: pri zviazaní vtiahne vír celé okolie|Knot of Fate: a vortex pulls in everything around when binding|Schicksalsknoten: beim Fesseln zieht ein Wirbel die ganze Umgebung heran
+Číhanie|Ambush|Hinterhalt
+Zmizneš v dyme a nepriatelia ťa na 3 s stratia z očí. Prvá rana z úkrytu zraní o 120 % viac a hneď nechá na koristi všetky stopy.|You vanish in smoke and enemies lose sight of you for 3 s. Your first hit from hiding deals 120% more damage and puts all marks on the prey at once.|Du verschwindest im Rauch und Gegner verlieren dich 3 s lang aus den Augen. Der erste Treffer aus dem Versteck richtet 120 % mehr Schaden an und setzt sofort alle Spuren auf die Beute.
+Prebíjanie −3 s|Cooldown −3 s|Abklingzeit −3 s
+Rana z úkrytu zraní o ďalších 60 % viac|The hit from hiding deals another 60% more damage|Der Treffer aus dem Versteck richtet weitere 60 % mehr Schaden an
+Tieň Artemis: na mieste zmiznutia ostane dvojník, ktorý 5 s strieľa|Shadow of Artemis: a double stays where you vanished and shoots for 5 s|Schatten der Artemis: wo du verschwindest, bleibt eine Doppelgängerin, die 5 s lang schießt
+Smrtiaca strela|Deadly Shot|Todesschuss
+Dlho mierená strela, ktorá prerazí až troch nepriateľov. Na každom minie stopy a je o to silnejšia.|A long-aimed arrow that pierces up to three enemies. It spends the marks on each of them and grows stronger.|Ein lang gezielter Pfeil, der bis zu drei Gegner durchschlägt. Bei jedem verbraucht er die Spuren und wird dadurch stärker.
+Mierenie je o 25 % rýchlejšie|Aiming is 25% faster|Zielen geht 25 % schneller
+Koniec lovu: nepriatelia pod 30 % života dostanú trojnásobné poškodenie|End of the Hunt: enemies below 30% life take triple damage|Ende der Jagd: Gegner unter 30 % Leben erleiden dreifachen Schaden
+Mesačný revír|Moonlit Grounds|Mondrevier
+Mesiac osvetlí časť lesa. Kto je vo svetle, spomalí a každú sekundu na ňom pribudne stopa. Ty v ňom strieľaš o 15 % rýchlejšie.|The moon lights up part of the forest. Those in the light slow down and gain a mark every second. You shoot 15% faster in it.|Der Mond erhellt einen Teil des Waldes. Wer im Licht steht, wird langsamer und erhält jede Sekunde eine Spur. Du schießt darin 15 % schneller.
+Spln: do svetla udrú tri vlny mesačných bleskov|Full Moon: three waves of moon lightning strike into the light|Vollmond: drei Wellen von Mondblitzen schlagen ins Licht ein
+Zmrazí všetkých okolo teba a zem ostane pokrytá ľadom, ktorý ďalej zraňuje.|Freezes everyone around you and leaves the ground covered in ice that keeps dealing damage.|Friert alle um dich ein und bedeckt den Boden mit Eis, das weiter Schaden anrichtet.
+Po krátkej chvíli dopadne na cieľ horiaca skala. Minie súzvuk: za každý bod je silnejšia a širšia.|After a short while a burning rock falls on the target. Spends harmony: each point makes it stronger and wider.|Nach kurzer Zeit stürzt ein brennender Fels auf das Ziel. Verbraucht Einklang: jeder Punkt macht ihn stärker und breiter.
+Okolo teba zúri búrka. Striedavo z nej bije blesk, oheň a ľad, preto sa živly spájajú samy.|A storm rages around you. Lightning, fire and ice strike from it in turn, so the elements merge on their own.|Um dich tobt ein Sturm. Abwechselnd schlagen Blitz, Feuer und Eis daraus, daher verbinden sich die Elemente von selbst.
+Dych zimy|Breath of Winter|Atem des Winters
+Vydýchneš pred seba ľadový vietor, ktorý môžeš otáčať. Kto v ňom ostane do konca, zamrzne.|You breathe out an icy wind that you can turn. Whoever stays in it until the end freezes.|Du hauchst einen eisigen Wind aus, den du drehen kannst. Wer bis zum Ende darin bleibt, gefriert.
++0,5 s trvanie|+0.5 s duration|+0,5 s Dauer
+Dosah +20 %|Range +20%|Reichweite +20 %
+Zmrazí o 1 s dlhšie|Freezes for 1 s longer|Friert 1 s länger ein
+Severák: na konci sa pred tebou otvorí ľadová priepasť|North Wind: an icy chasm opens before you at the end|Nordwind: am Ende öffnet sich vor dir eine Eisschlucht
+Ohnivá stena|Wall of Fire|Feuerwand
+Na mieste, kam mieriš, vyrastie stena ohňa. Páli každého, kto v nej stojí alebo cez ňu prejde.|A wall of fire rises where you aim. It burns everyone who stands in it or crosses it.|Wo du hinzielst, wächst eine Feuerwand. Sie verbrennt jeden, der darin steht oder hindurchgeht.
+Stena je o tretinu dlhšia|The wall is a third longer|Die Wand ist um ein Drittel länger
+Flegetón: pred stenou vybuchne sopka|Phlegethon: a volcano erupts in front of the wall|Phlegethon: vor der Wand bricht ein Vulkan aus
+Kryštálový štít|Crystal Shield|Kristallschild
+Obalí ťa ľadový kryštál, ktorý zachytí rany do výšky štvrtiny tvojho života. Keď praskne alebo sa roztopí, vybuchne a zmrazí okolie. Minie súzvuk.|An ice crystal encases you and absorbs damage up to a quarter of your life. When it cracks or melts, it explodes and freezes the area. Spends harmony.|Ein Eiskristall umhüllt dich und fängt Schaden bis zu einem Viertel deines Lebens ab. Wenn er zerspringt oder schmilzt, explodiert er und friert die Umgebung ein. Verbraucht Einklang.
+Kryštál vydrží o 40 % viac|The crystal withstands 40% more|Der Kristall hält 40 % mehr aus
+Z prasknutého kryštálu vyletí dvanásť črepov|Twelve shards fly out of the cracked crystal|Aus dem zersprungenen Kristall fliegen zwölf Splitter
+Srdce ľadovca: pri prasknutí zamrzne všetko na dohľad|Heart of the Glacier: everything in sight freezes when it cracks|Herz des Gletschers: beim Zerspringen gefriert alles in Sichtweite
+Slnečný lúč|Sunbeam|Sonnenstrahl
+Z palice vyšľahne lúč, ktorý prepáli všetkých pred tebou. Môžeš ním otáčať a čím dlhšie svieti, tým viac páli. Minie súzvuk.|A beam shoots from your staff and burns through everyone in front of you. You can turn it, and the longer it shines, the more it burns. Spends harmony.|Aus deinem Stab schießt ein Strahl, der alle vor dir durchbrennt. Du kannst ihn drehen, und je länger er scheint, desto stärker brennt er. Verbraucht Einklang.
++0,6 s trvanie|+0.6 s duration|+0,6 s Dauer
+Lúč je dvakrát širší|The beam is twice as wide|Der Strahl ist doppelt so breit
+Oko Ra: na konci lúča nastane obrovský výbuch|Eye of Ra: a huge explosion at the end of the beam|Auge des Ra: am Ende des Strahls folgt eine gewaltige Explosion
+Na chvíľu zastavíš čas. Nepriatelia vnútri stoja a tretina všetkých rán, ktoré dostanú, sa uloží. Na konci dopadne na všetkých naraz.|You stop time for a while. Enemies inside stand still and a third of all damage they take is stored. At the end it hits them all at once.|Du hältst kurz die Zeit an. Gegner darin stehen still und ein Drittel allen Schadens, den sie erleiden, wird gespeichert. Am Ende trifft er alle auf einmal.
++0,8 s trvanie|+0.8 s duration|+0,8 s Dauer
+Uloží sa polovica rán|Half of the damage is stored|Die Hälfte des Schadens wird gespeichert
+Koniec vekov: v hodinách padajú horiace skaly|End of Ages: burning rocks fall inside the hourglass|Ende der Zeitalter: in der Sanduhr stürzen brennende Felsen herab
+Prejdeš svetom mŕtvych a zraníš všetkých, cez ktorých prejdeš. Za každých troch získaš dušu.|You pass through the world of the dead and wound everyone in your way. You gain a soul for every three.|Du gehst durch die Welt der Toten und verwundest alle auf deinem Weg. Für je drei erhältst du eine Seele.
+Preklína oblasť: spomaľuje a nepriatelia dostávajú +35 % poškodenia. Kto zomrie prekliaty, dá o dušu viac.|Curses an area: it slows, and enemies take +35% damage. Those who die cursed yield one more soul.|Verflucht ein Gebiet: es verlangsamt und Gegner erleiden +35 % Schaden. Wer verflucht stirbt, gibt eine Seele mehr.
+Obrovský šakalí strážca drví všetko naokolo. Minie duše: za každú je silnejší a ostane o sekundu dlhšie.|A huge jackal guardian crushes everything around. Spends souls: each one makes it stronger and lets it stay a second longer.|Ein riesiger Schakalwächter zermalmt alles ringsum. Verbraucht Seelen: jede macht ihn stärker und lässt ihn eine Sekunde länger bleiben.
+Obeta|Sacrifice|Opferung
+Až štyria tvoji kostlivci vybuchnú tam, kde stoja. Z každého získaš dušu. Keď žiadneho nemáš, zaplatíš vlastnou krvou.|Up to four of your skeletons explode where they stand. You gain a soul from each. If you have none, you pay with your own blood.|Bis zu vier deiner Skelette explodieren, wo sie stehen. Von jedem erhältst du eine Seele. Hast du keines, zahlst du mit deinem eigenen Blut.
+Každý obetovaný ťa vylieči o 3 % života|Each one sacrificed heals you for 3% of your life|Jedes geopferte heilt dich um 3 % deines Lebens
+Výbuchy omráčia na 1 s|Explosions stun for 1 s|Explosionen betäuben 1 s lang
+Povolanie z hrobu: hneď po obete vstanú traja noví|Call from the Grave: three new ones rise right after the sacrifice|Ruf aus dem Grab: gleich nach der Opferung erheben sich drei neue
+Kostená stena|Bone Wall|Knochenwand
+Zo zeme vyrastie stena z rebier a lebiek. Nepriatelia cez ňu neprejdú, zastaví aj ich strely a zraňuje každého, kto sa jej dotkne. Bossov nezadrží.|A wall of ribs and skulls rises from the ground. Enemies cannot pass, it stops their shots too and wounds everyone who touches it. It does not hold bosses.|Aus dem Boden wächst eine Wand aus Rippen und Schädeln. Gegner kommen nicht hindurch, sie hält auch ihre Geschosse auf und verletzt jeden, der sie berührt. Bosse hält sie nicht auf.
+Stena na konci vybuchne|The wall explodes at the end|Die Wand explodiert am Ende
+Pohrebisko: z hrotov steny vyletia kosti na všetky strany|Burial Ground: bones fly from the wall's spikes in all directions|Gräberfeld: aus den Spitzen der Wand fliegen Knochen in alle Richtungen
+Žatva|Reaping|Ernte
+Veľký oblúk kosou. Každý zasiahnutý ti dá kúsok života a za každých troch získaš dušu.|A wide sweep of the scythe. Everyone hit gives you a bit of life and you gain a soul for every three.|Ein weiter Bogen mit der Sense. Jeder Getroffene gibt dir etwas Leben und für je drei erhältst du eine Seele.
+Každý zasiahnutý vylieči o 1 % života viac|Everyone hit heals you for 1% more life|Jeder Getroffene heilt 1 % Leben mehr
+Koniec úrody: nepriatelia pod 25 % života dostanú trojnásobné poškodenie|End of the Harvest: enemies below 25% life take triple damage|Ende der Ernte: Gegner unter 25 % Leben erleiden dreifachen Schaden
+Roj duší|Soul Swarm|Seelenschwarm
+Vypustíš štyri duše, ktoré si samy nájdu cieľ, a jednu navyše za každú, ktorú si nazbieral. Duše sa pritom minú.|You release four souls that find their own targets, plus one for each soul you have gathered. The souls are spent.|Du entlässt vier Seelen, die selbst ihr Ziel finden, und eine weitere für jede gesammelte. Die Seelen werden dabei verbraucht.
++2 duše|+2 souls|+2 Seelen
+Duše preletia cez jedného nepriateľa|Souls pass through one enemy|Seelen durchdringen einen Gegner
+Náreky: každá duša pri zásahu vybuchne|Laments: each soul explodes on hit|Klagelieder: jede Seele explodiert beim Treffer
+V zemi sa otvorí brána podsvetia. Ruky mŕtvych chytajú nepriateľov za nohy a každé dve sekundy z nej vylezie kostlivec.|A gate to the underworld opens in the ground. Dead hands grab enemies by the legs and a skeleton climbs out every two seconds.|Im Boden öffnet sich ein Tor zur Unterwelt. Hände der Toten packen Gegner an den Beinen und alle zwei Sekunden steigt ein Skelett heraus.
+Kostlivci vychádzajú dvakrát častejšie|Skeletons come out twice as often|Skelette kommen doppelt so oft heraus
+Vláda Anubisa: brána vťahuje nepriateľov a na začiatku vypustí desať duší|Rule of Anubis: the gate pulls enemies in and releases ten souls at the start|Herrschaft des Anubis: das Tor zieht Gegner an und entlässt zu Beginn zehn Seelen
++5 % poškodenie|+5% damage|+5 % Schaden
+Skúsené oko|Trained Eye|Geübtes Auge
+Strela nechá o stopu viac.|Arrow leaves one more mark.|Der Pfeil hinterlässt eine Spur mehr.
+Strely letia o 10 % rýchlejšie|Arrows fly 10% faster|Pfeile fliegen 10 % schneller
++7 % poškodenie|+7% damage|+7 % Schaden
+Tenký hrot|Thin Point|Dünne Spitze
+Šíp prerazí jedného nepriateľa a letí ďalej.|The arrow pierces one enemy and flies on.|Der Pfeil durchschlägt einen Gegner und fliegt weiter.
+Hustý vejár|Dense Fan|Dichter Fächer
+Vyletí o dva šípy viac.|Two more arrows are fired.|Es fliegen zwei Pfeile mehr.
+Perie na šípoch|Fletching|Gefiederte Pfeile
+Šípy sa mierne stáčajú za nepriateľmi.|Arrows curve slightly toward enemies.|Pfeile drehen sich leicht zu den Gegnern hin.
+Ľadová šľapaj|Icy Footprint|Eisige Fährte
+Ľahké nohy|Light Feet|Leichte Füße
+Po skoku máš 4 s o 15 % vyššiu rýchlosť pohybu aj útoku.|After the leap you have 15% higher movement and attack speed for 4 s.|Nach dem Sprung hast du 4 s lang 15 % mehr Lauf- und Angriffstempo.
+Ostrý mráz|Sharp Frost|Scharfer Frost
+Námraza|Rime|Raureif
+Zásah zmrazí o 0,8 s dlhšie.|Hits freeze for 0.8 s longer.|Treffer frieren 0,8 s länger ein.
+Olovené hroty|Leaden Points|Bleispitzen
+Zasiahnutí dostávajú 4 s o 15 % vyššie poškodenie.|Those hit take 15% more damage for 4 s.|Getroffene erleiden 4 s lang 15 % mehr Schaden.
+Prebíjanie −6 %|Cooldown −6%|Abklingzeit −6 %
+Hustý lejak|Dense Downpour|Dichter Schauer
+Šípy dopadajú o 20 % častejšie.|Arrows fall 20% more often.|Pfeile fallen 20 % häufiger.
+Zubaté železo|Toothed Iron|Gezahntes Eisen
+Čeľuste držia o 1 s dlhšie.|The jaws hold for 1 s longer.|Die Fangeisen halten 1 s länger fest.
+Skryté pružiny|Hidden Springs|Verborgene Federn
+Položíš o jedny čeľuste viac.|You set one more pair of jaws.|Du legst ein Fangeisen mehr.
+Privolaní útočia o 6 % rýchlejšie|Your summons attack 6% faster|Beschworene greifen 6 % schneller an
+Privolaní útočia o 10 % rýchlejšie|Your summons attack 10% faster|Beschworene greifen 10 % schneller an
+Vlčie tesáky|Wolf Fangs|Wolfsfänge
+Po hryznutí nepriatelia hlboko krvácajú.|Bitten enemies bleed heavily.|Gebissene Gegner bluten stark.
+Verná svorka|Loyal Pack|Treues Rudel
+Pribehne o jedného vlka viac.|One more wolf comes running.|Ein Wolf mehr eilt herbei.
+Verné iskry|Faithful Sparks|Treue Funken
+Iskra zasiahne jedného nepriateľa a letí ďalej.|The Spark hits one enemy and flies on.|Der Funke trifft einen Gegner und fliegt weiter.
+Statická koža|Static Skin|Statische Haut
+Každý zásah iskrou ťa vylieči o 0,3 % života.|Each Spark hit heals you for 0.3% of your life.|Jeder Treffer mit dem Funken heilt dich um 0,3 % deines Lebens.
+Biely žiar|White Heat|Weiße Glut
+Žeravé uhlie|Glowing Embers|Glühende Kohlen
+Zabití nepriatelia majú 25 % šancu vybuchnúť.|Killed enemies have a 25% chance to explode.|Getötete Gegner explodieren mit 25 % Chance.
+Fázový závoj|Phase Veil|Phasenschleier
+Po teleporte dostávaš 4 s o 20 % nižšie poškodenie.|After teleporting you take 20% less damage for 4 s.|Nach dem Teleport erleidest du 4 s lang 20 % weniger Schaden.
+Po teleporte máš 4 s o 20 % vyššie poškodenie.|After teleporting you deal 20% more damage for 4 s.|Nach dem Teleport richtest du 4 s lang 20 % mehr Schaden an.
+Večne zamrznutá zem|Ever-Frozen Ground|Ewig gefrorener Boden
+Ľad na zemi zraňuje dvakrát viac.|Ice on the ground deals twice the damage.|Eis am Boden richtet doppelten Schaden an.
+Krehké telá|Brittle Bodies|Spröde Körper
+Omráčení a zmrznutí dostanú od novy o 50 % viac.|Stunned and frozen enemies take 50% more from the nova.|Betäubte und Gefrorene erleiden durch die Nova 50 % mehr Schaden.
+Vedenie|Conduction|Leitung
+Blesk preskočí o tri razy viac.|Lightning jumps three more times.|Der Blitz springt dreimal öfter über.
+Prebíjanie −3 %|Cooldown −3%|Abklingzeit −3 %
+Výboj v cieli|Discharge on Target|Entladung im Ziel
+Pri prvom zásahu blesk vybuchne.|Lightning explodes on its first hit.|Beim ersten Treffer explodiert der Blitz.
+Ťažké jadro|Heavy Core|Schwerer Kern
+Každý minutý bod súzvuku pridá meteoru ešte 6 %.|Each spent point of harmony adds another 6% to the meteor.|Jeder verbrauchte Punkt Einklang bringt dem Meteor weitere 6 %.
+Dlhý chvost|Long Tail|Langer Schweif
+Srdce mračna|Heart of the Cloud|Herz der Wolke
+Búrka udiera o 15 % častejšie.|The storm strikes 15% more often.|Der Sturm schlägt 15 % häufiger ein.
+Pokojné oko|Calm Eye|Ruhiges Auge
+Prvé štyri sekundy búrky dostávaš o 25 % nižšie poškodenie.|You take 25% less damage during the storm's first four seconds.|In den ersten vier Sekunden des Sturms erleidest du 25 % weniger Schaden.
+Plesnivé zuby|Mouldy Teeth|Schimmlige Zähne
+Otrava z lebiek je dvakrát silnejšia.|Poison from the skulls is twice as strong.|Das Gift der Schädel ist doppelt so stark.
+Rozprávajúce sa lebky|Talking Skulls|Sprechende Schädel
+Lebky sa oveľa lepšie stáčajú za nepriateľmi.|Skulls home in on enemies much better.|Schädel drehen sich viel besser zu den Gegnern hin.
+Hrubá kosť|Thick Bone|Dicker Knochen
+Rozštiepený hrot|Split Point|Gespaltene Spitze
+Oštep sa pri zásahu rozletí na tri úlomky.|The spear breaks into three splinters on hit.|Der Speer zerspringt beim Treffer in drei Splitter.
+Privolaní útočia o 8 % rýchlejšie|Your summons attack 8% faster|Beschworene greifen 8 % schneller an
+Ostrená hrdza|Honed Rust|Geschärfter Rost
+Po údere kostlivcov nepriatelia krvácajú.|Enemies bleed after being struck by skeletons.|Nach Schlägen der Skelette bluten Gegner.
+Hlbší hrob|Deeper Grave|Tieferes Grab
+Bojuje za teba o jedného kostlivca viac.|One more skeleton fights for you.|Ein Skelett mehr kämpft für dich.
+Hmla podsvetia|Mist of the Underworld|Nebel der Unterwelt
+Po prechode dostávaš 4 s o 20 % nižšie poškodenie.|After the passage you take 20% less damage for 4 s.|Nach dem Gang erleidest du 4 s lang 20 % weniger Schaden.
+Chladný dotyk|Cold Touch|Kalte Berührung
+Prebytočné telá|Spare Bodies|Überzählige Körper
+Vybuchnú o dve mŕtvoly viac.|Two more corpses explode.|Zwei Leichen mehr explodieren.
+Krvavá hmla|Bloody Mist|Blutiger Nebel
+Každý zásah výbuchom ťa vylieči o 0,3 % života.|Each hit by the explosion heals you for 0.3% of your life.|Jeder Treffer der Explosion heilt dich um 0,3 % deines Lebens.
+Ťažké viečka|Heavy Eyelids|Schwere Lider
+Kliatba zasahuje o 25 % častejšie.|The curse strikes 25% more often.|Der Fluch trifft 25 % häufiger.
+Spoločný hriech|Shared Sin|Gemeinsame Sünde
+Prekliati majú pri smrti 25 % šancu vybuchnúť.|The cursed have a 25% chance to explode when they die.|Verfluchte explodieren beim Tod mit 25 % Chance.
+Posvätná sekera|Sacred Axe|Heilige Axt
+Každá minutá duša pridá strážcovi ešte 6 %.|Each spent soul adds another 6% to the guardian.|Jede verbrauchte Seele bringt dem Wächter weitere 6 %.
+Reťaz z Duatu|Chain from Duat|Kette aus der Duat
+Úder strážcu nepriateľov hlboko poraní a krvácajú.|The guardian's blow wounds enemies deeply and they bleed.|Der Schlag des Wächters verwundet Gegner tief und sie bluten.
+Hniezdo na skale|Nest on the Cliff|Nest am Felsen
+Sokol udrie o tri razy viac.|The falcon strikes three more times.|Der Falke schlägt dreimal öfter zu.
++2 údery|+2 strikes|+2 Schläge
+Pár sokolov|Pair of Falcons|Falkenpaar
+Naraz zaútočia dva sokoly, každý má 70 % sily.|Two falcons attack at once, each with 70% of the power.|Zwei Falken greifen zugleich an, jeder mit 70 % der Kraft.
+Orol Diov|Eagle of Zeus|Adler des Zeus
+Namiesto sokola príde orol. Udrie len raz, no päťnásobnou silou a zraní aj okolie.|An eagle comes instead of the falcon. It strikes only once, but with five times the power, and hurts everything around.|Statt des Falken kommt ein Adler. Er schlägt nur einmal zu, aber mit fünffacher Kraft, und verletzt auch die Umgebung.
+Kráľ neba|King of the Sky|König des Himmels
+Kam sokol udrie, tam sa otvorí nebo a zasypú to šípy.|Where the falcon strikes, the sky opens and arrows pour down.|Wo der Falke zuschlägt, öffnet sich der Himmel und Pfeile prasseln herab.
+Ostré pazúry|Sharp Talons|Scharfe Krallen
+Poslušné krídla|Obedient Wings|Gehorsame Schwingen
+Sokol udrie ešte raz.|The falcon strikes once more.|Der Falke schlägt einmal öfter zu.
+Sťahujúca slučka|Tightening Noose|Enger werdende Schlinge
+Povraz zviazaných pritiahne tesne k sebe.|The rope pulls the bound close together.|Das Seil zieht die Gefesselten eng zusammen.
+Medený drôt|Copper Wire|Kupferdraht
+Povrazom beží prúd: zviazaní cítia o desatinu každej rany viac.|A current runs through the rope: the bound feel a tenth more of every wound.|Durch das Seil fließt Strom: Gefesselte spüren ein Zehntel jeder Wunde mehr.
+Zviazaní cítia ešte o 5 % každej rany viac|The bound feel another 5% of every wound|Gefesselte spüren weitere 5 % jeder Wunde
+Dlhá reťaz|Long Chain|Lange Kette
+Zviaže o štyroch nepriateľov viac.|Binds four more enemies.|Fesselt vier Gegner mehr.
+Povraz zviaže o štyroch nepriateľov viac, na každom nechá dve stopy a do uzla udrie vlna bleskov.|The rope binds four more enemies, leaves two marks on each, and a wave of lightning strikes the knot.|Das Seil fesselt vier Gegner mehr, hinterlässt an jedem zwei Spuren und eine Blitzwelle schlägt in den Knoten ein.
+Pevný uzol|Firm Knot|Fester Knoten
+Zviazaní cítia ešte o 5 % každej rany viac.|The bound feel another 5% of every wound.|Gefesselte spüren weitere 5 % jeder Wunde.
+Značka na povraze|Mark on the Rope|Zeichen am Seil
+Na každom zviazanom ostane stopa.|A mark is left on every bound enemy.|An jedem Gefesselten bleibt eine Spur zurück.
+Vlčí krok|Wolf's Step|Wolfsschritt
+Počas číhania sa pohybuješ o ďalších 40 % rýchlejšie a dostávaš o 30 % nižšie poškodenie.|During Ambush you move another 40% faster and take 30% less damage.|Im Hinterhalt bewegst du dich weitere 40 % schneller und erleidest 30 % weniger Schaden.
+Dýmovnica|Smoke Bomb|Rauchbombe
+Dym omráči a otrávi široké okolie.|The smoke stuns and poisons a wide area.|Der Rauch betäubt und vergiftet die weite Umgebung.
+Zasiahnutí dostávajú o 30 % vyššie poškodenie|Those hit take 30% more damage|Getroffene erleiden 30 % mehr Schaden
+Prvá krv|First Blood|Erstes Blut
+Rana z úkrytu zraní o ďalších 80 % viac.|The hit from hiding deals another 80% more damage.|Der Treffer aus dem Versteck richtet weitere 80 % mehr Schaden an.
+Rana z úkrytu zraní o ďalších 40 % viac|The hit from hiding deals another 40% more damage|Der Treffer aus dem Versteck richtet weitere 40 % mehr Schaden an
+Po použití +20 % rýchlosť útoku na 4 s|+20% attack speed for 4 s after use|Nach Einsatz +20 % Angriffstempo für 4 s
+Bohyňa v lese|Goddess in the Forest|Göttin im Wald
+Číhanie ťa vylieči o štvrtinu života a zostanú po ňom dvaja dvojníci.|Ambush heals a quarter of your life and leaves two doubles behind.|Der Hinterhalt heilt ein Viertel deines Lebens und hinterlässt zwei Doppelgängerinnen.
+Trpezlivosť|Patience|Geduld
+Rana z úkrytu zraní o ďalších 40 % viac.|The hit from hiding deals another 40% more damage.|Der Treffer aus dem Versteck richtet weitere 40 % mehr Schaden an.
+Lesné bylinky|Forest Herbs|Waldkräuter
+Číhanie vylieči 10 % života.|Ambush heals 10% of your life.|Der Hinterhalt heilt 10 % deines Lebens.
+Kosť a brnenie|Bone and Armour|Knochen und Rüstung
+Strela prerazí každého a po zásahu z nej vyletia črepy.|The shot pierces everyone and splinters fly from it on hit.|Der Schuss durchschlägt alle und beim Treffer fliegen Splitter heraus.
+Smrteľný výdych|Dying Breath|Letzter Atemzug
+Každá minutá stopa pridá strele ešte o 15 % viac.|Each spent mark adds another 15% to the shot.|Jede verbrauchte Spur bringt dem Schuss weitere 15 %.
+Hrom v tulci|Thunder in the Quiver|Donner im Köcher
+Strela pri zásahu vybuchne a omráči.|The shot explodes on hit and stuns.|Der Schuss explodiert beim Treffer und betäubt.
+Posledný šíp Artemis|Last Arrow of Artemis|Letzter Pfeil der Artemis
+Strela má o 60 % vyššie poškodenie a zem v jej dráhe sa roztrhne.|The shot deals 60% more damage and the ground tears open along its path.|Der Schuss richtet 60 % mehr Schaden an und der Boden reißt entlang seiner Bahn auf.
+Pokojná ruka|Steady Hand|Ruhige Hand
+Každá minutá stopa pridá strele ešte o 8 % viac.|Each spent mark adds another 8% to the shot.|Jede verbrauchte Spur bringt dem Schuss weitere 8 %.
+Napnutá tetiva|Drawn Bowstring|Gespannte Sehne
+Mierenie je o 15 % rýchlejšie.|Aiming is 15% faster.|Zielen geht 15 % schneller.
+Kráčajúci mesiac|Walking Moon|Wandernder Mond
+Svetlo ide samo za korisťou.|The light follows the prey by itself.|Das Licht folgt der Beute von selbst.
+Posvätný háj|Sacred Grove|Heiliger Hain
+Zo svetla nikto neujde a nepriatelia vnútri dostávajú o 30 % vyššie poškodenie.|No one escapes the light and enemies inside take 30% more damage.|Niemand entkommt dem Licht und Gegner darin erleiden 30 % mehr Schaden.
+Vnútri o ďalších 30 % vyššie poškodenie|Another 30% more damage inside|Darin weitere 30 % mehr Schaden
++30 % trvanie|+30% duration|+30 % Dauer
+Nočné krídla|Night Wings|Schwingen der Nacht
+Každé dve sekundy na niekoho vo svetle zaútočí sokol.|Every two seconds a falcon attacks someone in the light.|Alle zwei Sekunden greift ein Falke jemanden im Licht an.
+Strieľaš v ňom o ďalších 15 % rýchlejšie|You shoot another 15% faster in it|Du schießt darin weitere 15 % schneller
+Noc bez konca|Night Without End|Nacht ohne Ende
+Vo svetle pribúdajú dve stopy naraz, máš o 15 % vyššiu kritickú šancu a pri vzniku pribehne svorka.|The light adds two marks at once, gives you 15% higher critical chance and a pack comes running when it appears.|Im Licht kommen zwei Spuren auf einmal hinzu, du hast 15 % mehr kritische Chance und beim Entstehen eilt ein Rudel herbei.
+Svetlo na hrote|Light on the Arrowhead|Licht auf der Spitze
+V revíri máš o 10 % vyššiu kritickú šancu.|You have 10% higher critical chance in the grounds.|Im Revier hast du 10 % mehr kritische Chance.
+Mesačná tetiva|Moon String|Mondsehne
+V revíri strieľaš o ďalších 12 % rýchlejšie.|You shoot another 12% faster in the grounds.|Im Revier schießt du weitere 12 % schneller.
+Široký nádych|Wide Breath|Weiter Atemzug
+Vietor fúka do polkruhu a siaha ďalej.|The wind blows in a half circle and reaches farther.|Der Wind weht im Halbkreis und reicht weiter.
+Víchrica|Gale|Sturmwind
+Vietor nepriateľov odtláča a na konci pred tebou vybuchne ľad.|The wind pushes enemies back and ice explodes before you at the end.|Der Wind drängt Gegner zurück und am Ende explodiert vor dir Eis.
+Počas vetra kráčaš takmer normálne|You walk almost normally during the wind|Während des Windes gehst du fast normal
+Hlboký mráz|Deep Frost|Tiefer Frost
+Zamrznutie trvá o 1,5 s dlhšie a zasiahnutí dostávajú o 25 % vyššie poškodenie.|Freezing lasts 1.5 s longer and those hit take 25% more damage.|Das Einfrieren dauert 1,5 s länger und Getroffene erleiden 25 % mehr Schaden.
+Boreas|Boreas|Boreas
+Z vetra vyletia ľadové črepy na všetky strany a zem zamrzne.|Ice shards fly from the wind in all directions and the ground freezes.|Aus dem Wind fliegen Eissplitter in alle Richtungen und der Boden gefriert.
+Biele pľúca|White Lungs|Weiße Lungen
+Vietor zraňuje bossov a elity o 30 % viac.|The wind deals 30% more damage to bosses and elites.|Der Wind fügt Bossen und Eliten 30 % mehr Schaden zu.
+Ostrie vetra|Edge of the Wind|Schneide des Windes
+Dvojitá stena|Double Wall|Doppelte Wand
+Za prvou stenou vyrastie druhá.|A second wall rises behind the first.|Hinter der ersten Wand wächst eine zweite.
+Ešte jedna stena|One more wall|Eine weitere Wand
+Kráčajúci oheň|Walking Fire|Wanderndes Feuer
+Stena sa pomaly valí od teba.|The wall slowly rolls away from you.|Die Wand wälzt sich langsam von dir weg.
+Ohnivá pevnosť|Fire Fortress|Feuerfestung
+Stena je o 60 % dlhšia a na začiatku omráči všetkých, na ktorých vyrastie.|The wall is 60% longer and stuns everyone it rises beneath.|Die Wand ist 60 % länger und betäubt zu Beginn alle, unter denen sie aufsteigt.
+Hradby Karnaku|Walls of Karnak|Mauern von Karnak
+Vyrastú dve steny naviac a z neba na ne padajú skaly.|Two more walls rise and rocks fall on them from the sky.|Zwei weitere Wände wachsen und vom Himmel stürzen Felsen auf sie.
+Smola a síra|Pitch and Brimstone|Pech und Schwefel
+Dlhý múr|Long Wall|Lange Mauer
+Stena je o štvrtinu dlhšia.|The wall is a quarter longer.|Die Wand ist um ein Viertel länger.
+Hrubý kryštál|Thick Crystal|Dicker Kristall
+Kryštál zachytí o 80 % viac.|The crystal absorbs 80% more.|Der Kristall fängt 80 % mehr ab.
+Kryštál zachytí ešte o 40 % viac|The crystal absorbs another 40% more|Der Kristall fängt weitere 40 % mehr ab
+Mrazivá žiara|Freezing Glow|Frostiger Schein
+Kým kryštál drží, mrazí a zraňuje všetkých blízko teba.|While the crystal holds, it chills and wounds everyone near you.|Solange der Kristall hält, kühlt und verletzt er alle in deiner Nähe.
+Prasknutý ľad|Cracked Ice|Geborstenes Eis
+Po prasknutí máš 5 s o 40 % vyššie poškodenie.|After it cracks you deal 40% more damage for 5 s.|Nach dem Zerspringen richtest du 5 s lang 40 % mehr Schaden an.
+Večný ľad|Eternal Ice|Ewiges Eis
+Kryštál zachytí dvojnásobok a prasknutie vyšle tri vlny bleskov a črepy.|The crystal absorbs twice as much and cracking sends out three waves of lightning and shards.|Der Kristall fängt das Doppelte ab und das Zerspringen sendet drei Wellen aus Blitzen und Splittern aus.
+Druhá vrstva|Second Layer|Zweite Schicht
+Kryštál zachytí o tretinu viac.|The crystal absorbs a third more.|Der Kristall fängt ein Drittel mehr ab.
+Ostré hrany|Sharp Edges|Scharfe Kanten
+Z prasknutého kryštálu vyletí osem črepov navyše.|Eight more shards fly out of the cracked crystal.|Aus dem zersprungenen Kristall fliegen acht Splitter mehr.
+Priama žiara|Direct Glare|Direkte Glut
+Lúč je o 60 % dlhší a silnejší.|The beam is 60% longer and stronger.|Der Strahl ist 60 % länger und stärker.
+Bossom a elitám ešte o 50 % viac|Another 50% more to bosses and elites|Gegen Bosse und Eliten weitere 50 % mehr
+Hranol|Prism|Prisma
+Lúč je trikrát širší.|The beam is three times as wide.|Der Strahl ist dreimal so breit.
+Kráčajúce slnko|Walking Sun|Wandernde Sonne
+Pri svietení môžeš chodiť a lúč trvá o 40 % dlhšie.|You can walk while shining and the beam lasts 40% longer.|Du kannst während des Strahls gehen und er dauert 40 % länger.
+Ra na poludnie|Ra at Noon|Ra am Mittag
+Na konci lúča sa zrúti obloha a kde svietil, tam horí zem.|At the end of the beam the sky comes crashing down, and the ground burns where it shone.|Am Ende des Strahls stürzt der Himmel ein, und wo er schien, brennt der Boden.
+Zaostrenie|Focus|Bündelung
+Lúč zraňuje bossov a elity o 30 % viac.|The beam deals 30% more damage to bosses and elites.|Der Strahl fügt Bossen und Eliten 30 % mehr Schaden zu.
+Vypálená stopa|Scorched Trail|Verbrannte Spur
+Každý minutý bod súzvuku pridá lúču ešte 5 %.|Each spent point of harmony adds another 5% to the beam.|Jeder verbrauchte Punkt Einklang bringt dem Strahl weitere 5 %.
+Zlomené hodiny|Broken Clock|Zerbrochene Uhr
+Uloží sa ešte štvrtina rán navyše.|Another quarter of the damage is stored.|Ein weiteres Viertel des Schadens wird gespeichert.
++20 % trvanie|+20% duration|+20 % Dauer
+Zberač času|Collector of Time|Sammler der Zeit
+Kým stojíš v hodinách, tvoje schopnosti sa prebíjajú trikrát rýchlejšie.|While you stand in the hourglass, your skills recharge three times as fast.|Solange du in der Sanduhr stehst, laden deine Fähigkeiten dreimal so schnell auf.
++25 % trvanie|+25% duration|+25 % Dauer
+Prebíjanie −20 %|Cooldown −20%|Abklingzeit −20 %
+Hrobka storočí|Tomb of Centuries|Gruft der Jahrhunderte
+Nepriatelia vnútri dostávajú o 35 % vyššie poškodenie a na konci ostanú omráčení.|Enemies inside take 35% more damage and are left stunned at the end.|Gegner darin erleiden 35 % mehr Schaden und bleiben am Ende betäubt.
+Pán času|Lord of Time|Herr der Zeit
+Keď hodiny dotečú, čas sa zastaví všade a obloha udrie bleskami.|When the hourglass runs out, time stops everywhere and the sky strikes with lightning.|Ist die Sanduhr abgelaufen, steht überall die Zeit still und der Himmel schlägt mit Blitzen zu.
+Zlatý piesok|Golden Sand|Goldener Sand
+Uloží sa o desatinu rán viac.|A tenth more of the damage is stored.|Ein Zehntel des Schadens mehr wird gespeichert.
++5 % trvanie|+5% duration|+5 % Dauer
+Obrátené sklo|Turned Glass|Umgedrehtes Glas
+Kým stojíš v hodinách, schopnosti sa prebíjajú o 60 % rýchlejšie.|While you stand in the hourglass, skills recharge 60% faster.|Solange du in der Sanduhr stehst, laden Fähigkeiten 60 % schneller auf.
+Kostený ohňostroj|Bone Fireworks|Knochenfeuerwerk
+Z každého obetovaného sa rozletí osem kostí.|Eight bones fly out of each one sacrificed.|Aus jedem Geopferten fliegen acht Knochen.
+Krv za krv|Blood for Blood|Blut für Blut
+Každý obetovaný ťa vylieči o 4 % života a dá o dušu viac.|Each one sacrificed heals you for 4% of your life and yields one more soul.|Jedes geopferte heilt dich um 4 % deines Lebens und gibt eine Seele mehr.
+Hnijúce telá|Rotting Bodies|Faulende Körper
+Po obetovaných ostane jedové jazero.|The sacrificed leave a pool of poison.|Geopferte hinterlassen eine Giftlache.
+Obetuješ o dvoch viac|You sacrifice two more|Du opferst zwei mehr
+Veľká obeta|Great Sacrifice|Große Opferung
+Obetuješ všetkých. Vybuchne aj zem pod tebou a z popola vstanú traja noví.|You sacrifice them all. The ground beneath you explodes too and three new ones rise from the ashes.|Du opferst alle. Auch der Boden unter dir explodiert und drei neue erheben sich aus der Asche.
+Tichý súhlas|Silent Consent|Stilles Einverständnis
+Každý obetovaný dá o dušu viac.|Each one sacrificed yields one more soul.|Jedes geopferte gibt eine Seele mehr.
+Teplý popol|Warm Ashes|Warme Asche
+Každý obetovaný ťa vylieči o 2 % života viac.|Each one sacrificed heals you for 2% more life.|Jedes geopferte heilt dich um 2 % Leben mehr.
+Dva rady rebier|Two Rows of Ribs|Zwei Reihen Rippen
+Bodliaky z kostí|Bone Thorns|Knochendornen
+Stena zraňuje trikrát viac.|The wall deals three times the damage.|Die Wand richtet dreifachen Schaden an.
+Zasiahnutí krvácajú|Those hit bleed|Getroffene bluten
+Krehký val|Brittle Rampart|Spröder Wall
+Stena na konci vybuchne a rozmetá úlomky.|The wall explodes at the end and hurls splinters around.|Die Wand explodiert am Ende und schleudert Splitter umher.
+Labyrint mŕtvych|Labyrinth of the Dead|Labyrinth der Toten
+Vyrastú dve steny naviac a strážia ich traja kostlivci.|Two more walls rise, guarded by three skeletons.|Zwei weitere Wände wachsen und drei Skelette bewachen sie.
+Hlboké korene|Deep Roots|Tiefe Wurzeln
+Živé hroty|Living Spikes|Lebende Spitzen
+Dotyk steny zraňuje dvakrát viac.|Touching the wall deals twice the damage.|Die Berührung der Wand richtet doppelten Schaden an.
+Celý lán|The Whole Field|Das ganze Feld
+Kosa opíše plný kruh.|The scythe sweeps a full circle.|Die Sense beschreibt einen vollen Kreis.
+Dvojitá kosba|Double Mowing|Doppelte Mahd
+Po prvom oblúku príde druhý.|A second sweep follows the first.|Auf den ersten Bogen folgt ein zweiter.
+Ešte jeden oblúk|One more sweep|Ein weiterer Bogen
+Smädná čepeľ|Thirsty Blade|Durstige Klinge
+Každý zasiahnutý vylieči o 1,5 % života viac a žatva dá o dušu viac.|Everyone hit heals you for 1.5% more life and Reaping yields one more soul.|Jeder Getroffene heilt 1,5 % Leben mehr und die Ernte gibt eine Seele mehr.
+Kosa Anubisa|Scythe of Anubis|Sense des Anubis
+Z každej žatvy vyletí šesť duší a nepriatelia pod 30 % života dostanú trojnásobné poškodenie.|Six souls fly out of every Reaping and enemies below 30% life take triple damage.|Aus jeder Ernte fliegen sechs Seelen und Gegner unter 30 % Leben erleiden dreifachen Schaden.
+Bohatá úroda|Rich Harvest|Reiche Ernte
+Žatva dá o dušu viac.|Reaping yields one more soul.|Die Ernte gibt eine Seele mehr.
+Brúsená čepeľ|Honed Blade|Geschliffene Klinge
+Zástup|Multitude|Schar
+Za každú dušu vyletia dve.|Two fly out for each soul.|Für jede Seele fliegen zwei aus.
++3 duše|+3 souls|+3 Seelen
+Mrznúce výkriky|Freezing Cries|Frostige Schreie
+Duše pri zásahu zmrazia na 1 s.|Souls freeze for 1 s on hit.|Seelen frieren beim Treffer 1 s lang ein.
+Hladné duše|Hungry Souls|Hungrige Seelen
+Duše preletia cez dvoch nepriateľov a každý zásah ťa vylieči.|Souls pass through two enemies and every hit heals you.|Seelen durchdringen zwei Gegner und jeder Treffer heilt dich.
+Rieka mŕtvych|River of the Dead|Fluss der Toten
+Vyletí o šesť duší viac a otvorí sa vír, ktorý k nim všetkých stiahne.|Six more souls fly out and a vortex opens that draws everyone to them.|Sechs Seelen mehr fliegen aus und ein Wirbel öffnet sich, der alle zu ihnen zieht.
+Nepokoj|Unrest|Unruhe
+Vyletia o dve duše viac.|Two more souls fly out.|Es fliegen zwei Seelen mehr aus.
+Každý zásah vylieči o 0,2 % života viac|Every hit heals 0.2% more life|Jeder Treffer heilt 0,2 % Leben mehr
+Každý zásah vylieči o 0,3 % života viac|Every hit heals 0.3% more life|Jeder Treffer heilt 0,3 % Leben mehr
+Dlhý dych|Long Breath|Langer Atem
+Zabití nepriatelia majú 30 % šancu vybuchnúť.|Killed enemies have a 30% chance to explode.|Getötete Gegner explodieren mit 30 % Chance.
+Prekliaty prah|Cursed Threshold|Verfluchte Schwelle
+Kto stojí v bráne, je prekliaty a dostáva o 35 % vyššie poškodenie.|Whoever stands in the gate is cursed and takes 35% more damage.|Wer im Tor steht, ist verflucht und erleidet 35 % mehr Schaden.
+Tisíc rúk|A Thousand Hands|Tausend Hände
+Ruky chytajú dvakrát častejšie.|The hands grab twice as often.|Die Hände packen doppelt so oft zu.
+Nábor podsvetia|Levy of the Underworld|Aushebung der Unterwelt
+Kostlivci vychádzajú dvakrát častejšie a vydržia o 8 s dlhšie.|Skeletons come out twice as often and last 8 s longer.|Skelette kommen doppelt so oft heraus und bleiben 8 s länger.
+Osirisov trón|Throne of Osiris|Thron des Osiris
+Brána vťahuje všetko okolo, trhá zem a každú chvíľu z nej vyletia duše.|The gate pulls in everything around, tears the ground, and souls keep flying out of it.|Das Tor zieht alles ringsum an, reißt den Boden auf und immer wieder fliegen Seelen heraus.
+Lepkavé ruky|Sticky Hands|Klebrige Hände
+Ruky chytajú o polovicu častejšie.|The hands grab half as often again.|Die Hände packen um die Hälfte öfter zu.
+Hlad brány|Hunger of the Gate|Hunger des Tores
+Brána pomaly vťahuje nepriateľov.|The gate slowly pulls enemies in.|Das Tor zieht Gegner langsam an.
+Stopa|Mark|Spur
+Pasce|Traps|Fallen
+Svorka|Pack|Rudel
+Vlci a sokol lovia s tebou.|Wolves and the falcon hunt with you.|Wölfe und der Falke jagen mit dir.
+Kosti a kliatby|Bones and Curses|Knochen und Flüche
+Sokol na povraze|Falcon on a Rope|Falke am Seil
+Doma|At Home|Daheim
+Z druhej strany|From the Other Side|Von der anderen Seite
+Cesta lovu|Path of the Hunt|Pfad der Jagd
+Luk|Bow|Bogen
+Ruka Artemis|Hand of Artemis|Hand der Artemis
+Krv svorky|Blood of the Pack|Blut des Rudels
+Cesta podsvetia|Path of the Underworld|Pfad der Unterwelt
+Vojvodca mŕtvych|Warlord of the Dead|Heerführer der Toten
+Kliatby|Curses|Flüche
+Dych hrobky|Breath of the Tomb|Atem der Gruft
 `.trim().split('\n')) { const p = l.split('|'); SLOVA[p[0]] = [p[1], p[2]]; }

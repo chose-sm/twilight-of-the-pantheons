@@ -6,7 +6,7 @@
 
 **▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 28 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 151 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
+Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 48 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 271 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
 
 **Herunterladen:** Lade die Zip-Datei aus den Releases, entpacke sie und öffne die html-Datei. Keine Installation und kein Internet nötig.
 
@@ -31,6 +31,10 @@ Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete
 <td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Sternbilder"><br><sub>Sternbilder</sub></td>
 <td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisken an der Sonnenpyramide"><br><sub>Obelisken an der Sonnenpyramide</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-Delfy.jpg" alt="Delphi, die Hauptstadt Griechenlands"><br><sub>Delphi, die Hauptstadt Griechenlands</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-Rim.jpg" alt="Die Tiberinsel in Rom"><br><sub>Die Tiberinsel in Rom</sub></td>
+</tr>
 </table>
 
 Spiel von Samuel, 24. 12. 2026  
@@ -38,18 +42,19 @@ edited by Samuel 25.12.2026
 
 **Starten:** Doppelklick auf `Hraj.bat` oder `index.html` (Chrome, Edge oder Firefox). Internet ist nicht nötig. Das Spiel startet auf Englisch, Slowakisch oder Deutsch wählst du im Hauptmenü oder in den Einstellungen.
 
-## Neu in 4.0 Beta
+## Neu in 4.1
 
-Ägypten ist jetzt eine große offene Insel. **Griechenland und Rom spielen sich noch wie in Version 3.0** und werden in Version 4.1 zu Inseln. Dies ist eine Beta, es können Fehler auftreten.
+Auch Griechenland und Rom sind jetzt offene Inseln, genau wie Ägypten.
 
-- eine zusammenhängende Insel mit 5 Regionen und 6 Siedlungen, ohne Laden zwischen den Regionen
-- 16 Nebenaufgaben, ein Tagebuch (J) und eine zuschaltbare Linie zum Ziel auf der Minikarte (N)
-- jede Region hat ein eigenes Hindernis: Schleusenräder, ein in Gräbern versteckter Schlüssel, Pfeiler, Spiegel mit Lichtstrahl, Seelenfeuer
-- die Bewohner sprechen in der Sprache des Spiels
-- Gegenstände lassen sich mit der Maus ziehen, neue Bäume, Teiche und Tiere, sanftere Angriffswarnungen
-- eine neue gemalte Weltkarte und Laden mit Prozentanzeige
+- drei Inseln mit je 5 Regionen und eigenen Städten und Dörfern, ohne Laden zwischen den Regionen
+- 46 Nebenaufgaben mit neuen Bewohnern in Griechenland und Rom, einige enden mit einer Entscheidung
+- Die Menschen in Griechenland und Rom haben eigene Stimmen mit eigenem Akzent
+- jede Region hat ein eigenes Hindernis: Leuchttürme, Nachtkräuter, eine goldene Eule, Anführer der Toten, Blitzableiter, Dampfventile, Dianas Hirschkuh, Statuen mit zwei Gesichtern, ein Rammbock, Sanduhren
+- das Große Tor an der Küste führt ins nächste Land, und die Taste T bringt dich in die Hauptstadt des Landes, in dem du bist
+- die Karte (M) zeigt jedes freigeschaltete Land und die Weltkarte
+- alle vier Klassen sind überarbeitet: je 12 Fähigkeiten, Verbindungen zwischen ihnen, ein Klassenpfad und neue Effekte
 
-**Spielstände aus 3.0:** Version 4.0 hat eigene Spielstände. Öffne in 3.0 Spiel laden, sichere den Helden mit 💾 in eine Datei und nutze in 4.0 Aus Datei laden.
+**Spielstände:** Spielstände aus 4.0 gehen in 4.1 weiter. Stufe und Gegenstände bleiben, Fähigkeits- und Sternbildpunkte bekommst du kostenlos zurück und verteilst sie neu. Öffne in 3.0 Spiel laden, sichere den Helden mit 💾 in eine Datei und nutze hier Aus Datei laden.
 
 ## Steuerung
 
@@ -71,7 +76,7 @@ edited by Samuel 25.12.2026
 
 ## So wird gespielt
 
-1. Überwinde in Ägypten das Hindernis jeder Region (das Tagebuch, J, verrät wie). Zerbrich in Griechenland und Rom in jedem Gebiet drei **Siegel der Zeit**. Jedes wird von einem Wächter mit eigenem Namen beschützt.
+1. Jede Region hat ein eigenes Hindernis. Wie du es überwindest, verrät das Tagebuch (J).
 2. Danach öffnet sich das Heiligtum der Gottheit. Wähle nach dem Sieg eines von drei Geschenken und geh durch das Portal weiter.
 3. Verbessere in der Stadt deine Ausrüstung beim Schmied, kaufe ein und verteile Fähigkeits- und Sternbildpunkte.
 4. Tore in einem Gebiet leuchten auf, wenn du vorbeigehst. Du kannst zwischen ihnen reisen und stehst nach dem Tod dort wieder auf.
@@ -79,9 +84,11 @@ edited by Samuel 25.12.2026
 ## Fähigkeiten, Gegenstände und Götter
 
 - Fähigkeiten gehen bis Stufe 20 (in jedem Neuen Spiel+ 2 Stufen höher). Auf Stufe 5, 10 und 15 werden sie verbessert, auf 20 erreichen sie ihre höchste Form.
-- Jede der 28 Fähigkeiten hat einen eigenen Baum: 3 Formen mit je zwei Verbesserungen, 3 Elemente, 3 passive Boni und am Ende eine sehr starke Krönung. Du schaltest sie mit Meisterschaftspunkten frei: einer pro Stufe, weitere für besiegte Götter und für Neues Spiel+. Aktiv sind immer eine Form und ein Element, der Wechsel zwischen freigeschalteten ist kostenlos.
+- Jede Klasse hat 12 Fähigkeiten in drei Spielstilen, 7 davon wählst du für die Leiste. Jede kämpft anders: Der Gladiator sammelt Zorn, die Jägerin markiert ihre Beute, der Magier verbindet Elemente und der Priester sammelt Seelen.
+- Verbindungen verknüpfen zwei Fähigkeiten: Jede Klasse hat sechs davon, sie erwachen, wenn du beide kennst.
+- Jede der 48 Fähigkeiten hat einen eigenen Baum: 3 Formen mit je zwei Verbesserungen, 3 Elemente, 3 passive Boni, zwei Zweige und am Ende eine sehr starke Krönung. Du schaltest sie mit Meisterschaftspunkten frei: einer pro Stufe, weitere für besiegte Götter und für Neues Spiel+. Aktiv sind immer eine Form und ein Element, der Wechsel zwischen freigeschalteten ist kostenlos.
 - Punkte lassen sich auch einzeln zurücknehmen: Fähigkeitsstufen mit der Schaltfläche Entfernen, Punkte im Fähigkeitenbaum und Sterne mit einem Rechtsklick. Jedes Entfernen kostet die Hälfte der Heldenstufe in Gold.
-- Die Sternbilder (P) haben 151 Sterne. Die Karte ziehst du mit der Maus und zoomst mit dem Mausrad. Die Sterne am Rand lassen sich mehrfach verbessern.
+- Die Sternbilder (P) haben 271 Sterne. Die Karte ziehst du mit der Maus und zoomst mit dem Mausrad. Die Sterne am Rand lassen sich mehrfach verbessern.
 - Eine Eigenschaft mit Stern ★ ist ein GA (Greater Affix): Sie ist um die Hälfte stärker als eine normale.
 - Fährst du mit der Maus über einen Gegenstand, siehst du daneben den angelegten, mit Eigenschaften und dem Unterschied nach dem Tausch.
 - **Chaos**-Gegenstände (rosa) gibt es ab Stufe 8. Sie haben 6 Eigenschaften, davon 1 bis 6 GA, und 1 bis 2 passive Effekte: Meteor- und Blitzwellen, ein Stampfen, ein Schwarzes Loch, eine Eiszeit und mehr.

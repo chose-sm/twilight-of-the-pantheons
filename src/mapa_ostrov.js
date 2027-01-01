@@ -11,13 +11,15 @@ const hash = (i, j) => { let h = (i * 374761393 + j * 668265263) | 0; h = (h ^ (
 // hladký šum 0..1
 export const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1), s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v); return a + (b - a) * s + (c - a) * t + (a - b - c + d) * s * t; };
 
+// farby krajov Grécka a Ríma na mape
+const FARBY = [0xc8b888, 0x7f9560, 0xc4b070, 0x8a8a90, 0xc9c6bc, 0x8c7a70, 0x86a060, 0xc8a878, 0xc48a5c, 0x9a88a0];
 export class Ostrov {
   constructor(L) {
     this.L = L; const w = this.w = L.w, h = this.h = L.h, n = w * h;
     this.base = canvas(w, h); this.bx = this.base.getContext('2d'); this.bi = this.bx.createImageData(w, h);
     this.fogc = canvas(w, h); this.fx = this.fogc.getContext('2d'); this.fi = this.fx.createImageData(w, h);
     this.parch = new Uint8Array(n * 3); this.seen = new Uint8Array(n); this.row = 0; this.ready = false; this.tiles = new Map(); this.bytes = 0; this.stamp = 0;
-    this.regC = [0, 1, 2, 3, 4].map(z => mix((ZONES[z].th && ZONES[z].th.fc) || 0xc0a878, 0xe4cd98, z === 4 ? .2 : .4));
+    const zb = this.zb = L.zb || 0; this.regC = [0, 1, 2, 3, 4].map(z => zb ? mix(FARBY[zb + z - 5], 0xe4cd98, .3) : mix((ZONES[z].th && ZONES[z].th.fc) || 0xc0a878, 0xe4cd98, z === 4 ? .2 : .4));
     this.sum = [0, 1, 2, 3, 4].map(() => [0, 0, 0]); this.buckets = null;
   }
   wet(k) { const L = this.L; if (L.ter) return L.flag[k] !== 1 && (L.ter[k] === TER.sea || L.ter[k] === TER.river); return L.flag[k] !== 1 && L.reg[k] === 255; }
@@ -35,9 +37,9 @@ export class Ostrov {
           let near = 0; for (let q = 1; q <= 3 && !near; q++) for (const [a, b] of [[q, 0], [-q, 0], [0, q], [0, -q], [q, q], [-q, -q], [q, -q], [-q, q]]) { const x = i + a * 2, y = j + b * 2; if (x >= 0 && y >= 0 && x < w && y < h && !this.wet(y * w + x)) { near = 4 - q; break; } }
           c = mix(0x1b4a63, 0x4f9ea4, near / 3.4); c = mix(c, 0x0f2e40, noise(i / 9, j / 9) * .22 * clamp((Math.min(i, j, w - 1 - i, h - 1 - j) - 2) / 24, 0, 1));
         } else {
-          const z = r === 255 ? 0 : r, s = this.sum[z]; if (r !== 255) { s[0] += i; s[1] += j; s[2]++; }
+          const z = r === 255 ? 0 : r - this.zb, s = this.sum[z]; if (r !== 255) { s[0] += i; s[1] += j; s[2]++; }
           // farba oblasti sa na hranici mäkko mieša
-          let rr = 0, gg = 0, bb = 0, n = 0; for (const [a, b] of [[0, 0], [-4, 0], [4, 0], [0, -4], [0, 4]]) { const x = clamp(i + a, 0, w - 1), y = clamp(j + b, 0, h - 1), q = L.reg[y * w + x], col = this.regC[q === 255 ? z : q]; rr += col >> 16 & 255; gg += col >> 8 & 255; bb += col & 255; n++; }
+          let rr = 0, gg = 0, bb = 0, n = 0; for (const [a, b] of [[0, 0], [-4, 0], [4, 0], [0, -4], [0, 4]]) { const x = clamp(i + a, 0, w - 1), y = clamp(j + b, 0, h - 1), q = L.reg[y * w + x], col = this.regC[q === 255 ? z : q - this.zb]; rr += col >> 16 & 255; gg += col >> 8 & 255; bb += col & 255; n++; }
           c = (rr / n) << 16 | (gg / n) << 8 | (bb / n);
           const t = L.ter ? L.ter[k] : -1;
           if (t === TER.green) c = mix(c, 0x8fae5c, .55); else if (t === TER.stone) c = mix(c, 0xb0a088, .45); else if (t === TER.sand) c = mix(c, 0xf0d9a0, .3); else if (t === TER.paving) c = mix(c, 0xf4e8c8, .5); else if (t === TER.dune) c = mix(c, 0xc8803e, .34); else if (t === TER.wall) c = mix(c, 0x7a5030, .55); else if (t === TER.ford) c = mix(c, 0x6fb0a8, .5); else if (t === TER.bridge) c = mix(c, 0x9a6a3c, .7);
@@ -55,7 +57,7 @@ export class Ostrov {
     }
     this.bx.putImageData(this.bi, 0, 0); this.bi = null; this.ready = true; this.fogRect(0, 0, w - 1, h - 1); return true;
   }
-  region(z) { const s = this.sum[z]; return s[2] ? { x: s[0] / s[2] * CELL, z: s[1] / s[2] * CELL } : null; }
+  region(z) { const s = this.sum[z - this.zb]; return s[2] ? { x: s[0] / s[2] * CELL, z: s[1] / s[2] * CELL } : null; }
   // nové preskúmané políčka prekreslia len svoj výrez hmly
   fog(seen) {
     if (!this.ready) return; const S = this.seen, w = this.w; let x0 = w, y0 = this.h, x1 = -1, y1 = -1;

@@ -9,7 +9,7 @@ import * as T from 'three';
 import { PB, LM, box, cone, ball, dk } from './mesh.js';
 import { TX } from './terrain.js';
 import { plantGeo, tuftGeo, heapGeo } from './nature.js';
-import { LOOKS, TOWNS } from './looks.js';
+import { LOOKS, TOWNS } from './looks.js'; import { RIMSKE } from './okolie_rim.js';
 import { rng, clamp, lerp, TAU } from './util.js';
 
 const GC = {}, ST = LM.stone, WO = LM.wood, ME = LM.metal, CL = LM.cloth, BO = LM.bone, NO = LM.none;
@@ -171,6 +171,7 @@ const LG = {
 // ---- zostavy pre zóny ----
 // tall = vysoké za krajom (len odvrátená strana), mid = stredné okolo nich, low = nízke pri prednom okraji,
 // cl = drobnosti na kraji schodnej plochy, gr = pestrosť zeme, veg/vlow = porast vysoký a nízky, land = dominanta zóny [kus, mierka]
+Object.assign(G, RIMSKE);
 export const Z = [
   { tall: ['egwall', 'shrine', 'tent', 'stele'], mid: ['tent', 'kose', 'nets', 'vrecia', 'obetne', 'murik', 'fallcol', 'head'], low: ['kose', 'vrecia', 'murik', 'zvalina'], water: ['boat', 'dock'], cl: ['cl_dzbany', 'cl_kos', 'cl_sut'], gr: ['oblazky', 'stopy', 'slabs', 'oblazky'], veg: ['palm', 'papyrus', 'reed', 'bush'], vlow: ['reed', 'fern', 'tuft', 'flora:15792360', 'papyrus:s'], land: [['colossus', 1.9], ['pylon', 1.6]] },
   { tall: ['tomb', 'scaffold', 'stele', 'colossus', 'egwall', 'digs'], mid: ['digs', 'canopic', 'scaffold', 'obetne', 'fallcol', 'stele', 'kose', 'zvalina', 'head', 'murik'], low: ['zvalina', 'murik', 'kostry', 'obetne', 'kose'], cl: ['cl_dzbany', 'cl_sut', 'cl_lebky', 'cl_obet'], gr: ['oblazky', 'slabs', 'cracks', 'stopy'], veg: ['deadtree', 'dry', 'bush'], vlow: ['dry', 'tuft', 'dry'], land: [['tomb', 1.9], ['colossus', 2]] },
@@ -182,6 +183,12 @@ export const Z = [
   { tall: ['pediment', 'theatre', 'altar', 'head'], mid: ['vineyard', 'pithoi', 'altar', 'drums', 'fallcol', 'murik', 'zvalina', 'kose'], low: ['murik', 'kose', 'zvalina', 'vrecia'], cl: ['cl_dzbany', 'cl_sut', 'cl_obet', 'cl_kos'], gr: ['slabs', 'oblazky', 'petals', 'mach'], veg: ['olive', 'cypressrow', 'bush', 'olive'], vlow: ['mak', 'brectan', 'tuft', 'fern', 'flora:16777200', 'mak'], land: [['chram', 1.5], ['theatre', 1.5]] },
   { tall: ['chains', 'irongate', 'lantern', 'stele'], mid: ['graves', 'bones', 'kostry', 'zvalina', 'fallcol', 'lantern', 'graves'], low: ['kostry', 'zvalina', 'murik', 'kostry'], water: ['charon', 'most', 'charon'], cl: ['cl_lebky', 'cl_sut', 'cl_obet', 'cl_korene'], gr: ['oblazky', 'cracks', 'mach', 'oblazky'], veg: ['deadtree', 'cypress', 'dry'], vlow: ['asph', 'asph', 'brectan', 'tuft', 'asph'], land: [['most', 1.5], ['irongate', 1.9], ['chains', 1.8]] },
   { tall: ['eagle', 'tripod', 'throne', 'balustr'], mid: ['balustr', 'tripod', 'fallcol', 'zvalina', 'murik', 'pithoi', 'obetne'], low: ['zvalina', 'murik', 'obetne'], cl: ['cl_sut', 'cl_dzbany', 'cl_obet'], gr: ['slabs', 'oblazky', 'petals', 'slabs'], veg: ['laurel', 'cypress', 'laurel'], vlow: ['brectan', 'flora:16777215', 'tuft', 'fern'], land: [['float', 1.7], ['chram', 1.35], ['eagle', 2.2]] },
+  // Rím na otvorenom ostrove (stavby r_ sú z okolie_rim.js)
+  { tall: ['r_dom', 'r_forum', 'r_obluk', 'r_dom'], mid: ['r_odliatky', 'r_pult', 'r_kopa0', 'zvalina', 'fallcol', 'r_ohnisko'], low: ['r_kopa0', 'zvalina', 'murik', 'kostry'], water: ['r_lodka', 'boat', 'dock'], cl: ['cl_dzbany', 'cl_sut', 'cl_lebky'], gr: ['lavaPuk', 'oblazky', 'cracks', 'slabs'], veg: ['deadtree', 'dry', 'cypress'], vlow: ['dry', 'tuft', 'dry'], land: [['r_forum', 1.3], ['r_dom', 1.3], ['r_obluk', 1.2]] },
+  { tall: ['r_tholos', 'r_akvadukt', 'herm', 'stones'], mid: ['r_oltar', 'r_tabor', 'r_kmen', 'log', 'r_kopa1', 'obetne'], low: ['r_kopa1', 'zvalina', 'obetne'], water: ['r_lod', 'r_lodka', 'dock'], cl: ['cl_korene', 'cl_sut', 'cl_obet'], gr: ['mach', 'petals', 'oblazky', 'stopy'], veg: ['tree', 'cypress', 'laurel', 'bush'], vlow: ['fern', 'fern', 'brectan', 'tuft', 'flora:14737632'], land: [['r_tholos', 1.3], ['r_akvadukt', 1.2]] },
+  { tall: ['r_brana', 'r_kolonada', 'r_janus', 'r_rostra', 'r_kluc'], mid: ['r_kopa2', 'fallcol', 'drums', 'r_stanok', 'balustr', 'plinth'], low: ['r_kopa2', 'zvalina', 'murik', 'vrecia'], water: ['r_lodka', 'dock'], cl: ['cl_sut', 'cl_dzbany', 'cl_kos'], gr: ['slabs', 'oblazky', 'cracks', 'slabs'], veg: ['cypress', 'laurel', 'bush'], vlow: ['brectan', 'tuft', 'mak'], land: [['r_brana', 1.4], ['r_kolonada', 1.3], ['r_kluc', 1.2]] },
+  { tall: ['r_tropaion', 'r_orol', 'r_stan', 'banner'], mid: ['r_stan', 'r_balista', 'r_ohnisko', 'r_cvicisko', 'r_klietka', 'r_kopa3'], low: ['r_kopa3', 'zvalina', 'vrecia', 'kostry'], water: ['dock'], cl: ['cl_lebky', 'cl_sut', 'cl_dzbany'], gr: ['stopy', 'oblazky', 'slabs', 'stopy'], veg: ['cypress', 'dry', 'olive'], vlow: ['dry', 'tuft', 'mak'], land: [['r_obluk', 1.3], ['r_tropaion', 1.8], ['r_orol', 1.6]] },
+  { tall: ['r_cifernik', 'r_hodiny', 'r_kolonada', 'r_cifernik'], mid: ['r_hlava', 'r_kopa4', 'fallcol', 'drums', 'zvalina', 'head'], low: ['r_kopa4', 'zvalina', 'kostry', 'murik'], water: ['dock'], cl: ['cl_sut', 'cl_lebky', 'cl_obet'], gr: ['cracks', 'slabs', 'oblazky', 'slabs'], veg: ['deadtree', 'cypress', 'dry'], vlow: ['dry', 'asph', 'tuft'], land: [['r_hlava', 1.8], ['r_cifernik', 1.3], ['r_hodiny', 1.3]] },
 ];
 const TW = [
   { tall: ['tent', 'shrine', 'stele', 'laundry'], mid: ['tent', 'well', 'kose', 'vrecia', 'pithoi', 'obetne', 'laundry', 'murik'], low: ['kose', 'vrecia', 'murik'], water: ['boat', 'dock'], cl: ['cl_dzbany', 'cl_kos', 'cl_sut'], gr: ['oblazky', 'stopy', 'slabs', 'petals'], veg: ['palm', 'papyrus', 'bush'], vlow: ['reed', 'fern', 'tuft', 'flora:15773880'], land: [['pylon', 1.5], ['colossus', 1.7]] },
@@ -194,7 +201,7 @@ export const VEG = {
 };
 const DET_ = (g) => { g.userData.det = 1; return g; };
 let T_P;
-export const geoOf = (name, v, P) => mk('sc' + name + v + '|' + P.k, () => { const b = new PB({ dl: ST }), R = rng(name.length * 131 + name.charCodeAt(0) * 7 + name.charCodeAt(name.length - 1) * 31 + v * 977 + 5); if (LG[name]) LG[name](b, R); else G[name][2](b, P, R); const g = b.geo(); g.name = name + v; g.userData.ok = 1; if (name.startsWith('cl_') || G[name] && G[name][1] < .1 || name === 'lily') g.userData.det = 1; return g; });
+export const geoOf = (name, v, P) => G[name] && G[name][3] ? mk('sc' + name + v, () => { const g = G[name][3](v); g.name = name + v; g.userData.ok = 1; return g; }) : mk('sc' + name + v + '|' + P.k, () => { const b = new PB({ dl: ST }), R = rng(name.length * 131 + name.charCodeAt(0) * 7 + name.charCodeAt(name.length - 1) * 31 + v * 977 + 5); if (LG[name]) LG[name](b, R); else G[name][2](b, P, R); const g = b.geo(); g.name = name + v; g.userData.ok = 1; if (name.startsWith('cl_') || G[name] && G[name][1] < .1 || name === 'lily') g.userData.det = 1; return g; });
 export const vegGeo = (kind, v, lk, P = T_P) => {
   const [n, arg] = kind.split(':');
   if (n === 'tuft') { const g = tuftGeo(lk.gc, lk.grass > .5 ? dk(lk.gc, .8) : 0xb0a060); return DET_(g); }

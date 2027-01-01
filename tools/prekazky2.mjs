@@ -1,0 +1,36 @@
+// created by Samuel 31.12.2026
+// Prekážky krajov Grécka a Ríma: každá sa vyrieši, raz pokazí, uloží v polovici a brána chrámu sa otvorí. KRAJ=1|2 node tools/prekazky2.mjs [počet semien]
+import { build } from 'esbuild'; import { pathToFileURL } from 'url'; import fs from 'fs'; import os from 'os'; import path from 'path';
+const f = path.join(os.tmpdir(), 'pk2_' + process.pid + '.mjs'); await build({ stdin: { contents: "export * from './src/sim.js'; export * from './src/ostrov.js'; export * from './src/prekazky.js'; export { goal, mainGoal } from './src/ulohy.js'; export { ZONES } from './src/data.js';", resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile: f, logLevel: 'error' });
+const m = await import(pathToFileURL(f)); fs.unlinkSync(f); globalThis.localStorage = { getItem: () => null, setItem: () => {} };
+const ACT = +(process.env.KRAJ || 1), B = ACT * 5, N = +process.argv[2] || 4; let bad = 0, total = 0, seed = 0; const ok = (n, c) => { total++; if (!c) { bad++; console.log('CHYBA semeno', seed, n); } };
+const start = (h) => { const g = new m.Game(h); g.god = true; g.enterTown(ACT); return g; }, reload = (g) => { const h = JSON.parse(JSON.stringify(g.hero)); return start(h); };
+const run = (g, sec, keep) => { for (let t = 0; t < sec; t += .05) { if (g.scene && !keep) g.scene.skip = true; g.p.hp = g.st.mhp; g.update(.05); } g.evs = []; };
+const kill = (g) => { for (const q of [...g.w.mobs]) if (q.hp > 0 && !q.boss && !q.inv && Math.hypot(q.x - g.p.x, q.z - g.p.z) < 45) g.kill(q); };
+const uses = (g, kind) => g.w.uses.filter(u => u.kind === kind).sort((a, b) => a.i - b.i);
+function by(g, u, d = null) { const L = g.L, r = d ?? u.r - .2; let best = null, bd = 1e9; for (let x = -8; x <= 8; x += .5) for (let z = -8; z <= 8; z += .5) { const l = Math.hypot(x, z); if (l > r || l < (u.solid || 0) + .15) continue; const X = u.x + x, Z = u.z + z, i = L.i(X, Z); if (i >= 0 && L.flag[i] === 1 && L.reach[i] && L.free(X, Z, .45, L.hAt(X, Z)) && l < bd) { bd = l; best = [X, Z]; } } if (!best) { ok('dosiahnuteľné ' + u.kind + ' ' + u.pid, false); return false; } g.p.x = best[0]; g.p.z = best[1]; g.p.y = L.hAt(...best); g.goal = g.path = null; g.cast = null; return true; }
+const use = (g, u, sec = 1.6) => { if (!by(g, u)) return; g.useKind[u.kind](u); run(g, sec); };
+const T = (g, z) => g.hero.isl.task[z], kam = (g, r) => { for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (g.L.reach[g.L.i(r.x + x, r.z + z)]) return true; return false; }, open = (g, z) => kam(g, m.regOf(g.L, z).boss);
+const ULOHY = {
+  5(g) { const V = uses(g, 'majak'); ok('3 majáky', V.length === 3); for (const [i, u] of V.entries()) { by(g, u); run(g, .3); kill(g); use(g, u); if (!i) { run(g, 4); const a = T(g, 5).w[0]; ok('oheň rastie', a > .1); g.p.x += 25; run(g, 3); ok('mimo kruhu klesá', T(g, 5).w[0] < a); kill(g); by(g, u); if (!u.hori) use(g, u); } for (let k = 0; k < 40 && T(g, 5).w[i] < 1; k++) { by(g, u); run(g, 1); kill(g); if (!u.hori && T(g, 5).w[i] < 1) use(g, u); } } },
+  6(g) { const V = uses(g, 'bylina'), K = uses(g, 'kotol')[0]; ok('3 byliny a kotol', V.length === 3 && !!K); use(g, K); ok('prázdny kotol nič', T(g, 6).b.join() === '0,0,0'); for (const [i, u] of V.entries()) { by(g, u); run(g, .3); kill(g); use(g, u); ok('nesie', T(g, 6).k === i + 1); run(g, 6); kill(g); use(g, K); kill(g); } },
+  7(g) { const S = uses(g, 'sova')[0]; ok('sova a 4 sošky', !!S && uses(g, 'soska').length === 4); const P = g.w.prek.T[7]; use(g, S, 1); run(g, 6); use(g, P.sosky[(P.seq[0] + 1) % 4], .2); ok('zlá soška', P.krok === -1); kill(g); for (let r = 0; r < 3; r++) { kill(g); use(g, S, 1); run(g, 8); for (const i of P.seq.slice()) use(g, P.sosky[i], .2); ok('kolo ' + r, T(g, 7).r === r + 1); } },
+  8(g) { const V = uses(g, 'kapitan'); ok('3 člny', V.length === 3); for (const [i, u] of V.entries()) { by(g, u); run(g, .5); ok('velitel', !!u.vel); kill(g); run(g, .3); ok('obol', T(g, 8).k[i] === 1); } const G = g.w.prek.T[8].gate; use(g, G, 2); },
+  9(g) { const V = uses(g, 'hrom'); ok('3 bleskozvody', V.length === 3); for (const u of V) for (let k = 0; k < 14 && T(g, 9).c[u.i] < 2; k++) { by(g, u); run(g, 2); kill(g); } },
+  10(g) { const V = uses(g, 'ventil'); ok('3 ventily', V.length === 3); by(g, V[0]); run(g, .3); kill(g); use(g, V[0]); ok('tlak beží', g.w.prek.T[10].tlak > 0); run(g, 60); ok('nestihol', V.every(u => !u.zav)); for (const u of V) { by(g, u); run(g, .2); kill(g); use(g, u, 1.4); kill(g); } },
+  11(g) { let u = uses(g, 'lan')[0]; ok('laň', !!u); for (let k = 0; k < 120 && !T(g, 11).ok; k++) { by(g, u, 8); run(g, .6); kill(g); if (k === 12) ok('laň postupuje', T(g, 11).s > 0); } },
+  12(g) { const V = uses(g, 'janus'); ok('4 sochy', V.length === 4); const riesenie = (m0) => { for (let q = 0; q < 16; q++) { const a = m0.slice(); for (let i = 0; i < 4; i++) if (q >> i & 1) { a[i] ^= 1; a[(i + 1) % 4] ^= 1; } if (a.every(Boolean)) return [0, 1, 2, 3].filter(i => q >> i & 1); } return null; }; const R = riesenie(T(g, 12).m); ok('riešiteľné a nie hotové', R && R.length > 0); for (const i of R || []) { kill(g); use(g, V[i], 1.2); } },
+  13(g) { const u = uses(g, 'baran')[0]; ok('baranidlo', !!u && g.w.prek.T[13].dlzka > 20); use(g, u, .2); const a = T(g, 13).d; for (let k = 0; k < 200 && !T(g, 13).ok; k++) { by(g, u, 6); run(g, .8); kill(g); if (k === 10) { ok('hýbe sa', T(g, 13).d > a); const d = T(g, 13).d; g.p.x += 20; run(g, 2); ok('bez hrdinu stojí', T(g, 13).d === d); } } },
+  14(g) { const V = uses(g, 'hodiny'); ok('3 hodiny', V.length === 3); by(g, V[0]); run(g, .3); kill(g); use(g, V[0]); run(g, 50); ok('nestihol', !T(g, 14).h[0] && T(g, 14).z === 1); kill(g); for (const u of V) { by(g, u); run(g, .3); kill(g); use(g, u); for (let k = 0; k < 20 && !T(g, 14).h[u.i]; k++) { kill(g); run(g, .4); } } },
+};
+for (seed = 11; seed < 11 + N; seed++) {
+  let g = start(m.newHero('T', ['war', 'ran', 'mag', 'nec'][seed % 4])); g.hero.lvl = 25; g.recalc(); g.hero.seed = seed * 7919; g = reload(g); g.hero.done = Array.from({ length: B }, (_, i) => i); g = reload(g); g.evs = [];
+  for (let z = B; z < B + 5; z++) {
+    ok('kraj ' + z + ' dosiahnuteľný', kam(g, m.regOf(g.L, z).start)); g.setRegion(z); ok('chrám zavretý ' + z, !open(g, z)); const s = m.taskState(g, z); ok('denník ' + z, s.text && s.targets.length && s.need > 0 && s.done < s.need);
+    try { ULOHY[z](g); } catch (e) { ok('pád ' + z + ' ' + e.stack.split('\n').slice(0, 3).join(' | '), false); continue; }
+    run(g, 5); kill(g); run(g, 5); ok('vyriešené ' + z, T(g, z).ok === 1); /* brána sa otvorí až po boji */ ok('chrám otvorený ' + z, open(g, z)); if (T(g, z).ok !== 1) T(g, z).ok = 1; kill(g); g.hero.done.push(z);
+    g = reload(g); g.setRegion(z); run(g, .3); ok('po načítaní otvorené ' + z, open(g, z)); if (z === B + 1) { const t = g.hero.isl.task; for (const k in t) if (+k > z) t[k] = { n: 0, w: 'x', b: 5, k: -4, m: [9], d: 'a', h: {}, c: null }; g = reload(g); run(g, .5); }
+  }
+  if (ACT === 1) { const G = uses(g, 'greatgate')[0]; run(g, 6); by(g, G); run(g, 2); g.useKind.greatgate(G); ok('do Ríma', g.w.act === 2 && g.hero.act === 2 && g.inSite && g.inSite.kind === 'city'); } else ok('koniec času', uses(g, 'exit').length === 1);
+}
+console.log(`krajina ${ACT}: kontrol ${total}, chýb ${bad}`); process.exit(bad ? 1 : 0);

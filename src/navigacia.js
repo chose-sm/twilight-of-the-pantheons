@@ -100,29 +100,13 @@ export function* hladkanie(L, P, x0, z0) {
 }
 
 // ---------- cieľ ----------
-// staré zóny: najbližšia celá pečať, potom boss, potom portál ďalej (nič, čo hráč z pravidiel nevie)
-function starySvet(g, c) {
-  const U = g.uses, L = g.L, w = g.w; let seals = 0; for (const u of U) if (u.kind === 'seal' && !u.used) seals++;
-  if (seals) {
-    if (c.seal && !c.seal.used && c.L === L) return c.goal;
-    const D = new Int16Array(L.w * L.h), keep = L._d || (L._d = D); L.flood(g.p.x, g.p.z, 9999, keep); let best = null, bd = 1e9;
-    for (const u of U) if (u.kind === 'seal' && !u.used) { let i = L.i(u.x, u.z); if (i < 0 || keep[i] < 0) i = L.near(u.x, u.z, 4); const d = i >= 0 && keep[i] >= 0 ? keep[i] : 9000 + hyp(u.x - g.p.x, u.z - g.p.z); if (d < bd) { bd = d; best = u; } }
-    c.seal = best; c.L = L; return c.goal = { x: best.x, z: best.z, label: Tr('Pečať času'), kind: 'seal' };
-  }
-  if (L.boss && !g.hero.done.includes(w.z)) return { x: L.boss.x, z: L.boss.z, label: Tr(BOSSES[ZONES[w.z].boss].name), kind: 'boss' };
-  const e = U.find(u => u.kind === 'exit'); return e ? { x: e.x, z: e.z, label: Tr(e.label), kind: 'exit' } : null;
-}
-export function cielHry(g, c = {}) {
-  if (g.w.town) return null;
-  if (!g.w.open) return starySvet(g, c);
-  return Ulohy.goal?.(g) || null;
-}
+export const cielHry = (g) => g.w.open && Ulohy.goal?.(g) || null;
 // keď je cieľ za zatvorenou bránou: ktorý kraj drží cestu a čo ju otvára (úloha kraja, po nej jeho boss)
 export function prekazka(g, G) {
-  const L = g.L; let i = L.i(G.x, G.z), zg = i >= 0 && L.reg && L.reg[i] !== 255 ? L.reg[i] : g.w.z, z = 0;
+  const L = g.L; let i = L.i(G.x, G.z), zg = i >= 0 && L.reg && L.reg[i] !== 255 ? L.reg[i] : g.w.z, z = L.zb || 0;
   while (z < zg && !(L.blocks && L.blocks['z' + z + '_regiongate'] && L.blocks['z' + z + '_regiongate'].on)) z++;
   const st = Prekazky.taskState?.(g, z); if (st && st.done < st.need) return { text: st.text, at: st.targets || [] };
-  const r = L.regs && L.regs[z] && L.regs[z].boss; return { text: Tr('Poraz: {0}', Tr(BOSSES[ZONES[z].boss].name)), at: r && !g.hero.done.includes(z) ? [{ x: (r.cx + .5) * CELL, z: (r.cz + .5) * CELL }] : [] };
+  const k = z - (L.zb || 0), r = L.regs && L.regs[k] && L.regs[k].boss; return { text: Tr('Poraz: {0}', Tr(BOSSES[ZONES[z].boss].name)), at: r && !g.hero.done.includes(z) ? [{ x: (r.cx + .5) * CELL, z: (r.cz + .5) * CELL }] : [] };
 }
 const otvarace = (g, p) => p.at.filter(t => Number.isFinite(t.x) && Number.isFinite(t.z) && g.L.i(t.x, t.z) >= 0);
 // čo sa otvorilo alebo zatvorilo, nech sa cesta prepočíta

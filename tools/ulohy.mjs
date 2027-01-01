@@ -1,13 +1,15 @@
 // created by Samuel 26.12.2026
+// edited by Samuel 31.12.2026
+// KRAJ=1 Grécko, KRAJ=2 Rím (bez neho Egypt)
 // Každá vedľajšia úloha sa zahrá do konca: obe voľby, načítanie uprostred, smrť, plný inventár, Nová hra+
 import { build } from 'esbuild'; import { pathToFileURL } from 'url'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const f = path.join(os.tmpdir(), 'uq_' + process.pid + '.mjs'); await build({ stdin: { contents: "export * from './src/sim.js'; export * from './src/ulohy.js'; export * from './src/ulohy_data.js'; export { fromText } from './src/save.js'; export * from './src/items.js';", resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile: f, logLevel: 'error' }); const m = await import(pathToFileURL(f)); fs.unlinkSync(f);
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
-let bad = 0; const ok = (n, c) => { if (!c) { bad++; console.log('CHYBA', n); } return c; };
+const KRAJ = +(process.env.KRAJ || 0), MOJE = m.QUESTS.filter(q => (q.z / 5 | 0) === KRAJ), LUD = Object.keys(m.PEOPLE).filter(p => (m.PEOPLE[p].z / 5 | 0) === KRAJ), VOLBA = { heir: 'widow', vaza: 'show', rec: 'truth' }; let bad = 0; const ok = (n, c) => { if (!c) { bad++; console.log('CHYBA', n); } return c; };
 
 const run = (g, n = 8) => { for (let i = 0; i < n; i++) { g.p.hp = g.st.mhp; g.p.dead = false; g.p.inv = 9; g.update(.05); g.evs.length = 0; } };
 const go = (g, p) => { g.place(p.x, p.z); g.goal = null; run(g); };
-const start = (h) => { const g = new m.Game(h); g.god = true; g.enterIsland(); run(g, 2); return g; };
+const start = (h) => { const g = new m.Game(h); g.god = true; if (KRAJ) g.enterTown(KRAJ); else g.enterIsland(); run(g, 2); return g; };
 // uloženie do súboru a späť, ako pri skutočnom načítaní
 const reload = (g) => start(m.fromText(JSON.stringify({ app: 'sumrak-panteonov', v: 1, h: JSON.parse(JSON.stringify(g.hero)) })).h);
 const BYE = ['Zbohom', 'Odmietnuť', 'Neskôr', 'Ešte premyslím', 'Vydrž', 'Bežím'];
@@ -55,18 +57,19 @@ function done(g, q, r, choice) {
   g = reload(g); ok(q.id + ': ostáva dokončená po načítaní', m.state(g.hero).done.includes(q.id)); return g;
 }
 
-const hero = (cls, lvl) => { const h = m.newHero('T', cls); h.lvl = lvl; return h; };
+const hero = (cls, lvl) => { const h = m.newHero('T', cls); h.lvl = lvl; h.done = Array.from({ length: KRAJ * 5 }, (_, i) => i); return h; };
 let g = start(hero('war', 6));
 // miesta: všetci ľudia a ciele sú na zemi a dá sa k nim dôjsť (brány otvorené)
 { const L = g.L; for (const id in L.blocks || {}) L.cellBlock(id, false); const out = new Int16Array(L.w * L.h), s = L.regs[0].start; L.flood(s.x, s.z, 32000, out); const can = (p) => { const i = L.i(p.x, p.z); return i >= 0 && out[i] >= 0; };
-  for (const pid in m.PEOPLE) ok('dosiahnuteľný dom: ' + pid, can(m.homeOf(L, pid)));
-  const P = []; for (const q of m.QUESTS) for (const t of q.steps) { for (const a of [t.at, ...(t.spots || []), ...(t.points || [])]) if (a) { const p = m.spot(L, a); ok(`dosiahnuteľné miesto ${q.id} ${a}`, can(p)); P.push(p); } }
+  for (const pid of LUD) ok('dosiahnuteľný dom: ' + pid, can(m.homeOf(L, pid)));
+  const P = []; for (const q of MOJE) for (const t of q.steps) { for (const a of [t.at, ...(t.spots || []), ...(t.points || [])]) if (a) { const p = m.spot(L, a); ok(`dosiahnuteľné miesto ${q.id} ${a}`, can(p)); P.push(p); } }
   for (const s of L.sites) console.log('     osada', s.z, s.kind, s.name, 'miest pre ľudí', s.spots.people.length); }
 g = start(hero('war', 6));
 // pred prijatím sa nič neráta
-{ const sp = m.spot(g.L, [1, 1]); go(g, sp); for (let k = 0; k < 8; k++) { const x = g.mkMob('mummy', sp.x, sp.z, 1); g.addMob(x); kill(g, x); } ok('zabitie pred prijatím sa neráta', !m.state(g.hero).act.linen); }
-for (const q of m.QUESTS) { const n = bad; if (!m.state(g.hero).done.includes(q.id)) g = play(g, q.id, q.id === 'heir' ? 'widow' : undefined); console.log(bad === n ? 'OK   ' : 'CHYBA', q.id); }
-ok('všetky dokončené', m.state(g.hero).done.length === m.QUESTS.length);
+{ const sp = m.spot(g.L, [KRAJ * 5 + 1, 1]); go(g, sp); for (let k = 0; k < 8; k++) { const x = g.mkMob('mummy', sp.x, sp.z, 1); g.addMob(x); kill(g, x); } ok('zabitie pred prijatím sa neráta', !m.state(g.hero).act.linen); }
+for (const q of MOJE) { const n = bad; if (!m.state(g.hero).done.includes(q.id)) g = play(g, q.id, VOLBA[q.id]); console.log(bad === n ? 'OK   ' : 'CHYBA', q.id); }
+ok('všetky dokončené', m.state(g.hero).done.length === MOJE.length);
+if (KRAJ) { const id = KRAJ === 1 ? 'vaza' : 'rec', dr = KRAJ === 1 ? 'hide' : 'calm', a = play(start(hero('mag', 20)), id, dr); ok('druhá voľba', m.state(a.hero).done.includes(id)); console.log(bad ? `CHÝB: ${bad}` : 'Všetko prešlo'); process.exit(bad ? 1 : 0); }
 { let h = start(hero('mag', 6)); const q = m.QMAP.heir, a = play(h, 'heir', 'tomb'); ok('druhá voľba', m.state(a.hero).done.includes('heir')); const w = m.rewardOf(a, q, q.steps[1].opts[0]), t = m.rewardOf(a, q, q.steps[1].opts[1]); ok('voľby dávajú rôzne odmeny', w.gold > t.gold && t.xp > w.xp); console.log('     heir: vdova', JSON.stringify(w), 'hrob', JSON.stringify(t)); }
 // plný inventár a truhlica
 { let h = start(hero('ran', 9)); const q = m.QMAP.linen; say(h, 'nubi'); m.state(h.hero).act.linen.step = 1; const junk = () => m.makeItem('ran', 1, 0, 0, 'ring'); while (h.hero.inv.length < 48) h.hero.inv.push(junk()); person(h, 'nubi'); let r = say(h, 'nubi'); ok('plný inventár: predmet do truhlice', r && r.stash && h.hero.stash.length === 1 && h.hero.inv.length === 48);

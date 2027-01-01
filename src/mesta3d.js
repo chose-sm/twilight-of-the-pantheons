@@ -1,10 +1,11 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
+// edited by Samuel 31.12.2026
 // ===== Stavby osád: modely z jednoduchých telies, spojené po sektoroch do jednej siete =====
 import { rast } from './rastliny.js'; import * as T from 'three';
 import { PB, LM, box, cone, ball, cyl as cylM } from './mesh.js';
 import { plantGeo } from './nature.js';
 import { rng, TAU } from './util.js';
+import { antika, paletaAntika } from './mesta3d_antika.js';
 
 const ST = LM.stone, WO = LM.wood, ME = LM.metal, CL = LM.cloth, BO = LM.bone, NO = LM.none;
 const GC = new Map();
@@ -211,14 +212,15 @@ const M = {
   uvaz: (b, P, R, W, D) => { const L = Math.max(W, D) - .6; for (const z of [-L / 2, L / 2]) cy(b, P.wd, 0, .6, z, .12, 1.2, .85, 7, WO); rod(b, P.wd, [0, 1.05, -L / 2], [0, 1.05, L / 2], .12); bx(b, P.wood, .6, .2, 0, .6, .4, L * .5, WO); bx(b, P.water, .6, .4, 0, .44, .04, L * .45, NO); },
 };
 
+const ANT = antika({ bx, tap, cy, bl, rod, quad, plachta, jar, sack, crate, flame, win, cylG }), TMA = { 1: 1, 4: 1, 6: 1, 8: 1, 11: 1, 14: 1 };
 // hotová sieť pre druh stavby a rozmery; opakuje sa, takže sa stavia len raz
 function geoOf(it, z) {
-  const dark = z === 1 || z === 4, odd = it.f % 2 && it.ax == null, W = odd ? it.d : it.w, D = odd ? it.w : it.d;
+  const A = z / 5 | 0, dark = !!TMA[z], odd = it.f % 2 && it.ax == null, W = odd ? it.d : it.w, D = odd ? it.w : it.d;
   const nv = it.t === 'dom' || it.t === 'radovy' ? 3 : it.t === 'mur' || it.t === 'ohrada' || it.t === 'palisada' || it.t === 'koly' || it.t === 'breh' || it.t === 'dzbany' ? 3 : it.t === 'tava' || it.t === 'skala' ? 4 : 2, v = it.s % nv;
   const o = { h: it.h, c: it.c || 0, v, diag: it.ax >= 2, ryby: it.ryby, trst: it.trst, lezi: it.lezi, s: v };
-  const key = [it.t, W, D, o.h, o.c, v, o.diag, o.ryby, o.trst, o.lezi, z === 4 ? 4 : z === 0 ? 0 : 1, dark].join('|');
+  const key = [it.t, W, D, o.h, o.c, v, o.diag, o.ryby, o.trst, o.lezi, A ? z : z === 4 ? 4 : z === 0 ? 0 : 1, dark].join('|');
   let g = GC.get(key);
-  if (!g) { const b = new PB({ dl: ST }), R = rng(it.t.length * 7919 + (it.c || 0) * 131 + v * 977 + W * 17 + D * 31 + 3); M[it.t](b, palette(z, dark), R, W, D, o); g = b.geo(); g.name = 'mesto_' + it.t; GC.set(key, g); }
+  if (!g) { const b = new PB({ dl: ST }), R = rng(it.t.length * 7919 + (it.c || 0) * 131 + v * 977 + W * 17 + D * 31 + 3); (A && ANT[A][it.t] || M[it.t])(b, A ? paletaAntika(z, dark) : palette(z, dark), R, W, D, o); g = b.geo(); g.name = 'mesto_' + it.t; GC.set(key, g); }
   return g;
 }
 const natocenie = (it) => it.ax != null ? [0, Math.PI / 2, -Math.PI / 4, Math.PI / 4][it.ax] : it.f * Math.PI / 2;
@@ -234,6 +236,7 @@ export function sitesFor(F, api, rect) {
     for (const it of s.houses) {
       if (it.x < rect.x0 || it.x >= rect.x1 || it.z < rect.z0 || it.z >= rect.z1) continue;
       const y = F.h(it.x, it.z);
+      if (it.t === 'palma' && s.z > 4) { const n = s.z > 9 || it.s % 3 ? 'cypress' : 'olive'; api.put(plantGeo(n, it.s % 3), mats.leaf || mats.prop, it.x, y - .08, it.z, .8 + (it.s % 100) / 250, it.s % 628 / 100, { sh: 1 }); api.mark(it.x, it.z, 1.2); continue; }
       if (it.t === 'palma') { const p3 = rast('palma'); api.put(p3.geo, p3.mat, it.x, y - .08, it.z, (.8 + (it.s % 100) / 250) * .92, it.s % 628 / 100, { sh: 1 }); api.mark(it.x, it.z, 1.2); continue; }
       const suche = it.suche || !VODNE[it.t], yy = suche ? y + (it.suche ? .15 : 0) : (F.wl != null && F.wl > y - 3 && F.wl < y ? F.wl : y - .7);
       api.put(geoOf(it, s.z), mats.prop, it.x, yy, it.z, 1, natocenie(it), { sh: it.t === 'dlazba' ? 0 : 1 });

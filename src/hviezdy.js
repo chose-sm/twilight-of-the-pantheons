@@ -1,5 +1,5 @@
 // created by Samuel 24.12.2026
-// edited by Samuel 24.12.2026
+// edited by Samuel 31.12.2026
 // ===== Vonkajšie súhvezdia (pre Nové hry+) =====
 // každé rameno: uzlík za kľúčovou hviezdou, tri vetvy (hviezda, hviezda, žiarivá, hviezda), vrchol s vlastným účinkom a za ním večná hviezda
 // h = uzlík, v = vetvy [ľavá, stredná, pravá], m = vrchol, inf = večná hviezda, b = most k ďalšiemu ramenu, L/P = tvar ľavej a pravej vetvy [vzdialenosť, odklon]
@@ -18,12 +18,29 @@ const V = [
     m: ['Hra bohov', { critd: 110, crit: 9, mf: 40, as: -8 }, { on: 'hit', ch: .1, do: 'any', type: 'fire', mult: 1.8, e: 'náhodná katastrofa', icd: 1.8 }], inf: { critd: 4 }, b: ['Prekročený Rubikon', { critd: 25, dmg: 14 }], L: [[456, -76], [530, -148], [630, -168], [722, -104]], P: [[454, 78], [534, 150], [628, 170], [724, 102]] },
 ];
 const S = [[484, -4], [556, 10], [630, -4], [712, 6]]; // stredná vetva
+// slepé vetvy: päť hviezd za sebou, len pasívne vlastnosti, najsilnejšia je na konci
+// z = odkiaľ vychádza: 0 vnútorná žiarivá hviezda, 1 koniec ľavej vetvy, 2 koniec pravej vetvy, 3 most; s = štyri hviezdy, k = koniec [meno, vlastnosti, obrázok], t = tvar [vzdialenosť, uhol v stupňoch]
+const W = [
+  [{ s: [{ near: 6 }, { near: 7 }, { hpp: 4 }, { near: 8 }], k: ['Zvieranie falangy', { near: 34, dr: 4 }, 'slice-orange-2'] }, { s: [{ lowd: 9 }, { phys: 9 }, { lowd: 10 }, { crit: 3 }], k: ['Rana z milosti', { lowd: 55, hok: 25 }, 'slice-spirit-2'] }, { s: [{ packd: 7 }, { dmg: 6 }, { packd: 8 }, { as: 4 }], k: ['Sám proti légii', { packd: 38, ls: 1.5 }, 'explosion-orange-2'] }, { s: [{ wound: 10 }, { hpp: 4 }, { wound: 12 }, { ls: .6 }], k: ['Kto padne posledný', { wound: 65, as: 10 }, 'evil-eye-red-3'] }],
+  [{ s: [{ hpr: 5 }, { hpp: 5 }, { hok: 10 }, { hpp: 5 }], k: ['Nílske záplavy', { hpr: 40, hpp: 14 }, 'vines-acid-2'] }, { s: [{ dotd: 9 }, { pois: 8 }, { dotd: 10 }, { hpp: 5 }], k: ['Rozklad', { dotd: 60, pois: 15 }, 'fog-acid-3'] }, { s: [{ minion: 10 }, { hpp: 4 }, { minion: 12 }, { minion: 12 }], k: ['Dvanásť brán noci', { minion: 60, cdr: 5 }, 'link-spirit-3'] }, { s: [{ lowdr: 4 }, { hpp: 5 }, { lowdr: 5 }, { flask: 12 }], k: ['Druhý dych', { wind: 1, hpp: 12 }, 'enchant-red-2'] }],
+  [{ s: [{ armp: 9 }, { thorns: 12 }, { armp: 10 }, { hpp: 4 }], k: ['Bronzová koža', { armp: 45, thorns: 45 }, 'rock-orange-3'] }, { s: [{ ccd: 8 }, { cold: 8 }, { ccd: 9 }, { cdr: 3 }], k: ['Skamenený zástup', { ccd: 48, aoe: 8 }, 'ice-jade-2'] }, { s: [{ bossdr: 3 }, { res: 4 }, { bossdr: 4 }, { armp: 10 }], k: ['Pavéza proti bohom', { bossdr: 15, res: 10 }, 'shielding-fire-2'] }, { s: [{ lowdr: 4 }, { armp: 9 }, { lowdr: 5 }, { res: 4 }], k: ['Posledná hradba', { lowdr: 26, hpr: 15 }, 'rock-royal-3'] }],
+  [{ s: [{ ms: 2 }, { evade: 2 }, { ms: 3 }, { as: 4 }], k: ['Beh do Maratónu', { ms: 14, evade: 6, rollcd: 20 }, 'haste-sky-3'] }, { s: [{ far: 7 }, { as: 4 }, { far: 8 }, { crit: 3 }], k: ['Posol spoza obzoru', { far: 36, as: 8 }, 'fire-arrows-3'] }, { s: [{ fulld: 11 }, { ms: 2 }, { fulld: 12 }, { as: 4 }], k: ['Prvý úder', { fulld: 85, crit: 5 }, 'needles-sky-3'] }, { s: [{ rollcd: 8 }, { cdr: 3 }, { rollcd: 10 }, { cdr: 3 }], k: ['Zlodej minút', { cdr: 13, rollcd: 25, mok: 6 }, 'runes-royal-1'] }],
+  [{ s: [{ mpp: 10 }, { mok: 2 }, { mpr: 2 }, { mok: 3 }], k: ['Prameň mágie', { mok: 9, mpp: 40, mpr: 6 }, 'beam-blue-2'] }, { s: [{ fire: 8 }, { dotd: 7 }, { fire: 9 }, { dotd: 8 }], k: ['Popol Alexandrie', { fire: 38, dotd: 30 }, 'fireball-red-3'] }, { s: [{ light: 8 }, { cdr: 2 }, { light: 9 }, { crit: 3 }], k: ['Zvitok búrky', { light: 45, critd: 25 }, 'lightning-blue-3'] }, { s: [{ aoe: 4 }, { ccd: 7 }, { aoe: 5 }, { ccd: 8 }], k: ['Siedma pečať', { aoe: 22, ccd: 22 }, 'runes-magenta-3'] }],
+  [{ s: [{ mf: 8 }, { gf: 15 }, { xp: 3 }, { mf: 10 }], k: ['Mince pre Cháróna', { mf: 40, gf: 60, xp: 8 }, 'light-air-fire-2'] }, { s: [{ critd: 11 }, { eld: 8 }, { critd: 12 }, { eld: 9 }], k: ['Lovec hrdinov', { eld: 45, crit: 5 }, 'evil-eye-red-1'] }, { s: [{ crit: 2 }, { fulld: 9 }, { crit: 3 }, { critd: 12 }], k: ['Kocky sú hodené', { crit: 11, critd: 40 }, 'fire-arrows-royal-2'] }, { s: [{ dmg: 5 }, { evade: 2 }, { dmg: 6 }, { evade: 3 }], k: ['Deviaty život', { evade: 12, lowdr: 12 }, 'wild-jade-2'] }],
+];
+const WT = [ // tvary vetiev: háčik, had, oblúk
+  [[[318, 19], [362, 27], [412, 31], [462, 28], [512, 31]], [[316, 20], [358, 29], [406, 27], [456, 32], [508, 29]], [[320, 18], [360, 25], [404, 30], [454, 33], [506, 32]]],
+  [[[788, -13], [858, -18], [930, -21], [1002, -20], [1066, -16]], [[790, -12], [854, -18.5], [924, -16], [992, -21], [1068, -18]], [[782, -14], [842, -20], [914, -22.5], [990, -22], [1064, -20]]],
+  [[[790, 12], [854, 18.5], [924, 16], [992, 21], [1068, 18]], [[782, 14], [842, 20], [914, 22.5], [990, 22], [1064, 20]], [[788, 13], [858, 18], [930, 21], [1002, 20], [1066, 16]]],
+  [[[670, 31.5], [746, 28], [822, 32], [900, 28.5], [986, 30]], [[668, 28], [744, 26.5], [822, 28], [900, 31], [984, 32]], [[672, 32], [750, 33], [826, 31], [902, 28], [984, 28]]],
+];
 export function outer(NODES, ARMS, add, link) {
-  const l2 = [], r2 = []; ARMS.forEach((A, i) => {
+  const l2 = [], r2 = [], from = ARMS.map(() => []); ARMS.forEach((A, i) => {
     const Q = V[i], an = i / 6 * Math.PI * 2 - Math.PI / 2, N = (r, o, nm, bag, t) => add(Math.cos(an) * r - Math.sin(an) * o, Math.sin(an) * r + Math.cos(an) * o, nm, bag, t, A.c);
     const hub = N(408, 0, A.n, Q.h, 1), ends = []; link(1 + 9 * i + 7, hub);
-    Q.v.forEach((B, k) => { let p = hub; const T = [Q.L, S, Q.P][k]; B.forEach((q, j) => { const no = Array.isArray(q), id = N(...T[j], no ? q[0] : A.n, no ? q[1] : q, no ? 2 : 1); link(p, id); p = id; if (j === 1 && k !== 1) (k ? r2 : l2)[i] = id; }); ends.push(p); });
+    Q.v.forEach((B, k) => { let p = hub; const T = [Q.L, S, Q.P][k]; B.forEach((q, j) => { const no = Array.isArray(q), id = N(...T[j], no ? q[0] : A.n, no ? q[1] : q, no ? 2 : 1); link(p, id); p = id; if (j === 1 && k !== 1) (k ? r2 : l2)[i] = id; }); ends.push(p); }); from[i] = [1 + 9 * i + 5, ends[0], ends[2]];
     const m = N(812, 0, Q.m[0], Q.m[1], 3); NODES[m].proc = Q.m[2]; ends.forEach(e => link(e, m)); link(m, N(912, 0, 'Večná hviezda', Q.inf, 4));
   });
-  ARMS.forEach((A, i) => { const an = (i + .5) / 6 * Math.PI * 2 - Math.PI / 2, b = add(Math.cos(an) * 590, Math.sin(an) * 590, ...V[i].b, 2, A.c); NODES[b].c2 = ARMS[(i + 1) % 6].c; link(r2[i], b); link(b, l2[(i + 1) % 6]); });
+  ARMS.forEach((A, i) => { const an = (i + .5) / 6 * Math.PI * 2 - Math.PI / 2, b = add(Math.cos(an) * 590, Math.sin(an) * 590, ...V[i].b, 2, A.c); NODES[b].c2 = ARMS[(i + 1) % 6].c; link(r2[i], b); link(b, l2[(i + 1) % 6]); from[i][3] = b; });
+  ARMS.forEach((A, i) => W[i].forEach((B, z) => { let p = from[i][z]; WT[z][(i + z) % 3].forEach(([r, o], j) => { const an = (i / 6 + o / 360) * Math.PI * 2 - Math.PI / 2, e = j === 4, id = add(Math.cos(an) * r, Math.sin(an) * r, e ? B.k[0] : A.n, e ? B.k[1] : B.s[j], e ? 5 : 1, A.c); NODES[id].arm = i; if (e) NODES[id].ic = B.k[2]; link(p, id); p = id; }); }));
 }

@@ -6,7 +6,7 @@
 
 **▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 28 schopností s vlastnými stromami, Nová hra+ až päťkrát, 151 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
+Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 48 schopností s vlastnými stromami, Nová hra+ až päťkrát, 271 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
 
 **Stiahnutie:** stiahni zip z Releases, rozbaľ ho a otvor html súbor. Netreba inštaláciu ani internet.
 
@@ -31,6 +31,10 @@ Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 1
 <td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Súhvezdia"><br><sub>Súhvezdia</sub></td>
 <td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisky pri Slnečnej pyramíde"><br><sub>Obelisky pri Slnečnej pyramíde</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-Delfy.jpg" alt="Delfy, hlavné mesto Grécka"><br><sub>Delfy, hlavné mesto Grécka</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-Rim.jpg" alt="Ostrov na Tibere v Ríme"><br><sub>Ostrov na Tibere v Ríme</sub></td>
+</tr>
 </table>
 
 Autor hry: Samuel, 24. 12. 2026  
@@ -38,18 +42,19 @@ edited by Samuel 25.12.2026
 
 **Spustenie:** dvojklik na `Hraj.bat` alebo `index.html` (Chrome, Edge alebo Firefox). Internet netreba. Hra sa zapne po anglicky, slovenčinu alebo nemčinu zvolíš v hlavnom menu alebo v nastaveniach.
 
-## Čo je nové v 4.0 beta
+## Čo je nové v 4.1
 
-Egypt je teraz jeden veľký otvorený ostrov. **Grécko a Rím sa hrajú ako vo verzii 3.0**, ostrovmi sa stanú vo verzii 4.1. Je to beta, preto sa môžu objaviť chyby.
+Grécko a Rím sú teraz tiež otvorené ostrovy, tak ako Egypt.
 
-- jeden súvislý ostrov s 5 krajmi a 6 osadami, medzi krajmi sa nič nenačítava
-- 16 vedľajších úloh, denník (J) a voliteľná čiara k cieľu na mapke (N)
-- každý kraj má vlastnú prekážku: stavidlové kolesá, kľúč ukrytý v hrobkách, piliere, zrkadlá s lúčom svetla, ohne duší
-- obyvatelia hovoria v jazyku hry
-- predmety sa dajú prenášať myšou, nové stromy, jazierka a zvieratá, jemnejšie varovania pred útokmi
-- nová maľovaná mapa sveta a načítavanie s percentami
+- tri ostrovy, každý s 5 krajmi a vlastnými mestami a osadami, medzi krajmi sa nič nenačítava
+- 46 vedľajších úloh s novými obyvateľmi Grécka a Ríma, niektoré sa končia voľbou
+- Ľudia v Grécku a Ríme majú vlastné hlasy s miestnym prízvukom
+- každý kraj má vlastnú prekážku: majáky, nočné byliny, zlatá sova, velitelia mŕtvych, bleskozvody, parné ventily, Dianina laň, sochy s dvoma tvárami, baranidlo, presýpacie hodiny
+- Veľká brána na pobreží vedie do ďalšej krajiny a kláves T ťa vezme do hlavného mesta krajiny, v ktorej si
+- mapa (M) ukazuje každú odomknutú krajinu aj mapu sveta
+- všetky štyri triedy sú prerobené: každá má 12 schopností, spojenia medzi nimi, cestu triedy a nové efekty
 
-**Uložené hry z 3.0:** verzia 4.0 má vlastné uložené hry. V 3.0 otvor Načítať hru, ulož hrdinu do súboru cez 💾 a v 4.0 použi Načítať zo súboru.
+**Uložené hry:** hry z verzie 4.0 pokračujú v 4.1. Úroveň a predmety ostanú, body schopností a súhvezdí sa zadarmo vrátia a rozdáš ich znova. V 3.0 otvor Načítať hru, ulož hrdinu do súboru cez 💾 a tu použi Načítať zo súboru.
 
 ## Ovládanie
 
@@ -71,7 +76,7 @@ Egypt je teraz jeden veľký otvorený ostrov. **Grécko a Rím sa hrajú ako vo
 
 ## Ako sa hrá
 
-1. V Egypte prekonaj prekážku každého kraja (ako na to, prezradí denník, J). V každej zóne Grécka a Ríma rozbi tri **Pečate času**. Každú stráži pomenovaný strážca.
+1. Každý kraj má vlastnú prekážku. Ako ju prekonať, prezradí denník (J).
 2. Otvorí sa svätyňa s bohom. Po výhre si vyber jeden z troch darov a prejdi portálom ďalej.
 3. V meste vylepši výbavu u kováča, nakúp a rozdaj body schopností a súhvezdí.
 4. Brány v zóne sa zapália, keď prejdeš okolo. Dá sa cez ne cestovať a po smrti pri nich vstaneš.
@@ -79,9 +84,11 @@ Egypt je teraz jeden veľký otvorený ostrov. **Grécko a Rím sa hrajú ako vo
 ## Schopnosti, predmety a bohovia
 
 - Schopnosti idú do úrovne 20 (v každej Novej hre+ o 2 vyššie). Na úrovniach 5, 10 a 15 dostanú vylepšenie, na 20 vrcholnú formu.
-- Každá zo 28 schopností má vlastný strom: 3 podoby po dvoch vylepšeniach, 3 živly, 3 pasívky a na konci veľmi silný vrchol. Odomykajú sa bodmi majstrovstva: jeden za úroveň, ďalšie za porazených bohov a za Novú hru+. Zapnutá je vždy jedna podoba a jeden živel, medzi odomknutými sa prepína zadarmo.
+- Každá trieda má 12 schopností v troch štýloch hrania a na lištu si vyberieš 7. Každá bojuje inak: gladiátor zbiera hnev, lovkyňa značí korisť, mág spája živly a kňaz zbiera duše.
+- Spojenia prepájajú dve schopnosti: každá trieda ich má šesť a ožijú, keď vieš obe.
+- Každá zo 48 schopností má vlastný strom: 3 podoby po dvoch vylepšeniach, 3 živly, 3 pasívky, dve vetvy a na konci veľmi silný vrchol. Odomykajú sa bodmi majstrovstva: jeden za úroveň, ďalšie za porazených bohov a za Novú hru+. Zapnutá je vždy jedna podoba a jeden živel, medzi odomknutými sa prepína zadarmo.
 - Body sa dajú odoberať aj po jednom: úroveň schopnosti tlačidlom Odobrať, bod v strome schopnosti a hviezda pravým klikom. Každé odobratie stojí polovicu úrovne hrdinu v zlate.
-- Súhvezdia (P) majú 151 hviezd. Mapa sa ťahá myšou a približuje kolieskom. Hviezdy na okraji sa dajú vylepšovať opakovane.
+- Súhvezdia (P) majú 271 hviezd. Mapa sa ťahá myšou a približuje kolieskom. Hviezdy na okraji sa dajú vylepšovať opakovane.
 - Vlastnosť s hviezdičkou ★ je GA (greater affix): je o polovicu silnejšia než obyčajná.
 - Keď prejdeš myšou na predmet, vedľa neho uvidíš ten, čo máš na sebe, s vlastnosťami aj rozdielom po výmene.
 - Predmety **Chaos** (ružové) padajú od úrovne 8. Majú 6 vlastností, z toho 1 až 6 GA, a 1 až 2 pasívne účinky: vlny meteoritov a bleskov, dupnutie, čiernu dieru, dobu ľadovú a ďalšie.

@@ -1,21 +1,21 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
+// edited by Samuel 31.12.2026
 // ===== Mapy ostrova: malá v rohu, veľká cez TAB (posun, priblíženie) a tá istá v okne brány svetov =====
-import { CELL } from './level.js'; import { Tr } from './jazyk.js'; import { clamp, hyp } from './util.js'; import { SIZE, kindOf } from './mapa.js'; import { Ostrov } from './mapa_ostrov.js';
+import { CELL } from './level.js'; import { Tr } from './jazyk.js'; import { clamp, hyp } from './util.js'; import { SIZE, kindOf } from './mapa.js'; import { Ostrov } from './mapa_ostrov.js'; import { regOf } from './ostrov.js';
 import * as Ulohy from './ulohy.js';
 
 const RT = Math.SQRT1_2;
-export const regAt = (L, x, z) => { let i = L.i(x, z); if (i < 0) return 0; if (L.reg[i] !== 255) return L.reg[i]; for (let r = 1; r < 6; r++) for (const o of [r, -r, r * L.w, -r * L.w]) if (L.reg[i + o] != null && L.reg[i + o] !== 255) return L.reg[i + o]; return 0; };
-export const regOpen = (g, z) => z === 0 || g.w.open && g.w.z === z || (g.hero.isl && g.hero.isl.open || []).includes(z) || g.hero.done.includes(z - 1) || g.hero.done.length >= 5;
+export const regAt = (L, x, z) => { let i = L.i(x, z); if (i < 0) return L.zb || 0; if (L.reg[i] !== 255) return L.reg[i]; for (let r = 1; r < 6; r++) for (const o of [r, -r, r * L.w, -r * L.w]) if (L.reg[i + o] != null && L.reg[i + o] !== 255) return L.reg[i + o]; return L.zb || 0; };
+export const regOpen = (g, z) => z === 0 || z % 5 === 0 && g.unlocked(z) || g.w.open && g.w.z === z || (g.hero.isl && g.hero.isl.open || []).includes(z) || g.hero.done.includes(z - 1) || g.hero.done.length >= 15;
 // brány sveta na ostrove: ktoré sú objavené
 export function gates(g) {
   const L = g.L, h = g.hero, out = [];
   for (const u of g.uses) if (u.kind === 'wp') { const z = u.reg ?? regAt(L, u.x, u.z); out.push({ u, z, x: u.x, z2: u.z, known: (h.wps[z] || []).includes(u.wp) }); }
   return out;
 }
-export const gateName = (L, q) => { const u = q.u, site = (L.sites || []).find(s => hyp(s.x - u.x, s.z2 - u.z) < (s.r || 20) + 6), reg = L.regs[q.z]; return site ? Tr(site.name) : u.label ? Tr(u.label) : reg ? Tr(reg.name) : Tr('Brána svetov'); };
+export const gateName = (L, q) => { const u = q.u, site = (L.sites || []).find(s => hyp(s.x - u.x, s.z2 - u.z) < (s.r || 20) + 6), reg = regOf(L, q.z); return site ? Tr(site.name) : u.label ? Tr(u.label) : reg ? Tr(reg.name) : Tr('Brána svetov'); };
 // či je brána či hrádza ešte zatvorená
-export function closed(g, p) { const b = g.L.blocks && g.L.blocks[p.id]; return b ? !!b.on : p.kind === 'greatgate' && !g.hero.done.includes(4); }
+export function closed(g, p) { const b = g.L.blocks && g.L.blocks[p.id]; return b ? !!b.on : p.kind === 'greatgate' && !g.hero.done.includes((g.L.zb || 0) + 4); }
 
 export class OstrovMapa {
   constructor(mapa) { this.M = mapa; this.ost = null; this.L = null; this.cam = null; this.sel = null; this.hits = []; this.on = false; this.drag = null; this.mx = -1; this.my = -1; }
@@ -98,7 +98,7 @@ export class OstrovMapa {
     const hits = mini ? null : (this.hits.length = 0, this.hits), icons = [], names = [], far = !mini && cam.s < 3.4 * dpr;
     if (!away) M.route(P, x, dpr * (mini ? 1 : 1.15));
     // osady
-    for (const s of L.sites || []) { const known = seen(s.x, s.z2) || regOpen(g, s.z) && s.z === 0; if (!mini && (known || regOpen(g, s.z))) names.push([known ? Tr(s.name) : '?', s.x, s.z2, s.kind === 'city' ? 17 : s.kind === 'town' ? 15 : 13, '#fff0c8', -14]); }
+    for (const s of L.sites || []) { const known = seen(s.x, s.z2) || regOpen(g, s.z) && s.z % 5 === 0; if (!mini && (known || regOpen(g, s.z))) names.push([known ? Tr(s.name) : '?', s.x, s.z2, s.kind === 'city' ? 17 : s.kind === 'town' ? 15 : 13, '#fff0c8', -14]); }
     // brány medzi oblasťami, brána k bossovi a veľká brána
     for (const p of L.poi || []) {
       if (p.kind !== 'regiongate' && p.kind !== 'bossgate' && p.kind !== 'greatgate') continue; const sh = !away && closed(g, p);

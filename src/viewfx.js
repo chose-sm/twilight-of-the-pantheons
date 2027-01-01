@@ -156,6 +156,7 @@ export const FXM = {
       case 'trail': { const c = COL[e.type]; this.dash = { t: .3, c: c === COL.phys ? HOT : c }; this.dustRing(p.x, p.y, p.z, 1.1, 8, DUST); F.ground(0, p.x, p.y, p.z, 1.7, this.dash.c, .35); break; }
       case 'flash': this.areaHit(e.a, g); break;
       case 'fence': this.fence(e, g); break; case 'turret': this.turret(e, g); break;
+      default: this.evTrieda(e, g);
     }
   },
   areaHit(a, g) {
@@ -248,7 +249,7 @@ export const FXM = {
   areaFx(a, dt, rains) {
     const c = COL[a.type], ty = a.type, s = Math.sin(a.ang), k = Math.cos(a.ang), pt = () => { if (a.shape === 'line') { const l = W() * a.len, w = R2() * a.w; return [a.x + s * l + k * w, a.z + k * l - s * w]; } const q = W() * TAU, l = Math.sqrt(W()) * a.r; return [a.x + Math.sin(q) * l, a.z + Math.cos(q) * l]; };
     if (a.fx === 'rain') { const n = dt * Math.min(170, 420 / rains) * clamp(a.r / 4.5, .5, 1.6) * (a.sc || 1); for (let i = Math.floor(n + W()); i > 0; i--) { const [x, z] = pt(); if (this.rn.length < 170) this.rn.push({ x, z, y: a.y, t: 0, T: .24 + W() * .05, ty, k: 1.05 + W() * .35, i: W() < Math.min(1, 1.6 / rains), n: rains }); } if (ty !== 'phys' && W() < dt * 14 / rains) { const [x, z] = pt(); this.amb(ty, c, x, a.y, z, 1); } return; }
-    if (a.fence && !a.fx) { if (W() < dt * 26) { const [x, z] = pt(); this.part(x, a.y + .1, z, { c, vy: 1.2, l: 1.1, s: .22, k: .8 }); } return; }
+    if (a.kruh || a.trap && a.sk && a.sk.celu) return; if (a.fence && !a.fx) { if (W() < dt * 26) { const [x, z] = pt(); this.part(x, a.y + .1, z, { c, vy: 1.2, l: 1.1, s: .22, k: .8 }); } return; }
     if (a.fx === 'burn' && ty === 'fire' && a.team === 0) { // vlastná horiaca zem: malé plamienky, tmavý dym a iskry
       if (W() < dt * clamp(a.r * a.r * 2, 10, 30)) { const [x, z] = pt(), q = W(); if (q < .3) this.part(x, a.y + .08, z, { c, q: 4, vy: .9 + W() * .8, l: .22 + W() * .18, s: .28 + W() * .3, s1: .03, k: .75 }); else if (q < .62) this.part(x, a.y + .3, z, { c: SMOKE, q: 2, vy: 1 + W(), l: 1 + W() * .6, s: .4, s1: 1.4, a: .3 }); else this.part(x, a.y + .12, z, { c, q: 1, vx: R2() * 1.4, vz: R2() * 1.4, vy: 1.5 + W() * 2, g: 2, l: .5 + W() * .4, s: .07, k: 1.4 }); } return; }
     const ar = a.shape === 'line' ? a.len * a.w : 3.14 * a.r * a.r, n = dt * clamp(ar * 2.2, 34, 120) * Math.min(1, 9 / this.g.areas.length + .25); for (let i = Math.floor(n + W()); i > 0; i--) { const [x, z] = pt(); this.amb(ty, c, x, a.y, z, a.fx === 'curse' ? 0 : 1); }
@@ -287,7 +288,7 @@ export const FXM = {
       if (!this.seen(f.x, g.p.y, f.z, f.r + 1)) continue; const c = f.u.c.value, y = f.w.position.y; for (let n = dt * f.n * 1.3 + W() | 0; n > 0; n--) { const a = W() * TAU; this.part(f.x + Math.sin(a) * f.r, y + W() * 1.3, f.z + Math.cos(a) * f.r, { c, q: W() < .4 ? 1 : f.ty === 'fire' || f.ty === 'pois' ? 4 : 0, vy: 1 + W() * 1.6, l: .7, s: W() < .4 ? .13 : .42, s1: .05, k: .9 }); } if ((f.pt -= dt) <= 0 && this.ld < 18) { f.pt = f.ty === 'light' ? .07 : .2; const i = W() * f.n | 0, a = f.s[i][0], b = f.s[(i + 1) % f.n][0], h = y + .5 + W() * 1.1; this.F.bolt(f.x + Math.sin(a) * f.r, h, f.z + Math.cos(a) * f.r, f.x + Math.sin(b) * f.r, h + R2() * .6, f.z + Math.cos(b) * f.r, c, .5, .18); }
     }
   },
-  endFences() { if (this.fp) for (const f of this.fp) { f.on = 0; f.m.visible = f.w.visible = false; } if (this.gh) for (const h of this.gh) this.hideGhost(h); },
+  endFences() { if (this.fp) for (const f of this.fp) { f.on = 0; f.m.visible = f.w.visible = false; } if (this.gh) for (const h of this.gh) this.hideGhost(h); this.sietKoniec(); this.triedyKoniec(); },
   // ---- prízračný dvojník, malé slnko alebo kryštálový obelisk ----
   turret(e, g) {
     const F = this.F, c = COL[e.type] || COL.phys, y = g.L.hAt(e.x, e.z, g.p.y), T1 = e.T || 5, cls = g.hero.cls, q = c === COL.phys ? HOT : c, bl = g.evs.some(v => v.t === 'blink' && hyp(v.x - e.x, v.z - e.z) < 2), sun = e.model ? e.model === 'fireball' : cls === 'mag' && !bl; F.ground(5, e.x, y, e.z, 1.7, q, T1 * 1.05); F.pillar(e.x, y, e.z, 1, 6, q, .6); this.sparks(e.x, y + 1, e.z, 14, q, 0, TAU, 7, { up: .9 }); this.glow(e.x, y + 1.5, e.z, q, 50, .5, 12);
@@ -308,9 +309,9 @@ export const FXM = {
     }
   },
   // rozohriatie nových vecí pod načítacou obrazovkou; vráti upratanie
-  warmFx(p) { this.u3.warm(p.x, p.y - 3, p.z);
+  warmFx(p) { this.u3.warm(p.x, p.y - 3, p.z); const ws1 = this.sietPriprav(this.g), ws2 = this.triedyPriprav(this.g), wsi = () => { ws1(); ws2(); };
     if (!this.fp) this.fp = [this.mkFence(), this.mkFence()]; const f = this.fp[0]; if (!f.on) { f.m.count = 1; f.m.setMatrixAt(0, MX.makeTranslation(p.x, p.y, p.z)); f.m.instanceMatrix.needsUpdate = true; f.w.position.set(p.x, p.y, p.z); f.w.scale.setScalar(1); f.m.visible = f.w.visible = true; } let v = null; const cls = this.g.hero.cls; if (cls === 'ran' || cls === 'mag') { v = (this.gh || []).find(q => !q.on) || this.mkGhost(this.g, this.heroSpec(this.g)); v.rig.root.position.set(p.x, p.y, p.z); v.rig.root.visible = true; }
-    const o = new T.Mesh(this.mg.rock, this.tintM('cold')); o.position.set(p.x, p.y, p.z); const b = new T.Mesh(this.cylG, this.dropM({ kind: 'item', item: { rar: 3 } }).b[0][0]); b.position.copy(o.position); this.sc.add(o, b); const sl = this.mf.seal[0]; if (sl) { sl.o.position.set(p.x, p.y - .5, p.z); sl.o.visible = true; } return () => { this.u3.clear(); if (sl && this.mf.seal.includes(sl)) sl.o.visible = false; this.sc.remove(o, b); if (!f.on) f.m.visible = f.w.visible = false; if (v && !v.on) v.rig.root.visible = false; };
+    const o = new T.Mesh(this.mg.rock, this.tintM('cold')); o.position.set(p.x, p.y, p.z); const b = new T.Mesh(this.cylG, this.dropM({ kind: 'item', item: { rar: 3 } }).b[0][0]); b.position.copy(o.position); this.sc.add(o, b); const sl = this.mf.seal[0]; if (sl) { sl.o.position.set(p.x, p.y - .5, p.z); sl.o.visible = true; } return () => { wsi(); this.u3.clear(); if (sl && this.mf.seal.includes(sl)) sl.o.visible = false; this.sc.remove(o, b); if (!f.on) f.m.visible = f.w.visible = false; if (v && !v.on) v.rig.root.visible = false; };
   },
   later(t, f) { if (t <= 0) f(); else this.lt.push({ t, f, g: this.g }); },
   tickLater(dt) { for (let i = this.lt.length - 1; i >= 0; i--) { const q = this.lt[i]; if ((q.t -= dt) <= 0) { this.lt.splice(i, 1); if (q.g === this.g) q.f(); } } },

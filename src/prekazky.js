@@ -1,10 +1,10 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
-// ===== Úlohy piatich regiónov, regionálne brány a Veľká brána: pravidlá (bez grafiky, beží aj v Node) =====
+// edited by Samuel 31.12.2026
+// ===== Úlohy krajov (Egypt tu, Grécko a Rím v prekazky2.js), brány medzi krajmi a Veľká brána: pravidlá (bez grafiky, beží aj v Node) =====
 // placeTasks(g, w) po postavení ostrova; taskState(g, z) pre denník a navigáciu. Stav ostáva v h.isl.task[z] a h.isl.done.
 import { rng, clamp, hyp, d2, R, TAU } from './util.js';
 import { MOBS, ZONES, BOSSES } from './data.js';
-import { HP, XP, WEAK, NEAR } from './sim.js';
+import { HP, XP, WEAK, NEAR } from './sim.js'; import { ulohy2, uprav, HOTOVO, MENA_BRAN, STRAZ } from './prekazky2.js';
 import { Tr } from './jazyk.js';
 
 export const TOMBS = ['svätého skarabea', 'svätého ibisa', 'strážneho šakala', 'posvätnej kobry'], FIRES = ['šakala', 'kobry', 'sokola'];
@@ -21,7 +21,8 @@ export const rnd = (g, z) => rng((g.hero.seed || 1) % 1000003 + z * 7717 + ngOf(
 function state(g, z) {
   const S = isl(g); let t = S.task[z]; if (!t || typeof t !== 'object' || t.n !== ngOf(g)) t = S.task[z] = { n: ngOf(g) };
   t.ok = t.ok || g.hero.done.includes(z) ? 1 : 0; // boh padol (napr. uložená hra z 3.0): úloha je splnená
-  if (z === 0) t.w = arr(t.w, 3, 0, TURNS).map(Math.floor);
+  if (z > 4) uprav(t, z, () => rnd(g, z));
+  else if (z === 0) t.w = arr(t.w, 3, 0, TURNS).map(Math.floor);
   else if (z === 1) { t.o = arr(t.o, 4, 0, 1).map(Math.floor); t.c = arr(t.c, 3, 0, 1).map(Math.floor); t.k = num(t.k, 0, 1) | 0; t.q = num(t.q, 0, 2) | 0; }
   else if (z === 2) t.p = arr(t.p, 2, 0, 1, 1);
   else if (z === 3) { if (Array.isArray(t.m)) t.m = arr(t.m, 4, 0, 7).map(Math.floor); t.h = num(t.h, 0, 4) | 0; t.b = num(t.b, 0, 1); t.bw = num(t.bw, 0, 2) | 0; }
@@ -65,10 +66,11 @@ function block(P, u, on) { if (u && u.shut !== on) { u.shut = on; P.w.L.cellBloc
 function solve(g, P, z, delay = 0) {
   const t = state(g, z); if (t.ok) return; t.ok = 1; const u = P.T[z].gate;
   if (u) { u.open = true; u.used = true; u.anim = Infinity; t.sc = 1; queue(P, { u, kind: 'task', z, min: delay + .6 }); }
-  say(g, ['Voda opadla a z Nílu sa vynorila hrádza k Sobekovmu chrámu!', 'Anubisova hrobka je otvorená!', 'Preklad spadol a rozdrvil bránu!', 'Slnečný lúč prepálil pečať pyramídy!', 'Ohne duší horia. Cesta k Sutechovi je voľná!'][z]); 
+  say(g, ['Voda opadla a z Nílu sa vynorila hrádza k Sobekovmu chrámu!', 'Anubisova hrobka je otvorená!', 'Preklad spadol a rozdrvil bránu!', 'Slnečný lúč prepálil pečať pyramídy!', 'Ohne duší horia. Cesta k Sutechovi je voľná!'][z] || HOTOVO[z]); 
   g.addXp(XP(g.zlvl(z)) * 14); g.ev('task', { z, k: 'done', n: 1 }); g.emit?.('task', { z, k: 'done', n: 1 }); g.ev('save');
 }
 
+const velka = (g) => 'great' + (g.w.act || ''); // Veľká brána každej krajiny má vlastnú značku
 // ---------- krátke scény: kamera skĺzne k bráne, brána sa otvorí a kamera sa vráti ----------
 // kým beží, hrdina je nedotknuteľný a príšery stoja; Esc a medzerník ju preskočia, pohyb ju ruší až po 2,5 s
 export const SCENE = { task: 4.2, gate: 4.2, great: 5 };
@@ -79,7 +81,7 @@ function begin(g, P, q) {
   const u = q.u, great = q.kind === 'great', T = SCENE[q.kind], k = great ? 0 : u.kind === 'regiongate' ? u.shift || 0 : q.z ? u.shift || 0 : 0;
   const f = great ? { x: u.x - 2.2, z: u.z - 2.2 } : { x: u.x + Math.sin(u.ry || 0) * k, z: u.z + Math.cos(u.ry || 0) * k };
   u.anim = g.time + LEAD; u.dur = great ? 4 : 2.6; if (u.kind === 'regiongate') u.used = true;
-  if (q.kind === 'task') delete state(g, q.z).sc; else setFlag(g, great ? 'great' : 'gate' + u.reg);
+  if (q.kind === 'task') delete state(g, q.z).sc; else setFlag(g, great ? velka(g) : 'gate' + u.reg);
   g.scene = { u, kind: q.kind, z: q.z, t: g.time, dur: T, fx: f.x, fz: f.z, fy: u.y || 0, x: g.p.x, y: g.p.y, zz: g.p.z, zoom: great ? 1.65 : 1.2, far: hyp(f.x - g.p.x, f.z - g.p.z) > 30, snd: great ? 'velkabrana' : q.z === 2 ? 'pad' : q.z === 0 && q.kind === 'task' ? 'voda' : 'gate' };
   g.goal = null; g.path = null; g.inp.roll = false; stop(P); g.ev('save');
 }
@@ -151,7 +153,7 @@ export function clueText(g, z, i) {
   return i === 2 ? Tr('Na stéle: „Oheň {0} nikdy nehorí ako prvý.“', FIRES[o[2]]) : Tr('Na stéle: „Oheň {0} horí skôr ako oheň {1}.“', FIRES[o[i]], FIRES[o[i + 1]]);
 }
 function gateUse(g, P, u) {
-  const z = u.reg, t = state(g, z); if (t.ok) return;
+  const z = u.reg, t = state(g, z); if (t.ok) return; if (z > 4) return DVA.brana(g, P, u);
   if (z === 1) { if (!t.k) { g.snd('err'); return say(g, 'Brána Anubisovej hrobky je zamknutá. Kľúč nesie jeho strážca.', '#ff9a6a'); } return act(g, P, u, 1.5, () => { g.snd('kluc'); solve(g, P, 1, .3); }); }
   g.snd('err'); say(g, ['Voda zaplavila hrádzu. Stavidlá otvoria tri kolesá.', '', 'Bránu drží kamenný preklad na dvoch pilieroch. Zbor ich!', 'Pečať roztaví len sústredený slnečný lúč. Natoč zrkadlá.', 'Duše strážia cestu. Zapáľ tri ohne v správnom poradí.'][z], '#bfe8ff');
 }
@@ -285,11 +287,11 @@ function tickFires(g, P) {
 const bossName = (z) => BOSSES[ZONES[z].boss].name;
 function rgateUse(g, u) { if (!u.open) { g.snd('err'); say(g, ['Brána sa otvorí, až padne {0}.', bossName(u.reg)], '#bfe8ff'); } }
 function greatUse(g, u) {
-  if (!u.open) { g.snd('err'); return say(g, 'Veľká brána spí. Prebudí ju až pád boha Sutecha.', '#bfe8ff'); }
-  g.snd('portal'); g.scene = null; g.ret = null; g.enterTown(1, true);
+  const a = g.w.act; if (!u.open) { g.snd('err'); return say(g, ['Veľká brána spí. Prebudí ju až pád boha Sutecha.', 'Veľká brána do Ríma spí. Prebudí ju až pád Dia.'][a], '#bfe8ff'); }
+  g.snd('portal'); g.scene = null; g.ret = null; const f = () => g.enterTown(a + 1); if (g.prechod) g.prechod(f); else f();
 }
 // otvorenie bez kamerovej scény
-function hned(g, P, u, k, dur) { P.queue = P.queue.filter(q => q.u !== u); u.wait = false; u.anim = g.time; u.dur = dur; if (u.kind === 'regiongate') u.used = true; setFlag(g, k); g.snd(k === 'great' ? 'velkabrana' : 'gate'); g.ev('shake', { a: .3 }); g.ev('save'); }
+function hned(g, P, u, k, dur) { P.queue = P.queue.filter(q => q.u !== u); u.wait = false; u.anim = g.time; u.dur = dur; if (u.kind === 'regiongate') u.used = true; setFlag(g, k); g.snd(k.startsWith('great') ? 'velkabrana' : 'gate'); g.ev('shake', { a: .3 }); g.ev('save'); }
 function tickGates(g, P) {
   const h = g.hero, p = g.p;
   // brána, ktorej boh padol práve teraz, sa ukáže hneď; nevidená brána zo staršej hry, keď sa k nej hrdina priblíži
@@ -300,26 +302,14 @@ function tickGates(g, P) {
     if (u.anim === Infinity && d2(p, u) < 11 && !p.dead && (P.queue.some(q => q.u === u && q.age > .3) || !P.queue.some(q => q.u === u))) hned(g, P, u, 'gate' + u.reg, 2.6);
   }
   const G = P.great; if (!G) return;
-  if (!G.open) { if (!h.done.includes(4)) return; G.open = true; if (flag(g, 'great')) G.anim = -99; else { G.anim = Infinity; say(g, 'Na pobreží Červenej púšte sa prebudila Veľká brána!'); queue(P, { u: G, kind: 'great', min: 4.5 }); } }
+  if (!G.open) { if (!h.done.includes(P.w.L.zb + 4)) return; G.open = true; if (flag(g, velka(g))) G.anim = -99; else { G.anim = Infinity; say(g, ['Na pobreží Červenej púšte sa prebudila Veľká brána!', 'Na pobreží pod Olympom sa prebudila Veľká brána do Ríma!'][P.w.act]); queue(P, { u: G, kind: 'great', min: 4.5 }); } }
   else if (G.wait && d2(p, G) < 24 && !p.dead) { G.wait = false; queue(P, { u: G, kind: 'great', min: 0 }); }
-  if (G.anim === Infinity && d2(p, G) < 9 && !p.dead && (P.queue.some(q => q.u === G && q.age > .3) || !P.queue.some(q => q.u === G))) hned(g, P, G, 'great', 4);
+  if (G.anim === Infinity && d2(p, G) < 9 && !p.dead && (P.queue.some(q => q.u === G && q.age > .3) || !P.queue.some(q => q.u === G))) hned(g, P, G, velka(g), 4);
 }
 
 // ---------- postavenie ----------
-const NAMES_GATE = ['Hrádza k Sobekovmu chrámu', 'Brána Anubisovej hrobky', 'Brána Krvavej levice', 'Pečať Slnečnej pyramídy', 'Brána Duatu'];
-export function placeTasks(g, w) {
-  const L = w.L; if (w.prek) return w.prek; const P = w.prek = { w, T: [{}, {}, {}, {}, {}], list: [], rg: [], act: null, queue: [] }; g.L = L; g.scene = null;
-  const zz = (q) => q.z2 ?? q.zz, pois = (k, z) => L.poi.filter(q => q.kind === k && (z == null || q.z === z)).sort((a, b) => a.id < b.id ? -1 : 1).map(q => ({ id: q.id, x: q.x, z: zz(q), reg: q.z, ry: q.ry || 0, r: q.r, w: q.w, len: q.len, causeway: q.causeway }));
-  const mk = (kind, q, label, o = {}) => { const u = g.mkUse(kind, q.x, q.z, label, { pid: q.id, reg: q.reg, ry: q.ry || 0, ...o }), i = L.i(u.x, u.z); u.y = i >= 0 ? L.ht[i] : 0; w.uses.push(u); P.list.push(u); return u; };
-  // chýbajúce miesta (stély) sa doplnia vedľa predmetov úlohy
-  const fill = (list, n, base, z) => { while (list.length < n) { const b = base[list.length % base.length], q = spot(L, b.x, b.z, 7 + list.length, list.length * 2.4); list.push({ id: 'z' + z + '_stele_x' + list.length, x: q.x, z: q.z, reg: z }); } return list.slice(0, n); };
-  for (let z = 0; z < 5; z++) {
-    const bg = pois('bossgate', z)[0]; if (!bg) continue; const ok = !!state(g, z).ok, half = (bg.len || 4) / 2;
-    const u = P.T[z].gate = mk('bossgate', bg, NAMES_GATE[z], { r: half + 3.2, wide: bg.w || 6, len: bg.len || 4, shift: bg.causeway ? 0 : 1, open: ok, used: ok, anim: ok ? -99 : null, dur: 4 });
-    u.shut = null; block(P, u, !ok);
-    // uložené medzi vyriešením a scénou: scéna sa ešte ukáže
-    if (ok && state(g, z).sc) { u.anim = Infinity; block(P, u, true); queue(P, { u, kind: 'task', z, min: 1 }); }
-  }
+// ---------- predmety úloh Egypta ----------
+function egypt(g, L, P, { mk, pois, fill }) {
   // 0: tri kolesá
   P.T[0].wheels = pois('wheel', 0).slice(0, 3).map((q, i) => mk('wheel', q, ['Stavidlové koleso (ešte {0}×)', TURNS - (state(g, 0).w[i] || 0)], { i, r: 2.9, solid: 1.3, turns: state(g, 0).w[i] || 0, used: !!state(g, 0).ok || state(g, 0).w[i] >= TURNS }));
   // najbližšie koleso od mesta je prvé, ktoré hráč nájde: stráži ho menej a bez elít
@@ -344,16 +334,33 @@ export function placeTasks(g, w) {
     P.T[4].fires = fq.map((q, i) => { const lit = t.ok || o.indexOf(i) < t.f; return mk('fire', q, ['Oheň {0}', FIRES[i]], { i, r: 2.9, solid: 1.3, lit: lit ? 2 : 0, used: !!lit }); });
     if (fq.length) // stačia dve stély (spolu určia celé poradie): berú sa tie bližšie k ohňom, nech sa netreba toľko vracať
       P.T[4].steles = fill(pois('stele', 4), 3, fq, 4).sort((a, b) => fq.reduce((v, f) => v + d2(a, f) - d2(b, f), 0)).slice(0, 2).map((q, i) => mk('stele', q, 'Stará stéla', { i, r: 2.5, solid: .9 })); }
+}
+const NAMES_GATE = ['Hrádza k Sobekovmu chrámu', 'Brána Anubisovej hrobky', 'Brána Krvavej levice', 'Pečať Slnečnej pyramídy', 'Brána Duatu'];
+export function placeTasks(g, w) {
+  const L = w.L; if (w.prek) return w.prek; const zb = L.zb || 0, P = w.prek = { w, T: {}, list: [], rg: [], act: null, queue: [] }; for (let z = zb; z < zb + 5; z++) P.T[z] = {}; g.L = L; g.scene = null;
+  const zz = (q) => q.z2 ?? q.zz, pois = (k, z) => L.poi.filter(q => q.kind === k && (z == null || q.z === z)).sort((a, b) => a.id < b.id ? -1 : 1).map(q => ({ id: q.id, x: q.x, z: zz(q), reg: q.z, ry: q.ry || 0, r: q.r, w: q.w, len: q.len, causeway: q.causeway }));
+  const mk = (kind, q, label, o = {}) => { const u = g.mkUse(kind, q.x, q.z, label, { pid: q.id, reg: q.reg, ry: q.ry || 0, ...o }), i = L.i(u.x, u.z); u.y = i >= 0 ? L.ht[i] : 0; w.uses.push(u); P.list.push(u); return u; };
+  // chýbajúce miesta (stély) sa doplnia vedľa predmetov úlohy
+  const fill = (list, n, base, z) => { while (list.length < n) { const b = base[list.length % base.length], q = spot(L, b.x, b.z, 7 + list.length, list.length * 2.4); list.push({ id: 'z' + z + '_stele_x' + list.length, x: q.x, z: q.z, reg: z }); } return list.slice(0, n); };
+  for (let z = zb; z < zb + 5; z++) {
+    const bg = pois('bossgate', z)[0]; if (!bg) continue; const ok = !!state(g, z).ok, half = (bg.len || 4) / 2;
+    const u = P.T[z].gate = mk('bossgate', bg, NAMES_GATE[z] || MENA_BRAN[z], { r: half + 3.2, wide: bg.w || 6, len: bg.len || 4, shift: bg.causeway ? 0 : 1, open: ok, used: ok, anim: ok ? -99 : null, dur: 4 });
+    u.shut = null; block(P, u, !ok);
+    // uložené medzi vyriešením a scénou: scéna sa ešte ukáže
+    if (ok && state(g, z).sc) { u.anim = Infinity; block(P, u, true); queue(P, { u, kind: 'task', z, min: 1 }); }
+  }
+  if (zb) DVA.postav(g, w, P, { mk, pois }); else egypt(g, L, P, { mk, pois, fill });
   // brány medzi regiónmi (reg = kraj, ktorého boh ich otvára) a Veľká brána
   for (const q of pois('regiongate')) {
     const open = g.hero.done.includes(q.reg), seen = flag(g, 'gate' + q.reg);
     const u = mk('regiongate', q, ['Brána do kraja {0}', ZONES[q.reg + 1].name], { r: 5.5, wide: q.w || 10, shift: 1, open, wait: open && !seen, used: open && seen, anim: open && seen ? -99 : null, dur: 4 }); if (open && !seen) u.anim = Infinity; u.shut = null; block(P, u, !open); P.rg.push(u);
   }
-  const gq = pois('greatgate')[0]; if (gq) { const open = g.hero.done.includes(4), seen = flag(g, 'great'); P.great = mk('greatgate', gq, 'Veľká brána', { r: 4.5, open, wait: open && !seen, anim: open && seen ? -99 : null, dur: 5 }); if (open && !seen) P.great.anim = Infinity; }
+  const gq = pois('greatgate')[0]; if (gq) { const open = g.hero.done.includes(zb + 4), seen = flag(g, velka({ w })); P.great = mk('greatgate', gq, 'Veľká brána', { r: 4.5, open, wait: open && !seen, anim: open && seen ? -99 : null, dur: 5 }); if (open && !seen) P.great.anim = Infinity; }
   hook(g);
   return P;
 }
 const KINDS = { wheel: wheelUse, tomb: tombUse, stele: steleUse, pillar: pillarUse, mirror: mirrorUse, fire: fireUse, bossgate: gateUse };
+const DVA = ulohy2({ state, say, spot, spawn, alive, wake, fx, act, solve, rnd }); Object.assign(KINDS, DVA.POUZI);
 function hook(g) {
   const reg = g.useKind || (g.useKind = {});
   for (const k in KINDS) reg[k] = (u) => { const P = g.w.prek; if (P) KINDS[k](g, P, u); };
@@ -363,7 +370,7 @@ function hook(g) {
   // počas scény sa príšery, strely ani plochy nehýbu
   for (const k of ['updMobs', 'updAllies', 'updProjs', 'updAreas', 'updTrig']) { const f = g[k].bind(g); g[k] = (dt) => { if (!(g.scene && g.w.prek)) f(dt); }; }
   // piliere sú ciele útokov, ale nie príšery: pridajú sa medzi zasiahnuteľných a ich zásah sa ráta po svojom
-  const near = g.near.bind(g); g.near = (x, z, r) => { const l = near(x, z, r), P = g.w.prek; if (P) for (const m of P.T[2].px || []) if (m.hp > 0 && (m.x - x) ** 2 + (m.z - z) ** 2 < (r + m.r) ** 2) l.push(m); return l; };
+  const near = g.near.bind(g); g.near = (x, z, r) => { const l = near(x, z, r), P = g.w.prek; if (P && P.T[2]) for (const m of P.T[2].px || []) if (m.hp > 0 && (m.x - x) ** 2 + (m.z - z) ** 2 < (r + m.r) ** 2) l.push(m); return l; };
   const hit = g.hitMob.bind(g); g.hitMob = (m, mult, type, o) => { if (m.pillar) { if (g.w.prek) pillarHit(g, g.w.prek, m, mult, type); return; } return hit(m, mult, type, o); };
 }
 // stojace predmety nepustia hrdinu do seba
@@ -371,25 +378,28 @@ function hook(g) {
 const GREAT = [[5.3, 1.4, 1.25], [-5.3, 1.4, 1.25], [3.6, 2.9, .75], [-3.6, 2.9, .75], [3.5, 0, .9], [-3.5, 0, .9]];
 function solidGreat(P, p) { const u = P.great; if (!u) return; const c = Math.SQRT1_2; for (const [x, z, r] of GREAT) { const dx = p.x - (u.x + (x + z) * c), dz = p.z - (u.z + (z - x) * c), d = hyp(dx, dz); if (d < r && d > 1e-3) P.w.L.move(p, dx / d * (r - d), dz / d * (r - d)); } }
 const solid = (g, P) => { const p = g.p; solidGreat(P, p); if (g.rollS) return; for (const u of P.list) if (u.solid) { const dx = p.x - u.x, dz = p.z - u.z, d = hyp(dx, dz); if (d < u.solid && d > 1e-3 && !(u.kind === 'pillar' && u.f <= 0)) P.w.L.move(p, dx / d * (u.solid - d), dz / d * (u.solid - d)); } };
-const GUARDS = { wheel: [6, 1], tomb: [4, 1], stele: [4, 0], pillar: [5, 1], mirror: [4, 0], fire: [5, 1] };
+const GUARDS = { wheel: [6, 1], tomb: [4, 1], stele: [4, 0], pillar: [5, 1], mirror: [4, 0], fire: [5, 1], ...STRAZ };
 export function tick(g, P, dt) {
   tickAct(g, P, dt); tickGates(g, P); tickScene(g, P, dt); solid(g, P);
   // strážne skupiny vzniknú, keď sa hrdina priblíži k nevyriešenému predmetu
   for (const u of P.list) { const G = u.soft || u.calm ? [5, 0] : GUARDS[u.kind]; if (!G || u.used || u.guarded) continue; const D = d2(g.p, u); if (D < 36 && D > 15 && !state(g, u.reg).ok && !(u.kind === 'stele' && state(g, u.reg).c[u.i])) { u.guarded = true; u.mobs = spawn(g, P, u.reg, u, G[0], { elite: G[1], r0: 3, r1: 6, easy: u.soft }); } }
+  const zb = P.w.L.zb || 0; if (zb) DVA.tick(g, P, dt); else tickEgypt(g, P, dt);
+  // hrádza a dvere sa stanú schodnými, keď dohrá ich pohyb
+  for (let z = zb; z < zb + 5; z++) { const u = P.T[z].gate; if (u && u.open && u.shut && g.time - u.anim >= u.dur * .8) block(P, u, false); }
+}
+function tickEgypt(g, P, dt) {
   for (const u of P.T[0].wheels) { u.turns = state(g, 0).ok ? TURNS : state(g, 0).w[u.i]; u.label = ['Stavidlové koleso (ešte {0}×)', TURNS - u.turns]; }
   if (P.T[1].tombs.length) tickKeeper(g, P);
   if (P.T[2].px.length) { tickPillars(g, P, dt); const t = state(g, 2); if (!t.ok) for (const u of P.T[2].pillars) u.f = t.p[u.i]; else for (const u of P.T[2].pillars) u.f = 0; }
   if (P.T[3].beam) { if (P.T[3].gate) P.T[3].gate.burn = state(g, 3).ok ? 1 : state(g, 3).b; tickMirrors(g, P, dt); }
   if (P.T[4].fires.length) tickFires(g, P);
-  // hrádza a dvere sa stanú schodnými, keď dohrá ich pohyb
-  for (let z = 0; z < 5; z++) { const u = P.T[z].gate; if (u && u.open && u.shut && g.time - u.anim >= u.dur * .8) block(P, u, false); }
 }
 
 // ---------- stav pre denník, stopovač a navigáciu ----------
 // done/need = počet hotových krokov; hotová úloha má done === need
 export function taskState(g, z) {
-  if (!(z >= 0 && z <= 4)) return { done: 0, need: 0, text: '', targets: [] };
-  const t = state(g, z), P = g.w && g.w.prek, T = P ? P.T[z] : {}, at = (l) => (l || []).filter(Boolean).map(u => ({ x: u.x, z: u.z }));
+  if (!(z >= 0 && z <= 14)) return { done: 0, need: 0, text: '', targets: [] }; if (z > 4) return DVA.stav(g, z);
+  const t = state(g, z), P = g.w && g.w.prek, T = P && P.T[z] || {}, at = (l) => (l || []).filter(Boolean).map(u => ({ x: u.x, z: u.z }));
   const need = [3, 2, 2, 4, 3][z]; if (t.ok) return { done: need, need, text: Tr('Cesta je otvorená'), targets: [] };
   if (z === 0) { const n = t.w.filter(v => v >= TURNS).length; return { done: n, need, text: Tr('Otoč tri stavidlové kolesá, nech voda klesne ({0}/3)', n), targets: at((T.wheels || []).filter(u => t.w[u.i] < TURNS)) }; }
   if (z === 1) {

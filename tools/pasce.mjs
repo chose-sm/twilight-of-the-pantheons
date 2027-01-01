@@ -1,0 +1,7 @@
+// created by Samuel 01.01.2027
+// node tools/pasce.mjs [od] [do] (semená svetov): zo všetkých strán každej pevnej veci na ostrovoch skúsi odísť; vypíše, kde hrdina ostane stáť
+import { Game, newHero } from '../src/sim.js'; import { hyp } from '../src/util.js';
+const [,,a,b]=process.argv; let n=0,zle=0; for(let sd=+(a||40);sd<+(b||42);sd++)for(const act of [0,1,2]){const h=newHero('T','war');h.seed=sd;h.done=[...Array(15).keys()];const g=new Game(h);g.enterZone(act*5,0);g.god=true;const L=g.L,p=g.p;L.refresh&&L.refresh();
+ for(const u of g.uses.filter(u=>u.solid&&!(u.kind==='pillar'&&u.f<=0)))for(let k=0;k<8;k++){const al=k*Math.PI/4,x=u.x+Math.sin(al)*(u.solid+.5),z=u.z+Math.cos(al)*(u.solid+.5),i=L.i(x,z);if(i<0||L.flag[i]!==1||L.reach[i]!==1||!L.free(x,z,.45,L.hAt(x,z)))continue;
+  const tx=2*u.x-x+(u.x-x)*3,tz=2*u.z-z+(u.z-z)*3,c=L.near(tx,tz,3,L.reach);if(c<0||g.uses.some(q=>q.solid&&hyp(q.x-L.cx(c),q.z-L.cz(c))<q.solid+.9)||!L.path(x,z,L.cx(c),L.cz(c)))continue;n++;g.mobs.length=0;g.scene=null;p.x=x;p.z=z;p.y=L.hAt(x,z);const T={x:L.cx(c),z:L.cz(c)};g.goal=null;g.setGoal({...T});let ok=0,cl=0;for(let q=0;q<450;q++){g.update(1/30);g.evs.length=0;if(hyp(p.x-T.x,p.z-T.z)<.8){ok=1;break}if(!g.goal&&cl++<2)g.setGoal({...T})}if(!ok){zle++;console.log('seed',sd,u.kind,u.reg??'',u.x.toFixed(1),u.z.toFixed(1),'smer',k,'stojí',p.x.toFixed(1),p.z.toFixed(1),'cieľ',T.x,T.z)}}}
+console.log('pokusov', n, zle ? 'ZLE ' + zle : 'VŠETKO OK'); process.exit(zle ? 1 : 0);

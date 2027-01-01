@@ -5,6 +5,8 @@ import { rng, clamp, hyp } from './util.js';
 import { furnish } from './vnutro.js';
 export const CELL = 2;
 const S = 28, LW = 6, LH = 5, M = 14;
+// pôdorys brány svetov alebo portálu v krajine A (rozmery podľa stavby v portal.js)
+export const branaBox = (x, z, A, wp, k = 1) => { const S = Math.SQRT1_2, o = wp ? .9 * S : 0; return { x: x - o, z: z - o, c: S, s: S, hw: ([2.86, 2.57, 3.28][A] || 2.86) * k, hd: .53 * k }; };
 export class Level {
   constructor(w, h) {
     this.w = w; this.h = h; const n = w * h;
@@ -48,7 +50,7 @@ export class Level {
   }
   line(x0, z0, x1, z1, r = .55) { // priama chôdza
     const L = hyp(x1 - x0, z1 - z0), n = Math.ceil(L / .3); let y = this.hAt(x0, z0);
-    for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n; if (!this.free(x, z, r, y)) return false; y = this.hAt(x, z); }
+    for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n; if (!this.free(x, z, r, y)) return false; if (this.kr) for (const o of this.kr) if (hyp(x - o[0], z - o[1]) < o[2]) return false; y = this.hAt(x, z); }
     return true;
   }
   solid(i, x, z) { return this.flag[i] === 2 && Math.abs(this.cx(i) - x) < .8 && Math.abs(this.cz(i) - z) < .8; } // strela narazí do dekorácie, nie do okraja jej políčka
@@ -57,15 +59,22 @@ export class Level {
     for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n, i = this.i(x, z); if (i >= 0 && (this.solid(i, x, z) || (this.flag[i] === 1 && this.ht[i] > y + .6) || (this.open && this.flag[i] === 2 && this.hAtI(i, x, z) > y + .6))) return false; }
     return true;
   }
+  // trasa okolo kruhov (pevné veci úloh mimo mriežky); keď sa okolo nedá, nájde sa trasa bez nich
+  pathOk(x0, z0, x1, z1, O) {
+    if (!O.length) return this.path(x0, z0, x1, z1); const K = this._kc || (this._kc = new Uint8Array(this.flag.length)), l = [], s = this.i(x0, z0), g = this.i(x1, z1); let v = null;
+    for (const o of O) { const R = o.solid + .1, a = Math.floor((o.x - R) / CELL), b = Math.floor((o.x + R) / CELL), c = Math.floor((o.z - R) / CELL), d = Math.floor((o.z + R) / CELL); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const k = j * this.w + i; if (i >= 0 && j >= 0 && i < this.w && j < this.h && k !== s && k !== g && hyp(this.cx(k) - o.x, this.cz(k) - o.z) < R) { K[k] = 1; l.push(k); } } }
+    this.kc = K; this.kr = O.map(o => [o.x, o.z, Math.min(o.solid + .05, hyp(o.x - x0, o.z - z0) - .01, hyp(o.x - x1, o.z - z1) - .01)]); try { v = this.path(x0, z0, x1, z1); } finally { this.kc = this.kr = null; for (const k of l) K[k] = 0; } return v || this.path(x0, z0, x1, z1);
+  }
   link(a, b) { // susedné bunky priechodné
-    if (this.flag[a] !== 1 || this.flag[b] !== 1 || this.bc && (this.bc[a] === 2 || this.bc[b] === 2)) return false;
+    if (this.flag[a] !== 1 || this.flag[b] !== 1 || this.bc && (this.bc[a] === 2 || this.bc[b] === 2) || this.kc && (this.kc[a] || this.kc[b])) return false;
     const mx = (this.cx(a) + this.cx(b)) / 2, mz = (this.cz(a) + this.cz(b)) / 2;
     if (this.bc && (this.bc[a] || this.bc[b]) && (this.inBox(mx, mz, .5) || this.inBox((this.cx(a) + mx) / 2, (this.cz(a) + mz) / 2, .5) || this.inBox((this.cx(b) + mx) / 2, (this.cz(b) + mz) / 2, .5))) return false; // popri rohu brány
     return Math.abs(this.hAtI(a, mx, mz) - this.hAtI(b, mx, mz)) < .6;
   }
-  flood(x, z, max, out = this.flow, stop = -1) { // pole vzdialeností
-    const w = this.w, q = this.flowQ; out.fill(-1); let s = this.i(x, z); if (s < 0) return; let a = 0, b = 0; q[b++] = s; out[s] = 0; if (this.bc && this.bc[s] === 2) for (const k of this.exits(x, z)) if (k !== s) { out[k] = 1; q[b++] = k; }
+  flood(x, z, max, out = this.flow, stop = -1) { // pole vzdialeností, vráti počet políčok
+    const w = this.w, q = this.flowQ; out.fill(-1); let s = this.i(x, z); if (s < 0) return 0; let a = 0, b = 0; q[b++] = s; out[s] = 0; if (this.bc && this.bc[s] === 2) for (const k of this.exits(x, z)) if (k !== s) { out[k] = 1; q[b++] = k; }
     while (a < b) { const c = q[a++], d = out[c]; if (c === stop) break; if (d >= max) continue; for (const o of [1, -1, w, -w]) { const n = c + o; if (n >= 0 && n < out.length && out[n] < 0 && this.link(c, n)) { out[n] = d + 1; q[b++] = n; } } }
+    return b;
   }
   path(x0, z0, x1, z1) { // BFS z cieľa + vyhladenie
     let g = this.i(x1, z1); const s = this.i(x0, z0); if (s < 0) return null;

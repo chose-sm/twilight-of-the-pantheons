@@ -1,5 +1,5 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
+// edited by Samuel 31.12.2026
 // ===== Osady ostrova: pôdorys (ulice, námestia, hradby, domy) ako zakázané políčka a zoznam stavieb na kreslenie =====
 // planSite(L, R, site) volá generátor ostrova. Tu nie je nič o kreslení (to je v mesta3d.js, obyvatelia v mesta_ludia.js).
 import { rng, hyp, clamp } from './util.js';
@@ -17,7 +17,10 @@ export const NAVRH = { city: 28, town: 17, village: 12 };
 // o koľko políčok smie osada presiahnuť polomer od generátora (ten okolo necháva voľno)
 const PRESAH = { city: 4, town: 3, village: 3 };
 
+// grécke a rímske osady: pôdorys, podľa ktorého sa stavajú (ostatné mestečká majú vlastný, antický)
+const PODORYS = { delfy: 'heliopolis', rim: 'heliopolis', zatoka: 'rybari', prievoz: 'rybari', nemi: 'rybari', uhliari: 'ohen', hodina: 'ohen', utecenci: 'karavana' };
 export function druhOsady(site) {
+  if (site.druh) return PODORYS[site.druh] || 'antika';
   if (site.kind === 'city') return 'heliopolis';
   const n = (site.name || '').toLowerCase() + ' ' + (site.id || '').toLowerCase();
   if (/set|maat/.test(n)) return 'setmaat';
@@ -288,6 +291,28 @@ export function planSite(L, _R, site) {
     palms(8, -E, -E, E, E); scatter('dzbany', 8, -E, -E, E, E); scatter('kvadre', 4, -E, -E, E, E, {}, 2, 2, 0); scatter('naklad', 4, -E, -E, E, E);
     const made = wall(E - 1, 1.1, 'palisada'); for (const [i, j] of made) gates.push(P(i, j));
     for (const u of [-11, -4, 7, 12]) deco('fakla', u, 1.4);
+  }
+  // ================= grécke a rímske mestečká =================
+  else if (typ === 'antika') {
+    const E = rad, druh = site.druh;
+    street(-E - 4, -1, 2 * E + 8, 3); street(-1, -5, 3, E + 2); roads(E - 6, 3);
+    spots.stash = spot(-5, 3); spots.story = spot(5, 3);
+    // na severe hlavná stavba, pred ňou vydláždené priestranstvo
+    street(-8, -5, 17, 5); pave(-8, -5, 17, 4, 1);
+    if (druh === 'ateny') { put('chram', -6, -14, 9, 8, { force: 1, f: 0, m: 0 }); fit('svatynka', 6, -11, 4, 4, { f: 0, c: 1, m: 0 }); fit('socha', -9, -4, 1, 1, { c: 2 }); fit('socha', 8, -4, 1, 1, {}); }
+    else if (druh === 'dion') { put('divadlo', -7, -14, 14, 8, { force: 1, f: 0, m: 0 }); fit('svatynka', 8, -10, 4, 4, { f: 0, m: 0 }); }
+    else if (druh === 'subura') { put('bazilika', -7, -12, 12, 6, { force: 1, f: 0, m: 0 }); fit('svatynka', 7, -11, 4, 5, { f: 0, m: 0 }); fit('obelisk', 7, -4, 1, 1, {}); }
+    else { put('arena', -8, -15, 14, 10, { force: 1, f: 0, m: 0 }); fit('socha', 7, -5, 1, 1, { c: 2 }); fit('socha', -10, -4, 1, 1, { c: 2 }); }
+    street(-12, 3, 10, 9); street(2, 4, 11, 8);
+    spots.shop = station(-8, 7, 'stanok', 3, 2, { c: 0, hl: 1 }); spots.smith = station(8, 8, druh === 'dion' ? 'dielna' : 'kovacna', 5, 3, { c: 0 });
+    let c = 1; for (const [u, v] of [[-12, 4], [-5, 9], [-11, 10]]) fit('stanok', u, v, 3, 2, { c: c++ % 5 });
+    fit('nakova', 10, 10, 1, 1, {}); fit('stojan', 4, 7, 1, 2, {}); fit('drevo', 10, 5, 2, 1, {}); fit('studna', 3, 11, 2, 2, {}); pave(-12, 3, 10, 8, 2);
+    if (druh === 'ludus') { fit('stojan', 12, -4, 1, 2, {}); fit('stojan', 13, 3, 1, 2, {}); }
+    person(-2, -4); person(4, 0); person(-11, 1); person(12, 1); person(1, 8); person(-6, 12);
+    const made = wall(E - 1, 1.2, 'mur'); for (const [i, j] of made) gates.push(P(i, j));
+    rows(-E, -E, E, E, druh === 'subura' ? 'radovy' : 'dom', [[4, 3], [3, 4], [3, 3], [4, 4]], { lim: E - 3, tall: druh === 'subura' ? .6 : .2 });
+    palms(9, -E, -E, E, E); scatter('dzbany', 8, -E, -E, E, E); scatter('naklad', 4, -E, -E, E, E); scatter('susiak', 4, -E, -E, E, E, {}, 2, 1, 0); if (druh !== 'subura') scatter('zahon', 3, -E, -E, E, E, {}, 2, 3);
+    for (const u of [-12, -6, 6, 12]) deco('fakla', u, 1.5);
   }
   // ================= Rybárska osada =================
   else if (typ === 'rybari') {

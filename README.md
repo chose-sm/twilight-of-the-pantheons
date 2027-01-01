@@ -6,7 +6,7 @@
 
 **▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
-An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 28 skills with their own trees, New Game+ up to five times, 151 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
+An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 48 skills with their own trees, New Game+ up to five times, 271 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 
 **Download:** get the zip from Releases, unpack it and open the html file. No installation or internet needed.
 
@@ -31,6 +31,10 @@ An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zon
 <td width="50%" align="center"><img src="obrazky/9-suhvezdia.jpg" alt="Constellations"><br><sub>Constellations</sub></td>
 <td width="50%" align="center"><img src="obrazky/10-obelisky.jpg" alt="Obelisks at the Pyramid of the Sun"><br><sub>Obelisks at the Pyramid of the Sun</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="obrazky/11-Delfy.jpg" alt="Delphi, the capital of Greece"><br><sub>Delphi, the capital of Greece</sub></td>
+<td width="50%" align="center"><img src="obrazky/12-Rim.jpg" alt="Tiber Island in Rome"><br><sub>Tiber Island in Rome</sub></td>
+</tr>
 </table>
 
 Game by Samuel, 24 December 2026  
@@ -38,18 +42,19 @@ edited by Samuel 25.12.2026
 
 **How to start:** double-click `Hraj.bat` or `index.html` (Chrome, Edge or Firefox). No internet needed. The game starts in English. You can switch to Slovak or German in the main menu or in the settings.
 
-## What is new in 4.0 beta
+## What is new in 4.1
 
-Egypt is now one large open island. **Greece and Rome still play as in version 3.0** and will become islands in version 4.1. This is a beta, so you may run into bugs.
+Greece and Rome are now open islands too, just like Egypt.
 
-- one connected island with 5 regions and 6 settlements, no loading between regions
-- 16 side quests, a journal (J) and an optional line to the goal on the minimap (N)
-- every region has its own obstacle: sluice wheels, a key hidden in tombs, pillars, mirrors with a beam of light, fires of souls
-- townspeople speak in the language of the game
-- items can be dragged with the mouse, new trees, ponds and animals, softer attack warnings
-- a new painted world map, and loading with a percentage
+- three islands, each with 5 regions and its own towns and villages, no loading between regions
+- 46 side quests with new townspeople in Greece and Rome, some of them end with a choice
+- The people of Greece and Rome have their own voices with a local accent
+- every region has its own obstacle: beacons, night herbs, a golden owl, commanders of the dead, lightning rods, steam valves, Diana's doe, two-faced statues, a battering ram, hourglasses
+- the Great Gate on the shore leads to the next land, and the T key takes you to the capital of the land you are in
+- the map (M) shows every land you have unlocked, together with the world map
+- all four classes are reworked: 12 skills each, bonds between skills, a class path and new effects
 
-**Saves from 3.0:** version 4.0 keeps its own saves. In 3.0 open Load game, save your hero to a file with 💾, then use Load from file in 4.0.
+**Saves:** saves from 4.0 continue in 4.1. Level and items stay, skill and constellation points come back for free so you can spend them again. In 3.0 open Load game, save your hero to a file with 💾, then use Load from file here.
 
 ## Controls
 
@@ -71,7 +76,7 @@ Egypt is now one large open island. **Greece and Rome still play as in version 3
 
 ## How to play
 
-1. In Egypt, clear the obstacle of each region (the journal, J, tells you how). In Greece and Rome, break three **Seals of Time** in every zone. Each one is protected by a named guardian.
+1. Every region has its own obstacle. The journal (J) tells you how to clear it.
 2. This opens the god's sanctuary. After you win, choose one of three gifts and take the portal onwards.
 3. In town, upgrade your gear at the smith, go shopping and spend your skill and constellation points.
 4. Gates in a zone light up when you walk past. You can travel between them, and you wake up at one after death.
@@ -79,9 +84,11 @@ Egypt is now one large open island. **Greece and Rome still play as in version 3
 ## Skills, items and gods
 
 - Skills go up to level 20 (2 more in every New Game+). They improve at levels 5, 10 and 15 and reach their ultimate form at 20.
-- Each of the 28 skills has its own tree: 3 forms with two upgrades each, 3 elements, 3 passives and a very powerful capstone at the end. You unlock them with mastery points: one per level, more for defeated gods and for New Game+. One form and one element are active at a time, and switching between unlocked ones is free.
+- Every class has 12 skills in three play styles and you choose 7 of them for the bar. Each class fights in its own way: the gladiator builds up fury, the huntress marks her prey, the mage merges elements and the priest gathers souls.
+- Bonds join two skills: each class has six and they wake up once you know both.
+- Each of the 48 skills has its own tree: 3 forms with two upgrades each, 3 elements, 3 passives, two branches and a very powerful capstone at the end. You unlock them with mastery points: one per level, more for defeated gods and for New Game+. One form and one element are active at a time, and switching between unlocked ones is free.
 - You can take points back one at a time: skill levels with the Remove button, points in a skill's tree and stars with a right click. Each removal costs half of your hero's level in gold.
-- The constellations (P) hold 151 stars. Drag the map with the mouse and zoom with the wheel. The stars at the edge can be upgraded repeatedly.
+- The constellations (P) hold 271 stars. Drag the map with the mouse and zoom with the wheel. The stars at the edge can be upgraded repeatedly.
 - A property with a star ★ is a GA (greater affix): it is half again as strong as a normal one.
 - Hover over an item to see the one you are wearing next to it, with its properties and what would change after swapping.
 - **Chaos** items (pink) drop from level 8. They have 6 properties, 1 to 6 of them GA, and 1 to 2 passive effects: waves of meteors and lightning, a ground stomp, a black hole, an ice age and more.

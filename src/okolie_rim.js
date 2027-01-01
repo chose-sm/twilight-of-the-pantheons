@@ -1,4 +1,5 @@
 // created by Samuel 26.12.2026
+// edited by Samuel 31.12.2026
 // ===== Okolie tretieho dejstva: Rím (Pompeje, háj Diany, Fórum brán, Koloseum, Trón času a ostrov na Tibere) =====
 // Scény sa skladajú okolo okrajov schodnej plochy; vysoké stoja len tam, kde nezakryjú hrdinu (kamera hľadí zo smeru +x +z).
 import * as T from 'three';
@@ -12,7 +13,9 @@ import { rng, TAU, clamp } from './util.js';
 
 const GC = {}, G = (k, f) => GC[k] || (GC[k] = f());
 // tieň zložitých stavieb hádže len pár kvádrov [x, y, z, š, v, h] (rovnaký spôsob ako pri porastoch v nature.js: prepne sa rozsah kreslenia)
+let cele = 0; // pre ostrov sa scény zlučujú do jednej siete, tieňové kvádre by v nej bolo vidno
 function lite(g, list) {
+  if (cele) return g;
   const p = []; for (const [x, y, z, w, h, d] of list) { const q = new T.BoxGeometry(w, h, d).toNonIndexed().translate(x, y, z); p.push(...q.attributes.position.array); q.dispose(); }
   const n = g.attributes.position.count, m = p.length / 3, o = new T.BufferGeometry(); for (const k in g.attributes) { const a = g.attributes[k], b = new Float32Array((n + m) * a.itemSize); b.set(a.array); if (k === 'position') b.set(p, n * 3); o.setAttribute(k, new T.BufferAttribute(b, a.itemSize)); }
   o.setDrawRange(0, n); o.userData.vis = { start: 0, count: n }; o.userData.sh = { start: n, count: m }; o.computeBoundingSphere(); return o;
@@ -784,3 +787,12 @@ export function scenyRim(F, api) {
       put(platne(zi, zi === 5 ? i & 1 : R.int(0, 1)), mats.prop, x, y + .012, z, R.range(.8, 1.2), R() * TAU); if (R.chance(.5)) heap(x + R.range(-1, 1), z + R.range(-1, 1), y); }
   }
 }
+
+// ===== tie isté stavby pre otvorený ostrov: meno: [polomer, výška, null, varianty] =====
+const o = (r, h, ...f) => [r, h, null, (v) => { cele = 1; try { return f[v % f.length](); } finally { cele = 0; } }];
+export const RIMSKE = {
+  r_dom: o(2.7, 3.9, () => domus(0), () => domus(1)), r_forum: o(2.6, 4.6, forum), r_odliatky: o(1.3, 1.5, () => odliatky(1), () => odliatky(2)), r_pult: o(1.9, 2.1, pult), r_obluk: o(2.7, 6, obluk), r_tholos: o(2.7, 5, tholos), r_lod: o(3.6, 4.2, galera), r_oltar: o(1.6, 2.8, oltar), r_tabor: o(1.9, 2.3, () => tabor(0), () => tabor(1)),
+  r_akvadukt: o(3.6, 5, () => akvadukt(0), () => akvadukt(1)), r_kmen: o(1.4, .9, kmen), r_brana: o(2, 5.1, () => brana(0), () => brana(1)), r_janus: o(1, 3.5, janus), r_kolonada: o(3.2, 4.1, kolonada), r_kluc: o(1.3, 6, kluc), r_rostra: o(2.4, 5, rostra), r_stan: o(1.9, 2.4, () => stan(0), () => stan(1)), r_tropaion: o(1.2, 3.4, tropaion),
+  r_balista: o(1.7, 1.9, balista), r_ohnisko: o(1.6, 1.3, ohnisko), r_cvicisko: o(1.9, 1.8, cvicisko), r_klietka: o(1.5, 2.1, klietka), r_orol: o(.8, 4.2, orol), r_cifernik: o(1.7, 5.2, cifernik), r_hodiny: o(1.6, 4.6, hodiny), r_hlava: o(2, 2.4, () => hlavaBoha(0), () => hlavaBoha(1)), r_stanok: o(1.8, 2.5, () => stanok(0), () => stanok(1)),
+  r_vila: o(3, 4.6, () => vila(0), () => vila(1)), r_fontana: o(2.2, 3, fontana), r_pergola: o(2.1, 2.7, pergola), r_lodka: o(1.8, 1, lodka), r_kopa0: o(1.3, .9, () => zhluk(0, 0), () => zhluk(0, 1)), r_kopa1: o(1.3, .9, () => zhluk(1, 0), () => zhluk(1, 1)), r_kopa2: o(1.3, .9, () => zhluk(2, 0), () => zhluk(2, 1)), r_kopa3: o(1.3, .9, () => zhluk(3, 0), () => zhluk(3, 1)), r_kopa4: o(1.3, .9, () => zhluk(4, 0), () => zhluk(4, 1)),
+};

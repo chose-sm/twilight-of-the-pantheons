@@ -3,7 +3,7 @@
 // ===== Vedľajšie úlohy: rozhovory, odmeny, denník, sledovanie cieľa, značky nad hlavami a predmety v 3D =====
 import * as T from 'three';
 import { View } from './render.js'; import { PB, box, cyl, cone, ball, oct, tor, entMat, makeRig, animate } from './models.js'; import { portraitArt } from './hudart.js';
-import { Tr, quo, PC } from './jazyk.js'; import { RAR, ZONES } from './data.js'; import { hyp } from './util.js';
+import { Tr, quo, PC } from './jazyk.js'; import { RAR, ZONES, TALK } from './data.js'; import { hyp } from './util.js';
 import { PEOPLE, QUESTS, QMAP, MAIN } from './ulohy_data.js';
 import { prehovor, zahovor } from './reci.js'; import { state, talkTo, markOf, objective, mainGoal } from './ulohy.js';
 
@@ -29,6 +29,8 @@ const PRIEST = [
   'V Duate horia tri duševné ohne, ale len v správnom poradí. Pozorne čítaj, než zapáliš prvý. Za nimi čaká Sutech.',
   'Egypt je voľný. Na pobreží Červenej púšte sa prebudila Veľká brána. Grécko ťa čaká.',
 ];
+// Pýthia a Sibyla: príbeh podľa počtu porazených bohov hovorí TALK, toto je rada k prekážke kraja
+const RADY = { 5: 'Zapáľ tri majáky a prístav ťa pustí k Poseidónovi.', 6: 'Hekatin kotol chce tri nočné byliny. Nes ich po jednej, duchovia idú po ich vôni.', 7: 'Zlatá sova ukáže poradie sošiek. Pozeraj sa pozorne a zopakuj ho.', 8: 'Charón vezme len oboly, ktoré nesú traja velitelia mŕtvych.', 9: 'Postav sa k bleskozvodu, počkaj na blesk a uskoč. Hrom ti otvorí bránu.', 10: 'Tri ventily držia paru vyhne. Zatvor ich rýchlo za sebou.', 11: 'Dianina laň pozná cestu do hája. Chráň ju pred lovcami.', 12: 'Janusove sochy majú dve tváre. Otoč ich všetky k zajtrajšku.', 13: 'Baranidlo rozbije bránu Kolosea, ak sa pri ňom udržíš.', 14: 'Trojo presýpacích hodín ťa bude skúšať. Buď rýchlejší než piesok.' };
 
 // ---------- predmety úloh ----------
 const GEO = {}; let MAT = null; const mat = () => MAT || (MAT = entMat(0xffffff, .2));
@@ -95,7 +97,7 @@ export class UQ {
   // nápis zo stély
   win(e) { this.ui.mod(`<h2>${Tr(e.title)}</h2><p>${Tr(e.text)}</p>`, [[Tr('Rozumiem'), () => this.ui.shut()]], () => this.ui.shut()); }
   // kňažka v meste: hlavný príbeh
-  story(u) { const ui = this.ui, g = this.g, z = ([0, 1, 2, 3, 4].findIndex(z => !g.hero.done.includes(z)) + 6) % 6, m = mainGoal(g); zahovor('story'); this.okno({ meno: Tr(u.label), model: u.model, kluc: 'n' + u.label, text: Tr(PRIEST[z]), dalej: `<p class="mu" style="font-size:15px;margin:4px 0"><b>${Tr(m.title)}.</b> ${esc(m.text)}</p>` }, [[Tr('Rozumiem'), () => ui.shut()]]); }
+  story(u) { const ui = this.ui, g = this.g, act = g.w.act, d = g.hero.done, z = ZONES.findIndex((_, z) => !d.includes(z)), m = mainGoal(g), rec = act === 0 ? Tr(PRIEST[z < 0 || z > 4 ? 5 : z]) : z >= 0 && z < act * 5 ? Tr('Tvoja cesta sem ešte len povedie.') : z < 0 ? Tr(TALK[15]) : z > act * 5 + 4 ? Tr('Tu si už všetko dokončil. Ďalšie dejstvo ťa čaká za Veľkou bránou.') : [Tr(TALK[z]), Tr(RADY[z])]; zahovor('story'); this.okno({ meno: Tr(u.label), model: u.model, kluc: 'n' + u.label, text: rec, dalej: `<p class="mu" style="font-size:15px;margin:4px 0"><b>${Tr(m.title)}.</b> ${esc(m.text)}</p>` }, [[Tr('Rozumiem'), () => ui.shut()]]); }
   zoneGoal() { return mainGoal(this.g).text; }
   // čiara na mapke: klik na úlohu ju k nej povedie, klik na vedenú ju vypne; id = null len prepne
   ciara(id) {
@@ -115,7 +117,7 @@ export class UQ {
     const g = this.g, h = g.hero, s = state(h), m = mainGoal(g), root = el('<div class="uql"></div>');
     const zap = this.ui.app.opt.hint !== 0, ved = s.track !== 'main' && s.act[s.track] ? s.track : 'main', track = (id, d) => { const on = zap && ved === id; if (on) { d.classList.add('on'); d.append(el(`<small class="gold" style="margin-right:12px">★ ${Tr('Sleduje sa')}</small>`)); } const x = el(`<button aria-pressed="${on}">${Tr(on ? 'Vypnúť sledovanie' : 'Sledovať')}</button>`); x.onclick = () => { this.ciara(id); this.ui.render(); }; d.append(x); };
     const entry = (name, z, body) => el(`<div class="e"><i>${Tr(ZONES[z].name)}</i><b>${esc(name)}</b><p>${body}</p></div>`);
-    root.append(el(`<h3 style="margin-top:0">${Tr('Hlavná úloha')}</h3>`)); { const d = entry(Tr(m.title), m.z, `${esc(m.text)}<br><span class="mu">${[0, 1, 2, 3, 4].map(z => (h.done.includes(z) ? '✔ ' : '○ ') + Tr(MAIN[z])).join(' · ')}</span>`); track('main', d); root.append(d); }
+    root.append(el(`<h3 style="margin-top:0">${Tr('Hlavná úloha')}</h3>`)); { const d = entry(Tr(m.title), m.z, `${esc(m.text)}<br><span class="mu">${[0, 1, 2, 3, 4].map(q => m.z - m.z % 5 + q).map(z => (h.done.includes(z) ? '✔ ' : '○ ') + Tr(MAIN[z])).join(' · ')}</span>`); track('main', d); root.append(d); }
     const A = QUESTS.filter(q => s.act[q.id]), D = QUESTS.filter(q => s.done.includes(q.id));
     root.append(el(`<h3>${Tr('Aktívne úlohy')} (${A.length})</h3>`)); if (!A.length) root.append(el(`<p class="mu">${Tr('Ľudia so značkou ! majú pre teba prácu.')}</p>`));
     for (const q of A) { const d = entry(Tr(q.name), q.z, `${esc(objective(g, q))}<br><span class="mu">${Tr('Zadáva: {0}', PEOPLE[q.giver].name)}</span>`); track(q.id, d); root.append(d); }

@@ -1,12 +1,13 @@
 // created by Samuel 26.12.2026
-// ===== 3D podoba úloh a brán: kolesá, hrobky, stély, piliere, zrkadlá s lúčom, ohne a päť brán úloh, štyri brány regiónov, Veľká brána =====
+// edited by Samuel 31.12.2026
+// ===== 3D podoba úloh a brán (Grécko a Rím: prekazky3d_2.js): kolesá, hrobky, stély, piliere, zrkadlá s lúčom, ohne a päť brán úloh, štyri brány regiónov, Veľká brána =====
 // Každý druh je view.poi3d[kind] = { make(view, use), tick(view, use, obj, t) }; stav číta z use (turns, prog, fx, anim, f, ang, lit, burn).
 import * as T from 'three';
 import { PB, LM, box, cyl, cone, ball, oct, tor, entMat, dk } from './mesh.js';
 import { brana, tickBrana } from './portal.js';
 import { waterMat } from './terrain.js';
 import { taskState, BY, TURNS } from './prekazky.js';
-import { clamp, lerp, rng, TAU, hyp } from './util.js';
+import { clamp, lerp, rng, TAU, hyp } from './util.js'; import { vzhlad2 } from './prekazky3d_2.js';
 
 const PI = Math.PI, ST = LM.stone, WO = LM.wood, ME = LM.metal, CL = LM.cloth, BO = LM.bone;
 const SAND = '#b8a078', SAND2 = '#8e7652', LIGHT = '#d3c29a', DARK = '#171210', GOLD = '#d8ac48', BRONZE = '#9a6a34', WOOD = '#6e4a2c', IRON = '#3a3430', RED = '#8c3a2c', LAPIS = '#2c4a8c', TEAL = '#2f9c94', OBS = '#2a2430', GRAN = '#8a4f42';
@@ -31,7 +32,7 @@ const FACE = PI / 4, face = (o) => { if (o.parent) o.parent.rotation.y = FACE; }
 // ---------- značky: čo sa dá použiť (matný kruh), čo je ďalšie (zlatý kruh s kosoštvorcom), priebeh činnosti ----------
 function nextSet(v, g) {
   if (v.prekNt > v.time && v.prekNg === g) return v.prekN; v.prekNt = v.time + .3; v.prekNg = g;
-  const s = new Set(); for (let z = 0; z < 5; z++) { const st = taskState(g, z); if (g.w.z === z) for (const t of st.targets) s.add(t.x + ',' + t.z); } return v.prekN = s;
+  const s = new Set(); if (g.w.z != null) { const st = taskState(g, g.w.z); for (const t of st.targets) s.add(t.x + ',' + t.z); } return v.prekN = s;
 }
 function marker(o, r, x = 0, z = 0) {
   const m = new T.Mesh(ringGeo(), addMat(0xffc860, .4)); m.position.set(x, .09, z); m.scale.setScalar(r); o.add(m);
@@ -344,9 +345,10 @@ const bgTick = [
     if (k < 1 && Math.random() < .35) { const p = local(o, u, (Math.random() - .5) * 6, Math.random() * 3, (u.shift || 0) + 1.3); v.part(p[0], p[1], p[2], { c: C(k > 0 ? '#ffe0a0' : '#ff5030'), vy: .8 + Math.random(), l: 1.2, s: .2, q: 1, g: -.5 }); }
   },
 ];
-const bossgate = poi((v, u, o, d) => { BG[u.reg](v, u, o, d); d.k = marker(o, 1.5, 0, u.reg ? (u.shift || 0) + 3 : (u.len || 10) / 2 + 1.5); },
+const DVA = vzhlad2({ bx, cy, ba, mesh, marker, tickMarker, fresh, poi, local, dust, C, ease, face });
+const bossgate = poi((v, u, o, d) => { if (u.reg > 4) { DVA.brana(v, o, d, u.reg, u.wide || 6, (u.shift || 0) + 1.2, 4.6); d.k = marker(o, 1.5, 0, (u.shift || 0) + 3); return; } BG[u.reg](v, u, o, d); d.k = marker(o, 1.5, 0, u.reg ? (u.shift || 0) + 3 : (u.len || 10) / 2 + 1.5); },
   (v, u, o, d, t) => {
-    const k = prog(v, u); bgTick[u.reg](v, u, o, d, t, k);
+    const k = prog(v, u); if (u.reg > 4) { DVA.hyb(v, u, o, d, t, u.reg, k); return tickMarker(v, u, d.k, t, u.reg === 8 && (v.g.hero.isl?.task?.[8]?.k || []).every(Boolean) && !u.open, 4); } bgTick[u.reg](v, u, o, d, t, k);
     if (k > 0 && k < 1 && Math.random() < .12) v.kick(u.x, u.z, .25);
     tickMarker(v, u, d.k, t, u.reg === 1 && !!v.g.hero.isl?.task?.[1]?.k, 4);
   });
@@ -374,19 +376,19 @@ const RG = [
     d.move = []; const R = rng(9); for (let i = 0; i < 11; i++) { const x = -w / 2 + .35 + i * (w - .7) / 10, h = R.range(3.2, 5.6); d.move.push(mesh(v, o, b => { b.add(cone(5), i % 3 ? OBS : '#40242a', [0, h / 2, 0], [R.range(.9, 1.25), h, R.range(.8, 1.1)], [R.range(-.14, .14), R() * 3, R.range(-.22, .22)], 0, ST); b.add(cone(4), '#c03018', [.14, h * .28, .2], [.3, h * .5, .3], [.1, 0, -.3], .9, ST); }, x, 0, z + R.range(-.35, .35), true)); }
   }, (v, o, d, k) => d.move.forEach((m, i) => { const q = ease(clamp(k * 1.7 - (Math.abs(i - 5) / 5) * .6, 0, 1)); m.position.y = -q * 6.2; m.rotation.z = q * (i % 2 ? .35 : -.35); }),
 ];
-const regiongate = poi((v, u, o, d) => { RG[u.reg * 2](v, o, d, u.wide || 10, u.shift || 0); }, (v, u, o, d, t) => {
-  const k = prog(v, u); RG[u.reg * 2 + 1](v, o, d, k);
+const regiongate = poi((v, u, o, d) => { if (u.reg > 4) return DVA.brana(v, o, d, u.reg, u.wide || 10, u.shift || 0, 5.4); RG[u.reg * 2](v, o, d, u.wide || 10, u.shift || 0); }, (v, u, o, d, t) => {
+  const k = prog(v, u); if (u.reg > 4) return DVA.hyb(v, u, o, d, t, u.reg, k); RG[u.reg * 2 + 1](v, o, d, k);
   if (k > 0 && k < 1) { if (Math.random() < .5) { const p = local(o, u, (Math.random() - .5) * (u.wide || 10), .2, (u.shift || 0) + (Math.random() - .5) * 2); dust(v, p[0], p[1], p[2], 1, 5); } v.kick(u.x, u.z, .2); if (!d.flash) { d.flash = 1; const p = local(o, u, 0, 3, u.shift || 0); v.glow(p[0], p[1], p[2], C('#ffd890'), 90, 2.5, 18); } }
 });
 
 // ---------- Veľká brána ----------
 const greatgate = poi((v, u, o, d) => {
-  const g = v.g, br = d.br = brana(v, { kind: 'exit' }, g.L.th, 0x66d0ff, null, 0, -1), q = br.userData.br, K = 1.75;
+  const g = v.g, br = d.br = brana(v, { kind: 'exit' }, g.L.th, 0x66d0ff, null, g.w.act, -1), q = br.userData.br, K = 1.75;
   br.children[0].scale.setScalar(K); br.children[0].userData.keep = 1; q.R *= K; q.cy *= K; q.z *= K; q.hl.scale.setScalar(q.R * .92); br.rotation.y = -q.rot; br.position.y = .5; d.proxy = { position: { x: u.x, y: 0, z: u.z }, rotation: { y: 0 }, userData: br.userData }; o.add(br); // portál počíta hladinu vo svete
-  const H = 1.95 * K;
+  const H = 1.95 * K, mr = g.w.act === 1, K1 = mr ? '#d8d4c8' : SAND, K2 = mr ? '#a8a498' : SAND2, OZ = mr ? '#2c5f8a' : TEAL;
   mesh(v, o, b => {
-    for (let i = 0; i < 3; i++) bx(b, i % 2 ? SAND : SAND2, 0, .09 + i * .16, 0, 15 - i * 1.3, .18, 7 - i * 1.3);
-    for (const s of [1, -1]) { const x = s * (H * 1.55); bx(b, SAND2, x, .6, 1.4, 1.5, 1.2, 1.5); for (const [dy, w] of [[1.2, 1.0], [3.4, .82], [5.6, .66]]) bx(b, SAND, x, dy + 1.1, 1.4, w, 2.2, w); b.add(cone(4), GOLD, [x, 9.55, 1.4], [1.0, 1.3, 1.0], [0, PI / 4, 0], .5, ME); for (let i = 0; i < 9; i++) bx(b, i % 2 ? GOLD : TEAL, x, 2 + i * .6, 1.4 + .46 - i * .018, .36, .2, .04, 0, 0, 0, ME); cy(b, IRON, s * 3.6, 1.0, 2.9, .5, .4, 1.4, 12, 0, 0, ME); cy(b, SAND2, s * 3.6, .55, 2.9, .25, .9, .7, 8); }
+    for (let i = 0; i < 3; i++) bx(b, i % 2 ? K1 : K2, 0, .09 + i * .16, 0, 15 - i * 1.3, .18, 7 - i * 1.3);
+    for (const s of [1, -1]) { const x = s * (H * 1.55); bx(b, K2, x, .6, 1.4, 1.5, 1.2, 1.5); for (const [dy, w] of [[1.2, 1.0], [3.4, .82], [5.6, .66]]) bx(b, K1, x, dy + 1.1, 1.4, w, 2.2, w); b.add(cone(4), GOLD, [x, 9.55, 1.4], [1.0, 1.3, 1.0], [0, PI / 4, 0], .5, ME); for (let i = 0; i < 9; i++) bx(b, i % 2 ? GOLD : OZ, x, 2 + i * .6, 1.4 + .46 - i * .018, .36, .2, .04, 0, 0, 0, ME); cy(b, IRON, s * 3.6, 1.0, 2.9, .5, .4, 1.4, 12, 0, 0, ME); cy(b, K2, s * 3.6, .55, 2.9, .25, .9, .7, 8); }
   }, 0, 0, 0, true);
   d.orbs = mesh(v, o, b => { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ba(b, '#8fe0ff', Math.cos(a) * q.R * 1.18, q.cy + .5 + Math.sin(a) * q.R * 1.18, .75, .34, .34, .2, LM.crystal, 2.4); } });
   d.gone.push(() => br.dispatchEvent({ type: 'removed' })); d.k = marker(o, 2.2, 0, 3.2);
@@ -401,4 +403,4 @@ const greatgate = poi((v, u, o, d) => {
   tickMarker(v, u, d.k, t, !!u.open, 8);
 });
 
-export const POI3D = { wheel, tomb, stele, pillar, mirror, fire, bossgate, regiongate, greatgate };
+export const POI3D = { wheel, tomb, stele, pillar, mirror, fire, bossgate, regiongate, greatgate, ...DVA.POI };

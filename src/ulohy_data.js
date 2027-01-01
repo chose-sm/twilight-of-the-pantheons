@@ -1,6 +1,8 @@
 // created by Samuel 26.12.2026
-// ===== Vedľajšie úlohy a ľudia Egypta. Nová úloha = nový záznam v QUESTS. =====
+// edited by Samuel 31.12.2026
+// ===== Vedľajšie úlohy a ľudia Egypta (Grécko a Rím: ulohy_data2.js). Nová úloha = nový záznam v QUESTS. =====
 // Miesta: at: [oblasť, poradie voľného miesta (questspot)]. Kroky: talk, find, hunt, camp, defend, stele, gather, drop, race, choice.
+import { ZONES } from './data.js'; import { ludia2, ulohy2 } from './ulohy_data2.js';
 
 // model postavy (rovnaký formát ako ľudia v mestách)
 const M = (head, cloth, skin = 0x9a6a44, o = {}) => ({ b: 'hum', head, skin, cloth, metal: 0xd8a83a, robe: 1, ...o });
@@ -29,6 +31,7 @@ export const PEOPLE = {
   // ľudia, ktorí sa stratili: v osade sa objavia, až keď ich nájdeš
   ipi: P('Ipi, stratený chlapec', 0, 'city', 5, M('bald', 0xe8e0c8, 0xb07a50, { s: .62, bulk: .8 }), 'Už sa do tŕstia nevrátim. Sľubujem.'),
   neb: P('Neb, prieskumník', 4, 'village', 2, M('hood', 0x5a5a3a, 0x8a5a38, { robe: 0, skirt: 1, wpn: 'bow' }), 'Ticho v piesku je dobré ticho. Teraz to už viem.'),
+  ...ludia2(P, M),
 };
 
 // ---- kroky ----
@@ -127,8 +130,9 @@ export const QUESTS = [
     [hunt([4, 1], 'skel', 'Ozvena, čo kradne hlasy', 'Nájdi a umlč to, čo napodobňuje hlasy.', { twist: { mob: 'skelb', n: 6, msg: 'Ozvena sa rozpadá na mnoho hlasov!' } }),
       find([4, 2], 'neb', 'scorp', 3, 'Nájdi prieskumníka Neba a ubráň ho.', ['Nie si len hlas? Povedz niečo, čo by piesok nevymyslel.', 'Dobre. Počkaj, zbieram si luk a vraciam sa do tábora.'])],
     'Neodpovedaj hlasom, ktoré nevidíš.', 'Neb spí pri ohni. Prvýkrát po týždni bez noža v ruke.', RW(.45, 1.4, .3)),
+  ...ulohy2({ Q, RW, talk, stele, gather, hunt, camp, find, drop }),
 ];
 export const QMAP = Object.fromEntries(QUESTS.map(q => [q.id, q]));
 
-// hlavný príbeh: čo robiť v oblasti 0-4 (úlohu a počty dodáva prekazky.js)
-export const MAIN = ['Brehy Nílu', 'Údolie kráľov', 'Chrám krvavej levice', 'Slnečná pyramída', 'Červená púšť Duatu'];
+// hlavný príbeh: názvy oblastí 0–14 (úlohu a počty dodáva prekazky.js)
+export const MAIN = ZONES.map(z => z.name);

@@ -1,5 +1,5 @@
 // created by Samuel 26.12.2026
-// edited by Samuel 27.12.2026
+// edited by Samuel 31.12.2026
 // ===== Ostrov po sektoroch: terén, voda, porast a scény sa stavajú po kúskoch okolo hrdinu a ďaleko za ním sa uvoľňujú =====
 // Všetko je čistá funkcia polohy a semienka: poradie stavby nemá vplyv a susedné sektory na seba sedia bez švov.
 import * as T from 'three';
@@ -22,23 +22,39 @@ const ridge = (x, y) => { let v = 0, a = .6; for (let k = 0; k < 3; k++) { const
 const vx = (I) => { const c = Math.floor(I / 3); return c * CELL + OF[I - c * 3]; };
 const lin = (c) => new T.Color(c);
 // vzhľad oblasti na ostrove: ako zóna, len cesty sú udupaná zem a pri Níle je druhou vrstvou tráva
-const REG = [
+const REGY = [[
   { ...LOOKS[0], b: 'grass', p: 'gravel', tb: 0x8a9452, tp: 0xac8e66 },
   { ...LOOKS[1], p: 'gravel', tp: 0x8a7e70 },
   { ...LOOKS[2], p: 'gravel', tp: 0x9c6c54, expo: (LOOKS[2].expo || 1) * 1.08 },
   { ...LOOKS[3], p: 'slab' },
   { ...LOOKS[4], expo: (LOOKS[4].expo || 1) * 1.1, p: 'gravel', tp: 0x78625e },
-];
+], [ // Grécko
+  { ...LOOKS[5], p: 'gravel', tp: 0xa39a86 },
+  { ...LOOKS[6], p: 'gravel', tp: 0x7c7060 },
+  { ...LOOKS[7], p: 'gravel', tp: 0xa89a80 },
+  { ...LOOKS[8], expo: (LOOKS[8].expo || 1) * 1.08, p: 'gravel', tp: 0x807c78 },
+  { ...LOOKS[9], p: 'slab' },
+], [ // Rím: cesty sú dláždené
+  { ...LOOKS[10], expo: (LOOKS[10].expo || 1) * 1.06, p: 'gravel' },
+  { ...LOOKS[11], p: 'gravel', tp: 0x7c7462 },
+  { ...LOOKS[12], p: 'slab' },
+  { ...LOOKS[13], p: 'slab', tb: 0x9a7a5c },
+  { ...LOOKS[14], expo: (LOOKS[14].expo || 1) * 1.05, p: 'slab', tb: 0x74685e, tp: 0x94846c },
+]];
+// práve stavaná krajina: jej vzhľad, prvá zóna a oblasť s vlastnou farbou vody
+let REG = REGY[0], LAND, BZ = 0, DRUHA = 2; const krajina = (L) => { const a = L.act || 0; REG = REGY[a]; LAND = LANDY[a]; BZ = a * 5; DRUHA = [2, 3, 4][a]; };
 // kopce a skaly mimo schodnej plochy: [zvlnenie, skalné steny, terasy, duny, hrebene]
-const LAND = [(x, z, d) => ss(0, 6, d) * (.3 + fbm(x * .07, z * .07) * 3.4),
+const LANDE = [(x, z, d) => ss(0, 6, d) * (.3 + fbm(x * .07, z * .07) * 3.4),
   (x, z, d) => { const h = ss(.1, 3.5, d) * (2.5 + fbm(x * .05 + 9, z * .05) * 8), k = h / 1.8; return (Math.floor(k) + ss(.55, 1, k - Math.floor(k))) * 1.8 + (vnoise(x * .45, z * .45) - .5) * ss(0, 1, d); },
   (x, z, d) => { const h = ss(.1, 3, d) * (1.5 + fbm(x * .045 + 4, z * .045) * 8), k = h / 2.4; return (Math.floor(k) + ss(.7, 1, k - Math.floor(k))) * 2.4 + (vnoise(x * .3, z * .3) - .5) * .8 * ss(0, 1, d); },
   (x, z, d) => { const q = (x * .8 + z * .45) * .13 + fbm(x * .04, z * .04) * 7, s = Math.sin(q), a = Math.pow(.5 + .5 * Math.sin(q + .5 * s), 1.7); return ss(0, 7, d) * (.3 + a * 3.6); },
   (x, z, d) => ss(.1, 3.5, d) * (.5 + ridge(x * .11, z * .11) * 7.5)];
+// pobrežie, lesné pahorky, vápencové stupne, rozoklané skaly podsvetia, štíty Olympu | sopka, pahorky, mierne vŕšky mesta, stupne, trhliny
+const LANDY = [LANDE, [LANDE[0], (x, z, d) => ss(0, 6, d) * (.4 + fbm(x * .06 + 2, z * .06) * 5.5), LANDE[1], LANDE[4], (x, z, d) => ss(.1, 4, d) * (.8 + ridge(x * .07 + 3, z * .07) * 10)], [LANDE[4], (x, z, d) => ss(0, 6, d) * (.4 + fbm(x * .06 + 7, z * .06) * 5.5), LANDE[0], LANDE[2], LANDE[4]]];
 const BIG = ['figa', 'kaktus', 'tree', 'olive', 'cypress', 'palm', 'deadtree'];
 
 // ---------- hrubé polia po políčkach (raz pri vstupe) ----------
-function coarse(L) {
+function coarse(L) { krajina(L);
   const W = L.w, H = L.h, n = W * H, ter = L.ter || new Uint8Array(n), floor = new Uint8Array(n), bridge = new Uint8Array(n), water = new Float32Array(n), town = new Uint8Array(n), green = new Float32Array(n);
   for (const s of L.sites || []) { const r = (s.r || 30) + 8, ci = Math.floor(s.x / CELL), cj = Math.floor(s.z2 / CELL), q = Math.ceil(r / CELL); for (let j = Math.max(0, cj - q); j <= Math.min(H - 1, cj + q); j++) for (let i = Math.max(0, ci - q); i <= Math.min(W - 1, ci + q); i++) if (((i - ci) ** 2 + (j - cj) ** 2) * 4 < r * r) town[j * W + i] = 1; }
   const moat = new Uint8Array(n); for (const b of Object.values(L.blocks || {})) if (b.cf === 0) for (const c of b.cells) moat[c] = 1;
@@ -55,7 +71,7 @@ function coarse(L) {
     return { id, D }; };
   const nf = nearest(k => floor[k]).id, dw = nearest(k => water[k] > 0).D, road = nearest(k => ter[k] === TER.road).D;
   const blur = (A, r) => { const t = new Float32Array(n), o = new Float32Array(n), q = 2 * r + 1; for (let j = 0; j < H; j++) { const y = j * W; let s = 0; for (let i = -r; i <= r; i++) s += A[y + clamp(i, 0, W - 1)]; for (let i = 0; i < W; i++) { t[y + i] = s / q; s += A[y + Math.min(W - 1, i + r + 1)] - A[y + Math.max(0, i - r)]; } } for (let i = 0; i < W; i++) { let s = 0; for (let j = -r; j <= r; j++) s += t[clamp(j, 0, H - 1) * W + i]; for (let j = 0; j < H; j++) { o[j * W + i] = s / q; s += t[Math.min(H - 1, j + r + 1) * W + i] - t[Math.max(0, j - r) * W + i]; } } return o; };
-  const reg = new Uint8Array(n); for (let k = 0; k < n; k++) { let r = L.reg ? L.reg[k] : 0; if (r > 4) { const s = nf[k]; r = s >= 0 && L.reg ? L.reg[s] : 0; } reg[k] = r > 4 ? 0 : r; }
+  const reg = new Uint8Array(n); for (let k = 0; k < n; k++) { let r = L.reg ? L.reg[k] - BZ : 0; if (r > 4) { const s = nf[k]; r = s >= 0 && L.reg ? L.reg[s] - BZ : 0; } reg[k] = r > 4 ? 0 : r; }
   const Wr = [0, 1, 2, 3, 4].map(r => { const a = new Float32Array(n); for (let k = 0; k < n; k++) a[k] = reg[k] === r ? 1 : 0; return blur(blur(a, 5), 5); });
   // výšky prekážok z mapy (pohoria, skaly, duny) a vyhladená výška schodnej plochy
   const B = new Float32Array(n), M = new Float32Array(n), O = new Float32Array(n), Om = new Float32Array(n); let mn = 1e9;
@@ -111,7 +127,7 @@ export function ostrovSvet(view, g, M) {
 
   // ---------- materiály ----------
   const tmat = terrainMat({ lk: REG[0], wl }, uP, uCam, REG);
-  const wbase = waterMat({ lk: REG[0], hw: SM + 2, hh: SM + 2, wl }, null), WU = wbase.uniforms; WU.sz.value.set(SM + 2, SM + 2); WU.dc2.value.set(REG[2].deep); WU.sc2.value.set(REG[2].shal);
+  const wbase = waterMat({ lk: REG[0], hw: SM + 2, hh: SM + 2, wl }, null), WU = wbase.uniforms; WU.sz.value.set(SM + 2, SM + 2); WU.dc2.value.set(REG[DRUHA].deep ?? REG[0].deep ?? 0x0b3a48); WU.sc2.value.set(REG[DRUHA].shal ?? REG[0].shal ?? 0x4a9490);
   const WS = 16;
   const wmat = (tex, x, z) => { const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, lights: true, vertexShader: wbase.vertexShader, fragmentShader: wbase.fragmentShader }); m.uniforms = { ...WU, hm: { value: tex }, org: { value: new T.Vector2(x - 1, z - 1) } }; return m; };
   const idx = []; for (let j = 0; j < Q; j++) for (let i = 0; i < Q; i++) { const o = j * (Q + 1) + i; idx.push(o, o + Q + 1, o + Q + 2, o, o + Q + 2, o + 1); }
@@ -136,7 +152,7 @@ export function ostrovSvet(view, g, M) {
     let ltop = wl; for (let j = 0; j <= 8; j++) for (let i = 0; i <= 8; i++) ltop = Math.max(ltop, cs(C.level, x0 + i * 4, z0 + j * 4));
     const sea = hi < wl - 3.5, wet = lo < ltop + .2;
     const wn = SM + 2, hm = wet ? new Uint16Array(wn * wn * 2) : null;
-    for (let j = 0; j < wn; j++) { const z = z0 - .5 + j, mz = Math.floor(z); for (let i = 0; i < wn; i++) { const x = x0 - .5 + i, y = sea ? wl - 8 : hAt(x, z), mx = Math.floor(x), yw = sea ? y : y - (cs(C.level, x, z) - wl); if (mx >= 0 && mz >= 0 && mx < hw && mz < hh) hf[mz * hw + mx] = yw; if (hm) { const k = (j * wn + i) * 2; hm[k] = T.DataUtils.toHalfFloat(yw); hm[k + 1] = T.DataUtils.toHalfFloat(cs(C.Wr[2], x, z)); } } }
+    for (let j = 0; j < wn; j++) { const z = z0 - .5 + j, mz = Math.floor(z); for (let i = 0; i < wn; i++) { const x = x0 - .5 + i, y = sea ? wl - 8 : hAt(x, z), mx = Math.floor(x), yw = sea ? y : y - (cs(C.level, x, z) - wl); if (mx >= 0 && mz >= 0 && mx < hw && mz < hh) hf[mz * hw + mx] = yw; if (hm) { const k = (j * wn + i) * 2; hm[k] = T.DataUtils.toHalfFloat(yw); hm[k + 1] = T.DataUtils.toHalfFloat(cs(C.Wr[DRUHA], x, z)); } } }
     yield;
     darks = [];
     const extra = [], bins = new Map(), stat = [], used = new Map(), Mx = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), P = new T.Vector3(), V = new T.Vector3();
@@ -147,7 +163,7 @@ export function ostrovSvet(view, g, M) {
     const mats = { prop: M.PROPM, leaf: M.LEAFM };
     const rAt = (x, z) => { let r = R(), q = 0; for (; q < 4; q++) { r -= cs(C.Wr[q], x, z); if (r < 0) break; } return q; }; // oblasť náhodne podľa váh: porast sa na hraniciach premieša
     const main = (() => { let b = 0, bw = -1; for (let r = 0; r < 5; r++) { const w = cs(C.Wr[r], x0 + SM / 2, z0 + SM / 2); if (w > bw) { bw = w; b = r; } } return b; })();
-    const PAL = [], palOf = (r) => PAL[r] || (PAL[r] = pal(LOOKS[r], ZONES[r].th));
+    const PAL = [], palOf = (r) => PAL[r] || (PAL[r] = pal(LOOKS[BZ + r], ZONES[BZ + r].th));
     const inS = (x, z) => x >= x0 && x < x1 && z >= z0 && z < z1;
     // osady, úlohy a brány: tam rozhádzaný porast nepatrí
     for (const s of sites) { const r = s.r || 30; if (s.x + r > x0 && s.x - r < x1 && s.z2 + r > z0 && s.z2 - r < z1) mark(s.x, s.z2, r); }
@@ -158,8 +174,8 @@ export function ostrovSvet(view, g, M) {
     { const lk = REG[main]; skus('stavby osád', () => sitesFor(F, { R: rng((seed + si * 911 + sj * 3571) >>> 0), put, mesh: (o) => extra.push(o), occ, mark, mats, lk, L, pal: palOf(main) }, { x0, z0, x1, z1 })); }
     yield;
     // 3. pevné prekážky z mapy
-    for (const p of props.get(key(si, sj)) || []) { const r = C.reg[L.i(p.x, p.z)] || 0, t = p.type, m3 = RAST[t] && rast(RAST[t][0]); if (m3) { put(m3.geo, m3.mat, p.x, p.y - .06, p.z, p.s * RAST[t][1], p.r, { sh: 1 }); mark(p.x, p.z, t === 'jazero' ? 3 : 1); F.dark(p.x, p.z, t === 'jazero' ? 4.6 : t === 'figa' ? 2.6 : 1.7, .42); if (t === 'jazero') for (let n = 0; n < 26; n++) { const a = R() * TAU, l = 3.5 + R() * R() * 3, qx = p.x + Math.sin(a) * l, qz = p.z + Math.cos(a) * l; if (dist(qx, qz) > .3) continue; put(n % 6 ? tuftGeo(REG[0].gc, 0x66803c) : plantGeo('bush', n % 3, REG[0].gc), M.LEAFM, qx, height(qx, qz) - .02, qz, n % 6 ? R.range(.8, 1.5) : R.range(.35, .6), R() * 6, { sh: n % 6 ? 0 : 1 }); } continue; } put(propGeo(t, ZONES[r].th), LEAFY(t) ? M.LEAFM : M.PROPM, p.x, p.y - (LEAFY(t) ? .05 : .02), p.z, p.s, p.r, { sh: 1, one: 1 }); mark(p.x, p.z, 1); F.dark(p.x, p.z, 1.9, .5); }
-    for (const p of back.get(key(si, sj)) || []) { const t = p.type; if (t === 'rock') continue; if (t === 'palm') { const m3 = rast('palma'); put(m3.geo, m3.mat, p.x, Math.max(height(p.x, p.z), wl - .7) - .2, p.z, p.s * 1.35, p.r, { sh: 1 }); mark(p.x, p.z, 1.5); continue; } const s = p.s * (t === 'pyramid' || t === 'volcano' ? 2.3 : ['crystalbig', 'obelisk', 'gear'].includes(t) ? 2.4 : LEAFY(t) ? 1.5 : 1.45), r = C.reg[Math.max(0, L.i(p.x, p.z))] || 0; put(propGeo(t, ZONES[r].th), LEAFY(t) ? M.LEAFM : M.PROPM, p.x, Math.max(height(p.x, p.z), wl - .7) - .25 * s, p.z, s, p.r, { sh: 1, one: 1 }); mark(p.x, p.z, 4 * p.s); }
+    for (const p of props.get(key(si, sj)) || []) { const r = C.reg[L.i(p.x, p.z)] || 0, t = p.type, m3 = RAST[t] && rast(RAST[t][0]); if (m3) { put(m3.geo, m3.mat, p.x, p.y - .06, p.z, p.s * RAST[t][1], p.r, { sh: 1 }); mark(p.x, p.z, t === 'jazero' ? 3 : 1); F.dark(p.x, p.z, t === 'jazero' ? 4.6 : t === 'figa' ? 2.6 : 1.7, .42); if (t === 'jazero') for (let n = 0; n < 26; n++) { const a = R() * TAU, l = 3.5 + R() * R() * 3, qx = p.x + Math.sin(a) * l, qz = p.z + Math.cos(a) * l; if (dist(qx, qz) > .3) continue; put(n % 6 ? tuftGeo(REG[0].gc, 0x66803c) : plantGeo('bush', n % 3, REG[0].gc), M.LEAFM, qx, height(qx, qz) - .02, qz, n % 6 ? R.range(.8, 1.5) : R.range(.35, .6), R() * 6, { sh: n % 6 ? 0 : 1 }); } continue; } put(propGeo(t, ZONES[BZ + r].th), LEAFY(t) ? M.LEAFM : M.PROPM, p.x, p.y - (LEAFY(t) ? .05 : .02), p.z, p.s, p.r, { sh: 1, one: 1 }); mark(p.x, p.z, 1); F.dark(p.x, p.z, 1.9, .5); }
+    for (const p of back.get(key(si, sj)) || []) { const t = p.type; if (t === 'rock') continue; if (t === 'palm') { const m3 = rast('palma'); put(m3.geo, m3.mat, p.x, Math.max(height(p.x, p.z), wl - .7) - .2, p.z, p.s * 1.35, p.r, { sh: 1 }); mark(p.x, p.z, 1.5); continue; } const s = p.s * (t === 'pyramid' || t === 'volcano' ? 2.3 : ['crystalbig', 'obelisk', 'gear'].includes(t) ? 2.4 : LEAFY(t) ? 1.5 : 1.45), r = C.reg[Math.max(0, L.i(p.x, p.z))] || 0; put(propGeo(t, ZONES[BZ + r].th), LEAFY(t) ? M.LEAFM : M.PROPM, p.x, Math.max(height(p.x, p.z), wl - .7) - .25 * s, p.z, s, p.r, { sh: 1, one: 1 }); mark(p.x, p.z, 4 * p.s); }
     // mosty a chrámové múry
     { const wood = new PB({ dl: LM.wood }), stone = new PB({ dl: LM.stone }), c = new T.Color();
       for (let j = sj * SC; j < sj * SC + SC; j++) for (let i = si * SC; i < si * SC + SC; i++) { if (i < 0 || j < 0 || i >= W || j >= H) continue; const k = j * W + i, x = (i + .5) * CELL, z = (j + .5) * CELL;
@@ -176,7 +192,7 @@ export function ostrovSvet(view, g, M) {
     const paved = (x, z) => { const t = terAt(x, z); return t === TER.paving || t === TER.wall || t === TER.bridge || cs(C.road, x, z) < 1.1; };
     { let got = 0, land = 0;
       for (let t = 0; t < 70 && got < 7; t++) { if (t % 12 === 11) yield;
-        const x = x0 + R() * SM, z = z0 + R() * SM, r_ = rAt(x, z), set = SCENY[r_], d = dist(x, z); if (d < .7 || d > 14) continue; const y = height(x, z); const sunk = y < ne - 1.3; /* jama hlboko pod okrajom: suchý kus by v nej len čudne stál */
+        const x = x0 + R() * SM, z = z0 + R() * SM, r_ = rAt(x, z), set = SCENY[BZ + r_], d = dist(x, z); if (d < .7 || d > 14) continue; const y = height(x, z); const sunk = y < ne - 1.3; /* jama hlboko pod okrajom: suchý kus by v nej len čudne stál */
         const water = y < cs(C.level, x, z) - .25; if (sunk && !water) continue; let name, sc = R.range(.9, 1.1);
         if (water) { if (!set.water || d > 7 || R() < .5) continue; name = R.pick(set.water); }
         else if (!land && t < 25 && R() < .09) { const q = R.pick(set.land); name = q[0]; sc = q[1] * .8; land = 1; }
@@ -219,7 +235,7 @@ export function ostrovSvet(view, g, M) {
     } if (gj % 3 === 2) yield; }
     // trsy vyššej trávy, kríky a kamene po lúkach a púšti (nič neblokujú, cesty ostanú čisté)
     for (let gj = 0, z = z0 + 1.6; z < z1; z += 3.2, gj++) { for (let x = x0 + 1.6; x < x1; x += 3.2) { const px = x + R.range(-1.4, 1.4), pz = z + R.range(-1.4, 1.4), cl = fbm(px * .075 + 21, pz * .075 + 8, 3), rr = R(), qq = R(); if (dist(px, pz) > 0 || paved(px, pz) || cs(C.road, px, pz) < 1.6 || occ(px, pz, .6) || height(px, pz) < cs(C.level, px, pz) + .2) continue;
-      const r_ = rAt(px, pz), zel = r_ === 0 || r_ === 3 ? cs(C.green, px, pz) : 0, lk = REG[r_], hust = ss(.4, .68, cl); if (rr > .1 + hust * .62) continue;
+      const r_ = rAt(px, pz), zel = BZ || r_ === 0 || r_ === 3 ? cs(C.green, px, pz) : 0, lk = REG[r_], hust = ss(.4, .68, cl); if (rr > .1 + hust * .62) continue;
       if (zel > .35) { for (let n = R.int(5, 9); n > 0; n--) { const a = R() * TAU, l = Math.sqrt(R()) * 1.35, qx = px + Math.sin(a) * l, qz = pz + Math.cos(a) * l; put(tuftGeo(lk.gc, qq < .25 ? 0xc8b860 : 0x66803c), M.LEAFM, qx, height(qx, qz) - .02, qz, R.range(1, 1.75) * (1.15 - l * .3), R() * 6); } if (qq > .72) put(plantGeo('bush', R.int(0, 2), lk.gc), M.LEAFM, px, height(px, pz) - .05, pz, R.range(.45, .8), R() * 6, { sh: 1 }); else if (qq > .5) put(heapGeo('flora', qq > .61 ? 0xf4d060 : 0xe8f0f8), M.LEAFM, px, height(px, pz), pz, R.range(1, 1.5), R() * 6); }
       else { if (qq < .42) { put(plantGeo('dry', R.int(0, 2), 0), M.LEAFM, px, height(px, pz) - .05, pz, R.range(.5, .95), R() * 6, { sh: 1 }); for (let n = R.int(1, 3); n > 0; n--) { const qx = px + R.range(-1, 1), qz = pz + R.range(-1, 1); put(tuftGeo(lk.gc, 0xb0a060), M.LEAFM, qx, height(qx, qz) - .02, qz, R.range(.8, 1.25), R() * 6); } } else if (qq < .8) for (let n = R.int(2, 5); n > 0; n--) { const qx = px + R.range(-.9, .9), qz = pz + R.range(-.9, .9), s = R.range(.12, .34); put(rockSh(R.int(0, 3), 6), M.PROPM, qx, height(qx, qz) + s * .08, qz, s, R() * 6, { sh: 1, c: rockC(lk) }); } else put(heapGeo('rubble'), M.PROPM, px, height(px, pz), pz, R.range(.9, 1.5), R() * 6, { c: rockC(lk, 1, 1.4) }); }
     } if (gj % 3 === 2) yield; }
@@ -231,8 +247,8 @@ export function ostrovSvet(view, g, M) {
     for (let z = z0 + 1.2; z < z1; z += 2.4) for (let x = x0 + 1.2; x < x1; x += 2.4) { const px = x + R.range(-.9, .9), pz = z + R.range(-.9, .9), rr = R(), qq = R(), d = dist(px, pz); if (d > 7 || paved(px, pz)) continue; const y = height(px, pz), un = cs(C.level, px, pz) - y; if (un > -.12) continue; const r_ = rAt(px, pz), lk = REG[r_], dt = lk.det, cl = fbm(px * .13 + 31, pz * .13 + 5, 2); let acc = 0;
       for (const n in dt) { const [w, c] = [].concat(dt[n]); acc += w * .09 * (cl > .5 ? 1.7 : .4); if (rr < acc) { const hard = n === 'rubble' || n === 'shards'; put(heapGeo(n, c || 0), hard ? M.PROPM : M.LEAFM, px, y, pz, .75 + qq * .6, qq * 40, n === 'rubble' ? { c: rockC(lk, 1, 1.4) } : hard ? { one: 1 } : {}); break; } } }
     yield;
-    for (let z = z0 + 2.1; z < z1; z += 4.2) for (let x = x0 + 2.1; x < x1; x += 4.2) { const px = x + R.range(-1.4, 1.4), pz = z + R.range(-1.4, 1.4); if (occ(px, pz, .5)) continue; const r_ = rAt(px, pz), set = SCENY[r_], y = height(px, pz); if (y < cs(C.level, px, pz) + .25 || dist(px, pz) > 2 || terAt(px, pz) === TER.wall) continue;
-      if (R() < .4) { const kind = R.pick(set.vlow), d = VEG[kind] || VEG[kind.split(':')[0]]; if (d[1] <= .9 || kind.startsWith('papyrus') && dist(px, pz) > .5) { const geo = skus('bylina ' + kind, () => vegGeo(kind, 0, LOOKS[r_], palOf(r_))); for (let n = R.int(1, 3); n; n--) { const qx = px + R.range(-1, 1), qz = pz + R.range(-1, 1); put(geo, M.LEAFM, qx, height(qx, qz) - .05, qz, R.range(.55, .9) * d[2], R() * 6); } } }
+    for (let z = z0 + 2.1; z < z1; z += 4.2) for (let x = x0 + 2.1; x < x1; x += 4.2) { const px = x + R.range(-1.4, 1.4), pz = z + R.range(-1.4, 1.4); if (occ(px, pz, .5)) continue; const r_ = rAt(px, pz), set = SCENY[BZ + r_], y = height(px, pz); if (y < cs(C.level, px, pz) + .25 || dist(px, pz) > 2 || terAt(px, pz) === TER.wall) continue;
+      if (R() < .4) { const kind = R.pick(set.vlow), d = VEG[kind] || VEG[kind.split(':')[0]]; if (d[1] <= .9 || kind.startsWith('papyrus') && dist(px, pz) > .5) { const geo = skus('bylina ' + kind, () => vegGeo(kind, 0, LOOKS[BZ + r_], palOf(r_))); for (let n = R.int(1, 3); n; n--) { const qx = px + R.range(-1, 1), qz = pz + R.range(-1, 1); put(geo, M.LEAFM, qx, height(qx, qz) - .05, qz, R.range(.55, .9) * d[2], R() * 6); } } }
       let flat = true; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (Math.abs(height(px + a, pz + b) - y) > .05) flat = false; if (flat && R() < .4) { const nm = R.pick(set.gr); if (!(nm === 'slabs' && r_ !== 3 && cs(C.road, px, pz) > 1.5)) put(skus('kresba ' + nm, () => geoOf(nm, R.int(0, 1), palOf(r_))), M.PROPM, px, y, pz, R.range(.75, 1.15), R() * TAU); } }
     yield;
     } catch (e) { fail('ozdoby sektora', e); }
@@ -302,8 +318,8 @@ export function ostrovSvet(view, g, M) {
   const wAt = (x, z) => { const w = REG.map((_, r) => cs(C.Wr[r], x, z)), s = w.reduce((a, b) => a + b, 0) || 1; return w.map(v => v / s); };
   const blend = (w) => { const out = { ...REG[0] }, col = (get) => { const c = new T.Color(0, 0, 0), t = new T.Color(); for (let r = 0; r < 5; r++) if (w[r]) { t.set(get(REG[r])); c.r += t.r * w[r]; c.g += t.g * w[r]; c.b += t.b * w[r]; } return c.getHex(); }, num = (get) => w.reduce((a, v, r) => a + v * get(REG[r]), 0);
     for (const k of ['sun', 'fog', 'fogC', 'tb', 'deep', 'shal']) out[k] = col(l => l[k] ?? 0x000000); out.deep = col(l => l.deep ?? REG[0].deep); out.shal = col(l => l.shal ?? REG[0].shal); out.sky = [col(l => l.sky[0]), col(l => l.sky[1])]; for (const k of ['si', 'env', 'far', 'fogV', 'expo', 'lift']) out[k] = num(l => l[k]); out.sunDir = [0, 1, 2].map(i => num(l => l.sunDir[i])); out.refl = 0; out.mode = 'beach'; out.th = col2(w); return out; };
-  const col2 = (w) => { const c = new T.Color(0, 0, 0), t = new T.Color(); for (let r = 0; r < 5; r++) if (w[r]) { t.set(ZONES[r].th.torch); c.r += t.r * w[r]; c.g += t.g * w[r]; c.b += t.b * w[r]; } return c; };
-  const AIR = ZONES.slice(0, 5).map(z => z.th.air);
+  const col2 = (w) => { const c = new T.Color(0, 0, 0), t = new T.Color(); for (let r = 0; r < 5; r++) if (w[r]) { t.set(ZONES[BZ + r].th.torch); c.r += t.r * w[r]; c.g += t.g * w[r]; c.b += t.b * w[r]; } return c; };
+  const AIR = ZONES.slice(BZ, BZ + 5).map(z => z.th.air);
 
   // obloha pre odlesky: jedna scéna a materiál, mení sa len farba a mapa sa prepočíta po skokoch zmesi
   const sky = new T.Scene(), skyM = new T.ShaderMaterial({ side: T.BackSide, uniforms: { a: { value: new T.Color() }, b: { value: new T.Color() }, g: { value: new T.Color() }, s: { value: new T.Vector3() }, c: { value: new T.Color() } }, vertexShader: 'varying vec3 v; void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 v; uniform vec3 a,b,g,s,c; void main(){vec3 d=normalize(v); vec3 k=mix(b,a,smoothstep(0.,.6,d.y)); k=mix(g,k,smoothstep(-.12,.06,d.y)); k+=c*pow(max(dot(d,s),0.),24.)*3.; gl_FragColor=vec4(k,1.);}' });
@@ -319,7 +335,7 @@ export function ostrovSvet(view, g, M) {
       const fc = lin(lk.fog), sc = view.sc; sc.fog.color.copy(fc); sc.fog.near = 26; sc.fog.far = lk.far; if (sc.background) sc.background.copy(fc); else sc.background = fc.clone(); sc.environmentIntensity = lk.env;
       view.hemi.color.set(lk.sky[0]).lerp(new T.Color(0xffffff), .35); view.hemi.groundColor.set(lk.tb).multiplyScalar(.5); view.hemi0 = view.hemi.intensity = lk.env * .9; view.sun.color.set(lk.sun); view.sun.intensity = lk.si;
       const sd = GX.sunD.value.set(...lk.sunDir).normalize(); GX.sunC.value.set(lk.sun).multiplyScalar(lk.si); { const U = view.ly.m.uniforms; U.ex.value = lk.expo || 1; U.li.value = lk.lift || 0; } view.shc.k = 0; view.ly.post.fogV = lk.fogV; view.ly.post.m2.uniforms.fc.value.set(lk.fogC).multiplyScalar(.65); view.tcol.copy(lk.th);
-      WU.dc.value.set(REG[0].deep); WU.sc.value.set(REG[0].shal); WU.sky.value.set(lk.sky[0]); WU.sk2.value.set(lk.sky[1]); WU.sd.value.copy(sd); WU.sn.value.set(lk.sun).multiplyScalar(lk.si); WU.en.value = lk.env; WU.fc.value.set(lk.fog); WU.fr.value.set(30, lk.far);
+      WU.dc.value.set(REG[0].deep ?? 0x0b3a48); WU.sc.value.set(REG[0].shal ?? 0x4a9490); WU.sky.value.set(lk.sky[0]); WU.sk2.value.set(lk.sky[1]); WU.sd.value.copy(sd); WU.sn.value.set(lk.sun).multiplyScalar(lk.si); WU.en.value = lk.env; WU.fc.value.set(lk.fog); WU.fr.value.set(30, lk.far);
     }
     if (w[envR] < .42 || force) envR = w.indexOf(Math.max(...w)); if (envs[envR]) view.sc.environment = envs[envR].texture;
     // častice vo vzduchu: náhodne podľa váh, takže sa na hranici miešajú
@@ -332,9 +348,9 @@ export function ostrovSvet(view, g, M) {
     for (const [geo, mat, col] of [...pripravRast().map(q => [q.geo, q.mat, 0]), [gg, M.LEAFM, 0], [gg, M.LEAFC, 1], [rg, M.PROPM, 0], [rg, M.PROPC, 1]]) { const m = new T.InstancedMesh(geo, mat, 1); m.setMatrixAt(0, m4); if (col) m.setColorAt(0, new T.Color(1, 1, 1)); m.castShadow = m.receiveShadow = true; if (geo.userData.tien) m.customDepthMaterial = geo.userData.tien; m.computeBoundingSphere(); dummy.add(m); }
     const mg = merge([[geoOf('cl_sut', 0, pal(LOOKS[0], ZONES[0].th)), m4]]), mm = new T.Mesh(mg, M.PROP1); mm.castShadow = mm.receiveShadow = true; mm.userData.own = 1; dummy.add(mm); group.add(dummy); }
   // drahé tvary porastu vopred, aby sa nestavali počas chôdze
-  for (let v = 0; v < 3; v++) { for (const r of [0, 1, 2, 3, 4]) { plantGeo('bush', v, r ? 0 : REG[r].gc); plantGeo('dry', v, 0); } for (const n of ['palm', 'reed', 'deadtree']) plantGeo(n, v, 0); }
+  for (let v = 0; v < 3; v++) { for (const r of [0, 1, 2, 3, 4]) { plantGeo('bush', v, r ? 0 : REG[r].gc); plantGeo('dry', v, 0); } for (const n of BZ ? ['olive', 'cypress', 'tree', 'reed', 'deadtree'] : ['palm', 'reed', 'deadtree']) plantGeo(n, v, 0); }
   for (let v = 0; v < 4; v++) { rockSh(v, 6); rockSh(v, 14); rockSh(8 + v, 14, 1.7); }
-  for (let r = 0; r < 5; r++) { const P = pal(LOOKS[r], ZONES[r].th), st = SCENY[r]; const names = new Set([...st.tall, ...st.mid, ...(st.water || []), ...st.gr, ...st.land.map(q => q[0])]); for (const n of names) for (let v = 0; v < 2; v++) if (G[n]) skus('scéna ' + n, () => geoOf(n, v, P)); for (const kind of st.vlow) skus('bylina ' + kind, () => vegGeo(kind, 0, LOOKS[r], P)); }
+  for (let r = 0; r < 5; r++) { const P = pal(LOOKS[BZ + r], ZONES[BZ + r].th), st = SCENY[BZ + r]; const names = new Set([...st.tall, ...st.mid, ...(st.water || []), ...st.gr, ...st.land.map(q => q[0])]); for (const n of names) for (let v = 0; v < 2; v++) if (G[n]) skus('scéna ' + n, () => geoOf(n, v, P)); for (const kind of st.vlow) skus('bylina ' + kind, () => vegGeo(kind, 0, LOOKS[BZ + r], P)); }
 
   // zmena mapy za behu (hrádza cez priekopu): prepíše dotknuté políčka a prestaví ich sektory (starý sa drží, kým nie je nový hotový)
   let ver = L.ver; const was = {}; for (const id in L.blocks || {}) was[id] = !!L.blocks[id].on;
@@ -343,7 +359,7 @@ export function ostrovSvet(view, g, M) {
       for (const c of b.cells) { C.set(c); C.nf[c] = C.floor[c] ? c : C.nf[c - 1]; C.wf[c] = C.water[c]; const x = (c % W + .5) * CELL, z = ((c / W | 0) + .5) * CELL; for (let j = Math.floor((z - 6) / SM); j <= Math.floor((z + 6) / SM); j++) for (let i = Math.floor((x - 6) / SM); i <= Math.floor((x + 6) / SM); i++) { const s = secs.get(key(i, j)); if (s && s.group && !redo.includes(s)) redo.push(s); } } } }
 
   // modely pevných prekážok vopred: prvý výskyt stĺpa či sochy by inak počas chôdze zasekol desiatky ms
-  for (const p of L.props) { const r = C.reg[L.i(p.x, p.z)] || 0; skus('prekážka ' + p.type, () => propGeo(p.type, ZONES[r].th)); }
+  for (const p of L.props) { const r = C.reg[L.i(p.x, p.z)] || 0; skus('prekážka ' + p.type, () => propGeo(p.type, ZONES[BZ + r].th)); }
 
   const S = { group, F, lk: null, region: 0, stats, C, secs,
     update(g_, dt) { const p = g_.scene && view.foc || g_.p; S.hold = !!g_.scene; if (L.ver !== ver) remap(); stream(p.x, p.z, dt, 3); atmo(p.x, p.z, view.time, false); },
