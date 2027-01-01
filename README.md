@@ -4,7 +4,7 @@
 
 <p align="center"><img src="obrazky/0-obalka.jpg" alt="Twilight of the Pantheons" width="860"></p>
 
-**▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Play on itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-1)** · **⬇ [Download](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zones, 15 gods of Egypt, Greece and Rome. 48 skills with their own trees, New Game+ up to five times, 271 stars, Chaos and Immortal items. English, Slovak and German. Desktop browser, mouse and keyboard.
 

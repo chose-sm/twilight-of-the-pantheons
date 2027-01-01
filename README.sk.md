@@ -4,7 +4,7 @@
 
 <p align="center"><img src="obrazky/0-obalka.jpg" alt="Súmrak Panteónov" width="860"></p>
 
-**▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Hrať na itch.io](https://chose-sm.itch.io/twilight-of-the-pantheons-4-1)** · **⬇ [Stiahnuť](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 15 zón, 15 bohov Egypta, Grécka a Ríma. 48 schopností s vlastnými stromami, Nová hra+ až päťkrát, 271 hviezd, predmety Chaos a Immortal. Angličtina, slovenčina a nemčina. Hrá sa v prehliadači na počítači, myšou a klávesnicou.
 

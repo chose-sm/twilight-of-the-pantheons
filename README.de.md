@@ -4,7 +4,7 @@
 
 <p align="center"><img src="obrazky/0-obalka.jpg" alt="Dämmerung der Pantheons" width="860"></p>
 
-**▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons-4-beta)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
+**▶ [Auf itch.io spielen](https://chose-sm.itch.io/twilight-of-the-pantheons-4-1)** · **⬇ [Herunterladen](https://github.com/chose-sm/twilight-of-the-pantheons/releases)**
 
 Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete, 15 Götter Ägyptens, Griechenlands und Roms. 48 Fähigkeiten mit eigenen Bäumen, Neues Spiel+ bis zu fünfmal, 271 Sterne, Chaos- und Immortal-Gegenstände. Englisch, Slowakisch und Deutsch. Für den Browser am Computer, mit Maus und Tastatur.
 
