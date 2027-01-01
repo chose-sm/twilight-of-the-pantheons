@@ -38,7 +38,7 @@ Ein Offline-Action-RPG im Stil von Titan Quest und Diablo. Drei Akte, 15 Gebiete
 </table>
 
 Spiel von Samuel, 24. 12. 2026  
-edited by Samuel 25.12.2026
+last edit by Samuel 1.1.2027
 
 **Starten:** Doppelklick auf `Hraj.bat` oder `index.html` (Chrome, Edge oder Firefox). Internet ist nicht nötig. Das Spiel startet auf Englisch, Slowakisch oder Deutsch wählst du im Hauptmenü oder in den Einstellungen.
 
