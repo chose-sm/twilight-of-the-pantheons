@@ -38,7 +38,7 @@ An offline action RPG in the style of Titan Quest and Diablo. Three acts, 15 zon
 </table>
 
 Game by Samuel, 24 December 2026  
-edited by Samuel 25.12.2026
+last edit by Samuel 1.1.2027
 
 **How to start:** double-click `Hraj.bat` or `index.html` (Chrome, Edge or Firefox). No internet needed. The game starts in English. You can switch to Slovak or German in the main menu or in the settings.
 
