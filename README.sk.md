@@ -38,7 +38,7 @@ Akčné RPG pre jedného hráča v štýle Titan Quest a Diablo. Tri dejstvá, 1
 </table>
 
 Autor hry: Samuel, 24. 12. 2026  
-edited by Samuel 25.12.2026
+last edit by Samuel 1.1.2027
 
 **Spustenie:** dvojklik na `Hraj.bat` alebo `index.html` (Chrome, Edge alebo Firefox). Internet netreba. Hra sa zapne po anglicky, slovenčinu alebo nemčinu zvolíš v hlavnom menu alebo v nastaveniach.
 
